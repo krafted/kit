@@ -13,7 +13,7 @@ const s = stylex.create({
     borderWidth: 'var(--q-border,1px)',
     borderColor: 'light-dark(#ddd,#292929)',
     borderStyle: 'solid',
-    padding: 'var(--q-pad,16px 18px 18px)',
+    padding: 'var(--q-pad,12px 18px 14px)',
     containerType: 'inline-size',
   },
   row: {

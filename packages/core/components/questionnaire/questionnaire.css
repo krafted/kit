@@ -121,7 +121,7 @@
   place-items: center;
   width: 24px;
   height: 20px;
-  vertical-align: middle;
+  vertical-align: top;
   color: var(--q-muted);
 }
 [data-q-info] [data-q-icon] {

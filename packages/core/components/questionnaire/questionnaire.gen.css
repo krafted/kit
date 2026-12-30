@@ -122,7 +122,7 @@
   place-items: center;
   width: 24px;
   height: 20px;
-  vertical-align: middle;
+  vertical-align: top;
   color: var(--q-muted);
 }
 [data-q-info] [data-q-icon] {
@@ -207,7 +207,7 @@
   border-radius: 12px;
 }
 .xj641o4{padding:6px 10px 6px 6px}
-.x17a7v00{padding:var(--q-pad,16px 18px 18px)}
+.x16uzy28{padding:var(--q-pad,12px 18px 14px)}
 .xveinwa:not(#\#){border-color:light-dark(#ddd,#292929)}
 .x4pepcl:not(#\#){border-radius:12px}
 .x1khhgft:not(#\#){border-radius:24px}
