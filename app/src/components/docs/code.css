@@ -68,7 +68,7 @@
   margin-top: 12px;
 }
 .terminal[data-tabs] {
-  gap: 0;
+  gap: 0 !important;
   color-scheme: dark;
   --muted: #aaa;
 }
@@ -83,13 +83,12 @@
 .terminal > [data-tabs-bar] > svg {
   flex: none;
 }
-.terminal .docs-tab-list[data-tabs-list] {
+.terminal [data-tabs-list] {
   padding-inline: 0 !important;
-  column-gap: clamp(12px, 4vw, 18px) !important;
 }
 .terminal [role='tab'] {
   min-height: 30px;
-  padding-inline: 0 !important;
+  padding-inline: clamp(4px, 5vw - 12px, 10px) !important;
 }
 .terminal .snippet {
   padding-right: 12px;

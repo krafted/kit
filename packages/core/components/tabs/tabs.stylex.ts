@@ -21,7 +21,6 @@ const s = stylex.create({
     lineHeight: 1.4,
     borderWidth: 0,
     borderRadius: 9,
-    backgroundColor: 'transparent',
     color: 'inherit',
     paddingBlock: 0,
     paddingInline: 11,

@@ -29,6 +29,9 @@
 [data-tabs-list]:dir(rtl) {
   --axis: to left;
 }
+[data-tabs-list] [role='tab'] {
+  background: transparent;
+}
 [data-tabs-item],
 [data-tabs-list] > [role='tab'] {
   flex: none;

@@ -84,6 +84,8 @@ it('switches installation instructions without losing the active framework', asy
     checkHeaders(host)
     button('composer.ts').click()
     await expect.poll(() => button('composer.ts').ariaExpanded).toBe('true')
+    await returnToCommand(button('Command'))
+    await expect.poll(command).toMatch(/^bunx .*composer-vue.json$/)
   } finally {
     root.unmount()
     host.remove()
@@ -120,6 +122,19 @@ function checkControls(host: HTMLElement) {
   const shell = host.querySelector('.terminal .file-icon')!.getBoundingClientRect()
   const first = host.querySelector('.terminal [role=tab]')!.getBoundingClientRect()
   expect(first.left - shell.right).toBe(12)
+  const selected = host.querySelector<HTMLElement>('.terminal [role=tab][aria-selected=true]')!
+  expect(getComputedStyle(selected).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+}
+
+async function returnToCommand(tab: HTMLButtonElement) {
+  const list = tab.closest<HTMLElement>('[data-tabs-list]')!
+  const changes: MutationRecord[] = []
+  const observer = new MutationObserver((records) => changes.push(...records))
+  observer.observe(list, { attributes: true, attributeFilter: ['data-before', 'data-after'] })
+  tab.click()
+  await checkLine(tab)
+  expect(changes).toHaveLength(0)
+  observer.disconnect()
 }
 
 async function checkLine(tab: HTMLButtonElement) {
@@ -127,7 +142,9 @@ async function checkLine(tab: HTMLButtonElement) {
   const line = () => getComputedStyle(list, '::after')
   expect(getComputedStyle(tab).paddingInlineStart).toBe('0px')
   expect(getComputedStyle(tab).paddingInlineEnd).toBe('0px')
-  await expect.poll(() => parseFloat(line().width)).toBe(tab.offsetWidth)
+  await expect.poll(() => new DOMMatrix(line().transform).a).toBe(tab.offsetWidth)
   await expect.poll(() => new DOMMatrix(line().transform).m41).toBe(tab.offsetLeft)
   expect(line().height).toBe('2px')
+  expect(list.scrollWidth).toBe(list.clientWidth)
+  expect(list.matches('[data-before],[data-after]')).toBe(false)
 }

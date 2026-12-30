@@ -30,6 +30,9 @@
 [data-tabs-list]:dir(rtl) {
   --axis: to left;
 }
+[data-tabs-list] [role='tab'] {
+  background: transparent;
+}
 [data-tabs-item],
 [data-tabs-list] > [role='tab'] {
   flex: none;
@@ -291,7 +294,6 @@
 .x6s0dn4:not(#\#):not(#\#){align-items:center}
 .xjyslct:not(#\#):not(#\#){appearance:none}
 .x1ce9ldn:not(#\#):not(#\#){background-color:light-dark(#fff,#191919)}
-.xjbqb8w:not(#\#):not(#\#){background-color:transparent}
 .x2s2lqo:not(#\#):not(#\#){box-shadow:0 8px 30px #0003}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
 .x1heor9g:not(#\#):not(#\#){color:inherit}

@@ -60,10 +60,10 @@ function CopyButton({ value }: { value: string }) {
 export function TerminalCommand({ command = '', packages }: { command?: string; packages?: string }) {
   const [{ name: selected }, set] = usePackageManager()
   return (
-    <Tabs.Root variant="underline" className="terminal" value={selected} onValueChange={set}>
+    <Tabs.Root variant="default" className="terminal" value={selected} onValueChange={set}>
       <Tabs.Bar>
         <FileIcon name="install.sh" />
-        <Tabs.List className="docs-tab-list" aria-label="Package manager">
+        <Tabs.List aria-label="Package manager">
           {managers.map(({ name }) => (
             <Tabs.Trigger key={name} value={name} aria-selected={selected === name}>
               {name}

@@ -139,8 +139,8 @@
 }
 .framework-picker {
   container-type: inline-size;
-  width: min(210px, calc(100% - 28px));
-  margin: 0 8px 24px;
+  width: min(210px, 100%);
+  margin-bottom: 24px;
   flex-shrink: 0;
 }
 .framework-picker [aria-haspopup] {
@@ -170,7 +170,6 @@
   #sections .framework-picker {
     display: flex;
     width: 100%;
-    margin-inline: 0;
   }
   #sections .framework-picker svg {
     display: block;
