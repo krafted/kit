@@ -1,6 +1,6 @@
 import { frameworks } from '../../lib/frameworks'
 import { createRoot } from 'react-dom/client'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { MobileContents } from './Navigation'
 import { Instructions } from '../Install'
 import { Reference } from './Reference'
@@ -43,6 +43,11 @@ it('keeps mobile navigation aligned with the article and code inside the reading
 it('switches installation instructions without losing the active framework', async () => {
   const host = document.body.appendChild(document.createElement('div'))
   const root = createRoot(host)
+  const response = {
+    dependencies: ['vue'],
+    files: [{ path: 'composer.ts', content: 'export const test = 1' }],
+  }
+  const request = vi.spyOn(window, 'fetch').mockResolvedValue(Response.json(response))
   try {
     root.render(<Instructions fw={frameworks[1]} />)
     const button = (text: string) =>
@@ -53,8 +58,15 @@ it('switches installation instructions without losing the active framework', asy
     await expect.poll(command).toMatch(/^bunx .*composer-vue.json$/)
     button('Manual').click()
     await expect.poll(() => host.querySelector('ol a')?.getAttribute('href')).toBe('/r/composer-vue.json')
-    expect(command()).toBeUndefined()
+    expect(command()).toBe('pnpm add vue')
+    expect(host.querySelectorAll('.steps > li')).toHaveLength(4)
+    expect(host.querySelector<HTMLElement>('.manual-file .snippet')?.dataset.source).toBe(
+      response.files[0].content,
+    )
+    button('composer.ts').click()
+    await expect.poll(() => button('composer.ts').ariaExpanded).toBe('true')
   } finally {
+    request.mockRestore()
     root.unmount()
     host.remove()
   }

@@ -1,0 +1,68 @@
+.docs article ol.steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.steps > li {
+  counter-increment: step;
+}
+.steps > li::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  font: var(--ui)/1 var(--mono);
+  background: var(--soft);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+.steps > li + li {
+  margin-top: 32px;
+}
+.steps p {
+  margin: 8px 0 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.steps a {
+  font-size: var(--ui);
+}
+.manual-file {
+  position: relative;
+  border-radius: 14px;
+  margin: 12px -4px;
+  background: #171717;
+  color: #eee;
+}
+.manual-file > button {
+  width: 100%;
+  padding: 0 48px 0 16px;
+  height: 46px;
+  justify-content: space-between;
+  font: var(--ui) var(--mono);
+}
+.manual-file[data-expanded='true'] > button svg {
+  transform: rotate(180deg);
+}
+.manual-file > div {
+  border-top: 1px solid #303030;
+}
+.docs .manual-file .snippet {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 0 0 14px 14px;
+}
+.docs .manual-file .snippet button {
+  top: -39px;
+}
+.docs .manual-file .snippet [role='status'] {
+  top: -60px;
+}
+.manual-file[data-expanded='false'] :is(.syntax, .plain-code) {
+  max-height: 144px;
+  overflow: hidden;
+  mask-image: linear-gradient(black 45%, transparent);
+}

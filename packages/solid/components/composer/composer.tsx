@@ -11,7 +11,7 @@ export type ComposerProps = JSX.FormHTMLAttributes<HTMLFormElement> & {
 }
 type Layer = JSX.HTMLAttributes<HTMLDivElement>
 function theme(color: string | undefined, style: ComposerProps['style']) {
-  if (typeof style === 'string') return '--ak-glow:' + (color ?? '#629fff') + ';' + style
+  if (typeof style === 'string') return '--ak-glow:' + (color ?? '#d4d4d4') + ';' + style
   return { '--ak-glow': color, ...style }
 }
 function Root(props: ComposerProps) {

@@ -83,7 +83,7 @@
   left: 6%;
   right: 6%;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--ui);
   color: #aaa;
 }
 @media (max-width: 640px) {
@@ -106,7 +106,6 @@
     grid-template-columns: 18px minmax(0, 1fr) auto auto;
     gap: 4px;
     padding: 10px 0 5px;
-    font-size: 13px;
   }
   .queue span {
     grid-column: 2/-1;
@@ -163,7 +162,7 @@
 .panelhead .variant button {
   margin: 0;
   width: auto;
-  font-size: 12px;
+  font-size: var(--ui);
   border-radius: 6px;
   padding: 0 10px;
   height: 26px;
@@ -187,7 +186,7 @@
   }
   .example .panelhead a {
     gap: 3px;
-    font-size: 14px;
+    font-size: var(--ui);
   }
 }
 @media (max-width: 355px) {
@@ -214,5 +213,11 @@
 @keyframes queue-exit {
   to {
     opacity: 0;
+  }
+}
+@media (pointer: coarse) {
+  .model-menu,
+  .notice {
+    font-size: var(--body);
   }
 }

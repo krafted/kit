@@ -1,28 +1,32 @@
 :root {
   color-scheme: dark;
-  --bg: #090a0b;
-  --card: #101113;
-  --text: #f3f5f5;
-  --muted: #a1a5aa;
-  --line: #26282a;
-  --green: #65ebbc;
-  --soft: #1d2022;
+  --bg: #0a0a0a;
+  --card: #171717;
+  --text: #fafafa;
+  --muted: #a1a1a1;
+  --line: #262626;
+  --ui: 14px;
+  --body: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  --soft: #262626;
   --mono: 'Geist Mono Variable', monospace;
   background: var(--bg);
   color: var(--text);
   font:
-    15px 'Geist Variable',
+    var(--ui) 'Geist Variable',
     sans-serif;
 }
 :root[data-light='true'] {
   color-scheme: light;
-  --bg: #f8faf9;
+  --bg: #ffffff;
   --card: #fff;
-  --text: #161918;
-  --muted: #545b59;
-  --line: #d9dfdc;
-  --green: #057b58;
-  --soft: #eff2f0;
+  --text: #0a0a0a;
+  --muted: #666666;
+  --line: #e5e5e5;
+
+  --soft: #eeeeee;
 }
 * {
   box-sizing: border-box;
@@ -52,10 +56,10 @@ button {
 }
 a:hover,
 button:hover {
-  color: var(--green);
+  color: var(--text);
 }
 :focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--text);
   outline-offset: 3px;
 }
 .wrap {
@@ -71,11 +75,11 @@ header {
   align-items: center;
   gap: 30px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--ui);
   font-weight: 500;
 }
 .brand {
-  font-size: 21px;
+  font-size: 20px;
   letter-spacing: -0.9px;
   font-weight: 640;
   margin-right: 22px;
@@ -106,12 +110,13 @@ nav .active,
   inset: 0 0 0 42%;
   background: center right/contain no-repeat url('/stack.svg');
   z-index: -1;
+  filter: grayscale(1);
   mask-image: radial-gradient(ellipse 64% 61% at 53% 50%, black 39%, transparent 85%);
 }
 .eyebrow {
-  font: 500 11px var(--mono);
+  font: 500 var(--ui) var(--mono);
   letter-spacing: 1.55px;
-  color: var(--green);
+  color: var(--text);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -121,7 +126,7 @@ nav .active,
   height: 7px;
   background: currentColor;
   border-radius: 50%;
-  box-shadow: 0 0 11px #51ffc685;
+  box-shadow: 0 0 11px #aaa8;
 }
 h1 {
   font-size: clamp(62px, 7vw, 90px);
@@ -131,16 +136,16 @@ h1 {
   margin: 14px 0 15px;
 }
 .hero p {
-  font-size: 19px;
+  font-size: var(--body);
   color: var(--muted);
   letter-spacing: -0.4px;
   line-height: 1.52;
 }
 .primary {
   margin-top: 26px;
-  background: var(--green);
+  background: var(--text);
   color: var(--bg);
-  font-size: 14px;
+  font-size: var(--ui);
   font-weight: 580;
   border-radius: 9px;
   padding: 12px 17px;
@@ -154,7 +159,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 550;
   letter-spacing: -0.7px;
   margin-bottom: 20px;
@@ -163,7 +168,7 @@ h1 {
   color: var(--muted);
 }
 small {
-  font: 12px var(--mono);
+  font: var(--ui) var(--mono);
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--muted);
@@ -191,7 +196,7 @@ small {
 }
 .panelhead a,
 .panelhead strong {
-  font-size: 16px;
+  font-size: var(--body);
   font-weight: 540;
   letter-spacing: -0.3px;
   display: flex;
@@ -208,7 +213,7 @@ small {
   margin-right: -7px;
 }
 .panelhead button:hover svg {
-  color: var(--green);
+  color: var(--text);
 }
 .install,
 .controls {
@@ -230,7 +235,7 @@ small {
 }
 .frameworks button {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--ui);
   gap: 6px;
   border-radius: 6px;
   color: var(--muted);
@@ -244,7 +249,7 @@ small {
 .frameworks i {
   width: 15px;
   height: 15px;
-  background: var(--color);
+  background: currentColor;
   mask: var(--icon) center/contain no-repeat;
 }
 .command,
@@ -255,7 +260,7 @@ small {
   position: relative;
 }
 pre {
-  font: 13px/1.8 var(--mono);
+  font: var(--ui)/1.8 var(--mono);
   padding: 16px 42px 16px 16px;
   overflow: auto;
 }
@@ -268,7 +273,7 @@ code {
   color: var(--muted);
 }
 .command b {
-  color: var(--green);
+  color: var(--text);
   font-weight: 500;
 }
 :is(.snippet, .command) button {
@@ -289,13 +294,13 @@ code {
   background: var(--soft);
   border-radius: 4px;
   padding: 5px;
-  font-size: 12px;
+  font-size: var(--ui);
 }
 .controls a {
   margin-top: auto;
-  color: var(--green);
+  color: var(--text);
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--ui);
   justify-content: space-between;
 }
 .controls a:hover {
@@ -308,7 +313,7 @@ footer.wrap {
   color: var(--muted);
   margin-top: 60px;
   padding: 24px 0 36px;
-  font-size: 13px;
+  font-size: var(--ui);
 }
 footer a {
   color: var(--text);
@@ -322,7 +327,7 @@ footer a {
     background-size: 115%;
   }
   .hero p {
-    font-size: 16px;
+    font-size: var(--body);
   }
 }
 @media (max-width: 700px) {
@@ -332,12 +337,12 @@ footer a {
   }
   .topnav {
     gap: 16px;
-    font-size: 13px;
+    font-size: var(--ui);
     height: 62px;
   }
   .brand {
     margin: 0;
-    font-size: 18px;
+    font-size: 20px;
     gap: 5px;
   }
   .brand img {
@@ -351,13 +356,13 @@ footer a {
     padding: 42px 0;
   }
   .hero p {
-    font-size: 15px;
+    font-size: var(--body);
   }
   .controls {
     padding: 16px;
   }
   .frameworks button {
-    font-size: 12px;
+    font-size: var(--ui);
     gap: 4px;
   }
 }
@@ -375,14 +380,14 @@ footer a {
   color: #eee;
   min-height: 56px;
   --diffs-font-family: var(--mono);
-  --diffs-font-size: 13px;
-  --diffs-line-height: 22px;
+  --diffs-font-size: var(--ui);
+  --diffs-line-height: 26px;
 }
 .snippet > button {
   color: #ccc;
 }
 .snippet > button:hover {
-  color: #65ebbc;
+  color: white;
 }
 .snippet diffs-container {
   display: block;
@@ -393,11 +398,22 @@ footer a {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 8px 0;
-  line-height: 22px;
+  line-height: 26px;
 }
 .syntax[aria-hidden='true'] {
   position: absolute;
   inset: 8px 46px auto 12px;
   visibility: hidden;
   pointer-events: none;
+}
+
+.brand img,
+.catalog img {
+  filter: grayscale(1) brightness(1.35);
+}
+:root[data-light='true'] :is(.brand, .catalog) img {
+  filter: grayscale(1) brightness(0.35);
+}
+:root[data-light='true'] .hero:before {
+  filter: grayscale(1) brightness(0.65);
 }

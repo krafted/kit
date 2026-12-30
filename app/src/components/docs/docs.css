@@ -1,21 +1,4 @@
 @import './code.css';
-:root:has(.docs) {
-  -webkit-font-smoothing: antialiased;
-  --bg: #0a0a0a;
-  --text: #fafafa;
-  --muted: #a1a1a1;
-  --line: #262626;
-  --soft: #262626;
-  --card: #171717;
-}
-:root[data-light='true']:has(.docs) {
-  --bg: white;
-  --text: #0a0a0a;
-  --muted: #666;
-  --line: #e5e5e5;
-  --soft: #eee;
-  --card: #f5f5f5;
-}
 body:has(.docs) header {
   position: sticky;
   top: 0;
@@ -31,7 +14,7 @@ body:has(.docs) header {
   padding: 0 26px 0 34px;
   max-width: 1600px;
   margin: auto;
-  font-size: 14px;
+  font-size: var(--ui);
 }
 .docbar .find,
 .docbar .jump {
@@ -50,7 +33,7 @@ body:has(.docs) header {
 }
 .catalog,
 .add {
-  font-size: 13px;
+  font-size: var(--ui);
   gap: 5px;
 }
 .catalog {
@@ -66,8 +49,7 @@ body:has(.docs) header {
   padding: 7px 10px;
   border-radius: 10px;
 }
-#sections,
-#settings {
+#sections {
   color: var(--text);
   background: var(--card);
   border: 1px solid var(--line);
@@ -112,7 +94,7 @@ body:has(.docs) header {
   position: sticky;
   top: 96px;
   margin-top: 32px;
-  font-size: 13px;
+  font-size: var(--ui);
   max-height: calc(100dvh - 108px);
   overflow: auto;
 }
@@ -123,7 +105,7 @@ body:has(.docs) header {
 }
 .library strong,
 .contents strong {
-  font-size: 12px;
+  font-size: var(--ui);
   color: var(--muted);
   font-weight: 500;
   margin-bottom: 10px;
@@ -182,39 +164,39 @@ body:has(.docs) header {
   justify-content: center;
   border-radius: 8px;
   background: var(--soft);
-  font-size: 13px;
+  font-size: var(--ui);
 }
 .page-title button {
   padding: 0 10px;
 }
 .docs article > p,
 .docs :is(ol:not(.queue), ul) {
-  font-size: 16px;
+  font-size: var(--body);
   line-height: 1.8;
   margin: 18px 0 0;
   overflow-wrap: anywhere;
 }
 .docs article > .lead {
   margin: 8px 0 22px;
-  font-size: 16px;
+  font-size: var(--body);
   line-height: 24px;
   color: var(--muted);
 }
 .docs h2 {
-  font-size: 18.75px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 26.25px;
+  line-height: 32px;
 
   margin: 48px 0 20px;
 }
 .docs h3 {
-  font-size: 17px;
+  font-size: var(--body);
   font-weight: 550;
   margin: 26px 0 0;
 }
-.docs :is(p, td, li) code,
+.docs :is(p, td, li) > code,
 .docs kbd {
-  font: 0.88em var(--mono);
+  font: var(--ui) var(--mono);
   background: var(--soft);
   padding: 2px 5px;
   border-radius: 5px;
@@ -230,7 +212,7 @@ body:has(.docs) header {
   border-collapse: collapse;
   text-align: left;
   margin: 18px 0;
-  font-size: 14px;
+  font-size: var(--ui);
 }
 .docs td,
 .docs th {
@@ -269,7 +251,7 @@ body:has(.docs) header {
   flex: none;
   align-items: center;
   font:
-    500 16px 'Geist Variable',
+    500 var(--body) 'Geist Variable',
     sans-serif;
   background: none;
   border-radius: 0;
@@ -283,16 +265,69 @@ body:has(.docs) header {
 .docs :is(.frameworks, .methods) button[aria-pressed='true'] {
   border-bottom-color: currentColor;
 }
-#settings label {
+.preview-options > button {
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+  border-radius: 9px;
+}
+.preview-options > button:is(:hover, [aria-expanded='true']) {
+  background: var(--soft);
+  color: var(--text);
+}
+#settings:not([hidden]) {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  margin-top: 12px;
+  gap: 12px;
+  margin: -12px 0 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  font-size: var(--ui);
+}
+#settings .demo-settings {
+  flex: 1;
+  justify-content: space-between;
+}
+#settings .variant {
+  flex: 1;
 }
 #settings button {
-  font-size: 14px;
-  padding: 8px;
-  border-radius: 6px;
+  min-width: 40px;
+  min-height: 38px;
+  padding: 0 8px;
+  border-radius: 7px;
+}
+#settings .variant button {
+  flex: 1;
+}
+#settings label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#settings label span {
+  margin-left: auto;
+  color: var(--muted);
+  font: var(--ui) var(--mono);
+}
+#settings input {
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+@media (max-width: 600px) {
+  #settings label {
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
 }
 .docs .example {
   border: 1px solid var(--line);
@@ -322,7 +357,7 @@ body:has(.docs) header {
   .docbar .jump {
     display: flex;
     margin: 0 auto 0 0;
-    font-size: 18px;
+    font-size: var(--body);
   }
   .docbar {
     height: 56px;
@@ -330,8 +365,6 @@ body:has(.docs) header {
     gap: 14px;
   }
   .docs article > .lead {
-    font-size: 16.8px;
-    line-height: 25.2px;
     margin-bottom: 24px;
   }
   .docs article {
@@ -347,12 +380,9 @@ body:has(.docs) header {
     width: 32px;
     height: 32px;
   }
-  .docs h2 {
-    font-size: 23.625px;
-    line-height: 33.075px;
-  }
+
   .docs article > p:not(.lead) {
-    font-size: 18px;
+    font-size: var(--body);
   }
   #sections {
     inset: 56px auto auto 14px;
@@ -363,7 +393,7 @@ body:has(.docs) header {
     padding: 26px 10px;
   }
   .docs table {
-    font-size: 13px;
+    font-size: var(--ui);
   }
   .docs td code {
     padding: 0;
@@ -384,4 +414,15 @@ body:has(.docs) header {
   .docbar .catalog img {
     display: none;
   }
+}
+#settings input::-webkit-color-swatch-wrapper {
+  padding: 4px;
+}
+#settings input::-webkit-color-swatch {
+  border: 1px solid #8888;
+  border-radius: 7px;
+}
+#settings input::-moz-color-swatch {
+  border: 1px solid #8888;
+  border-radius: 7px;
 }

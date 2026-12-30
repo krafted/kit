@@ -26,7 +26,7 @@
   max-height: var(--radix-dropdown-menu-content-available-height);
   padding: 5px;
   color: #ddd;
-  font-size: 13px;
+  font-size: var(--ui);
   font-family: 'Geist Variable', system-ui, sans-serif;
   border-radius: 13px;
   border: 1px solid #424242;
