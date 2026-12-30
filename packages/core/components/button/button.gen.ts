@@ -13,7 +13,7 @@ export const classes = {
     className: "x8n46g9 xaa5d6h xessma3 xc342km"
   }.className,
   primary: {
-    className: "xhmsgp3 x1jb46gc x36h4f6 xc342km"
+    className: "x1u0v8hg x11898lh x1b7z7b4 xc342km"
   }.className,
   destructive: {
     className: "x1ctnqb0 x1mh3rmi x3a7ejn xc342km"

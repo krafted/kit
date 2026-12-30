@@ -1,10 +1,9 @@
 .preview-controls {
   container-type: inline-size;
   width: 100%;
-  border-top: 1px solid #242424;
-  background: #0a0a0a;
-  color: #fafafa;
-  color-scheme: dark;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
 }
 .preview-controls > div {
   display: flex;
@@ -18,7 +17,7 @@
   font-variant-numeric: tabular-nums;
 }
 .preview-controls [aria-haspopup] > span {
-  color: #aaa;
+  color: var(--muted);
 }
 .preview-controls [role='menu'] {
   min-width: 140px;

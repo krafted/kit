@@ -1,20 +1,15 @@
-header .find {
-  background: var(--card);
-  color: var(--muted);
-  width: 240px;
-  justify-content: flex-start;
-  gap: 8px;
-  height: 34px;
-  padding: 0 8px 0 12px;
-  border-radius: 10px;
-  font-size: 14px;
-}
-header .find:hover {
-  color: var(--text);
+@media (min-width: 1024px) {
+  header .find {
+    min-width: 200px;
+    --kit-fill: var(--soft);
+  }
+  header .find > svg {
+    margin-inline-start: 12px;
+  }
 }
 :where(.find) .search-keys {
   display: flex;
-  margin-left: auto;
+  margin-inline: auto 8px;
   --kbd-size: 11px;
 }
 .docs-search {
@@ -36,31 +31,14 @@ html:has(.docs-search[open]) {
   overflow: hidden;
 }
 @media (max-width: 1023px) {
-  header nav .find {
-    width: 34px;
-    color: var(--text);
-    flex: none;
-    justify-content: center;
-    padding: 0;
-    background: none;
-  }
-  header nav .find:hover {
-    background: var(--card);
-  }
   header nav .find > span {
     display: none;
-  }
-  header .docbar .catalog {
-    margin-left: 0;
   }
 }
 @media (max-width: 380px) {
   header .docbar {
     gap: 8px;
     padding-inline: 12px;
-  }
-  header .docbar .mode {
-    padding-inline: 6px;
   }
 }
 .key-examples,

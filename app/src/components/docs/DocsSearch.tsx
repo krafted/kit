@@ -1,3 +1,4 @@
+import { Button } from '@kit/react/button'
 import { Command, type CommandItem } from '@kit/react/command'
 import { Kbd } from '@kit/react/kbd'
 import { Search, FileText, Hash } from 'lucide-react'
@@ -49,7 +50,7 @@ export function DocsSearch({ name }: { name?: string }) {
       <Trigger show={show} open={open} />
       <dialog
         className="docs-search"
-        aria-label="Search documentation"
+        aria-label="Search"
         ref={ref}
         onClose={() => set(false)}
         onClick={(event) => {
@@ -60,7 +61,7 @@ export function DocsSearch({ name }: { name?: string }) {
           <Command
             items={destinations(name)}
             renderIcon={icon}
-            label="Search documentation"
+            label="Search"
             placeholder="Search documentation…"
             onSelect={select}
             onDismiss={() => ref.current!.close()}
@@ -73,21 +74,23 @@ export function DocsSearch({ name }: { name?: string }) {
 
 function Trigger({ show, open }: { show: () => void; open: boolean }) {
   return (
-    <Hint label="Search documentation">
-      <button
+    <Hint label="Search">
+      <Button
+        variant="ghost"
+        shape="square"
         className="find"
         aria-expanded={open}
-        aria-label="Search documentation"
+        aria-label="Search"
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+k Control+k"
         onClick={show}
       >
         <Search size={17} aria-hidden />
-        <span>Search docs</span>
+        <span>Search</span>
         <span className="search-keys">
           <Kbd keys={['Command', 'K']} />
         </span>
-      </button>
+      </Button>
     </Hint>
   )
 }

@@ -49,7 +49,12 @@ const s = stylex.create({
     '--kit-ink': 'light-dark(#171717, #ededed)',
     borderWidth: 0,
   },
-  primary: { '--kit-fill': '#fff', '--kit-active': '#e5e5e5', '--kit-ink': '#111', borderWidth: 0 },
+  primary: {
+    '--kit-fill': 'light-dark(#181818, #fff)',
+    '--kit-active': 'light-dark(#333, #e5e5e5)',
+    '--kit-ink': 'light-dark(#fff, #111)',
+    borderWidth: 0,
+  },
   destructive: {
     '--kit-fill': '#c42736',
     '--kit-active': '#a81e2c',

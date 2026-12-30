@@ -1,3 +1,4 @@
+import { Theme } from '../lib/theme'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
 import { frameworks } from '../lib/frameworks'
@@ -23,6 +24,38 @@ it('mounts pre-highlighted previews immediately, including disabled glow', async
     expect(scroll.scrollLeft).toBeGreaterThan(0)
     expect(gutter.getBoundingClientRect().left).toBe(left)
     expect(getComputedStyle(gutter).backgroundColor).toBe('rgb(23, 23, 23)')
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})
+
+it('changes token and gutter colors together without remounting the code block', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  const render = (theme: 'light' | 'dark') => {
+    host.style.setProperty('--code-bg', theme === 'dark' ? '#171717' : '#f6f7f8')
+    root.render(
+      <Theme value={theme}>
+        <ReadableCode name="Chat.tsx" contents={frameworks[0].example} numbered />
+      </Theme>,
+    )
+  }
+  const shadow = () => host.querySelector('diffs-container')?.shadowRoot
+  const color = () => getComputedStyle(shadow()!.querySelector('[data-content] span[style]')!).color
+  try {
+    render('dark')
+    await expect.poll(shadow).toBeTruthy()
+    const before = shadow()
+    const dark = color()
+    render('light')
+    await expect.poll(color).not.toBe(dark)
+    expect(shadow()).toBe(before)
+    expect(getComputedStyle(before!.querySelector('[data-gutter]')!).backgroundColor).toBe(
+      'rgb(246, 247, 248)',
+    )
+    render('dark')
+    await expect.poll(color).toBe(dark)
   } finally {
     root.unmount()
     host.remove()

@@ -11,7 +11,7 @@ type Item = { name: string; dependencies: string[]; files: { path: string; conte
 
 export async function generateSnippets(items: Item[], utils: Item[]) {
   const blocks: Record<string, string> = {}
-  // All snippets use one theme. Store Pierre's shared styles once in the client bundle.
+  // All snippets share the same light and dark palettes. Store Pierre's shared styles once in the client bundle.
   let styles = ''
   async function render(name: string, contents: string, numbered?: boolean) {
     const { prerenderedHTML: html } = await preloadFile({

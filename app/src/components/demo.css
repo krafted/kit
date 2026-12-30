@@ -6,8 +6,8 @@
 .home .grid > .panel.example,
 .stage {
   background:
-    radial-gradient(#ffffff11 0.85px, transparent 0.95px) 0 0/13px 13px,
-    #0b0b0c;
+    radial-gradient(light-dark(#00000015, #ffffff11) 0.85px, transparent 0.95px) 0 0/13px 13px,
+    light-dark(#fafafb, #0b0b0c);
 }
 .stage {
   position: relative;
@@ -40,10 +40,10 @@
 .queue li {
   height: 38px;
   gap: 6px;
-  color: #bbb;
+  color: var(--muted);
 }
 .queue li + li {
-  border-top: 1px solid #222;
+  border-top: 1px solid var(--line);
 }
 .notice {
   overflow: hidden;
@@ -56,7 +56,7 @@
 .queue svg {
   width: var(--queue-icon);
   height: var(--queue-icon);
-  color: #aaa;
+  color: var(--muted);
   flex-shrink: 0;
 }
 .queue button {
@@ -64,13 +64,13 @@
   height: 26px;
   justify-content: center;
   border-radius: 7px;
-  color: #aaa;
+  color: var(--muted);
   gap: 3px;
   padding: 0 5px;
 }
 .queue button:hover {
-  background: #292929;
-  color: white;
+  background: var(--soft);
+  color: var(--text);
 }
 .composer-tools {
   display: inline-flex;
@@ -108,7 +108,7 @@
   margin-left: auto;
   width: 20px;
   height: 20px;
-  border: 2px solid #292929;
+  border: 2px solid var(--soft);
   border-radius: 100%;
 }
 .ak-bar > .meter + .ak-action {
@@ -121,7 +121,7 @@
   right: 6%;
   text-align: center;
   font-size: var(--ui);
-  color: #aaa;
+  color: var(--muted);
 }
 @media (max-width: 640px) {
   .stage {
@@ -148,7 +148,7 @@
   }
   .queue li > span {
     grid-column: 2/-1;
-    color: #d2d2d2;
+    color: var(--text);
     line-height: 1.5;
   }
   .queue li > svg {

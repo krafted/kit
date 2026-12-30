@@ -1,8 +1,7 @@
 .ak-composer {
-  color-scheme: dark;
   --ak-radius: 24px;
   --ak-glow: var(--accent, #629fff);
-  color: #ddd;
+  color: light-dark(#252525, #ddd);
   font:
     400 var(--ak-font-size, 14px)/1.45 'Geist Variable',
     system-ui,
@@ -33,8 +32,8 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 1px solid #292929;
-  background: #181818;
+  border: 1px solid light-dark(#dedede, #292929);
+  background: light-dark(#f4f4f4, #181818);
   pointer-events: none;
   transform-origin: bottom center;
   transform: scaleY(0.75);
@@ -76,9 +75,9 @@
 }
 .ak-box {
   grid-row: 2;
-  --glass-tint: #101010c4;
+  --glass-tint: light-dark(#ffffffdb, #101010c4);
   --glass-blur: 12px;
-  border: 1px solid transparent;
+  border: 1px solid light-dark(#dedede, transparent);
   border-radius: var(--ak-radius);
   padding: 8px;
   position: relative;
@@ -87,7 +86,7 @@
 
 .ak-box:focus-within,
 .ak-box:has(> .ak-bar [aria-expanded='true']) {
-  border-color: #626262;
+  border-color: light-dark(#aaa, #626262);
 }
 .ak-halo {
   display: none;
@@ -145,7 +144,7 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #eee;
+  color: light-dark(#171717, #eee);
   font: inherit;
   width: 100%;
   /* Keep the inset inside the scrolling field so the fade reaches the box edge. */
@@ -185,7 +184,7 @@
   }
 }
 .ak-box > textarea::placeholder {
-  color: #888;
+  color: light-dark(#686868, #888);
   opacity: 1;
 }
 .ak-composer :is(button, select) {
@@ -220,14 +219,14 @@
   height: 30px;
   flex: none;
   border-radius: 50%;
-  background: #e8e8e8;
-  color: #141414;
+  background: light-dark(#181818, #e8e8e8);
+  color: light-dark(#fff, #141414);
   display: grid;
   place-items: center;
   padding: 0;
 }
 .ak-action:hover {
-  background: white;
+  background: light-dark(#333, white);
 }
 .ak-action:disabled {
   opacity: 0.5;

@@ -5,12 +5,12 @@
   --diffs-font-size: var(--ui);
   --diffs-min-number-column-width: 3ch;
   --gutter-divider: 1px;
-  --diffs-gap-style: var(--gutter-divider) solid #242424;
+  --diffs-gap-style: var(--gutter-divider) solid var(--line);
   --kit-code-top: 2px;
   --diffs-line-height: 26px;
-  --diffs-bg: #171717;
-  background: #171717;
-  color: #eee;
+  --diffs-bg: var(--code-bg);
+  background: var(--code-bg);
+  color: var(--text);
 }
 .docs .snippet,
 .terminal {
@@ -27,7 +27,7 @@
 }
 .source {
   position: relative;
-  border-top: 1px solid #303030;
+  border-top: 1px solid var(--line);
   text-align: center;
 }
 .source .snippet,
@@ -52,8 +52,8 @@
   height: 32px;
   padding: 0 12px;
   font-size: var(--ui);
-  background: #0a0a0a;
-  border: 1px solid #333;
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: 9px;
   margin-bottom: 12px;
 }
@@ -68,8 +68,6 @@
   margin-top: 12px;
 }
 .terminal {
-  color-scheme: dark;
-  --muted: #aaa;
   container-type: inline-size;
 }
 .terminal-bar {
@@ -111,28 +109,24 @@
 .source .snippet {
   padding-left: 12px;
 }
-.docs :is(.snippet, .terminal, .manual-file, .source) {
-  --text: #fafafa;
-  --soft: #303030;
-}
 .file-icon {
   flex: none;
 }
 .file-icon[data-icon-token='svelte'] {
-  color: #ff6733;
+  color: light-dark(#c03d12, #ff6733);
 }
-/* Pierre Trees uses currentColor with the colored set's dark palette. */
+/* Pierre Trees uses currentColor for these file glyphs. */
 .file-icon[data-icon-token='react'] {
-  color: #68cdf2;
+  color: light-dark(#087797, #68cdf2);
 }
 .file-icon[data-icon-token='typescript'] {
-  color: #69b1ff;
+  color: light-dark(#1565b6, #69b1ff);
 }
 .file-icon[data-icon-token='css'] {
-  color: #9d6afb;
+  color: light-dark(#7141ba, #9d6afb);
 }
 .file-icon:is([data-icon-token='vue'], [data-icon-token='bash']) {
-  color: #5ecc71;
+  color: light-dark(#177c38, #5ecc71);
 }
 .docs article > .snippet:not([data-numbered]) diffs-container,
 .terminal diffs-container {

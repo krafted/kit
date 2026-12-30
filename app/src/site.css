@@ -1,6 +1,7 @@
 :root {
   color-scheme: dark;
   --bg: #0a0a0a;
+  --code-bg: #171717;
   --card: #171717;
   --text: #fafafa;
   --muted: #a1a1a1;
@@ -21,6 +22,7 @@
 :root[data-light='true'] {
   color-scheme: light;
   --bg: #ffffff;
+  --code-bg: #f6f7f8;
   --card: #fff;
   --text: #0a0a0a;
   --muted: #666666;
@@ -160,7 +162,7 @@ code {
   font-family: var(--mono);
 }
 .command {
-  background: #171717;
+  background: var(--code-bg);
   padding: 8px 40px 8px 12px;
   --diffs-font-family: var(--mono);
   --diffs-font-size: var(--ui);
@@ -213,19 +215,19 @@ footer a {
   }
 }
 .snippet {
-  background: #0a0a0a;
+  background: var(--code-bg);
   padding: 8px 46px 8px 12px;
-  color: #eee;
+  color: var(--text);
   min-height: 56px;
   --diffs-font-family: var(--mono);
   --diffs-font-size: var(--ui);
   --diffs-line-height: 26px;
 }
 .snippet button {
-  color: #ccc;
+  color: var(--muted);
 }
 .snippet button:hover {
-  color: white;
+  color: var(--text);
 }
 :is(.snippet, .command) diffs-container {
   display: block;

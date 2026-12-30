@@ -75,11 +75,10 @@ body > header {
   margin: auto;
   font-size: var(--ui);
 }
-.docbar .find,
-.docbar .jump {
+.docbar .catalog {
   margin-left: auto;
 }
-.docbar .jump {
+.docbar .menu-trigger {
   display: none;
 }
 .catalog,
@@ -90,9 +89,10 @@ body > header {
 .catalog {
   color: var(--muted);
 }
-.mode {
-  padding: 0 16px;
-  border-inline: 1px solid var(--line);
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 .docbar .add {
   background: var(--text);
@@ -274,7 +274,7 @@ body > header {
   border-radius: 18px;
 }
 .docs .stage {
-  background: #0a0a0a;
+  background: var(--bg);
   min-height: 288px;
   align-items: center;
   padding: 28px 24px;
@@ -290,15 +290,15 @@ body > header {
   }
   .library,
   .contents,
-  .docbar > a:not(.catalog, .add, .brand) {
+  .docbar > a:not(.add, .brand) {
     display: none;
   }
-  .docbar .jump {
+  .header-tools {
+    margin-left: auto;
+  }
+  .docbar .menu-trigger {
     display: flex;
-    margin: 0 auto 0 0;
-    font-size: 18px;
-    height: 44px;
-    font-weight: 500;
+    margin-inline-start: -10px;
   }
   .docbar {
     height: 56px;
@@ -341,11 +341,5 @@ body > header {
 @media (max-width: 370px) {
   .docbar {
     gap: 10px;
-  }
-  .mode {
-    padding: 0 9px;
-  }
-  .docbar .catalog svg {
-    display: none;
   }
 }

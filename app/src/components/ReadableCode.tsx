@@ -1,3 +1,5 @@
+import { use } from 'react'
+import { Theme } from '../lib/theme'
 import { File } from '@pierre/diffs/react'
 import snippets from '../../generated/snippets.json'
 import { options } from '../lib/snippets'
@@ -6,11 +8,12 @@ const blocks: Record<string, string> = snippets.blocks
 type Props = { name: string; contents: string; numbered?: boolean; markup?: string }
 
 export function ReadableCode({ name, contents, numbered, markup }: Props) {
+  const theme = use(Theme)
   const body = markup ?? example(name, contents)
   return (
     <File
       file={{ name, contents }}
-      options={options(numbered, name === 'quick.sh')}
+      options={options(numbered, name === 'quick.sh', theme)}
       prerenderedHTML={snippets.styles + body}
     />
   )

@@ -15,7 +15,7 @@
   --tabs-height: 196px;
 }
 .workspace-demo [role='tabpanel'] {
-  border: 1px solid #282828;
+  border: 1px solid var(--line);
   border-radius: 12px;
   --row-inset: 12px;
   --row-icon: 15px;
@@ -27,13 +27,13 @@
   display: flex;
   align-items: center;
   gap: var(--row-gap);
-  color: #ccc;
+  color: var(--text);
   padding: 9px var(--row-inset);
   position: relative;
   min-width: 0;
 }
 .workspace-row svg {
-  color: #999;
+  color: var(--muted);
   width: var(--row-icon);
   flex: none;
 }
@@ -41,7 +41,7 @@
   content: '';
   position: absolute;
   inset: 0 0 auto calc(var(--row-inset) + var(--row-icon) + var(--row-gap));
-  border-top: 1px solid #242424;
+  border-top: 1px solid var(--line);
 }
 @container (width < 480px) {
   .workspace-demo > [data-tabs] {
@@ -53,12 +53,11 @@
   grid-column: 1/-1;
 }
 .review-tabs {
-  color-scheme: dark;
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 20px;
   margin-block: 16px;
-  background: #0a0a0a;
+  background: var(--bg);
 }
 .review-tabs [role='tabpanel']:not([hidden]) {
   display: flex;
@@ -67,5 +66,5 @@
   padding: 6px 12px;
 }
 .review-tabs [role='tabpanel'] svg {
-  color: #999;
+  color: var(--muted);
 }

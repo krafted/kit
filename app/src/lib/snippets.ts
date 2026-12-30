@@ -17,14 +17,14 @@ export function imports(fw: Framework) {
     .join('\n')
   return fw.id === 'vue' ? vueScript(source) : source
 }
-export function options(numbered: boolean | undefined, wrap: boolean) {
+export function options(numbered: boolean | undefined, wrap: boolean, themeType: 'light' | 'dark' = 'dark') {
   return {
-    theme: 'one-dark-pro',
-    themeType: 'dark',
+    theme: { light: 'github-light', dark: 'one-dark-pro' },
+    themeType,
     disableFileHeader: true,
     disableLineNumbers: !numbered,
     unsafeCSS:
-      '[data-code] {padding-block:var(--kit-code-top,8px) 8px!important} :host, pre, [data-code], [data-content], [data-content] [data-line-type] { background:transparent !important; } [data-gutter], [data-gutter] [data-line-type] {background:#171717!important} [data-gutter]{z-index:2}',
+      '[data-code] {padding-block:var(--kit-code-top,8px) 8px!important} :host, pre, [data-code], [data-content], [data-content] [data-line-type] { background:transparent !important; } [data-gutter], [data-gutter] [data-line-type] {background:var(--code-bg,#171717)!important} [data-gutter]{z-index:2}',
     overflow: wrap ? 'wrap' : 'scroll',
   } as const
 }

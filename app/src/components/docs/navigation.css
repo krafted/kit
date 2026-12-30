@@ -25,12 +25,25 @@
 #sections a:focus-visible {
   background: var(--soft);
 }
-.jump svg:last-child,
-.docbar:has(:popover-open) .jump svg:first-child {
-  display: none;
+.jump path {
+  transform-origin: 9px 9px;
 }
-.docbar:has(:popover-open) .jump svg:last-child {
-  display: block;
+.docbar:has(> #sections:popover-open) .jump path:first-child {
+  transform: rotate(45deg) translateY(5px);
+}
+.docbar:has(> #sections:popover-open) .jump path:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+.docbar:has(> #sections:popover-open) .jump path:last-child {
+  transform: rotate(-45deg) translateY(-5px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jump path {
+    transition:
+      transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      opacity 120ms ease;
+  }
 }
 .pagination {
   margin-top: 56px;
@@ -174,33 +187,10 @@
   }
 }
 @media (max-width: 1023px) {
-  .docbar .jump {
-    margin-left: 0;
-  }
-  .docbar .catalog {
-    margin-left: auto;
-  }
   .docbar a.brand {
     display: flex;
     font-size: 0;
     gap: 0;
     margin: 0;
-  }
-}
-@media (max-width: 480px) {
-  .docbar .catalog {
-    font-size: 0;
-    gap: 0;
-  }
-  .docbar .catalog svg {
-    display: block;
-  }
-  .docbar .mode {
-    padding-inline: 12px;
-  }
-}
-@media (max-width: 350px) {
-  .docbar {
-    padding-inline: 14px;
   }
 }

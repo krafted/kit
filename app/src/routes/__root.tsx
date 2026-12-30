@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useLocation } from '@tanstack/react-router'
+import { Theme } from '../lib/theme'
 import { useState } from 'react'
 import '../fonts.css'
 import '../site.css'
@@ -57,7 +58,9 @@ function Root() {
         <header>
           <SiteHeader name={name} toggle={() => setLight(!light)} light={light} />
         </header>
-        <Outlet />
+        <Theme value={light ? 'light' : 'dark'}>
+          <Outlet />
+        </Theme>
         <footer className="wrap">
           <div>
             <span>Kit</span>

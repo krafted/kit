@@ -34,8 +34,8 @@
   position: relative;
   border-radius: 14px;
   margin: 12px -4px;
-  background: #171717;
-  color: #eee;
+  background: var(--code-bg);
+  color: var(--text);
 }
 .manual-file > button {
   width: 100%;

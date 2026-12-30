@@ -17,24 +17,24 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
-  color: #aaa;
+  color: var(--muted);
   left: 50%;
   transform: translateX(-50%);
 }
 .command-sample .lucide-layout-dashboard {
-  color: #74adff;
+  color: light-dark(#246cca, #74adff);
 }
 .command-sample .lucide-book-open {
-  color: #b38aed;
+  color: light-dark(#7a47bf, #b38aed);
 }
 .command-sample .lucide-store {
-  color: #a8c670;
+  color: light-dark(#537716, #a8c670);
 }
 .command-sample .lucide-smartphone {
-  color: #ec9765;
+  color: light-dark(#a44819, #ec9765);
 }
 .command-sample .lucide-swatch-book {
-  color: #ea92bc;
+  color: light-dark(#ae336c, #ea92bc);
 }
 @media (max-width: 480px) {
   .primitive-demo:has(> .command-sample) {

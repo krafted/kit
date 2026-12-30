@@ -54,12 +54,9 @@
 .home .grid > .panel {
   grid-column: span 3;
   overflow: clip;
-  background: #0a0a0a;
+  background: var(--bg);
   display: flex;
   flex-direction: column;
-  color-scheme: dark;
-  --text: #fafafa;
-  --muted: #a1a1a1;
   color: var(--text);
 }
 .home .grid .stage,
@@ -215,9 +212,6 @@
 }
 .install .terminal {
   margin: 12px 0 0;
-  color-scheme: dark;
-  --muted: #aaa;
-  --text: #fafafa;
 }
 .install .terminal .snippet {
   position: relative;

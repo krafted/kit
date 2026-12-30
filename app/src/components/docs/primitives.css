@@ -1,11 +1,10 @@
 .primitive-demo {
-  color-scheme: dark;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 210px;
-  background: #0a0a0a;
-  color: #fafafa;
+  background: var(--bg);
+  color: var(--text);
   padding: 24px;
 }
 .samples {
@@ -29,7 +28,7 @@ article > .primitive-demo {
   top: calc(100% + 16px);
   left: 50%;
   transform: translateX(-50%);
-  color: #aaa;
+  color: var(--muted);
 }
 .grid .primitive-demo {
   border-radius: 0 0 16px 16px;
@@ -60,7 +59,7 @@ article > .primitive-demo {
 }
 .truncate-preview svg {
   flex: none;
-  color: #aaa;
+  color: var(--muted);
 }
 .confirm-demo,
 .feedback-demo {
@@ -79,7 +78,7 @@ article > .primitive-demo {
 }
 .confirm-demo [role='status'] {
   font-size: var(--ui);
-  color: #aaa;
+  color: var(--muted);
   text-align: center;
 }
 .feedback-demo button {

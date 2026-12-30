@@ -1,8 +1,9 @@
+import { Button } from '@kit/react/button'
 import { Hint } from '../Hint'
 import { DocsSearch } from './DocsSearch'
 import { useFeedback } from '../../lib/useFeedback'
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, ArrowLeft, ArrowRight, Copy, Menu, X, Check, Sun, Moon, Plus } from 'lucide-react'
+import { ArrowUpRight, ArrowLeft, ArrowRight, Copy, Check, Sun, Moon, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import {
@@ -17,7 +18,6 @@ import {
 } from '../../lib/docs-navigation'
 import { FrameworkPicker } from './FrameworkPicker'
 import { connectSidebar } from '../../lib/sidebar'
-import { Layers } from 'lucide-react'
 import './navigation.css'
 
 export function Library() {
@@ -118,11 +118,24 @@ function headingLinks(name: string) {
 export function MobileContents({ name }: { name?: string }) {
   return (
     <>
-      <button className="jump" popoverTarget="sections">
-        <Menu size={18} />
-        <X size={18} /> Menu
-      </button>
-      <DocsSearch name={name} />
+      <div className="menu-trigger">
+        <Button variant="ghost" className="jump" aria-label="Menu" popoverTarget="sections">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            aria-hidden
+          >
+            <path d="M2 4h14" />
+            <path d="M2 9h14" />
+            <path d="M2 14h14" />
+          </svg>
+          <span>Menu</span>
+        </Button>
+      </div>
       <div popover="auto" id="sections" key={name}>
         <FrameworkPicker />
         <div className="destinations">
@@ -150,14 +163,16 @@ export function SiteHeader({ toggle, light, name }: { toggle: () => void; light:
       </Link>
       <MobileContents name={name} />
       <a className="catalog" href="/r/registry.json">
-        <Layers size={16} aria-hidden />
         Registry
       </a>
-      <Hint label={themeLabel}>
-        <button className="mode" aria-label={themeLabel} onClick={toggle}>
-          {light ? <Moon size={17} aria-hidden /> : <Sun size={17} aria-hidden />}
-        </button>
-      </Hint>
+      <div className="header-tools">
+        <DocsSearch name={name} />
+        <Hint label={themeLabel}>
+          <Button variant="ghost" shape="square" className="mode" aria-label={themeLabel} onClick={toggle}>
+            {light ? <Moon size={17} aria-hidden /> : <Sun size={17} aria-hidden />}
+          </Button>
+        </Hint>
+      </div>
       <a className="add" href="#installation">
         <Plus size={14} />
         Add

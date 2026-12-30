@@ -10,7 +10,7 @@
     var(--ui)/1.55 'Geist Variable',
     sans-serif;
   user-select: text;
-  color: #ddd;
+  color: var(--text);
 }
 .selection-preview [role='status'] {
   display: block;
@@ -18,7 +18,7 @@
   font-size: var(--ui);
   padding-inline: 14px;
   margin: 8px 0 10px;
-  color: #aaa;
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 

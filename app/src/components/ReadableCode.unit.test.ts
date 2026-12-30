@@ -17,7 +17,9 @@ it.each(frameworks)('ships highlighted $name code in declarative shadow DOM', (f
     const html = renderToStaticMarkup(createElement(ReadableCode, example))
     expect(html).toContain('<template shadowrootmode="open">')
     expect(html).toContain('<code data-code')
-    expect(html).toContain('<span style="color:')
+    const code = html.slice(html.indexOf('<code data-code'))
+    expect(code).toMatch(/--diffs-token-dark:#[a-f0-9]+/i)
+    expect(code).toMatch(/--diffs-token-light:#[a-f0-9]+/i)
     expect(html).not.toContain('plain-code')
   }
 })
@@ -27,8 +29,9 @@ it('distinguishes script, template and Lit tokens in the rendered Tabs examples'
     const [header, body] = primitiveExample('tabs', fw)
     for (const contents of [header, body]) {
       const html = renderToStaticMarkup(createElement(ReadableCode, { name: fw.filename, contents }))
-      const colors = new Set(html.match(/<span style="color:#[a-f0-9]+/gi))
-      expect(colors.size).toBeGreaterThanOrEqual(4)
+      const code = html.slice(html.indexOf('<code data-code'))
+      expect(new Set(code.match(/--diffs-token-dark:#[a-f0-9]+/gi)).size).toBeGreaterThanOrEqual(4)
+      expect(new Set(code.match(/--diffs-token-light:#[a-f0-9]+/gi)).size).toBeGreaterThanOrEqual(3)
     }
   }
 })
