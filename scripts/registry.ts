@@ -2,7 +2,7 @@ import { utilities, titles, type Utility } from '../app/src/lib/utilities'
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
-const components = ['composer', 'button', 'menu', 'truncate']
+const components = ['composer', 'button', 'menu', 'truncate', 'turn-trail']
 const items = await Promise.all(
   components.flatMap((component) =>
     Object.entries(frameworks).map(([framework, ext]) => makeItem(component, framework, ext)),
@@ -37,7 +37,7 @@ async function makeItem(component: string, framework: string, ext: string) {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name,
     type: 'registry:component',
-    title: component[0].toUpperCase() + component.slice(1),
+    title: title(component),
     dependencies,
     registryDependencies: related(component, framework),
     files: files.map((file) => ({
@@ -82,4 +82,8 @@ async function makeUtility(name: Utility) {
 
 function related(component: string, framework: string) {
   return component === 'menu' ? [homepage + '/r/button-' + framework + '.json'] : []
+}
+
+function title(component: string) {
+  return component === 'turn-trail' ? 'TurnTrail' : component[0].toUpperCase() + component.slice(1)
 }

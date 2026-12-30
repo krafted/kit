@@ -45,10 +45,12 @@ export async function generateSnippets(items: Item[], utils: Item[]) {
 }
 
 function samples(fw: Framework, item: Item) {
-  const component = item.name.split('-')[0]
+  const component = item.name.split('-').slice(0, -1).join('-')
   const command = installCommand(fw, component)
   const entries: [string, string, boolean?][] = [
     [fw.filename, fw.example, true],
+    [fw.filename, fw.example.replace('true', 'false'), true],
+    [fw.filename, fw.example.replace('default', 'compact').replace('true', 'false'), true],
     [fw.filename, fw.example.replace('default', 'compact'), true],
     [fw.filename, imports(fw)],
     [fw.filename, usage(fw)],

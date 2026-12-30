@@ -21,7 +21,7 @@ const Root = defineComponent({
   props: {
     variant: String as PropType<'default' | 'compact'>,
     onStop: Function as PropType<() => void>,
-    glowColor: String,
+    glow: { type: Boolean, default: true },
   },
   setup(props, { attrs, slots }) {
     provide(Turn, () => props.onStop)
@@ -32,7 +32,7 @@ const Root = defineComponent({
           {
             'aria-label': 'Composer',
             class: 'ak-composer',
-            style: { '--ak-glow': props.glowColor },
+            'data-glow': props.glow,
             'data-variant': props.variant,
             'data-working': !!props.onStop,
           },

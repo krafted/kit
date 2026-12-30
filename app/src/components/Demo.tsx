@@ -9,11 +9,11 @@ export type Variant = 'default' | 'compact'
 type Props = {
   children: ReactNode
   onReset?: () => void
-  glowColor?: string
+  glow?: boolean
   variant?: Variant
   onVariant?: (variant: Variant) => void
 }
-export function Demo({ children, onReset, glowColor, variant, onVariant }: Props) {
+export function Demo({ children, onReset, glow, variant, onVariant }: Props) {
   const [local, change] = useState<Variant>('default')
   const selected = variant ?? local
   const d = useDemo()
@@ -30,25 +30,25 @@ export function Demo({ children, onReset, glowColor, variant, onVariant }: Props
           }}
         />
       </div>
-      <Stage d={d} selected={selected} glowColor={glowColor} />
+      <Stage d={d} selected={selected} glow={glow} />
     </section>
   )
 }
 export function Stage({
   d,
   selected,
-  glowColor,
+  glow,
 }: {
   d: ReturnType<typeof useDemo>
   selected: Variant
-  glowColor?: string
+  glow?: boolean
 }) {
   const mode = demoMode(d.busy, d.stop)
   return (
     <div className="stage">
       <Composer.Root
         variant={selected}
-        glowColor={glowColor}
+        glow={glow}
         onStop={mode.stop}
         onSubmit={(e) => {
           e.preventDefault()

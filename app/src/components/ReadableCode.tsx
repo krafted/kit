@@ -17,11 +17,9 @@ export function ReadableCode({ name, contents, numbered, markup }: Props) {
 }
 
 function example(name: string, contents: string) {
-  // Only substitute a validated hex color into the pre-highlighted preview.
-  const color = contents.match(/#[0-9a-f]{6}\b/i)?.[0] || '#629fff'
-  const body = blocks[name + '\n' + contents.replace(color, '#629fff')]
+  const body = blocks[name + '\n' + contents]
   assertRendered(body, name)
-  return body.replace('#629fff', color)
+  return body
 }
 
 function assertRendered(body: string, name: string) {

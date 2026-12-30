@@ -8,6 +8,7 @@
     "./keyboard": "./lib/keyboard.ts",
     "./button": "./components/button/button.ts",
     "./menu": "./components/menu/menu.ts",
+    "./turn-trail": "./components/turn-trail/turn-trail.ts",
     "./truncate": "./components/truncate/truncate.ts",
     "./confirm-action": "./lib/confirm-action.ts",
     "./action-feedback": "./lib/action-feedback.ts"

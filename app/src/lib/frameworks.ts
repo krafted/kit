@@ -8,7 +8,7 @@ export function Chat(props: { onStop?: () => void }) {
   return (
     <Composer.Root
       variant="default"
-      glowColor="#629fff"
+      glow={true}
       onStop={props.onStop}
       onSubmit={event => {
         event.preventDefault()
@@ -35,7 +35,7 @@ function send(event: SubmitEvent) {
 </script>
 
 <template>
-  <Composer.Root variant="default" glow-color="#629fff" :on-stop="onStop" @submit.prevent="send">
+  <Composer.Root variant="default" :glow="true" :on-stop="onStop" @submit.prevent="send">
     <Composer.Box>
       <Composer.Input aria-label="Prompt" />
       <Composer.Toolbar>
@@ -50,7 +50,7 @@ import { Composer } from "@/components/composer/composer"
 function chat(onStop?: () => void) {
   return Composer.Root({
     variant: "default",
-    glowColor: "#629fff",
+    glow: true,
     onSubmit(event) {
       event.preventDefault()
       const form = event.currentTarget as HTMLFormElement

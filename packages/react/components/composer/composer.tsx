@@ -7,11 +7,10 @@ import '@kit/core/composer.css'
 const Turn = createContext<(() => void) | undefined>(undefined)
 export type ComposerProps = ComponentProps<'form'> & {
   onStop?: () => void
-  glowColor?: string
+  glow?: boolean
   variant?: 'default' | 'compact'
 }
-function Root({ onStop, glowColor, variant, style, className = '', ...form }: ComposerProps) {
-  const theme = { '--ak-glow': glowColor, ...style }
+function Root({ onStop, glow, variant, className = '', ...form }: ComposerProps) {
   return (
     <Turn value={onStop}>
       <form
@@ -20,7 +19,7 @@ function Root({ onStop, glowColor, variant, style, className = '', ...form }: Co
         data-variant={variant}
         data-working={!!onStop}
         className={'ak-composer ' + className}
-        style={theme}
+        data-glow={glow}
       />
     </Turn>
   )

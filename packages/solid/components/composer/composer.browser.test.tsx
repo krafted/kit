@@ -4,7 +4,7 @@ import { Composer } from './composer'
 composerTests((el, { addon, disabled, ...props }) => {
   return render(
     () => (
-      <Composer.Root {...props} glowColor="#f04291">
+      <Composer.Root {...props}>
         <Composer.Addon>{addon}</Composer.Addon>
         <Composer.Box>
           <Composer.Input aria-label="Prompt" />

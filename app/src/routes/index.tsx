@@ -1,3 +1,4 @@
+import { TrailPreview } from '../components/docs/TrailGuide'
 import { TruncatePreview } from '../components/docs/TruncateGuide'
 import { utilityPages } from '../lib/docs-navigation'
 import { Button } from '@kit/react/button'
@@ -27,7 +28,7 @@ function Home() {
       </section>
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>04</small>
+        Components <small>05</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -37,6 +38,7 @@ function Home() {
         </Demo>
         <Install />
         <PrimitiveCards />
+        <TrailCard />
       </div>
       <h2 id="utils" className="section">
         <Boxes size={21} />
@@ -96,5 +98,20 @@ function PrimitiveCards() {
         </div>
       </section>
     </>
+  )
+}
+
+function TrailCard() {
+  return (
+    <section className="panel trail-card">
+      <div className="panelhead">
+        <Link to="/docs/turn-trail">
+          TurnTrail <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <TrailPreview />
+      </div>
+    </section>
   )
 }

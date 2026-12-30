@@ -1,0 +1,95 @@
+.grid .trail-card {
+  grid-column: 1/-1;
+}
+.primitive-demo:has(.trail-sample) {
+  padding: 0;
+  display: block;
+}
+.trail-sample {
+  --trail-limit: 172px;
+  --trail-inset: 4px;
+  font:
+    var(--ui)/1.55 'Geist Variable',
+    sans-serif;
+}
+.trail-frame {
+  position: relative;
+  max-width: 660px;
+  margin: auto;
+}
+.trail-chat {
+  position: relative;
+  height: 284px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0 24px;
+  mask-image: linear-gradient(transparent, black 18px, black calc(100% - 18px), transparent);
+}
+.trail-chat:focus-visible {
+  outline-offset: -2px;
+}
+.trail-frame[data-placement='left'] .trail-chat {
+  padding-left: 56px;
+}
+.trail-frame[data-placement='right'] .trail-chat {
+  padding-right: 56px;
+}
+.trail-frame[data-placement='top'] {
+  padding-top: 44px;
+}
+.trail-frame[data-placement='bottom'] {
+  padding-bottom: 44px;
+}
+.trail-frame:is([data-placement='top'], [data-placement='bottom']) .trail-chat {
+  height: 240px;
+}
+.trail-chat > div {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 0 15px;
+}
+.trail-chat > div > span {
+  align-self: flex-end;
+  background: #242424;
+  padding: 8px 14px;
+  border-radius: 18px;
+  max-width: 95%;
+}
+.docs article .trail-chat p,
+.trail-chat p {
+  color: #ddd;
+  font: inherit;
+  margin: 0;
+  max-width: 46ch;
+}
+.trail-meta {
+  display: block;
+  color: #aaa;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.trail-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px;
+  justify-content: center;
+  border-top: 1px solid #242424;
+}
+.trail-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaa;
+}
+.trail-controls select {
+  font: inherit;
+  background: #171717;
+  color: #eee;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 6px 8px;
+  text-transform: capitalize;
+}

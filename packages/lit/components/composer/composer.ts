@@ -5,10 +5,9 @@ import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { observeLayout } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
-import { styleMap } from 'lit/directives/style-map.js'
 export interface ComposerProps {
   label?: string
-  glowColor?: string
+  glow?: boolean
   variant?: 'default' | 'compact'
   onSubmit: (event: SubmitEvent) => void
 }
@@ -27,7 +26,7 @@ interface ActionOptions {
   descriptionId?: string
   onStop?: () => void
 }
-function Root({ label, glowColor, variant, onSubmit }: ComposerProps, ...children: unknown[]) {
+function Root({ label, glow, variant, onSubmit }: ComposerProps, ...children: unknown[]) {
   let dispose: (() => void) | undefined
   function connect(node?: Element) {
     dispose?.()
@@ -37,7 +36,7 @@ function Root({ label, glowColor, variant, onSubmit }: ComposerProps, ...childre
     ${ref(connect)}
     class="ak-composer"
     data-variant=${ifDefined(variant)}
-    style=${styleMap({ '--ak-glow': glowColor })}
+    data-glow=${ifDefined(glow)}
     aria-label=${label ?? 'Composer'}
     @submit=${onSubmit}
   >

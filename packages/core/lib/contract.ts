@@ -5,6 +5,7 @@ import axe from 'axe-core'
 type Options = {
   onSubmit: (event: { preventDefault: () => void }) => void
   onStop?: () => void
+  glow?: boolean
   addon?: string
   disabled?: boolean
   variant?: 'compact' | 'default'
@@ -12,10 +13,16 @@ type Options = {
 type Mount = (el: HTMLElement, options: Options) => () => void
 export function composerTests(mount: Mount) {
   const root = document.createElement('main')
+  root.style.setProperty('--accent', '#f04291')
   document.body.append(root)
   let dispose: () => void
   afterEach(() => {
     dispose()
+  })
+  it('can disable the working glow without disabling Stop', async () => {
+    dispose = mount(root, { onSubmit, onStop: vi.fn(), glow: false })
+    await expect.element(page.getByRole('button', { name: /stop/i })).toBeEnabled()
+    expect(getComputedStyle(root.querySelector('.ak-halo')!).display).toBe('none')
   })
   it('grows a compact pill with the draft and collapses when cleared', async () => {
     dispose = mount(root, { onSubmit, variant: 'compact', onStop: vi.fn() })

@@ -1,3 +1,4 @@
+import { TrailGuide, TrailPreview } from './TrailGuide'
 import { confirmAction } from '@kit/core/confirm-action'
 import { Link } from '@tanstack/react-router'
 import { TruncateGuide, TruncatePreview } from './TruncateGuide'
@@ -12,9 +13,16 @@ import { Installation, Picker } from '../Install'
 import { Title, Library, Pagination, Contents } from './Navigation'
 import './primitives.css'
 
-const previews = { button: ButtonPreview, menu: MenuPreview, truncate: TruncatePreview }
-const guides = { button: ButtonGuide, menu: MenuGuide, truncate: TruncateGuide }
+const previews = {
+  'turn-trail': TrailPreview,
+  button: ButtonPreview,
+  menu: MenuPreview,
+  truncate: TruncatePreview,
+}
+const guides = { 'turn-trail': TrailGuide, button: ButtonGuide, menu: MenuGuide, truncate: TruncateGuide }
 const descriptions = {
+  'turn-trail':
+    'Navigate a conversation by turn. Scroll the chat to follow your position, or select a mark to jump.',
   truncate:
     'Fade overflowing text at the edges of a single line. Hover to scroll continuously or swipe to read at your own pace.',
   button: 'A button or link with four visual variants, five shapes and three sizes.',

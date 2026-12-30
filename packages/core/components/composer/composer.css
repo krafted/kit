@@ -1,7 +1,7 @@
 .ak-composer {
   color-scheme: dark;
   --ak-radius: 24px;
-  --ak-glow: #629fff;
+  --ak-glow: var(--accent, #629fff);
   color: #ddd;
   font:
     400 var(--ak-font-size, 14px)/1.45 'Geist Variable',
@@ -98,8 +98,10 @@
   border-radius: inherit;
   filter: drop-shadow(0 0 2px var(--ak-glow)) drop-shadow(0 0 7px var(--ak-glow));
 }
-.ak-composer[data-working='true'] > .ak-box > .ak-halo,
-.ak-composer:not([data-working]) > .ak-box:has(> .ak-bar > .ak-action[type='button']) > .ak-halo {
+.ak-composer:not([data-glow='false'])[data-working='true'] > .ak-box > .ak-halo,
+.ak-composer:not([data-glow='false']):not([data-working])
+  > .ak-box:has(> .ak-bar > .ak-action[type='button'])
+  > .ak-halo {
   display: block;
 }
 .ak-halo > span {

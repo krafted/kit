@@ -35,13 +35,13 @@ function PropsTable() {
         </tr>
         <tr>
           <td>
-            <code>glowColor</code>
+            <code>glow</code>
           </td>
           <td>
-            <code>string</code>
+            <code>boolean</code>
           </td>
           <td>
-            <code>#629fff</code>
+            <code>true</code>
           </td>
         </tr>
         <tr>
@@ -67,8 +67,9 @@ function Details() {
       </p>
       <h3>Active glow</h3>
       <p>
-        Set <code>glowColor</code> or override <code>--ak-glow</code> in CSS. During a turn the glow travels
-        around the border every four seconds. Reduced motion keeps the outline still.
+        Set <code>glow</code> to false to disable the effect. It uses the theme’s <code>--accent</code> color,
+        falling back to blue. During a turn the glow travels around the border every four seconds. Reduced
+        motion keeps the outline still.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

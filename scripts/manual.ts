@@ -4,7 +4,7 @@ type Source = { path: string; content: string }
 type Item = { name: string; files: Source[]; dependencies: string[] }
 
 export async function manualSource(item: Item, items: Item[]) {
-  const [component] = item.name.split('-')
+  const component = item.name.split('-').slice(0, -1).join('-')
   const manual =
     component === 'composer' ? { files: item.files, dependencies: [] } : await primitive(item, component)
   const source = component === 'menu' ? await withButton(item, items, manual) : manual

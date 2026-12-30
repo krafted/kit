@@ -4,16 +4,16 @@ import { frameworks } from '../lib/frameworks'
 import { ReadableCode } from './ReadableCode'
 import '../site.css'
 
-it('mounts pre-highlighted previews immediately, including a customized glow', async () => {
+it('mounts pre-highlighted previews immediately, including disabled glow', async () => {
   const host = document.body.appendChild(document.createElement('div'))
   host.className = 'snippet'
   host.style.width = '260px'
   const root = createRoot(host)
-  const contents = frameworks[0].example.replace('#629fff', '#abcdef')
+  const contents = frameworks[0].example.replace('true', 'false')
   try {
     root.render(<ReadableCode name="Chat.tsx" contents={contents} numbered />)
     const code = () => host.querySelector('diffs-container')?.shadowRoot?.querySelector('code')
-    await expect.poll(() => code()?.textContent).toContain('#abcdef')
+    await expect.poll(() => code()?.textContent).toContain('glow={false}')
     expect(code()?.querySelector('span[style]')).toBeTruthy()
     expect(host.querySelector('pre')).toBeNull()
     const scroll = code()!

@@ -12,11 +12,11 @@ export function Preview({ fw, set }: { fw: Framework; set: (fw: Framework) => vo
   const [settings, show] = useState(false)
   const d = useDemo(sample)
   const [variant, select] = useState<Variant>('default')
-  const [color, tint] = useState('#629fff')
-  const source = fw.example.replace('#629fff', color).replace('default', variant)
+  const [glow, toggleGlow] = useState(true)
+  const source = fw.example.replace('true', String(glow)).replace('default', variant)
   function reset() {
     d.reset()
-    tint('#629fff')
+    toggleGlow(true)
     select('default')
   }
   return (
@@ -36,12 +36,11 @@ export function Preview({ fw, set }: { fw: Framework; set: (fw: Framework) => vo
       <div id="settings" hidden={!settings}>
         <VariantPicker value={variant} select={select} reset={reset} />
         <label>
-          Glow color <span>{color}</span>
-          <input aria-label="Glow color" type="color" value={color} onChange={(e) => tint(e.target.value)} />
+          Glow <input type="checkbox" checked={glow} onChange={(e) => toggleGlow(e.target.checked)} />
         </label>
       </div>
       <section aria-label="Interactive Composer" className="example">
-        <Stage d={d} selected={variant} glowColor={color} />
+        <Stage d={d} selected={variant} glow={glow} />
         <Source value={source} name={fw.filename} />
       </section>
     </>

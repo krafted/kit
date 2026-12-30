@@ -1,0 +1,116 @@
+[data-turn-trail] {
+  --pitch: 16px;
+  --axis: to bottom;
+  --edge: min(24px, 25%);
+  mask-image: linear-gradient(
+    var(--axis),
+    transparent,
+    black var(--start, 0px),
+    black calc(100% - var(--end, 0px)),
+    transparent
+  );
+}
+[data-turn-trail][data-before] {
+  --start: var(--edge);
+}
+[data-turn-trail][data-after] {
+  --end: var(--edge);
+}
+[data-turn-trail]::-webkit-scrollbar {
+  display: none;
+}
+[data-turn-trail]:is([data-side='left'], [data-side='right']) {
+  flex-direction: column;
+  max-height: min(var(--trail-limit, 240px), 100% - 24px);
+  width: 44px;
+  padding-block: 4px;
+}
+[data-turn-trail]:is([data-side='top'], [data-side='bottom']) {
+  --axis: to right;
+  max-width: min(var(--trail-limit, 240px), 100% - 24px);
+  height: 44px;
+  padding-inline: 4px;
+}
+[data-turn-trail][data-side='left'] {
+  left: var(--trail-inset, 8px);
+}
+[data-turn-trail][data-side='right'] {
+  right: var(--trail-inset, 8px);
+}
+[data-turn-trail][data-side='top'] {
+  top: var(--trail-inset, 8px);
+}
+[data-turn-trail][data-side='bottom'] {
+  bottom: var(--trail-inset, 8px);
+}
+[data-turn-trail][data-align='center'] {
+  margin: auto;
+}
+[data-turn-trail]:is([data-side='left'], [data-side='right']):not([data-align='end']) {
+  top: 12px;
+}
+[data-turn-trail]:is([data-side='left'], [data-side='right']):not([data-align='start']) {
+  bottom: 12px;
+}
+[data-turn-trail]:is([data-side='top'], [data-side='bottom']):not([data-align='end']) {
+  left: 12px;
+}
+[data-turn-trail]:is([data-side='top'], [data-side='bottom']):not([data-align='start']) {
+  right: 12px;
+}
+[data-turn-trail]:is([data-side='left'], [data-side='right']) {
+  height: fit-content;
+}
+[data-turn-trail]:is([data-side='top'], [data-side='bottom']) {
+  width: fit-content;
+}
+[data-turn-trail] > button {
+  height: var(--pitch);
+  width: 44px;
+  justify-content: flex-start;
+  padding-inline: 8px;
+}
+[data-turn-trail] > button::before {
+  content: '';
+  display: block;
+  background: currentColor;
+  border-radius: 99px;
+  width: var(--length, 16px);
+  height: 2px;
+}
+[data-turn-trail]:is([data-side='top'], [data-side='bottom']) > button {
+  flex-direction: column;
+  height: 44px;
+  width: var(--pitch);
+  padding: 8px 0;
+}
+[data-turn-trail]:is([data-side='top'], [data-side='bottom']) > button::before {
+  height: var(--length, 16px);
+  width: 2px;
+}
+[data-turn-trail]:is([data-side='right'], [data-side='bottom']) > button {
+  justify-content: flex-end;
+}
+[data-turn-trail] > button[aria-current] {
+  color: var(--trail-active, #fff);
+}
+[data-turn-trail] > button[aria-current]::before {
+  box-shadow:
+    0 0 4px 1px currentColor,
+    0 0 10px currentColor;
+  background: currentColor;
+}
+@media (pointer: coarse) {
+  [data-turn-trail] {
+    --pitch: 28px;
+  }
+}
+@media (forced-colors: active) {
+  [data-turn-trail] > button::before {
+    background: ButtonText;
+  }
+  [data-turn-trail] > button[aria-current]::before {
+    background: Highlight;
+    outline: 2px solid Highlight;
+  }
+}

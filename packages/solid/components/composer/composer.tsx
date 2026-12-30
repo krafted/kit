@@ -6,16 +6,13 @@ import '@kit/core/composer.css'
 const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
 export type ComposerProps = JSX.FormHTMLAttributes<HTMLFormElement> & {
   onStop?: () => void
-  glowColor?: string
+  glow?: boolean
   variant?: 'default' | 'compact'
 }
 type Layer = JSX.HTMLAttributes<HTMLDivElement>
-function theme(color: string | undefined, style: ComposerProps['style']) {
-  if (typeof style === 'string') return '--ak-glow:' + (color ?? '#629fff') + ';' + style
-  return { '--ak-glow': color, ...style }
-}
+
 function Root(props: ComposerProps) {
-  const [p, form] = splitProps(props, ['variant', 'onStop', 'glowColor', 'class', 'children', 'style'])
+  const [p, form] = splitProps(props, ['variant', 'onStop', 'glow', 'class', 'children'])
   return (
     <Turn.Provider value={() => p.onStop}>
       <form
@@ -24,7 +21,7 @@ function Root(props: ComposerProps) {
         data-variant={p.variant}
         data-working={!!p.onStop}
         class={'ak-composer ' + (p.class ?? '')}
-        style={theme(p.glowColor, p.style)}
+        data-glow={p.glow}
       >
         {p.children}
       </form>

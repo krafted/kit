@@ -15,7 +15,7 @@
   background: var(--bg);
   color: var(--text);
   font:
-    var(--ui) 'Geist Variable',
+    var(--ui)/1.4 'Geist Variable',
     sans-serif;
 }
 :root[data-light='true'] {
@@ -114,7 +114,7 @@ nav .active,
   mask-image: radial-gradient(ellipse 64% 61% at 53% 50%, black 39%, transparent 85%);
 }
 .eyebrow {
-  font: 500 var(--ui) var(--mono);
+  font: 500 var(--ui)/1.4 var(--mono);
   letter-spacing: 1.55px;
   color: var(--text);
   display: flex;
@@ -160,6 +160,7 @@ h1 {
   align-items: center;
   gap: 10px;
   font-size: 24px;
+  line-height: 1.3;
   font-weight: 550;
   letter-spacing: -0.7px;
   margin-bottom: 20px;

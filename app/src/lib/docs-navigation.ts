@@ -4,6 +4,7 @@ export const componentPages = [
   { title: 'Composer', href: '/docs/composer' },
   { title: 'Menu', href: '/docs/menu' },
   { title: 'Truncate', href: '/docs/truncate' },
+  { title: 'TurnTrail', href: '/docs/turn-trail' },
 ] as const
 
 export const utilityPages = [

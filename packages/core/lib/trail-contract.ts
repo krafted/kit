@@ -1,0 +1,76 @@
+import { it, expect, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
+type Mount = (host: HTMLElement, values: string[], select: (value: string) => void) => () => void
+const values = Array.from({ length: 20 }, (_, i) => String(i))
+function fixture(mount: Mount) {
+  const frame = document.body.appendChild(document.createElement('div'))
+  frame.style.cssText = 'position:relative;width:350px;height:300px;--trail-limit:128px'
+  const chat = frame.appendChild(document.createElement('div'))
+  chat.id = 'history'
+  chat.style.cssText = 'height:150px;overflow:auto'
+  for (const value of values) {
+    const turn = chat.appendChild(document.createElement('div'))
+    turn.dataset.turnId = value
+    turn.style.height = value === '0' ? '50px' : '100px'
+  }
+  const select = vi.fn()
+  const unmount = mount(frame.appendChild(document.createElement('div')), values, select)
+  function dispose() {
+    unmount()
+    frame.remove()
+  }
+  return { frame, chat, select, dispose }
+}
+async function ready(frame: HTMLElement) {
+  await expect.poll(() => frame.querySelector('[aria-current]')?.getAttribute('data-value')).toBe('0')
+  return frame.querySelector<HTMLElement>('nav')!
+}
+export function trailTests(mount: Mount) {
+  it('scales marks and follows the leading visible turn in each direction', async () => {
+    const { frame, chat, dispose } = fixture(mount)
+    try {
+      const nav = await ready(frame)
+      const current = () => nav.querySelector('[aria-current]')?.getAttribute('data-value')
+      const [first, second] = nav.querySelectorAll('button')
+      expect(getComputedStyle(first, '::before').width).toBe('14px')
+      expect(getComputedStyle(second, '::before').width).toBe('28px')
+      expect(nav.hasAttribute('data-after')).toBe(true)
+      chat.scrollTop = 150
+      await expect.poll(current).toBe('3')
+      chat.scrollTop = 149
+      await expect.poll(current).toBe('1')
+      chat.scrollTop = chat.scrollHeight
+      await expect.poll(current).toBe('19')
+      await expect.poll(() => nav.hasAttribute('data-after')).toBe(false)
+      expect(nav.hasAttribute('data-before')).toBe(true)
+      nav.scrollTop = 0
+      await expect.poll(() => nav.hasAttribute('data-before')).toBe(false)
+      expect(current()).toBe('19')
+      expect(chat.scrollTop).toBe(chat.scrollHeight - chat.clientHeight)
+    } finally {
+      dispose()
+    }
+  })
+  it('opens a preview, skips disabled turns and selects by value', async () => {
+    const { frame, select, dispose } = fixture(mount)
+    try {
+      const nav = await ready(frame)
+      const buttons = nav.querySelectorAll('button')
+      await userEvent.hover(buttons[1])
+      expect(buttons[1].querySelector(':popover-open')?.textContent).toBe('Preview 1')
+      await userEvent.keyboard('{Escape}')
+      expect(nav.querySelector(':popover-open')).toBeNull()
+      await userEvent.click(buttons[1])
+      expect(select).toHaveBeenCalledWith('1')
+      buttons[2].disabled = true
+      await userEvent.keyboard('{ArrowDown}')
+      expect(document.activeElement).toBe(buttons[3])
+      await userEvent.keyboard('{End}{Enter}')
+      expect(select).toHaveBeenLastCalledWith('19')
+      await userEvent.keyboard('{Home}')
+      expect(document.activeElement).toBe(buttons[0])
+    } finally {
+      dispose()
+    }
+  })
+}

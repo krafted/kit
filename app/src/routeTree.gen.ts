@@ -16,6 +16,7 @@ import { Route as DocsComposerRouteImport } from './routes/docs.composer'
 import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
 import { Route as DocsTruncateRouteImport } from './routes/docs.truncate'
+import { Route as DocsTurnTrailRouteImport } from './routes/docs.turn-trail'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const DocsTruncateRoute = DocsTruncateRouteImport.update({
   path: '/docs/truncate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsTurnTrailRoute = DocsTurnTrailRouteImport.update({
+  id: '/docs/turn-trail',
+  path: '/docs/turn-trail',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/truncate': typeof DocsTruncateRoute
+  '/docs/turn-trail': typeof DocsTurnTrailRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/truncate': typeof DocsTruncateRoute
+  '/docs/turn-trail': typeof DocsTurnTrailRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/truncate': typeof DocsTruncateRoute
+  '/docs/turn-trail': typeof DocsTurnTrailRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/menu'
     | '/docs/truncate'
+    | '/docs/turn-trail'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/menu'
     | '/docs/truncate'
+    | '/docs/turn-trail'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/menu'
     | '/docs/truncate'
+    | '/docs/turn-trail'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   DocsConfirmActionRoute: typeof DocsConfirmActionRoute
   DocsMenuRoute: typeof DocsMenuRoute
   DocsTruncateRoute: typeof DocsTruncateRoute
+  DocsTurnTrailRoute: typeof DocsTurnTrailRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsTruncateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/turn-trail': {
+      id: '/docs/turn-trail'
+      path: '/docs/turn-trail'
+      fullPath: '/docs/turn-trail'
+      preLoaderRoute: typeof DocsTurnTrailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsConfirmActionRoute: DocsConfirmActionRoute,
   DocsMenuRoute: DocsMenuRoute,
   DocsTruncateRoute: DocsTruncateRoute,
+  DocsTurnTrailRoute: DocsTurnTrailRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

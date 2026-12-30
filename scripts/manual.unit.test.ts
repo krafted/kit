@@ -8,7 +8,7 @@ const registry = JSON.parse(readFileSync('app/public/r/registry.json', 'utf8')) 
 }
 const widgets = registry.items.filter((item) => item.name.match(/-(react|solid|lit|vue)$/))
 it.each(widgets)('ships the editable $name files shown in Manual', ({ name, files }) => {
-  const component = name.split('-')[0]
+  const component = name.split('-').slice(0, -1).join('-')
   const zip = unzipSync(readFileSync('app/public/r/' + name + '.zip'))
   const manual = JSON.parse(readFileSync('app/generated/' + name + '.json', 'utf8')) as { files: File[] }
   const prefix = sourcePrefix(component)
