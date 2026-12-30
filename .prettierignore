@@ -1,0 +1,8 @@
+.tools
+**/dist
+**/.tanstack
+skills
+**/*.gen.ts
+app/public/r
+.vercel
+bun.lock

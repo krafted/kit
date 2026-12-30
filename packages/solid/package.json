@@ -1,0 +1,14 @@
+{
+  "name": "@agentkit/solid",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./composer": "./components/composer/composer.tsx"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9"
+  },
+  "dependencies": {
+    "@agentkit/core": "workspace:*"
+  }
+}

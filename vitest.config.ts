@@ -1,0 +1,30 @@
+import { defineConfig } from 'vitest/config'
+import { playwright } from '@vitest/browser-playwright'
+import vue from '@vitejs/plugin-vue'
+import solid from 'vite-plugin-solid'
+import react from '@vitejs/plugin-react'
+const browser = () => ({
+  enabled: true,
+  provider: playwright(),
+  headless: true,
+  instances: [{ browser: 'chromium' as const }],
+})
+export default defineConfig({
+  test: {
+    projects: [
+      { test: { name: 'unit', include: ['**/*.unit.test.ts'] } },
+      {
+        plugins: [vue(), react()],
+        test: {
+          name: 'components',
+          include: ['packages/{vue,lit,react}/**/*.browser.test.ts*'],
+          browser: browser(),
+        },
+      },
+      {
+        plugins: [solid()],
+        test: { name: 'solid', include: ['packages/solid/**/*.browser.test.tsx'], browser: browser() },
+      },
+    ],
+  },
+})

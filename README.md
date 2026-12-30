@@ -1,0 +1,40 @@
+# AgentKit
+
+Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://agentkit.krafted.dev) · [Composer docs](https://agentkit.krafted.dev/docs/composer)
+
+## Develop
+
+Use Bun 1.5 and Node 22.12 or newer. The root install enables the commit message hook.
+
+```sh
+bun install --frozen-lockfile
+bunx playwright install chromium
+bun dev
+```
+
+| Command         | Purpose                                                             |
+| --------------- | ------------------------------------------------------------------- |
+| `bun fmt`       | Format authored files                                               |
+| `bun lint`      | Check complexity and size limits with ESLint                        |
+| `bun check`     | Type-check React, Lit, Solid, Vue and the docs                      |
+| `bun run test`  | Run Vitest and Chromium interaction and axe checks                  |
+| `bun registry`  | Generate shadcn items in app/public/r                               |
+| `bun run build` | Generate registry and prerender TanStack Start into app/dist/client |
+
+Each framework exports its own Composer from `@agentkit/<framework>/composer` within the workspace.
+The core package owns the stylesheet and keyboard handling. The example queue, model selection and local file picker in the React showcase are demo controls. Connect your own agent through form submission and the stop callback.
+
+## Registry
+
+With a configured components.json, run the following command in a React app.
+
+```sh
+bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-react.json
+```
+
+Replace react with vue, solid or lit to select a different implementation. The item copies source, CSS and the keyboard helper into your configured components directory. The registry endpoints are public even though the development repository is private.
+
+## Contributing
+
+See [AGENTS.md](AGENTS.md). The commit-msg hook and GitHub pull request title check share the validator in scripts/title.ts.
+The skills in skills/ come from [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills) under MIT. Codex, Claude and Cursor use symlinks to this directory.

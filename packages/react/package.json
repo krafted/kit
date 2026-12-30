@@ -1,0 +1,14 @@
+{
+  "name": "@agentkit/react",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./composer": "./components/composer/composer.tsx"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "dependencies": {
+    "@agentkit/core": "workspace:*"
+  }
+}

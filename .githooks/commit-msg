@@ -1,0 +1,2 @@
+#!/bin/sh
+exec bun scripts/title.ts "$(head -n 1 "$1")"

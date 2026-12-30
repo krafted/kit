@@ -1,0 +1,120 @@
+.example {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding: 36px 28px;
+  background:
+    radial-gradient(#ffffff11 0.85px, transparent 0.95px) 0 0/13px 13px,
+    #0b0b0c;
+  grid-template-columns: minmax(0, 1fr);
+}
+.queue {
+  margin: 0;
+  padding: 0 10px 3px;
+  list-style: none;
+  max-height: 155px;
+  overflow: auto;
+}
+.queue li,
+.queue button,
+.ak-bar button,
+.model {
+  display: flex;
+  align-items: center;
+}
+.queue li {
+  height: 38px;
+  gap: 6px;
+  color: #bbb;
+}
+.queue li + li {
+  border-top: 1px solid #222;
+}
+.queue span,
+.notice {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.queue span {
+  flex: 1;
+}
+.queue svg {
+  width: 12px;
+  height: 12px;
+  color: #aaa;
+  flex-shrink: 0;
+}
+.queue button,
+.ak-bar button:not(.ak-action) {
+  min-width: 24px;
+  height: 26px;
+  justify-content: center;
+  border-radius: 7px;
+  color: #aaa;
+  gap: 3px;
+  padding: 0 5px;
+}
+.queue button:hover,
+.ak-bar button:not(.ak-action):hover,
+.model:hover {
+  background: #292929;
+  color: white;
+}
+.model {
+  gap: 5px;
+  position: relative;
+}
+.model select {
+  appearance: none;
+  padding: 0 16px 0 0;
+  min-height: 26px;
+  field-sizing: content;
+}
+.model svg {
+  color: #999;
+}
+.model svg:last-child {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+.meter {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #292929;
+  border-radius: 100%;
+}
+.ak-bar > .meter + .ak-action {
+  margin-left: 4px;
+}
+.notice {
+  position: absolute;
+  bottom: 8px;
+  left: 6%;
+  right: 6%;
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+}
+@media (max-width: 640px) {
+  .stage {
+    padding: 34px 9px;
+  }
+  .queue {
+    padding-inline: 6px;
+  }
+  .queue li {
+    gap: 2px;
+  }
+  .ak-bar {
+    gap: 3px;
+  }
+}

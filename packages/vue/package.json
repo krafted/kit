@@ -1,0 +1,14 @@
+{
+  "name": "@agentkit/vue",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./composer": "./components/composer/composer.vue"
+  },
+  "peerDependencies": {
+    "vue": "^3.5"
+  },
+  "dependencies": {
+    "@agentkit/core": "workspace:*"
+  }
+}

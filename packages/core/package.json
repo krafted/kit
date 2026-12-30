@@ -1,0 +1,9 @@
+{
+  "name": "@agentkit/core",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./composer.css": "./components/composer/composer.css",
+    "./keyboard": "./lib/keyboard.ts"
+  }
+}

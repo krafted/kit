@@ -1,0 +1,126 @@
+.ak-composer {
+  color-scheme: dark;
+  --ak-radius: 24px;
+  --ak-glow: #629fff;
+  color: #ddd;
+  font:
+    400 12px/1.45 'Geist Variable',
+    system-ui,
+    sans-serif;
+  min-width: 0;
+  margin: 0;
+}
+.ak-composer *,
+.ak-composer {
+  box-sizing: border-box;
+}
+.ak-composer:has(> .ak-addon:not(:empty)) {
+  padding: 4px 3px 3px;
+  border: 1px solid #292929;
+  border-radius: calc(var(--ak-radius) + 4px);
+  background: #181818;
+}
+.ak-addon:empty {
+  display: none;
+}
+.ak-box {
+  background: #0f0f0f;
+  border: 1px solid #292929;
+  border-radius: var(--ak-radius);
+  padding: 8px;
+  position: relative;
+  isolation: isolate;
+}
+.ak-box:before,
+.ak-box:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  bottom: -1px;
+  left: 11%;
+  width: 78%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ak-glow), transparent);
+}
+.ak-box:before {
+  height: 8px;
+  bottom: -4px;
+  filter: blur(7px);
+  opacity: 0.42;
+}
+.ak-box:focus-within {
+  border-color: #526484;
+}
+.ak-box:focus-within:before {
+  opacity: 0.85;
+}
+.ak-box > textarea {
+  display: block;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #eee;
+  font: inherit;
+  font-size: 14px;
+  width: 100%;
+  height: 71px;
+  padding: 3px 7px;
+  min-height: 60px;
+  resize: none;
+}
+.ak-box > textarea::placeholder {
+  color: #888;
+  opacity: 1;
+}
+.ak-composer :is(button, select) {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.ak-composer :is(button, select):focus-visible,
+.ak-box > textarea:focus-visible {
+  outline: 2px solid #83b4ff;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.ak-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+.ak-bar > .ak-action {
+  margin-inline-start: auto;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: #e8e8e8;
+  color: #141414;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.ak-action:hover {
+  background: white;
+}
+.ak-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ak-action > svg {
+  width: 16px;
+  height: 16px;
+}
+@media (pointer: coarse) {
+  .ak-box > textarea {
+    font-size: 16px;
+  }
+}
+@media (forced-colors: active) {
+  .ak-bar > .ak-action {
+    border: 1px solid ButtonText;
+  }
+}

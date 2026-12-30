@@ -1,0 +1,14 @@
+{
+  "name": "@agentkit/lit",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./composer": "./components/composer/composer.ts"
+  },
+  "peerDependencies": {
+    "lit": "^3"
+  },
+  "dependencies": {
+    "@agentkit/core": "workspace:*"
+  }
+}
