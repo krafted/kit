@@ -22,7 +22,7 @@ export function options(numbered: boolean | undefined, wrap: boolean) {
     disableFileHeader: true,
     disableLineNumbers: !numbered,
     unsafeCSS:
-      '[data-code] {padding-block:8px!important} :host, pre, [data-code], [data-content], [data-content] [data-line-type] { background:transparent !important; } [data-gutter], [data-gutter] [data-line-type] {background:#171717!important} [data-gutter]{z-index:2}',
+      '[data-code] {padding-block:var(--kit-code-top,8px) 8px!important} :host, pre, [data-code], [data-content], [data-content] [data-line-type] { background:transparent !important; } [data-gutter], [data-gutter] [data-line-type] {background:#171717!important} [data-gutter]{z-index:2}',
     overflow: wrap ? 'wrap' : 'scroll',
   } as const
 }
