@@ -1,7 +1,12 @@
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
-const items = await Promise.all(Object.entries(frameworks).map(makeItem))
+const components = ['composer', 'button', 'menu']
+const items = await Promise.all(
+  components.flatMap((component) =>
+    Object.entries(frameworks).map(([framework, ext]) => makeItem(component, framework, ext)),
+  ),
+)
 await generateSnippets(items)
 await Bun.write(
   'app/public/r/registry.json',
@@ -13,35 +18,47 @@ await Bun.write(
   }),
 )
 
-async function makeItem([framework, ext]: string[]) {
-  const name = 'composer-' + framework
-  const component = 'composer.' + ext
-  const source = await Bun.file(`packages/${framework}/components/composer/${component}`).text()
+async function makeItem(component: string, framework: string, ext: string) {
+  const name = component + '-' + framework
+  const filename = component + '.' + ext
+  const source = await Bun.file(`packages/${framework}/components/${component}/${filename}`).text()
   const files = [
-    file(
-      component,
-      source
-        .replace('@kit/core/layout', './lib/layout')
-        .replace('@kit/core/keyboard', './lib/keyboard')
-        .replace('@kit/core/composer.css', './composer.css'),
-    ),
-    file('lib/orbit.ts', await Bun.file('packages/core/lib/orbit.ts').text()),
-    file('lib/layout.ts', await Bun.file('packages/core/lib/layout.ts').text()),
-    file('lib/keyboard.ts', await Bun.file('packages/core/lib/keyboard.ts').text()),
-    file('composer.css', await Bun.file('packages/core/components/composer/composer.css').text()),
+    {
+      path: filename,
+      content: source.replaceAll('@kit/core/', './lib/').replace('./lib/composer.css', './composer.css'),
+    },
+    ...(await shared(component)),
   ]
+  const dependencies = [framework === 'solid' ? 'solid-js@^1.9' : framework]
+  if (name === 'button-react') dependencies.push('@radix-ui/react-slot')
   const item = {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name,
     type: 'registry:component',
-    title: 'Composer',
-    dependencies: [framework === 'solid' ? 'solid-js@^1.9' : framework],
-    files,
+    title: component[0].toUpperCase() + component.slice(1),
+    dependencies,
+    files: files.map((file) => ({
+      ...file,
+      type: 'registry:file',
+      target: `@components/${component}/${file.path}`,
+    })),
   }
   await Bun.write('app/public/r/' + name + '.json', JSON.stringify(item))
   return item
 }
-function file(path: string, content: string) {
-  return { path, content, type: 'registry:file', target: '@components/composer/' + path }
+function shared(component: string) {
+  const dir = 'packages/core/components/' + component + '/'
+  if (component === 'composer')
+    return Promise.all([
+      read('lib/orbit.ts', 'packages/core/lib/orbit.ts'),
+      read('lib/layout.ts', 'packages/core/lib/layout.ts'),
+      read('lib/keyboard.ts', 'packages/core/lib/keyboard.ts'),
+      read('composer.css', dir + 'composer.css'),
+    ])
+  return Promise.all(
+    ['.ts', '.gen.ts', '.gen.css'].map((ext) => read('lib/' + component + ext, dir + component + ext)),
+  )
 }
-export {}
+async function read(path: string, source: string) {
+  return { path, content: await Bun.file(source).text() }
+}

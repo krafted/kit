@@ -1,3 +1,4 @@
+import { Button } from '@kit/react/button'
 import { Composer } from '@kit/react/composer'
 import { ModelPicker } from './model-picker/ModelPicker'
 import { Plus, RotateCcw } from 'lucide-react'
@@ -82,9 +83,15 @@ function Tools({ say }: { say: (text: string) => void }) {
   return (
     <>
       <input hidden ref={files} type="file" onChange={(e) => say(e.target.value.split('\\').pop() ?? '')} />
-      <button type="button" aria-label="Choose local attachment" onClick={() => files.current?.click()}>
+      <Button
+        variant="ghost"
+        size="sm"
+        shape="circle"
+        aria-label="Choose local attachment"
+        onClick={() => files.current?.click()}
+      >
         <Plus size={16} />
-      </button>
+      </Button>
       <ModelPicker />
     </>
   )

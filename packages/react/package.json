@@ -3,12 +3,15 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./composer": "./components/composer/composer.tsx"
+    "./composer": "./components/composer/composer.tsx",
+    "./button": "./components/button/button.tsx",
+    "./menu": "./components/menu/menu.tsx"
   },
   "peerDependencies": {
     "react": "^19"
   },
   "dependencies": {
-    "@kit/core": "workspace:*"
+    "@kit/core": "workspace:*",
+    "@radix-ui/react-slot": "^1.5.6"
   }
 }

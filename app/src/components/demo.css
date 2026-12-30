@@ -52,8 +52,7 @@
   color: #aaa;
   flex-shrink: 0;
 }
-.queue button,
-.ak-bar button:not(.ak-action, .model) {
+.queue button {
   min-width: 24px;
   height: 26px;
   justify-content: center;
@@ -62,8 +61,7 @@
   gap: 3px;
   padding: 0 5px;
 }
-.queue button:hover,
-.ak-bar button:not(.ak-action, .model):hover {
+.queue button:hover {
   background: #292929;
   color: white;
 }

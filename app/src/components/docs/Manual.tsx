@@ -1,5 +1,6 @@
 import { lazy, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { primitives } from '../../lib/primitives'
 import { frameworks, type Framework } from '../../lib/frameworks'
 import { Code, TerminalCommand } from './Code'
 import './manual.css'
@@ -9,50 +10,52 @@ type Item = { files: Source[]; dependencies: string[] }
 
 // Keep the larger highlighted source files out of the initial page bundle.
 const manuals = new Map(
-  frameworks.map((fw) => [
-    fw.id,
-    lazy(async () => {
-      const url = '/r/composer-' + fw.id + '.json'
-      try {
-        const { default: item } = await import(`../../../generated/composer-${fw.id}.json`)
-        return { default: () => <Steps fw={fw} item={item} url={url} /> }
-      } catch {
-        return {
-          default: () => (
-            <p role="status">
-              Could not load the source files. Open the <a href={url}>{fw.name} registry item</a>.
-            </p>
-          ),
-        }
-      }
-    }),
-  ]),
+  ['composer', ...primitives].flatMap((component) =>
+    frameworks.map(
+      (fw) =>
+        [
+          component + '-' + fw.id,
+          lazy(async () => {
+            const key = component + '-' + fw.id
+            const url = '/r/' + key + '.json'
+            try {
+              const { default: item } = await import(`../../../generated/${key}.json`)
+              return { default: () => <Steps component={component} fw={fw} item={item} url={url} /> }
+            } catch {
+              return {
+                default: () => (
+                  <p role="status">
+                    Could not load the source files. Open the <a href={url}>{fw.name} registry item</a>.
+                  </p>
+                ),
+              }
+            }
+          }),
+        ] as const,
+    ),
+  ),
 )
-export function Manual({ fw }: { fw: Framework }) {
-  const Guide = manuals.get(fw.id)!
+export function Manual({ fw, component }: { fw: Framework; component: string }) {
+  const Guide = manuals.get(component + '-' + fw.id)!
   return <Guide />
 }
-function Steps({ fw, url, item }: { fw: Framework; url: string; item: Item }) {
+function Steps({ fw, url, item, component }: { fw: Framework; url: string; item: Item; component: string }) {
   return (
     <ol className="steps">
       <li>
-        Check the framework dependency.
-        <p>
-          Run this from your project root if <code>{item.dependencies[0]}</code> is missing. Skip this step if
-          your {fw.name} app already includes it.
-        </p>
+        Install dependencies.
+        <p>Run this from your project root. Omit any packages already installed in your {fw.name} app.</p>
         <TerminalCommand packages={item.dependencies.join(' ')} />
       </li>
       <li>
-        Create <code>components/composer</code>.
-        <p>Copy the component and stylesheet into this folder. The component imports the CSS directly.</p>
+        Create <code>components/{component}</code>.<p>Save the following files in this folder.</p>
         <Files files={item.files.filter((file) => !file.path.startsWith('lib/'))} />
       </li>
       <li>
         Add the shared helpers.
         <p>
-          Create <code>lib</code> inside the Composer folder. Copy all three files to enable keyboard
-          shortcuts, resizing and the animated border.
+          Create <code>lib</code> inside the component folder. Copy all three files below, keeping their
+          names. The styles are ready to use.
         </p>
         <Files files={item.files.filter((file) => file.path.startsWith('lib/'))} />
       </li>

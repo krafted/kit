@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DocsButtonRouteImport } from './routes/docs.button'
 import { Route as DocsComposerRouteImport } from './routes/docs.composer'
+import { Route as DocsMenuRouteImport } from './routes/docs.menu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsButtonRoute = DocsButtonRouteImport.update({
+  id: '/docs/button',
+  path: '/docs/button',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsComposerRoute = DocsComposerRouteImport.update({
@@ -22,31 +29,44 @@ const DocsComposerRoute = DocsComposerRouteImport.update({
   path: '/docs/composer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsMenuRoute = DocsMenuRouteImport.update({
+  id: '/docs/menu',
+  path: '/docs/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/docs/button': typeof DocsButtonRoute
   '/docs/composer': typeof DocsComposerRoute
+  '/docs/menu': typeof DocsMenuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/docs/button': typeof DocsButtonRoute
   '/docs/composer': typeof DocsComposerRoute
+  '/docs/menu': typeof DocsMenuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/docs/button': typeof DocsButtonRoute
   '/docs/composer': typeof DocsComposerRoute
+  '/docs/menu': typeof DocsMenuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/docs/composer'
+  fullPaths: '/' | '/docs/button' | '/docs/composer' | '/docs/menu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/docs/composer'
-  id: '__root__' | '/' | '/docs/composer'
+  to: '/' | '/docs/button' | '/docs/composer' | '/docs/menu'
+  id: '__root__' | '/' | '/docs/button' | '/docs/composer' | '/docs/menu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocsButtonRoute: typeof DocsButtonRoute
   DocsComposerRoute: typeof DocsComposerRoute
+  DocsMenuRoute: typeof DocsMenuRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +78,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/button': {
+      id: '/docs/button'
+      path: '/docs/button'
+      fullPath: '/docs/button'
+      preLoaderRoute: typeof DocsButtonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/composer': {
       id: '/docs/composer'
       path: '/docs/composer'
@@ -65,12 +92,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComposerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/menu': {
+      id: '/docs/menu'
+      path: '/docs/menu'
+      fullPath: '/docs/menu'
+      preLoaderRoute: typeof DocsMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocsButtonRoute: DocsButtonRoute,
   DocsComposerRoute: DocsComposerRoute,
+  DocsMenuRoute: DocsMenuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -7,6 +7,7 @@ import '../site.css'
 it('mounts pre-highlighted previews immediately, including a customized glow', async () => {
   const host = document.body.appendChild(document.createElement('div'))
   host.className = 'snippet'
+  host.style.width = '260px'
   const root = createRoot(host)
   const contents = frameworks[0].example.replace('#629fff', '#abcdef')
   try {
@@ -15,6 +16,13 @@ it('mounts pre-highlighted previews immediately, including a customized glow', a
     await expect.poll(() => code()?.textContent).toContain('#abcdef')
     expect(code()?.querySelector('span[style]')).toBeTruthy()
     expect(host.querySelector('pre')).toBeNull()
+    const scroll = code()!
+    const gutter = scroll.querySelector<HTMLElement>('[data-gutter]')!
+    const left = gutter.getBoundingClientRect().left
+    scroll.scrollLeft = 100
+    expect(scroll.scrollLeft).toBeGreaterThan(0)
+    expect(gutter.getBoundingClientRect().left).toBe(left)
+    expect(getComputedStyle(gutter).backgroundColor).toBe('rgb(23, 23, 23)')
   } finally {
     root.unmount()
     host.remove()

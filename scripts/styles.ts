@@ -1,0 +1,17 @@
+import { transformFileSync } from '@babel/core'
+import stylex, { type Rule } from '@stylexjs/babel-plugin'
+
+for (const component of ['button', 'menu']) {
+  const prefix = 'packages/core/components/' + component + '/' + component
+  const result = transformFileSync(prefix + '.stylex.ts', {
+    plugins: [[stylex, { dev: false, runtimeInjection: false }]],
+    configFile: false,
+    babelrc: false,
+  })!
+  const { stylex: rules } = result.metadata as unknown as { stylex: Rule[] }
+  const code = result.code!.replace(/^import .*?@stylexjs\/stylex['"];?\s*/, '')
+  if (code.includes('stylex.')) throw new Error('Expected static StyleX output for ' + component)
+  const header = '/* Generated from ' + component + '.stylex.ts by bun styles */\n'
+  await Bun.write(prefix + '.gen.ts', header + code + '\n')
+  await Bun.write(prefix + '.gen.css', header + stylex.processStylexRules(rules) + '\n')
+}

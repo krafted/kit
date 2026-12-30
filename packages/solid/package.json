@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./composer": "./components/composer/composer.tsx"
+    "./composer": "./components/composer/composer.tsx",
+    "./button": "./components/button/button.tsx",
+    "./menu": "./components/menu/menu.tsx"
   },
   "peerDependencies": {
     "solid-js": "^1.9"

@@ -5,7 +5,14 @@ linker = "hoisted"
 printWidth = 110
 semi = false
 singleQuote = true
-ignorePatterns = [".agents/skills/**", ".claude/skills/**", "skills-lock.json", "**/*.gen.ts", "bun.lock"]
+ignorePatterns = [
+  ".agents/skills/**",
+  ".claude/skills/**",
+  "skills-lock.json",
+  "**/*.gen.ts",
+  "bun.lock",
+  "**/*.gen.css",
+]
 
 [lint]
 ignorePatterns = [".agents/skills/**", ".claude/skills/**", "**/*.gen.ts"]

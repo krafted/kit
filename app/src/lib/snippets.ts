@@ -6,8 +6,8 @@ export const managers = [
   { name: 'yarn', runner: 'yarn dlx', install: 'yarn add' },
   { name: 'bun', runner: 'bunx', install: 'bun add' },
 ]
-export function installCommand(fw: Framework) {
-  return `bunx shadcn@latest add https://kit.krafted.dev/r/composer-${fw.id}.json`
+export function installCommand(fw: Framework, component = 'composer') {
+  return `bunx shadcn@latest add https://kit.krafted.dev/r/${component}-${fw.id}.json`
 }
 export function imports(fw: Framework) {
   return fw.example
@@ -22,7 +22,7 @@ export function options(numbered: boolean | undefined, wrap: boolean) {
     disableFileHeader: true,
     disableLineNumbers: !numbered,
     unsafeCSS:
-      '[data-code] {padding-block:8px!important} :host, pre, [data-code], [data-gutter], [data-content], [data-line-type] { background:transparent !important; }',
+      '[data-code] {padding-block:8px!important} :host, pre, [data-code], [data-content], [data-content] [data-line-type] { background:transparent !important; } [data-gutter], [data-gutter] [data-line-type] {background:#171717!important} [data-gutter]{z-index:2}',
     overflow: wrap ? 'wrap' : 'scroll',
   } as const
 }

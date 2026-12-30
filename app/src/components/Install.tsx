@@ -29,7 +29,18 @@ export function Install() {
 }
 
 export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
-  const command = installCommand(fw)
+  return (
+    <>
+      <Installation fw={fw} />
+      <h2 id="usage">Usage</h2>
+      <Code filename={fw.filename} value={imports(fw)} />
+      <Code filename={fw.filename} value={usage(fw)} />
+      <Composition fw={fw} />
+    </>
+  )
+}
+export function Installation({ fw, component = 'composer' }: { fw: Framework; component?: string }) {
+  const command = installCommand(fw, component)
   const [manual, choose] = useState(false)
   return (
     <>
@@ -43,12 +54,8 @@ export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
         </button>
       </div>
       <Suspense fallback={<TerminalCommand command={command} />}>
-        {manual ? <Manual fw={fw} /> : <TerminalCommand command={command} />}
+        {manual ? <Manual component={component} fw={fw} /> : <TerminalCommand command={command} />}
       </Suspense>
-      <h2 id="usage">Usage</h2>
-      <Code filename={fw.filename} value={imports(fw)} />
-      <Code filename={fw.filename} value={usage(fw)} />
-      <Composition fw={fw} />
     </>
   )
 }

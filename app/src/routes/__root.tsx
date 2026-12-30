@@ -1,4 +1,4 @@
-import { createRootRoute, HeadContent, Link, Outlet, Scripts, useMatchRoute } from '@tanstack/react-router'
+import { createRootRoute, HeadContent, Link, Outlet, Scripts, useLocation } from '@tanstack/react-router'
 import { Sun, Moon, ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import '@fontsource-variable/geist'
@@ -19,7 +19,7 @@ export const Route = createRootRoute({
   component: Root,
 })
 function Root() {
-  const match = useMatchRoute()
+  const name = useLocation({ select: (location) => location.pathname.split('/')[2] })
   const [light, setLight] = useState(false)
   return (
     <html lang="en" data-light={light}>
@@ -28,8 +28,12 @@ function Root() {
       </head>
       <body>
         <header>
-          {match({ to: '/docs/composer' }) ? (
-            <DocsHeader toggle={() => setLight(!light)} light={light} />
+          {name ? (
+            <DocsHeader
+              name={name.charAt(0).toUpperCase() + name.slice(1)}
+              toggle={() => setLight(!light)}
+              light={light}
+            />
           ) : (
             <HomeHeader light={light} toggle={() => setLight(!light)} />
           )}

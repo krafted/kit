@@ -1,6 +1,6 @@
 # Kit
 
-Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://kit.krafted.dev) · [Composer docs](https://kit.krafted.dev/docs/composer)
+Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [Composer docs](https://kit.krafted.dev/docs/composer)
 
 ## Develop
 
@@ -21,6 +21,14 @@ bun dev
 | `bun registry`  | Generate shadcn items in app/public/r                               |
 | `bun run build` | Generate registry and prerender TanStack Start into app/dist/client |
 
+## Primitives
+
+Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu`. Button defaults to primary, rectangle and md. Pass `href` to render an anchor. Menu uses native popovers and supports keyboard selection, disabled items and radio choices.
+
+Edit the shared StyleX sources in `packages/core/components/{button,menu}`. Run `bun styles` to regenerate the class maps and CSS. The registry ships the compiled styles so consumers do not need a StyleX build plugin. The Composer demo uses Button for attachments and Menu for model selection.
+
+## Composer
+
 Each framework exports its own Composer from `@kit/<framework>/composer` within the workspace.
 Compose `Composer.Root` with an optional `Composer.Addon`, then `Composer.Box` containing `Composer.Input` and `Composer.Toolbar`. Place `Composer.Action` after your toolbar controls. This replaces the original flat component and its input prop. Vue now uses a named export from composer.ts. Lit uses template functions under the same Composer namespace.
 
@@ -38,7 +46,7 @@ With a configured components.json, run the following command in a React app.
 bunx shadcn@latest add https://kit.krafted.dev/r/composer-react.json
 ```
 
-Replace react with vue, solid or lit to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory. The registry endpoints are public even though the development repository is private.
+Replace `composer` with `button` or `menu` to install a primitive. Replace react with vue, solid or lit to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory. The registry endpoints are public even though the development repository is private.
 
 ## Contributing
 

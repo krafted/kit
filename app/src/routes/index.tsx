@@ -1,3 +1,5 @@
+import { Button } from '@kit/react/button'
+import { MenuPreview } from '../components/docs/PrimitivePage'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight, Boxes } from 'lucide-react'
 import { Demo } from '../components/Demo'
@@ -23,7 +25,7 @@ function Home() {
       </section>
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>01</small>
+        Components <small>03</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -32,7 +34,43 @@ function Home() {
           </Link>
         </Demo>
         <Install />
+        <PrimitiveCards />
       </div>
     </main>
+  )
+}
+function PrimitiveCards() {
+  return (
+    <>
+      <section className="panel">
+        <div className="panelhead">
+          <Link to="/docs/button">
+            Button <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="primitive-demo samples">
+          <Button href="/docs/button">Button</Button>
+          <Button variant="secondary" shape="pill" href="/docs/button">
+            Secondary
+          </Button>
+          <Button variant="outline" href="/docs/button">
+            Outline
+          </Button>
+          <Button variant="ghost" href="/docs/button">
+            Ghost
+          </Button>
+        </div>
+      </section>
+      <section className="panel">
+        <div className="panelhead">
+          <Link to="/docs/menu">
+            Menu <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="primitive-demo">
+          <MenuPreview />
+        </div>
+      </section>
+    </>
   )
 }

@@ -1,3 +1,4 @@
+import { primitiveExample, type Primitive } from '../app/src/lib/primitives'
 import { preloadFile } from '@pierre/diffs/ssr'
 import { frameworks, type Framework } from '../app/src/lib/frameworks'
 import { options, managers, imports, usage, installCommand } from '../app/src/lib/snippets'
@@ -19,8 +20,8 @@ export async function generateSnippets(items: Item[]) {
     if (!html.startsWith(styles)) throw new Error('Inconsistent Pierre styles for ' + name)
     return html.slice(start)
   }
-  for (const fw of frameworks) {
-    const item = items.find((i) => i.name === 'composer-' + fw.id)!
+  for (const item of items) {
+    const fw = frameworks.find((f) => item.name.endsWith('-' + f.id))!
     for (const [name, value, numbered] of samples(fw, item)) {
       blocks[name + '\n' + value] = await render(name, value, numbered)
     }
@@ -39,7 +40,8 @@ export async function generateSnippets(items: Item[]) {
 }
 
 function samples(fw: Framework, item: Item) {
-  const command = installCommand(fw)
+  const component = item.name.split('-')[0]
+  const command = installCommand(fw, component)
   const entries: [string, string, boolean?][] = [
     [fw.filename, fw.example, true],
     [fw.filename, fw.example.replace('default', 'compact'), true],
@@ -47,6 +49,13 @@ function samples(fw: Framework, item: Item) {
     [fw.filename, usage(fw)],
     ['quick.sh', command],
   ]
+  if (component !== 'composer') {
+    entries.length = 0
+    for (const value of primitiveExample(component as Primitive, fw)) entries.push([fw.filename, value])
+  }
+  return addCommands(entries, command, item)
+}
+function addCommands(entries: [string, string, boolean?][], command: string, item: Item) {
   for (const { runner, install } of managers) {
     entries.push(['install.sh', command.replace('bunx', runner)])
     entries.push(['install.sh', install + ' ' + item.dependencies.join(' ')])

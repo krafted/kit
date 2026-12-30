@@ -15,7 +15,9 @@ export function Library() {
         Registry <ArrowUpRight size={14} />
       </a>
       <strong>Components</strong>
+      <Link to="/docs/button">Button</Link>
       <Link to="/docs/composer">Composer</Link>
+      <Link to="/docs/menu">Menu</Link>
     </nav>
   )
 }
@@ -49,7 +51,7 @@ export function Contents() {
   )
 }
 
-export function MobileContents() {
+export function MobileContents({ name = 'Composer' }: { name?: string }) {
   const [query, search] = useState('')
   return (
     <>
@@ -70,8 +72,16 @@ export function MobileContents() {
         />
         <nav aria-label="Page sections">
           <a href="/">Home</a>
+          {['Button', 'Composer', 'Menu']
+            .filter((title) => title !== name)
+            .filter((title) => title.toLowerCase().includes(query.toLowerCase()))
+            .map((title) => (
+              <a key={title} href={'/docs/' + title.toLowerCase()}>
+                {title}
+              </a>
+            ))}
           {sections
-            .filter((title) => ('Composer ' + title).toLowerCase().includes(query.toLowerCase()))
+            .filter((title) => (name + ' ' + title).toLowerCase().includes(query.toLowerCase()))
             .map((title) => (
               <a
                 href={'#' + slug(title)}
@@ -81,7 +91,7 @@ export function MobileContents() {
                   search('')
                 }}
               >
-                {title === 'Preview' ? 'Composer' : title}
+                {title === 'Preview' ? name : title}
               </a>
             ))}
         </nav>
@@ -89,7 +99,7 @@ export function MobileContents() {
     </>
   )
 }
-export function DocsHeader({ toggle, light }: { toggle: () => void; light: boolean }) {
+export function DocsHeader({ toggle, light, name }: { toggle: () => void; light: boolean; name: string }) {
   return (
     <nav className="docbar" aria-label="Main">
       <Link to="/">Home</Link>
@@ -97,7 +107,7 @@ export function DocsHeader({ toggle, light }: { toggle: () => void; light: boole
       <Link to="/" hash="components">
         Components
       </Link>
-      <MobileContents />
+      <MobileContents name={name} />
       <a className="catalog" href="/r/registry.json">
         <img src="/mark.svg" width="16" alt="" />
         Registry
@@ -112,7 +122,7 @@ export function DocsHeader({ toggle, light }: { toggle: () => void; light: boole
     </nav>
   )
 }
-export function Title() {
+export function Title({ name = 'Composer' }: { name?: string }) {
   const [status, set] = useState('Copy Page')
   async function copy() {
     try {
@@ -125,7 +135,7 @@ export function Title() {
   }
   return (
     <div className="page-title">
-      <h1 id="preview">Composer</h1>
+      <h1 id="preview">{name}</h1>
       <button onClick={copy}>
         {status === 'Copied' ? <Check size={14} /> : <Copy size={14} />}
         {status}

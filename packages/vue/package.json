@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./composer": "./components/composer/composer.ts"
+    "./composer": "./components/composer/composer.ts",
+    "./button": "./components/button/button.ts",
+    "./menu": "./components/menu/menu.ts"
   },
   "peerDependencies": {
     "vue": "^3.5"
