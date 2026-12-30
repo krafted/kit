@@ -1,5 +1,5 @@
 import type { Variant } from './Demo'
-import { Check, Copy, Terminal, ArrowRight } from 'lucide-react'
+import { Check, Copy, Terminal, ArrowRight, FileCode2 } from 'lucide-react'
 import { useState, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
@@ -9,7 +9,10 @@ function Code({ value, filename }: { value: string; filename?: string }) {
   return (
     <div className={filename ? 'snippet' : 'command'}>
       {filename ? (
-        <ReadableCode key={value} name={filename} contents={value} />
+        <>
+          <FileLabel filename={filename} />
+          <ReadableCode key={value} name={filename} contents={value} />
+        </>
       ) : (
         <pre tabIndex={0}>
           <code>
@@ -45,27 +48,43 @@ function CopyButton({ value }: { value: string }) {
   )
 }
 type Settings = { glowColor?: string; variant?: Variant }
-export function Install({ docs, glowColor, variant }: Settings & { docs?: boolean }) {
+function command(fw: Framework) {
+  return `bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-${fw.id}.json`
+}
+export function Install() {
+  const [fw, set] = useState<Framework>(frameworks[0])
+  return (
+    <section className="panel install">
+      <div className="panelhead">
+        <strong>
+          <Terminal size={18} />
+          Quick install
+        </strong>
+      </div>
+      <div className="controls">
+        <Picker fw={fw} set={set} />
+        <Code value={command(fw)} />
+        <Link to="/docs/composer">
+          View documentation <ArrowRight size={16} />
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+export function Instructions({ glowColor, variant }: Settings) {
   const [fw, set] = useState<Framework>(frameworks[0])
   return (
     <>
-      <section className="panel install">
-        <div className="panelhead">
-          <strong>
-            <Terminal size={18} />
-            Quick install
-          </strong>
-        </div>
-        <div className="controls">
-          <Picker fw={fw} set={set} />
-          <Code
-            filename={docs ? 'install.sh' : undefined}
-            value={`bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-${fw.id}.json`}
-          />
-          <InstallLink docs={docs} name={fw.name} />
-        </div>
-      </section>
-      {docs && <Usage fw={fw} glowColor={glowColor} variant={variant} />}
+      <h2 id="installation">Installation</h2>
+      <Picker fw={fw} set={set} />
+      <Code filename="install.sh" value={command(fw)} />
+      <p className="hint">
+        Run this in a {fw.name} project with a configured <code>components.json</code>.
+      </p>
+      <h2 id="usage">Usage</h2>
+      <Code filename={fw.filename} value={example(fw, glowColor, variant)} />
+      <Composition fw={fw} />
     </>
   )
 }
@@ -82,37 +101,26 @@ function Picker({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
   )
 }
 
-function InstallLink({ docs, name }: { docs?: boolean; name: string }) {
-  return docs ? (
-    <p>
-      Run in a {name} project with a configured components.json. The registry copies the component, styles and
-      keyboard and layout helpers into your components folder.
-    </p>
-  ) : (
-    <Link to="/docs/composer">
-      View documentation <ArrowRight size={16} />
-    </Link>
-  )
-}
-function Usage({ fw, glowColor, variant }: Settings & { fw: Framework }) {
+function Composition({ fw }: { fw: Framework }) {
   return (
     <>
-      <h2>Usage in {fw.name}</h2>
-      <Code filename={fw.filename} value={example(fw, glowColor, variant)} />
-      <h2>Composition</h2>
+      <h2 id="composition">Composition</h2>
+      <h3>Message queue</h3>
       <p>
-        Put <code>Composer.Addon</code> before <code>Composer.Box</code> for a queue. Place tools before{' '}
-        <code>Composer.Action</code> in the toolbar. The shell scales up from the bottom when content appears
-        and collapses when the slot clears.
+        Place <code>Composer.Addon</code> before <code>Composer.Box</code>. The outer shell expands from the
+        bottom when messages appear and collapses when the queue is empty.
+      </p>
+      <h3>Toolbar and actions</h3>
+      <p>
+        Place tools before <code>Composer.Action</code> inside <code>Composer.Toolbar</code>. Set{' '}
+        <code>type="button"</code> on tools to prevent accidental submissions.
       </p>
       <p>
+        Pass <code>onStop</code> to <code>{fw.id === 'lit' ? 'Composer.Action' : 'Composer.Root'}</code>{' '}
+        during a turn. Clear it when the turn ends to restore the send button.{' '}
         {fw.id === 'lit'
-          ? 'Pass onStop to Composer.Action while working. Supply a Lit template as its second argument to replace the icon. Include composer.css in shadow styles when rendering in a shadow root.'
-          : 'Pass onStop to Composer.Root while working. Composer.Action reads the current turn from context. Give it children to replace the icon.'}
-      </p>
-      <p>
-        Clear the callback when the turn ends. Enter still submits the form during a turn so you can queue a
-        follow-up. Omit the addon for a single surface.
+          ? 'Pass a template as the second argument to replace the icon. Include composer.css in shadow styles when using a shadow root.'
+          : 'Pass children to Composer.Action to replace the icon.'}
       </p>
     </>
   )
@@ -120,4 +128,21 @@ function Usage({ fw, glowColor, variant }: Settings & { fw: Framework }) {
 
 function example(fw: Framework, glowColor = '#629fff', variant = 'default') {
   return fw.example.replace('#629fff', glowColor).replace('default', variant)
+}
+function FileLabel({ filename }: { filename: string }) {
+  return (
+    <div className="file-label">
+      {filename === 'install.sh' ? (
+        <>
+          <Terminal size={15} />
+          Terminal
+        </>
+      ) : (
+        <>
+          <FileCode2 size={15} />
+          {filename}
+        </>
+      )}
+    </div>
+  )
 }

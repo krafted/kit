@@ -65,7 +65,7 @@ button:hover {
 header {
   border-bottom: 1px solid var(--line);
 }
-nav {
+.topnav {
   height: 72px;
   display: flex;
   align-items: center;
@@ -313,46 +313,6 @@ footer.wrap {
 footer a {
   color: var(--text);
 }
-.docs {
-  display: grid;
-  grid-template-columns: 190px minmax(0, 780px);
-  gap: 6%;
-  padding-top: 56px;
-}
-.docs aside {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 14px;
-}
-.docs aside a {
-  padding: 10px 14px;
-}
-aside .active {
-  border-radius: 8px;
-  color: var(--green);
-  background: var(--soft);
-}
-.docs h1 {
-  font-size: 48px;
-  letter-spacing: -2px;
-  margin-top: 0;
-}
-.docs p {
-  color: var(--muted);
-  line-height: 1.7;
-  margin: 16px 0 24px;
-  font-size: 16px;
-}
-.docs h2 {
-  margin: 40px 0 18px;
-  font-weight: 550;
-  letter-spacing: -0.6px;
-}
-.docs .controls p {
-  margin: 0;
-  font-size: 14px;
-}
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: 100%;
@@ -364,20 +324,13 @@ aside .active {
   .hero p {
     font-size: 16px;
   }
-  .docs {
-    display: block;
-  }
-  .docs aside {
-    flex-direction: row;
-    margin-bottom: 20px;
-  }
 }
 @media (max-width: 700px) {
   .registry,
   .hero:before {
     display: none;
   }
-  nav {
+  .topnav {
     gap: 16px;
     font-size: 13px;
     height: 62px;
@@ -407,15 +360,12 @@ aside .active {
     font-size: 12px;
     gap: 4px;
   }
-  .docs {
-    padding-top: 16px;
-  }
 }
 @media (max-width: 380px) {
   .frameworks i {
     display: none;
   }
-  nav {
+  .topnav {
     gap: 10px;
   }
 }
@@ -437,33 +387,6 @@ aside .active {
 .snippet diffs-container {
   display: block;
   min-width: 0;
-}
-
-.swatch,
-.swatch label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-}
-.swatch {
-  margin: 18px 0;
-  justify-content: space-between;
-}
-.swatch input {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  width: 36px;
-  height: 32px;
-  cursor: pointer;
-}
-.swatch code,
-.swatch button {
-  color: var(--muted);
-}
-.swatch button:hover {
-  color: var(--green);
 }
 
 .snippet .plain-code {

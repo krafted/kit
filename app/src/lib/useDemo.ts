@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import type { Entry } from '../components/Queue'
 const initial = [
-  { id: 1, text: 'First queued follow-up: please also update the changelog.' },
-  { id: 2, text: 'Second queued follow-up.' },
+  { id: 1, text: 'Update the changelog with the new features.' },
+  { id: 2, text: 'Run the tests before committing.' },
 ]
 export function useDemo() {
   const [entries, set] = useState(initial)

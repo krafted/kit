@@ -1,10 +1,12 @@
-import { createRootRoute, HeadContent, Link, Outlet, Scripts } from '@tanstack/react-router'
+import { createRootRoute, HeadContent, Link, Outlet, Scripts, useMatchRoute } from '@tanstack/react-router'
 import { Sun, Moon, ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import '../site.css'
 import '../components/demo.css'
+import '../components/docs/docs.css'
+import { MobileContents } from '../components/docs/Navigation'
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -25,7 +27,7 @@ function Root() {
       </head>
       <body>
         <header>
-          <nav className="wrap">
+          <nav aria-label="Main" className="wrap topnav">
             <Link to="/" className="brand">
               <img width="28" height="28" src="/mark.svg" alt="" />
               AgentKit
@@ -35,6 +37,7 @@ function Root() {
             </Link>
             <Link to="/docs/composer">Docs</Link>
             <div className="spacer" />
+            <PageMenu />
             <a className="registry" href="/r/registry.json">
               Registry <ArrowUpRight size={15} />
             </a>
@@ -58,4 +61,9 @@ function Root() {
       </body>
     </html>
   )
+}
+
+function PageMenu() {
+  const match = useMatchRoute()
+  return match({ to: '/docs/composer' }) ? <MobileContents /> : null
 }

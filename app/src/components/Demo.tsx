@@ -1,55 +1,80 @@
 import { Composer } from '@agentkit/react/composer'
 import { ModelPicker } from './model-picker/ModelPicker'
-import { Plus, RotateCcw, ArrowUpRight } from 'lucide-react'
-import { Link } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { Plus, RotateCcw } from 'lucide-react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useDemo } from '../lib/useDemo'
 import { Queue } from './Queue'
 export type Variant = 'default' | 'compact'
-type Props = { docs?: boolean; glowColor?: string; variant?: Variant; onVariant?: (variant: Variant) => void }
-export function Demo({ docs, glowColor, variant, onVariant }: Props) {
+type Props = {
+  children: ReactNode
+  onReset?: () => void
+  glowColor?: string
+  variant?: Variant
+  onVariant?: (variant: Variant) => void
+}
+export function Demo({ children, onReset, glowColor, variant, onVariant }: Props) {
   const [local, change] = useState<Variant>('default')
   const selected = variant ?? local
   const d = useDemo()
-  const mode = demoMode(d.busy, d.stop)
   return (
     <section className="panel example" aria-label="Interactive Composer">
       <div className="panelhead">
-        <DemoTitle docs={docs} />
-        <VariantPicker value={selected} select={onVariant ?? change} reset={d.reset} />
-      </div>
-      <div className="stage">
-        <Composer.Root
-          variant={selected}
-          glowColor={glowColor}
-          onStop={mode.stop}
-          onSubmit={(e) => {
-            e.preventDefault()
-            d.send()
+        {children}
+        <VariantPicker
+          value={selected}
+          select={onVariant ?? change}
+          reset={() => {
+            d.reset()
+            onReset?.()
           }}
-        >
-          <Composer.Addon>
-            <Queue {...d.queue} />
-          </Composer.Addon>
-          <Composer.Box>
-            <Composer.Input
-              ref={d.field}
-              value={d.draft}
-              onChange={(e) => d.write(e.target.value)}
-              placeholder={placeholder(selected, mode.placeholder)}
-            />
-            <Composer.Toolbar>
-              <Tools say={d.say} />
-              <span className="meter" role="img" aria-label={mode.status} />
-              <Composer.Action />
-            </Composer.Toolbar>
-          </Composer.Box>
-        </Composer.Root>
-        <span className="notice" role="status">
-          {d.notice}
-        </span>
+        />
       </div>
+      <Stage d={d} selected={selected} glowColor={glowColor} />
     </section>
+  )
+}
+function Stage({
+  d,
+  selected,
+  glowColor,
+}: {
+  d: ReturnType<typeof useDemo>
+  selected: Variant
+  glowColor?: string
+}) {
+  const mode = demoMode(d.busy, d.stop)
+  return (
+    <div className="stage">
+      <Composer.Root
+        variant={selected}
+        glowColor={glowColor}
+        onStop={mode.stop}
+        onSubmit={(e) => {
+          e.preventDefault()
+          d.send()
+        }}
+      >
+        <Composer.Addon>
+          <Queue {...d.queue} />
+        </Composer.Addon>
+        <Composer.Box>
+          <Composer.Input
+            ref={d.field}
+            value={d.draft}
+            onChange={(e) => d.write(e.target.value)}
+            placeholder={placeholder(selected, mode.placeholder)}
+          />
+          <Composer.Toolbar>
+            <Tools say={d.say} />
+            <span className="meter" role="img" aria-label={mode.status} />
+            <Composer.Action />
+          </Composer.Toolbar>
+        </Composer.Box>
+      </Composer.Root>
+      <span className="notice" role="status">
+        {d.notice}
+      </span>
+    </div>
   )
 }
 function Tools({ say }: { say: (text: string) => void }) {
@@ -68,16 +93,6 @@ function demoMode(busy: boolean, stop: () => void) {
   return busy
     ? { placeholder: 'Queue a follow-up message...', stop, status: 'Generating' }
     : { placeholder: 'Send a message...', status: 'Idle' }
-}
-
-function DemoTitle({ docs }: { docs?: boolean }) {
-  return docs ? (
-    <strong>Preview</strong>
-  ) : (
-    <Link to="/docs/composer">
-      Composer <ArrowUpRight size={17} />
-    </Link>
-  )
 }
 
 function VariantPicker({

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, Boxes } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Boxes } from 'lucide-react'
 import { Demo } from '../components/Demo'
 import { Install } from '../components/Install'
 export const Route = createFileRoute('/')({ component: Home })
@@ -26,7 +26,11 @@ function Home() {
         Components <small>01</small>
       </h2>
       <div className="grid">
-        <Demo />
+        <Demo>
+          <Link to="/docs/composer">
+            Composer <ArrowUpRight size={17} />
+          </Link>
+        </Demo>
         <Install />
       </div>
     </main>

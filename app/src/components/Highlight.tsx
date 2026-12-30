@@ -8,7 +8,7 @@ export default function Highlight({ name, contents }: { name: string; contents: 
         themeType: 'dark',
         disableFileHeader: true,
         disableLineNumbers: true,
-        overflow: 'wrap',
+        overflow: name === 'install.sh' ? 'wrap' : 'scroll',
       }}
     />
   )

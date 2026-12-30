@@ -1,0 +1,92 @@
+export function Reference() {
+  return (
+    <>
+      <h2 id="api-reference">API Reference</h2>
+      <p>
+        Set these props on <code>Composer.Root</code>. In Lit, pass <code>onStop</code> to{' '}
+        <code>Composer.Action</code> instead.
+      </p>
+      <PropsTable />
+      <Details />
+    </>
+  )
+}
+function PropsTable() {
+  return (
+    <table aria-label="Composer props">
+      <thead>
+        <tr>
+          <th>Prop</th>
+          <th>Type</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>variant</code>
+          </td>
+          <td>
+            <code>"default" | "compact"</code>
+          </td>
+          <td>
+            <code>"default"</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>glowColor</code>
+          </td>
+          <td>
+            <code>string</code>
+          </td>
+          <td>
+            <code>#629fff</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>onStop</code>
+          </td>
+          <td>
+            <code>() =&gt; void</code>
+          </td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  )
+}
+function Details() {
+  return (
+    <>
+      <h3>Compact mode</h3>
+      <p>
+        Set <code>variant="compact"</code> to start with a single row. As you type, the field grows above the
+        toolbar for up to eight lines before scrolling. Clear the text to collapse it.
+      </p>
+      <h3>Active glow</h3>
+      <p>
+        Set <code>glowColor</code> or override <code>--ak-glow</code> in CSS. During a turn the glow travels
+        around the border every four seconds. Reduced motion keeps the outline still.
+      </p>
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        Use <code>aria-label</code> for the field and toolbar buttons, and <code>aria-describedby</code> for
+        help text. In Lit, use <code>label</code> and <code>descriptionId</code>. Announce queue changes in a
+        status region.
+      </p>
+      <ul>
+        <li>
+          <kbd>Enter</kbd> submits a message or queues a follow-up.
+        </li>
+        <li>
+          <kbd>Shift</kbd> + <kbd>Enter</kbd> inserts a line break.
+        </li>
+        <li>
+          <kbd>Tab</kbd> moves between controls.
+        </li>
+      </ul>
+    </>
+  )
+}

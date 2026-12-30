@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { ChevronRight } from 'lucide-react'
 import { Demo, type Variant } from '../components/Demo'
-import { Install } from '../components/Install'
+import { Instructions } from '../components/Install'
+import { Library, Contents } from '../components/docs/Navigation'
+import { Reference } from '../components/docs/Reference'
 export const Route = createFileRoute('/docs/composer')({
   component: Docs,
   head: () => ({ meta: [{ title: 'Composer — AgentKit' }] }),
@@ -11,61 +14,32 @@ function Docs() {
   const [color, setColor] = useState('#629fff')
   return (
     <main className="wrap docs">
-      <aside>
-        <Link to="/">Components</Link>
-        <Link to="/docs/composer">Composer</Link>
-      </aside>
+      <Library />
       <article>
-        <h1>Composer</h1>
-        <p>
-          A message field with a toolbar, a send or stop action, and an optional panel for queued messages.
+        <nav aria-label="Breadcrumb" className="crumb">
+          <Link to="/">Components</Link>
+          <ChevronRight size={14} />
+          <span aria-current="page">Composer</span>
+        </nav>
+        <h1 id="preview">Composer</h1>
+        <p className="lead">
+          A message input for AI chat with a toolbar, a stop button and an optional queue.
         </p>
-        <Demo docs glowColor={color} variant={variant} onVariant={setVariant} />
-        <div className="swatch">
-          <label>
-            Glow color <input type="color" value={color} onChange={(event) => setColor(event.target.value)} />
-            <code>{color}</code>
+        <Demo glowColor={color} variant={variant} onVariant={setVariant} onReset={() => setColor('#629fff')}>
+          <label className="tint" title={'Glow color ' + color}>
+            <input
+              aria-label="Glow color"
+              type="color"
+              value={color}
+              onChange={(event) => setColor(event.target.value)}
+            />
+            <span style={{ backgroundColor: color }} />
           </label>
-          <button onClick={() => setColor('#629fff')}>Reset color</button>
-        </div>
-        <p>
-          This local demo starts mid-generation. Type a follow-up and press Enter to queue it. Steer uses a
-          queued item immediately. Stop returns to send mode. No files or messages leave the browser.
-        </p>
-        <h2>Installation</h2>
-        <Install docs glowColor={color} variant={variant} />
-        <Guidance />
+        </Demo>
+        <Instructions glowColor={color} variant={variant} />
+        <Reference />
       </article>
+      <Contents />
     </main>
-  )
-}
-
-function Guidance() {
-  return (
-    <>
-      <h2>Compact mode</h2>
-      <p>
-        Set <code>variant="compact"</code> on <code>Composer.Root</code> to start with a single row. As you
-        type, the field moves above the toolbar and grows to eight lines before scrolling. Clear the text to
-        collapse it. Align the form to the bottom of its parent to keep the toolbar anchored.
-      </p>
-      <h2>Accessibility</h2>
-      <p>
-        Give the field and action descriptive accessible names using aria-label or the Lit label options. Use
-        aria-describedby for help text. Label toolbar buttons and set their type to button. Announce queue
-        changes in a status region.
-      </p>
-      <p>
-        Shift + Enter inserts a line break. IME composition is preserved. Tab moves between controls. Prevent
-        the default form submission in your handler.
-      </p>
-      <h2>Styling</h2>
-      <p>
-        Set <code>glowColor</code> on <code>Composer.Root</code> or override <code>--ak-glow</code> in CSS.
-        During a turn the glow travels around both sides of the textbox border once every four seconds.
-        Reduced motion keeps the active outline still. The default 24px inner radius matches the action radius
-        plus its inset.
-      </p>
-    </>
   )
 }
