@@ -20,6 +20,7 @@ import { Route as DocsContextMenuRouteImport } from './routes/docs.context-menu'
 import { Route as DocsCrossfadeRouteImport } from './routes/docs.crossfade'
 import { Route as DocsGlassRouteImport } from './routes/docs.glass'
 import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
+import { Route as DocsLightboxRouteImport } from './routes/docs.lightbox'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
 import { Route as DocsQuestionnaireRouteImport } from './routes/docs.questionnaire'
 import { Route as DocsQueueRouteImport } from './routes/docs.queue'
@@ -85,6 +86,11 @@ const DocsGlassRoute = DocsGlassRouteImport.update({
 const DocsKbdRoute = DocsKbdRouteImport.update({
   id: '/docs/kbd',
   path: '/docs/kbd',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsLightboxRoute = DocsLightboxRouteImport.update({
+  id: '/docs/lightbox',
+  path: '/docs/lightbox',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsMenuRoute = DocsMenuRouteImport.update({
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
+  '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/queue': typeof DocsQueueRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
+  '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/queue': typeof DocsQueueRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
+  '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/queue': typeof DocsQueueRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/docs/crossfade'
     | '/docs/glass'
     | '/docs/kbd'
+    | '/docs/lightbox'
     | '/docs/menu'
     | '/docs/questionnaire'
     | '/docs/queue'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/docs/crossfade'
     | '/docs/glass'
     | '/docs/kbd'
+    | '/docs/lightbox'
     | '/docs/menu'
     | '/docs/questionnaire'
     | '/docs/queue'
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/docs/crossfade'
     | '/docs/glass'
     | '/docs/kbd'
+    | '/docs/lightbox'
     | '/docs/menu'
     | '/docs/questionnaire'
     | '/docs/queue'
@@ -303,6 +315,7 @@ export interface RootRouteChildren {
   DocsCrossfadeRoute: typeof DocsCrossfadeRoute
   DocsGlassRoute: typeof DocsGlassRoute
   DocsKbdRoute: typeof DocsKbdRoute
+  DocsLightboxRoute: typeof DocsLightboxRoute
   DocsMenuRoute: typeof DocsMenuRoute
   DocsQuestionnaireRoute: typeof DocsQuestionnaireRoute
   DocsQueueRoute: typeof DocsQueueRoute
@@ -393,6 +406,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/kbd'
       fullPath: '/docs/kbd'
       preLoaderRoute: typeof DocsKbdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/lightbox': {
+      id: '/docs/lightbox'
+      path: '/docs/lightbox'
+      fullPath: '/docs/lightbox'
+      preLoaderRoute: typeof DocsLightboxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/menu': {
@@ -487,6 +507,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsCrossfadeRoute: DocsCrossfadeRoute,
   DocsGlassRoute: DocsGlassRoute,
   DocsKbdRoute: DocsKbdRoute,
+  DocsLightboxRoute: DocsLightboxRoute,
   DocsMenuRoute: DocsMenuRoute,
   DocsQuestionnaireRoute: DocsQuestionnaireRoute,
   DocsQueueRoute: DocsQueueRoute,

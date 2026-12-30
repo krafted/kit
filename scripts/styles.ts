@@ -7,6 +7,7 @@ for (const component of [
   'glass',
   'questionnaire',
   'queue',
+  'lightbox',
   'tooltip',
   'segmented-control',
   'command',

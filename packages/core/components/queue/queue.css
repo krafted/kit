@@ -16,7 +16,7 @@
   inset: 0 0 auto;
   inset-inline-start: var(--queue-inset);
   height: 1px;
-  background: var(--divider);
+  background: color-mix(in srgb, var(--divider) 68%, transparent);
 }
 [data-queue-handle] {
   display: grid;
@@ -72,6 +72,10 @@
 [data-queue-file] {
   padding: 5px;
 }
+video[data-queue-thumbnail] {
+  object-fit: cover;
+  border-radius: 9px;
+}
 [data-queue-thumbnail] {
   corner-shape: squircle;
 }
@@ -81,4 +85,31 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+html:has([data-queue-dragging]),
+html:has([data-queue-dragging]) * {
+  cursor: grabbing !important;
+}
+.ak-addon > [data-queue] {
+  width: calc(100% + 4px) !important;
+  margin-inline-end: -4px;
+}
+.ak-addon > [data-queue] > [data-queue-item] {
+  padding-inline-end: calc(var(--queue-end, 12px) + 4px);
+}
+[data-queue-item]
+  :is([data-queue-thumbnail], [data-lightbox-trigger]):has(
+    + :is([data-queue-thumbnail], [data-lightbox-trigger])
+  ) {
+  margin-inline-end: -7px;
+  mask:
+    linear-gradient(black 0 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10'/%3E%3C/svg%3E")
+      19px center / 32px 32px no-repeat;
+  mask-composite: exclude;
+}
+[data-queue-item] [data-lightbox-trigger]:is(:hover, :focus-visible) {
+  z-index: 1;
+  mask: none;
 }

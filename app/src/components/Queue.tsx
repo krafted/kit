@@ -1,3 +1,5 @@
+import { Attachment } from './QueueAttachment'
+import { Lightbox } from '@kit/react/lightbox'
 import { Queue as List } from '@kit/react/queue'
 import { useEffect } from 'react'
 import { Hint } from './Hint'
@@ -63,21 +65,23 @@ export function Queue({ entries, edit, steer, remove, reorder }: Props) {
 function LocalFile({ file }: { file: File }) {
   const [src, set] = useState<string>()
   useEffect(() => {
-    if (!file.type.startsWith('image/')) return
+    if (!/^(image|video)\//.test(file.type)) return
     const url = URL.createObjectURL(file)
     set(url)
     return () => URL.revokeObjectURL(url)
   }, [file])
-  return <List.Attachment name={file.name} src={src} />
+  return (
+    <Attachment file={{ name: file.name, src, kind: file.type.startsWith('video/') ? 'video' : 'image' }} />
+  )
 }
 
 function Files({ files }: { files?: File[] }) {
   if (!files?.length) return null
   return (
-    <span className="queue-files">
+    <Lightbox.Root aria-label="Message attachments" className="queue-files">
       {files.map((file, i) => (
         <LocalFile key={i} file={file} />
       ))}
-    </span>
+    </Lightbox.Root>
   )
 }

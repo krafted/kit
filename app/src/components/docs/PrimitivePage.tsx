@@ -1,3 +1,4 @@
+import { LightboxPreview, LightboxGuide } from './LightboxGuide'
 import { QueueGuide, QueuePreview } from './QueueGuide'
 import { SegmentedPreview, SegmentedGuide } from './SegmentedGuide'
 import { KbdPreview, KbdGuide } from './KbdGuide'
@@ -32,6 +33,7 @@ const previews = {
   'segmented-control': SegmentedPreview,
   kbd: KbdPreview,
   tooltip: TooltipPreview,
+  lightbox: LightboxPreview,
   queue: QueuePreview,
   questionnaire: QuestionnairePreview,
   glass: GlassPreview,
@@ -51,6 +53,7 @@ const guides = {
   'segmented-control': SegmentedGuide,
   kbd: KbdGuide,
   tooltip: TooltipGuide,
+  lightbox: LightboxGuide,
   queue: QueueGuide,
   questionnaire: QuestionnaireGuide,
   glass: GlassGuide,
@@ -67,6 +70,7 @@ const guides = {
 const descriptions = {
   'context-menu': 'Right-click or long-press to open actions at the pointer.',
   glass: 'Layer content over a translucent surface that refracts the background.',
+  lightbox: 'Open images and videos in a gallery with zoom, pan and thumbnail navigation.',
   queue: 'Reorder pending messages and preview attached files and images.',
   questionnaire: 'Collect answers one question at a time with choices, shortcuts and freeform responses.',
   'segmented-control': 'Choose one of several related options in a compact horizontal group.',

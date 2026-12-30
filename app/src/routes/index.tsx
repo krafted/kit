@@ -1,3 +1,4 @@
+import { LightboxPreview } from '../components/docs/LightboxGuide'
 import { QueuePreview } from '../components/docs/QueueGuide'
 import { ContextPreview } from '../components/docs/ContextGuide'
 import { ShowControls } from '../components/docs/PreviewControls'
@@ -28,7 +29,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>18</small>
+        Components <small>19</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -40,6 +41,16 @@ function Home() {
           <CommandCard />
           <PrimitiveCards />
           <ExtraCards />
+          <section className="panel">
+            <div className="panelhead">
+              <Link to="/docs/lightbox">
+                Lightbox <ArrowUpRight size={17} />
+              </Link>
+            </div>
+            <div className="primitive-demo">
+              <LightboxPreview />
+            </div>
+          </section>
           <SelectionCard />
           <ShimmerCard />
           <TooltipCard />

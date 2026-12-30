@@ -68,7 +68,7 @@
   background: var(--hover);
 }
 [data-tabs-list] > :is([data-tabs-item]:has([aria-selected='true']), [role='tab'][aria-selected='true']) {
-  background: var(--tabs-selection, var(--tabs-active, var(--selected)));
+  background: var(--tabs-selection, var(--tabs-active, var(--border)));
   color: var(--foreground);
 }
 [data-tabs-close],

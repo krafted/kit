@@ -8,6 +8,7 @@ export const primitives = [
   'context-menu',
   'questionnaire',
   'queue',
+  'lightbox',
   'tooltip',
   'segmented-control',
   'command',
@@ -28,6 +29,7 @@ const symbols = {
   'context-menu': 'ContextMenu',
   questionnaire: 'Questionnaire',
   queue: 'Queue',
+  lightbox: 'Lightbox',
   kbd: 'Kbd',
   badge: 'Badge',
   command: 'Command',
@@ -49,6 +51,14 @@ export const labels = {
   'turn-trail': 'Turn trail',
 }
 const examples = {
+  lightbox: `<Lightbox.Root aria-label="Gallery">
+  <Lightbox.Trigger src="/lake.jpg" alt="Lake">
+    <img src="/lake.jpg" width="80" alt="" />
+  </Lightbox.Trigger>
+  <Lightbox.Trigger src="/flower.mp4" alt="Flower" kind="video">
+    Play video
+  </Lightbox.Trigger>
+</Lightbox.Root>`,
   'context-menu': `<ContextMenu.Root>
   <ContextMenu.Trigger>Right-click or long-press here</ContextMenu.Trigger>
   <ContextMenu.Content>
@@ -120,6 +130,14 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  lightbox: `<kit-lightbox aria-label="Gallery">
+  <kit-lightbox-trigger src="/lake.jpg" alt="Lake">
+    <img src="/lake.jpg" width="80" alt="" />
+  </kit-lightbox-trigger>
+  <kit-lightbox-trigger src="/flower.mp4" alt="Flower" kind="video">
+    Play video
+  </kit-lightbox-trigger>
+</kit-lightbox>`,
   'segmented-control': `<kit-segmented-control label="View" default-value="list"
   @value-change=\${(e: CustomEvent<string>) => console.log(e.detail)}>
   <kit-segment value="list">List</kit-segment>

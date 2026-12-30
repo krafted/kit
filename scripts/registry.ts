@@ -26,6 +26,7 @@ const components = [
   'glass',
   'questionnaire',
   'queue',
+  'lightbox',
   'tooltip',
   'segmented-control',
   'command',
@@ -101,7 +102,7 @@ function queueDependency(name: string, dependencies: string[]) {
   if (name.startsWith('queue-')) dependencies.push('@pierre/trees@1.5.0')
 }
 function extraDependencies(name: string, dependencies: string[]) {
-  if (/^(kbd|command|questionnaire|queue)-/.test(name)) dependencies.push('lucide@^1.97.0')
+  if (/^(kbd|command|questionnaire|queue|lightbox)-/.test(name)) dependencies.push('lucide@^1.97.0')
   if (name.startsWith('command-')) dependencies.push('fuzzysort@^3.1.0')
 }
 function runtime(framework: string) {
@@ -151,7 +152,7 @@ function rowHighlight(component: string) {
   )
 }
 function iconMask(component: string) {
-  return ['command', 'kbd', 'questionnaire', 'queue'].includes(component)
+  return ['command', 'kbd', 'questionnaire', 'queue', 'lightbox'].includes(component)
     ? [read('lib/icon-mask.ts', 'packages/core/lib/icon-mask.ts')]
     : []
 }

@@ -35,7 +35,7 @@
   min-width: 0;
 }
 .queue-files {
-  gap: 3px;
+  gap: 0;
   max-width: 30%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -135,7 +135,7 @@
     grid-template-columns: 24px minmax(0, 1fr);
     row-gap: 2px;
     padding-block: 4px;
-    padding-inline-end: 6px;
+    --queue-end: 6px;
   }
   .queue .queue-files {
     grid-column: 2;

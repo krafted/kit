@@ -8,6 +8,7 @@ export const componentPages = [
   { title: 'Crossfade', href: '/docs/crossfade' },
   { title: 'Glass', href: '/docs/glass' },
   { title: 'Kbd', href: '/docs/kbd' },
+  { title: 'Lightbox', href: '/docs/lightbox' },
   { title: 'Menu', href: '/docs/menu' },
   { title: 'Questionnaire', href: '/docs/questionnaire' },
   { title: 'Queue', href: '/docs/queue' },

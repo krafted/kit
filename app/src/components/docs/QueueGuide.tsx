@@ -1,17 +1,16 @@
+import { Attachment } from '../QueueAttachment'
 import { Queue } from '@kit/react/queue'
 import { Truncate } from '@kit/react/truncate'
 import { useState } from 'react'
 import { moveItem } from '../../lib/useDemo'
-import { Hint } from '../Hint'
+import { Lightbox } from '@kit/react/lightbox'
+import { gallery } from './LightboxGuide'
 import './queue.css'
 
 const messages = [
-  {
-    text: 'Review the new header',
-    files: [{ name: 'Preview.png', src: '/kit-social.png' }, { name: 'Header.tsx' }],
-  },
-  { text: 'Update the release notes', files: [{ name: 'Changelog.md' }] },
-  { text: 'Run the test suite', files: [] },
+  { text: 'Choose a cover photo', files: gallery.slice(0, 2) },
+  { text: 'Review the draft', files: [{ name: 'Notes.md' }, { name: 'Draft.pdf' }] },
+  { text: 'Trim the video', files: [gallery[2]] },
 ]
 export function QueuePreview() {
   const [items, set] = useState(messages)
@@ -20,13 +19,11 @@ export function QueuePreview() {
       {items.map((item) => (
         <Queue.Item key={item.text} label={'Move: ' + item.text}>
           <Truncate>{item.text}</Truncate>
-          {item.files.map((file) => (
-            <Hint key={file.name} label={file.name}>
-              <span>
-                <Queue.Attachment {...file} />
-              </span>
-            </Hint>
-          ))}
+          <Lightbox.Root aria-label={item.text}>
+            {item.files.map((file) => (
+              <Attachment key={file.name} file={file} />
+            ))}
+          </Lightbox.Root>
         </Queue.Item>
       ))}
     </Queue.Root>
@@ -39,6 +36,10 @@ export function QueueGuide() {
       <p>
         Put a <code>Queue.Item</code> around each message. Add thumbnails and actions after the text. The list
         fits inside <code>Composer.Addon</code> without an extra surface.
+      </p>
+      <p>
+        Group image and video triggers in a <a href="/docs/lightbox">Lightbox</a> inside each item to preview
+        its media together.
       </p>
       <h2 id="api-reference">API reference</h2>
       <p>

@@ -25,6 +25,8 @@ it.each([320, 720])('aligns both queue edges with the toolbar at %ipx', async (w
       const text = rows[1].querySelector('span')!.getBoundingClientRect()
       expect(parseFloat(line.left)).toBeCloseTo(text.left - rows[1].getBoundingClientRect().left)
       expect(line.right).toBe('0px')
+      const edge = host.querySelector('.ak-composer')!.getBoundingClientRect().right
+      expect(rows[1].getBoundingClientRect().right).toBeCloseTo(edge)
       const plus = center(host.querySelector('.attachment')!)
       const model = host.querySelector('.model')!.getBoundingClientRect()
       const attachment = host.querySelector('.attachment')!.getBoundingClientRect()

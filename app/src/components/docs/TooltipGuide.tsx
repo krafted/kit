@@ -27,7 +27,7 @@ export function TooltipPreview() {
               aria-pressed={active === label}
               onClick={() => select(active === label ? '' : label)}
             >
-              <Icon aria-hidden size={18} color={active === label ? color : undefined} />
+              <Icon aria-hidden size={18} color={active === label ? color : 'var(--muted-foreground)'} />
             </Button>
             <Tooltip.Content side={side} align={align}>
               <Icon size={14} color={color} aria-hidden />
