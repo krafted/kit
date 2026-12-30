@@ -1,3 +1,4 @@
+import { routingExample } from '../app/src/lib/tabs-routing'
 import { samples as examples, type Utility, utilityCommand } from '../app/src/lib/utilities'
 import { manualSource } from './manual'
 import { fileIcons } from './file-icons'
@@ -40,6 +41,7 @@ export async function generateSnippets(items: Item[], utils: Item[]) {
       JSON.stringify({ files, dependencies: item.dependencies }),
     )
   }
+  blocks['ReviewTabs.tsx\n' + routingExample] = await render('ReviewTabs.tsx', routingExample)
   await renderUtilities(utils, blocks, render)
   await Bun.write('app/generated/snippets.json', JSON.stringify({ styles, blocks, icons: fileIcons() }))
 }

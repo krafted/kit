@@ -1,3 +1,6 @@
+import { useHydrated, useSearch, useNavigate } from '@tanstack/react-router'
+import { routingExample } from '../../lib/tabs-routing'
+import { Code } from './Code'
 import { useRef, useState } from 'react'
 import { Tabs } from '@kit/react/tabs'
 import { Button } from '@kit/react/button'
@@ -112,28 +115,41 @@ export function TabsPreview() {
   )
 }
 function Reviews() {
+  const search = useSearch({ from: '/docs/tabs' })
+  const tab = useHydrated() ? (search.tab ?? 'pulls') : 'pulls'
+  const navigate = useNavigate({ from: '/docs/tabs' })
+  function select(value: string) {
+    void navigate({
+      search: (prev) => ({ ...prev, tab: value === 'pulls' ? undefined : value }),
+      hash: true,
+      hashScrollIntoView: false,
+      resetScroll: false,
+    })
+  }
   return (
     <div className="review-tabs">
-      <Tabs.Root variant="underline" defaultValue="pulls">
+      <Tabs.Root variant="underline" value={tab} onValueChange={select}>
         <Tabs.Bar>
           <Tabs.List aria-label="Pull requests">
             <Tabs.Item>
-              <Tabs.Trigger value="pulls" aria-selected="true">
+              <Tabs.Trigger value="pulls" aria-selected={tab === 'pulls'}>
                 My PRs
               </Tabs.Trigger>
               <Tabs.Badge>17</Tabs.Badge>
             </Tabs.Item>
             <Tabs.Item>
-              <Tabs.Trigger value="reviews">My reviews</Tabs.Trigger>
+              <Tabs.Trigger value="reviews" aria-selected={tab === 'reviews'}>
+                My reviews
+              </Tabs.Trigger>
               <Tabs.Badge>5</Tabs.Badge>
             </Tabs.Item>
           </Tabs.List>
         </Tabs.Bar>
-        <Tabs.Content value="pulls" hidden={false}>
+        <Tabs.Content value="pulls" hidden={tab !== 'pulls'}>
           <GitPullRequest size={16} aria-hidden />
           Add keyboard shortcuts
         </Tabs.Content>
-        <Tabs.Content value="reviews">
+        <Tabs.Content value="reviews" hidden={tab !== 'reviews'}>
           <GitPullRequest size={16} aria-hidden />
           Update the release notes
         </Tabs.Content>
@@ -162,7 +178,7 @@ export function TabsGuide() {
         optional leading SVG goes before the trigger. The line follows the side of a vertical list and moves
         instantly when reduced motion is enabled.
       </p>
-      <Reviews />
+      <Routing />
       <h2 id="api-reference">API Reference</h2>
       <p>
         Set <code>defaultValue</code> on the root for initial selection, or control it with <code>value</code>{' '}
@@ -180,6 +196,30 @@ export function TabsGuide() {
         to jump to either end. Disabled tabs are skipped. Delete activates the focused tab’s close button.
         Previews open on hover or keyboard focus and dismiss with Escape. Keep preview content noninteractive.
       </p>
+    </>
+  )
+}
+
+function Routing() {
+  return (
+    <>
+      <h2 id="routing">Routing</h2>
+      <p>
+        The workspace preview keeps its selection in local state. Here, the URL controls the active tab.
+        Select <strong>My reviews</strong> to add <code>?tab=reviews</code>, then reload or use Back and
+        Forward.
+      </p>
+      <Reviews />
+      <p>
+        Read <code>value</code> from your router and update the URL in <code>onValueChange</code>. This React
+        example uses TanStack Router. Replace <code>/docs/tabs</code> with your route and register{' '}
+        <code>validateSearch</code> on it. To keep the selection local, pass a state variable and its setter
+        instead.
+      </p>
+      <details>
+        <summary>TanStack Router example</summary>
+        <Code filename="ReviewTabs.tsx" value={routingExample} />
+      </details>
     </>
   )
 }

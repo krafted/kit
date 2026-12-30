@@ -22,7 +22,11 @@ export function neighbors(name: string) {
 
 const sections = ['Preview', 'Installation', 'Usage', 'Composition', 'API Reference', 'Accessibility']
 const buttonSections = [...sections.slice(0, 4), 'Variants', 'Shapes', 'Sizes', ...sections.slice(4)]
-export const headings = (name: string) => (name === 'Button' ? buttonSections : sections)
+const tabSections = [...sections.slice(0, 4), 'Routing', ...sections.slice(4)]
+export function headings(name: string) {
+  if (name === 'Tabs') return tabSections
+  return name === 'Button' ? buttonSections : sections
+}
 export const slug = (title: string) => title.toLowerCase().replaceAll(' ', '-')
 
 export const mainLinks = [{ title: 'Home', href: '/' }, { title: 'Docs', href: '/docs/composer' }, pages[0]]
