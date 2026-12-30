@@ -1,0 +1,31 @@
+/* Generated from kbd.stylex.ts by bun styles */
+[data-kbd] > kbd {
+  corner-shape: squircle;
+}
+[data-kbd] i {
+  display: block;
+  background: currentColor;
+  width: 1.1em;
+  height: 1.1em;
+  mask: var(--glyph) center/contain no-repeat;
+}
+.x1r9npdd{border-color:color-mix(in srgb,currentColor 22%,transparent)}
+.x6zj6p9{border-radius:.52em}
+.x1y0btm7{border-style:solid}
+.xmkeg23{border-width:1px}
+.x1ed6fcf{gap:3px}
+.x1gq2brh{padding-inline:.22em}
+.x1ku5rj1{place-items:center}
+.x6s0dn4:not(#\#){align-items:center}
+.x9f619:not(#\#){box-sizing:border-box}
+.x3nfvp2:not(#\#){display:inline-flex}
+.xwz0xwf:not(#\#){display:inline-grid}
+.x2lah0s:not(#\#){flex-shrink:0}
+.xjb2p0i:not(#\#){font-family:inherit}
+.xj124cq:not(#\#){font-size:var(--kbd-size,12px)}
+.xh88oxj:not(#\#){font-weight:550}
+.xo5v014:not(#\#){line-height:1}
+.xxymvpz:not(#\#){vertical-align:middle}
+.xuxw1ft:not(#\#){white-space:nowrap}
+.xfzowq1:not(#\#):not(#\#){height:1.68em}
+.xlt8g79:not(#\#):not(#\#){min-width:1.68em}

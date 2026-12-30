@@ -1,0 +1,73 @@
+header .find {
+  background: var(--card);
+  color: var(--muted);
+  width: 240px;
+  justify-content: flex-start;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+header .find:hover {
+  color: var(--text);
+}
+.find [data-kbd] {
+  margin-left: auto;
+  --kbd-size: 11px;
+}
+.docs-search {
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: min(540px, calc(100% - 28px));
+  margin: min(14dvh, 120px) auto 0;
+  overflow: visible;
+  --command-height: min(420px,60dvh);
+  border-radius: 24px;
+  box-shadow: 0 24px 100px #0004;
+}
+.docs-search::backdrop {
+  background: #0006;
+  backdrop-filter: blur(4px);
+}
+html:has(.docs-search[open]) {
+  overflow: hidden;
+}
+@media (max-width: 1023px) {
+  header nav .find {
+    width: 28px;
+    flex: none;
+    justify-content: center;
+    padding: 0;
+    background: none;
+  }
+  header nav .find > span,
+  header nav .find > [data-kbd] {
+    display: none;
+  }
+  header .docbar .catalog {
+    margin-left: 0;
+  }
+}
+@media (max-width: 380px) {
+  header .docbar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  header .docbar .mode {
+    padding-inline: 6px;
+  }
+}
+.key-examples,
+.key-examples > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.key-examples {
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}

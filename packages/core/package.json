@@ -14,6 +14,14 @@
     "./turn-trail": "./components/turn-trail/turn-trail.ts",
     "./truncate": "./components/truncate/truncate.ts",
     "./confirm-action": "./lib/confirm-action.ts",
-    "./action-feedback": "./lib/action-feedback.ts"
+    "./action-feedback": "./lib/action-feedback.ts",
+    "./badge": "./components/badge/badge.ts",
+    "./kbd": "./components/kbd/kbd.ts",
+    "./scroll-edges": "./lib/scroll-edges.ts",
+    "./command": "./components/command/command.ts"
+  },
+  "dependencies": {
+    "fuzzysort": "3",
+    "lucide": "^1.97.0"
   }
 }

@@ -1,8 +1,4 @@
-import react from 'simple-icons/icons/react.svg'
-import solid from 'simple-icons/icons/solid.svg'
-import vue from 'simple-icons/icons/vuedotjs.svg'
-import svelte from 'simple-icons/icons/svelte.svg'
-import lit from 'simple-icons/icons/lit.svg'
+// Full-color framework artwork from https://github.com/gilbarbara/logos
 const jsx = `import { Composer } from "@/components/composer/composer"
 
 export function Chat(props: { onStop?: () => void }) {
@@ -86,15 +82,15 @@ function send(event: SubmitEvent) {
   </Composer.Box>
 </Composer.Root>`
 export const frameworks = [
-  { id: 'react', name: 'React', icon: react, color: 'currentColor', example: jsx, filename: 'Chat.tsx' },
-  { id: 'vue', name: 'Vue', icon: vue, color: 'currentColor', example: vueExample, filename: 'Chat.vue' },
-  { id: 'solid', name: 'Solid', icon: solid, color: 'currentColor', example: jsx, filename: 'Chat.tsx' },
-  { id: 'lit', name: 'Lit', icon: lit, color: 'currentColor', example: litExample, filename: 'chat.ts' },
+  { id: 'react', name: 'React', icon: '/frameworks/react.svg', example: jsx, filename: 'Chat.tsx' },
+  { id: 'vue', name: 'Vue', icon: '/frameworks/vue.svg', example: vueExample, filename: 'Chat.vue' },
+  { id: 'solid', name: 'Solid', icon: '/frameworks/solidjs-icon.svg', example: jsx, filename: 'Chat.tsx' },
+  { id: 'lit', name: 'Lit', icon: '/frameworks/lit-icon.svg', example: litExample, filename: 'chat.ts' },
   {
     id: 'svelte',
     name: 'Svelte',
-    icon: svelte,
-    color: 'currentColor',
+    icon: '/frameworks/svelte-icon.svg',
+
     example: svelteExample,
     filename: 'Chat.svelte',
   },

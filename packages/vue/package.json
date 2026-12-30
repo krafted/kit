@@ -10,7 +10,10 @@
     "./shimmer": "./components/shimmer/shimmer.ts",
     "./tabs": "./components/tabs/tabs.ts",
     "./turn-trail": "./components/turn-trail/turn-trail.ts",
-    "./truncate": "./components/truncate/truncate.ts"
+    "./truncate": "./components/truncate/truncate.ts",
+    "./badge": "./components/badge/badge.ts",
+    "./kbd": "./components/kbd/kbd.ts",
+    "./command": "./components/command/command.ts"
   },
   "peerDependencies": {
     "vue": "^3.5"

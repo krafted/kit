@@ -1,0 +1,137 @@
+import { it, expect, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
+import axe from 'axe-core'
+import type { CommandOptions, CommandItem } from '../components/command/command'
+type Mount = (root: HTMLElement, options: CommandOptions) => () => void
+const items: CommandItem[] = [
+  { id: 'toggle', label: 'Toggle sidebar', group: 'Suggested', shortcut: ['⌘', 'B'] },
+  { id: 'disabled', label: 'Unavailable', disabled: true },
+  {
+    id: 'search',
+    label: 'Search environments',
+    group: 'Search',
+    badge: 2,
+    children: [
+      { id: 'kit', label: 'Kit', detail: 'Local', badge: 'Current' },
+      { id: 'cloud', label: 'Cloud workspace' },
+    ],
+  },
+]
+async function fixture(mount: Mount, options: Partial<CommandOptions> = {}) {
+  const root = document.body.appendChild(document.createElement('main'))
+  const onSelect = vi.fn()
+  const release = mount(root, { items, onSelect, ...options })
+  const field = () => root.querySelector<HTMLInputElement>('input')!
+  await expect.poll(() => field()?.getAttribute('aria-controls')).toBeTruthy()
+  const input = field()
+  input.focus()
+  const active = () => root.querySelector('[aria-selected=true] [data-command-label]')?.textContent
+  const fill = (value: string) => {
+    input.value = value
+    input.dispatchEvent(new InputEvent('input', { bubbles: true }))
+  }
+  return {
+    root,
+    input,
+    active,
+    fill,
+    onSelect,
+    dispose() {
+      release()
+      root.remove()
+    },
+  }
+}
+export function commandTests(mount: Mount) {
+  it('wraps around disabled choices and restores the parent selection', async () => {
+    const { root, active, input, onSelect, dispose } = await fixture(mount)
+    try {
+      expect(active()).toBe('Toggle sidebar')
+      expect(root.querySelectorAll('[data-command-heading]')).toHaveLength(2)
+      expect(root.querySelectorAll('[data-kbd] kbd')).toHaveLength(2)
+      await userEvent.keyboard('{ArrowUp}')
+      expect(active()).toBe('Search environments')
+      await userEvent.keyboard('{ArrowDown}')
+      expect(active()).toBe('Toggle sidebar')
+      await userEvent.keyboard('{ArrowDown}{ArrowRight}')
+      await expect.poll(active).toBe('Kit')
+      expect(document.activeElement).toBe(input)
+      await userEvent.keyboard('{Enter}')
+      expect(onSelect).toHaveBeenCalledWith(items[2].children![0])
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(active).toBe('Search environments')
+      expect((await axe.run(root)).violations.map((v) => v.id)).toEqual([])
+    } finally {
+      dispose()
+    }
+  })
+  resetTest(mount)
+  it('flattens groups and highlights noncontiguous matches', async () => {
+    const { root, fill, active, onSelect, dispose } = await fixture(mount)
+    try {
+      fill('clws')
+      await expect.poll(active).toBe('Cloud workspace')
+      expect(root.querySelector('[data-command-heading]')).toBeNull()
+      expect(root.querySelectorAll('mark').length).toBeGreaterThan(1)
+      root.querySelector<HTMLElement>('[role=option]')!.click()
+      expect(onSelect).toHaveBeenCalledWith(items[2].children![1])
+      fill('zzzz')
+      await expect.poll(() => root.textContent).toContain('No results')
+    } finally {
+      dispose()
+    }
+  })
+  asyncTests(mount)
+}
+function asyncTests(mount: Mount) {
+  it('cancels stale searches and keeps the latest results', async () => {
+    const slow = Promise.withResolvers<CommandItem[]>()
+    const fast = Promise.withResolvers<CommandItem[]>()
+    const search = vi.fn((term: string, _signal: AbortSignal) =>
+      term === 'one' ? slow.promise : fast.promise,
+    )
+    const { root, active, fill, dispose } = await fixture(mount, { items: [], search })
+    try {
+      fill('one')
+      await expect.poll(() => root.querySelector('[data-command-spinner]')).toBeTruthy()
+      fill('two')
+      expect(search.mock.calls[0][1].aborted).toBe(true)
+      fast.resolve([{ id: 'two', label: 'Two' }])
+      await expect.poll(active).toBe('Two')
+      slow.resolve([{ id: 'one', label: 'One' }])
+      await slow.promise
+      expect(active()).toBe('Two')
+      expect(root.querySelector('[data-command-spinner]')).toBeNull()
+    } finally {
+      dispose()
+    }
+  })
+  it('masks only overflowing edges and scrolls to the active option', async () => {
+    const many = Array.from({ length: 30 }, (_, i) => ({ id: String(i), label: 'Item ' + i }))
+    const { root, dispose } = await fixture(mount, { items: many })
+    try {
+      const list = root.querySelector<HTMLElement>('[data-command-list]')!
+      await expect.poll(() => list.hasAttribute('data-after')).toBe(true)
+      expect(list.hasAttribute('data-before')).toBe(false)
+      await userEvent.keyboard('{End}')
+      await expect.poll(() => list.hasAttribute('data-before')).toBe(true)
+      await expect.poll(() => list.hasAttribute('data-after')).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function resetTest(mount: Mount) {
+  it('resets the active row even when the filtered labels stay unchanged', async () => {
+    const { fill, active, dispose } = await fixture(mount)
+    try {
+      await userEvent.keyboard('{ArrowDown}')
+      expect(active()).toBe('Search environments')
+      fill(' ')
+      await expect.poll(active).toBe('Toggle sidebar')
+    } finally {
+      dispose()
+    }
+  })
+}

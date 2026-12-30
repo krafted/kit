@@ -1,6 +1,9 @@
 import { vueScript, vueTemplate } from './snippets'
 import type { Framework } from './frameworks'
 export const primitives = [
+  'badge',
+  'kbd',
+  'command',
   'button',
   'menu',
   'selection-group',
@@ -11,6 +14,9 @@ export const primitives = [
 ] as const
 export type Primitive = (typeof primitives)[number]
 const symbols = {
+  kbd: 'Kbd',
+  badge: 'Badge',
+  command: 'Command',
   shimmer: 'Shimmer',
   tabs: 'Tabs',
   'selection-group': 'SelectionGroup',
@@ -22,6 +28,9 @@ const symbols = {
 }
 export const labels = { ...symbols, 'selection-group': 'Selection group', 'turn-trail': 'Turn trail' }
 const examples = {
+  kbd: '<Kbd keys={["Command", "K"]} />',
+  badge: '<Badge variant="accent">Current</Badge>',
+  command: '<Command items={items} onSelect={select} />',
   shimmer: '<Shimmer speed={120}>Thinking…</Shimmer>',
   tabs: `<Tabs.Root variant="underline" defaultValue="files">
   <Tabs.List aria-label="Workspace">
@@ -72,6 +81,9 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  kbd: 'Kbd({keys:["Command", "K"]})',
+  badge: 'Badge({ variant: "accent" }, "Current")',
+  command: 'Command({ items, onSelect: select })',
   shimmer: 'Shimmer({ speed: 120 }, "Thinking…")',
   tabs: `Tabs.Root({ variant: "underline", defaultValue: "files" },
   Tabs.List({ label: "Workspace" },
@@ -108,8 +120,27 @@ const lit = {
   ),
 )`,
 }
+const commandHeader = `import { Command, type CommandItem } from "@/components/command/command"
+
+const items: CommandItem[] = [
+  { id: "sidebar", label: "Toggle sidebar", group: "Suggested" },
+  {
+    id: "open", label: "Open in", badge: 2,
+    children: [
+      { id: "editor", label: "Editor" },
+      { id: "browser", label: "Browser" }
+    ]
+  }
+]
+
+function select(item: CommandItem) {
+  console.log(item.id)
+}`
+function exampleHeader(name: Primitive) {
+  return name === 'command' ? commandHeader : usageHeader(name)
+}
 export function primitiveExample(name: Primitive, fw: Framework) {
-  const header = usageHeader(name)
+  const header = exampleHeader(name)
   if (fw.id === 'svelte') return svelteExample(name, header)
   if (fw.id === 'lit') return [header, lit[name]]
   return templateExample(fw, header, examples[name])
@@ -132,6 +163,8 @@ function svelteExample(name: Primitive, header: string) {
 }
 function vueExample(example: string) {
   return example
+    .replace('items={items} onSelect={select}', ':items="items" @select="select"')
+    .replace('keys={["Command", "K"]}', `:keys="['Command', 'K']"`)
     .replace('speed={120}', ':speed="120"')
     .replace(/onClick=\{(\w+)\}/g, '@click="$1"')
     .replace('onTurnSelect={jumpToTurn}', '@turn-select="jumpToTurn"')

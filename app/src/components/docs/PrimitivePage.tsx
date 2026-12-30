@@ -1,3 +1,5 @@
+import { KbdPreview, KbdGuide } from './KbdGuide'
+import { CommandGuide, CommandPreview, BadgeGuide, BadgePreview } from './CommandGuide'
 import { PreviewControls, Choice } from './PreviewControls'
 import { TabsGuide, TabsPreview } from './TabsGuide'
 import { SelectionPreview, SelectionGuide } from './SelectionGuide'
@@ -18,6 +20,9 @@ import { Title, Library, Pagination, Contents } from './Navigation'
 import './primitives.css'
 
 const previews = {
+  command: CommandPreview,
+  kbd: KbdPreview,
+  badge: BadgePreview,
   tabs: TabsPreview,
   'selection-group': SelectionPreview,
   'turn-trail': TrailPreview,
@@ -27,6 +32,9 @@ const previews = {
   truncate: TruncatePreview,
 }
 const guides = {
+  command: CommandGuide,
+  kbd: KbdGuide,
+  badge: BadgeGuide,
   tabs: TabsGuide,
   'selection-group': SelectionGuide,
   'turn-trail': TrailGuide,
@@ -36,6 +44,9 @@ const guides = {
   truncate: TruncateGuide,
 }
 const descriptions = {
+  command: 'Find and run actions with keyboard navigation, fuzzy search and nested menus.',
+  kbd: 'Display a keyboard shortcut with a separate keycap for each key.',
+  badge: 'Show a count, status or short label next to content.',
   tabs: 'Switch between related views in a horizontal or vertical tab list.',
   'selection-group': 'Show a floating group of actions when someone selects text.',
   'turn-trail':

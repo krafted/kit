@@ -33,7 +33,7 @@ it.each(['menu', 'selection-group'])('includes Button in registry and manual %s 
 })
 
 function sourcePrefix(component: string) {
-  return ['menu', 'selection-group', 'tabs'].includes(component) ? '' : component + '/'
+  return ['menu', 'selection-group', 'tabs', 'command'].includes(component) ? '' : component + '/'
 }
 it.each(['react', 'solid', 'lit', 'vue', 'svelte'])(
   'includes Truncate and scroll helpers in Tabs for %s',

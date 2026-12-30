@@ -4,7 +4,7 @@ import { frameworks } from '../../lib/frameworks'
 import { useFramework } from '../../lib/preferences'
 
 function Logo({ icon }: { icon: string }) {
-  return <i aria-hidden style={{ maskImage: `url("${icon}")` }} />
+  return <img src={icon} width={16} height={16} alt="" />
 }
 
 export function FrameworkPicker() {

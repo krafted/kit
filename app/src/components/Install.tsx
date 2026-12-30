@@ -1,6 +1,6 @@
 import { Tabs } from '@kit/react/tabs'
 import { Terminal, ArrowRight } from 'lucide-react'
-import { useTransition, Suspense, useState, type ReactNode, type CSSProperties } from 'react'
+import { useTransition, Suspense, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
@@ -88,7 +88,7 @@ function Picker({ fw, set }: { fw: Framework; set: (id: string) => void }) {
       <Tabs.List aria-label="Framework">
         {frameworks.map((f) => (
           <Tabs.Item key={f.id}>
-            <i aria-hidden style={{ '--icon': `url("${f.icon}")` } as CSSProperties} />
+            <img src={f.icon} width={15} height={15} alt="" />
             <Tabs.Trigger value={f.id} aria-selected={fw.id === f.id}>
               {f.name}
             </Tabs.Trigger>

@@ -1,4 +1,4 @@
-:is([data-turn-trail], [data-tabs-list]) {
+:is([data-turn-trail], [data-tabs-list], [data-command-list]) {
   --edge: min(32px, 25%);
   mask-image: linear-gradient(
     var(--axis),
@@ -8,12 +8,12 @@
     transparent
   );
 }
-:is([data-turn-trail], [data-tabs-list])[data-before] {
+:is([data-turn-trail], [data-tabs-list], [data-command-list])[data-before] {
   --start: var(--edge);
 }
-:is([data-turn-trail], [data-tabs-list])[data-after] {
+:is([data-turn-trail], [data-tabs-list], [data-command-list])[data-after] {
   --end: var(--edge);
 }
-:is([data-turn-trail], [data-tabs-list])::-webkit-scrollbar {
+:is([data-turn-trail], [data-tabs-list], [data-command-list])::-webkit-scrollbar {
   display: none;
 }

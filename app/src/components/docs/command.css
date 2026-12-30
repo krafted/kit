@@ -1,0 +1,40 @@
+.primitive-demo:has(> .command-sample) {
+  padding: 24px 16px;
+  align-items: flex-start;
+}
+.command-sample {
+  width: min(100%, 570px);
+  min-width: 0;
+  position: relative;
+  --command-height: 440px;
+}
+.command-sample > [role='status'] {
+  position: absolute;
+  top: 100%;
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: #aaa;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.command-sample [data-command-index]:has([data-command-detail]) [data-command-icon] {
+  color: #74adff;
+}
+.command-sample [data-command-index]:nth-child(2) [data-command-icon]:has(svg.lucide-cloud) {
+  color: #b38aed;
+}
+.command-sample [data-command-index]:nth-child(3) [data-command-icon]:has(svg.lucide-cloud) {
+  color: #a8c670;
+}
+.command-sample [data-command-index]:nth-child(4) [data-command-icon]:has(svg.lucide-cloud) {
+  color: #ec9765;
+}
+@media (max-width: 480px) {
+  .primitive-demo:has(> .command-sample) {
+    padding: 12px 7px 24px;
+  }
+}

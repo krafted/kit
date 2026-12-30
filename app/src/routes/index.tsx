@@ -1,3 +1,6 @@
+import { KbdPreview } from '../components/docs/KbdGuide'
+import { CommandPreview, BadgePreview } from '../components/docs/CommandGuide'
+import './home.css'
 import { ShimmerPreview } from '../components/docs/ShimmerGuide'
 import { TabsPreview } from '../components/docs/TabsGuide'
 import { SelectionPreview } from '../components/docs/SelectionGuide'
@@ -13,25 +16,11 @@ import { Install } from '../components/Install'
 export const Route = createFileRoute('/')({ component: Home })
 function Home() {
   return (
-    <main className="wrap">
-      <section className="hero">
-        <div className="eyebrow">
-          <span />
-          UI COMPONENT LIBRARY
-        </div>
-        <h1>Kit</h1>
-        <p>
-          Accessible components for AI agents.
-          <br />
-          One design across React, Vue, Solid, Lit, and Svelte.
-        </p>
-        <Link className="primary" to="/docs/composer">
-          Get started <ArrowRight size={16} />
-        </Link>
-      </section>
+    <main className="wrap home">
+      <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>08</small>
+        Components <small>11</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -40,6 +29,7 @@ function Home() {
           </Link>
         </Demo>
         <Install />
+        <CommandCard />
         <PrimitiveCards />
         <SelectionCard />
         <ShimmerCard />
@@ -64,7 +54,7 @@ function Home() {
 function PrimitiveCards() {
   return (
     <>
-      <section className="panel">
+      <section className="panel buttons-card">
         <div className="panelhead">
           <Link to="/docs/button">
             Button <ArrowUpRight size={17} />
@@ -93,6 +83,8 @@ function PrimitiveCards() {
           <MenuPreview />
         </div>
       </section>
+      <BadgeCard />
+      <KbdCard />
       <section className="panel truncate-card">
         <div className="panelhead">
           <Link to="/docs/truncate">
@@ -162,6 +154,72 @@ function ShimmerCard() {
       </div>
       <div className="primitive-demo">
         <ShimmerPreview />
+      </div>
+    </section>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="hero">
+      <div className="intro">
+        <h1>
+          UI components
+          <br />
+          for AI agents.
+        </h1>
+        <p>
+          Accessible, composable components for React, Vue, Solid, Lit, and Svelte. Install the source and
+          make it yours.
+        </p>
+        <div className="hero-actions">
+          <Link className="primary" to="/docs/composer">
+            Get started <ArrowRight size={16} />
+          </Link>
+          <a href="#components">Explore components</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+function CommandCard() {
+  return (
+    <section className="panel command-card">
+      <div className="panelhead">
+        <Link to="/docs/command">
+          Command <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <CommandPreview />
+      </div>
+    </section>
+  )
+}
+function BadgeCard() {
+  return (
+    <section className="panel">
+      <div className="panelhead">
+        <Link to="/docs/badge">
+          Badge <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <BadgePreview />
+      </div>
+    </section>
+  )
+}
+function KbdCard() {
+  return (
+    <section className="panel kbd-card">
+      <div className="panelhead">
+        <Link to="/docs/kbd">
+          Kbd <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <KbdPreview />
       </div>
     </section>
   )

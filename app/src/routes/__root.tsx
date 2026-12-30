@@ -1,3 +1,4 @@
+import { DocsSearch } from '../components/docs/DocsSearch'
 import { createRootRoute, HeadContent, Link, Outlet, Scripts, useLocation } from '@tanstack/react-router'
 import { Sun, Moon, ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
@@ -14,6 +15,30 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: 'Kit — Components for AI agents' },
+      {
+        name: 'description',
+        content:
+          'Accessible UI components for humans and agents. Install the source for React, Vue, Solid, Lit, or Svelte.',
+      },
+      { property: 'og:site_name', content: 'Kit by Krafted' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:title', content: 'Kit — UI components for humans and agents' },
+      {
+        property: 'og:description',
+        content: 'Accessible, composable components for React, Vue, Solid, Lit, and Svelte.',
+      },
+      { property: 'og:image', content: 'https://kit.krafted.dev/kit-social.png' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: 'Kit by Krafted. UI components for humans and agents.' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'Kit — UI components for humans and agents' },
+      {
+        name: 'twitter:description',
+        content: 'Accessible, composable components for React, Vue, Solid, Lit, and Svelte.',
+      },
+      { name: 'twitter:image', content: 'https://kit.krafted.dev/kit-social.png' },
+      { name: 'twitter:image:alt', content: 'Kit by Krafted. UI components for humans and agents.' },
     ],
     links: [{ rel: 'icon', href: '/mark.svg' }],
   }),
@@ -54,14 +79,13 @@ function HomeHeader({ light, toggle }: { light: boolean; toggle: () => void }) {
   return (
     <nav aria-label="Main" className="wrap topnav">
       <Link to="/" className="brand">
-        <img width="28" height="28" src="/mark.svg" alt="" />
+        <img width="18" height="17" src="/mark.svg" alt="" />
         Kit
       </Link>
-      <Link to="/" activeOptions={{ exact: true }}>
-        Components
-      </Link>
       <Link to="/docs/composer">Docs</Link>
+      <a href="#components">Components</a>
       <div className="spacer" />
+      <DocsSearch />
 
       <a className="registry" href="/r/registry.json">
         Registry <ArrowUpRight size={15} />

@@ -10,7 +10,10 @@
     "./shimmer": "./components/shimmer/shimmer.tsx",
     "./tabs": "./components/tabs/tabs.tsx",
     "./turn-trail": "./components/turn-trail/turn-trail.tsx",
-    "./truncate": "./components/truncate/truncate.tsx"
+    "./truncate": "./components/truncate/truncate.tsx",
+    "./badge": "./components/badge/badge.tsx",
+    "./kbd": "./components/kbd/kbd.tsx",
+    "./command": "./components/command/command.tsx"
   },
   "peerDependencies": {
     "solid-js": "^1.9"

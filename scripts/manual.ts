@@ -4,17 +4,22 @@ type Source = { path: string; content: string }
 type Item = { name: string; files: Source[]; dependencies: string[] }
 
 export function companion(component: string) {
-  if (component === 'tabs') return 'truncate'
-  return ['menu', 'selection-group'].includes(component) ? 'button' : undefined
+  const companions: Record<string, string[]> = {
+    command: ['badge', 'kbd'],
+    tabs: ['truncate'],
+    menu: ['button'],
+    'selection-group': ['button'],
+  }
+  return companions[component] ?? []
 }
 export async function manualSource(item: Item, items: Item[]) {
   const component = item.name.split('-').slice(0, -1).join('-')
   const manual =
     component === 'composer' ? { files: item.files, dependencies: [] } : await primitive(item, component)
   const dep = companion(component)
-  const source = dep ? await withDependency(component, dep, item, items, manual) : manual
+  const source = dep.length ? await withDependency(component, dep, item, items, manual) : manual
   const entries = source.files.map((file) => [
-    dep ? file.path : component + '/' + file.path,
+    dep.length ? file.path : component + '/' + file.path,
     strToU8(file.content),
   ])
   await Bun.write('app/public/r/' + item.name + '.zip', zipSync(Object.fromEntries(entries)))
@@ -42,17 +47,20 @@ async function primitive(item: Item, component: string) {
 
 async function withDependency(
   component: string,
-  dep: string,
+  deps: string[],
   item: Item,
   items: Item[],
   source: { files: Source[]; dependencies: string[] },
 ) {
-  const dependency = items.find((other) => other.name === item.name.replace(component + '-', dep + '-'))!
-  const extra = await primitive(dependency, dep)
-  return {
-    files: [...folder(component, source.files), ...folder(dep, extra.files)],
-    dependencies: Array.from(new Set([...source.dependencies, ...extra.dependencies])),
+  const files = folder(component, source.files)
+  const dependencies = new Set(source.dependencies)
+  for (const dep of deps) {
+    const dependency = items.find((other) => other.name === item.name.replace(component + '-', dep + '-'))!
+    const extra = await primitive(dependency, dep)
+    files.push(...folder(dep, extra.files))
+    extra.dependencies.forEach((d) => dependencies.add(d))
   }
+  return { files, dependencies: [...dependencies] }
 }
 function folder(name: string, files: Source[]) {
   return files.map((file) => ({ ...file, path: name + '/' + file.path }))

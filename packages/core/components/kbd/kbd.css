@@ -1,0 +1,10 @@
+[data-kbd] > kbd {
+  corner-shape: squircle;
+}
+[data-kbd] i {
+  display: block;
+  background: currentColor;
+  width: 1.1em;
+  height: 1.1em;
+  mask: var(--glyph) center/contain no-repeat;
+}

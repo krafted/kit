@@ -1,0 +1,178 @@
+import { Command, type CommandItem } from '@kit/react/command'
+import { Badge } from '@kit/react/badge'
+import {
+  Cloud,
+  Download,
+  ExternalLink,
+  Folder,
+  GitPullRequest,
+  PanelLeft,
+  Rocket,
+  Server,
+  Trash2,
+  type LucideIcon,
+} from 'lucide-react'
+import { useState } from 'react'
+import './command.css'
+
+const environments: CommandItem[] = [
+  { id: 'journeys', label: 'Re-run failed journeys', detail: 'Obsidian' },
+  { id: 'issues', label: 'Review failed checks', detail: 'Obsidian' },
+  { id: 'audit', label: 'Save documents and audits', detail: 'Obsidian' },
+  { id: 'deploy', label: 'Verify the release pipeline', detail: 'Cloud' },
+  { id: 'local', label: 'Kit', badge: 'Current', detail: 'Local' },
+]
+const pulls = [
+  'Add keyboard shortcuts',
+  'Align menu icons',
+  'Publish release notes',
+  'Improve syntax highlighting',
+  'Update examples',
+  'Refine mobile navigation',
+  'Remove unused styles',
+  'Add search tests',
+  'Fix loading indicator',
+  'Prepare release',
+].map((label, i) => ({ label, id: 'pr' + i, detail: '#' + (152 - i) }))
+const items: CommandItem[] = [
+  { id: 'updates', group: 'Suggested', label: 'Check for updates' },
+  { id: 'delete', group: 'Suggested', label: 'Delete thread' },
+  { id: 'sidebar', group: 'Suggested', label: 'Toggle sidebar', shortcut: ['⌘', 'B'] },
+  {
+    id: 'env',
+    group: 'Search',
+    label: 'Search environments',
+    badge: environments.length,
+    children: environments,
+  },
+  { id: 'pulls', group: 'Search', label: 'Search pull requests', badge: pulls.length, children: pulls },
+  { id: 'editor', group: 'Current environment', label: 'Open in editor', shortcut: ['⌘', 'O'] },
+  {
+    id: 'open',
+    group: 'Current environment',
+    label: 'Open in',
+    children: [
+      { id: 'folder', label: 'File manager' },
+      { id: 'browser', label: 'Browser' },
+    ],
+  },
+  { id: 'remove', group: 'Current environment', label: 'Remove folder', intent: 'destructive' },
+]
+const icons: Record<string, LucideIcon> = {
+  updates: Download,
+  delete: Trash2,
+  sidebar: PanelLeft,
+  env: Server,
+  pulls: GitPullRequest,
+  editor: Folder,
+  open: ExternalLink,
+  remove: Trash2,
+  local: Rocket,
+  browser: ExternalLink,
+  folder: Folder,
+}
+function icon(item: CommandItem) {
+  const Icon = icons[item.id] ?? fallbackIcon(item.id)
+  return <Icon />
+}
+function fallbackIcon(id: string) {
+  return id.startsWith('pr') ? GitPullRequest : Cloud
+}
+async function search(query: string, signal: AbortSignal) {
+  await new Promise<void>((done) => {
+    const timer = setTimeout(done, 480)
+    signal.addEventListener(
+      'abort',
+      () => {
+        clearTimeout(timer)
+        done()
+      },
+      { once: true },
+    )
+  })
+  return [{ id: 'all', label: 'Search workspace for “' + query + '”', detail: 'All files' }]
+}
+export function CommandPreview() {
+  const [result, select] = useState('')
+  return (
+    <div className="command-sample">
+      <Command
+        items={items}
+        renderIcon={icon}
+        search={search}
+        onSelect={(item) => select(item.label)}
+        onDismiss={() => select('')}
+      />
+      <span role="status">{result && 'Selected “' + result + '”'}</span>
+    </div>
+  )
+}
+export function CommandGuide() {
+  return (
+    <>
+      <h2 id="composition">Composition</h2>
+      <p>
+        Open Search environments to try a submenu, or type <code>rpl</code> to search across groups. The demo
+        simulates a workspace request. Selecting a result only reports its name.
+      </p>
+      <h2 id="api-reference">API Reference</h2>
+      <p>
+        Give each entry a unique <code>id</code> and a <code>label</code>. Use <code>group</code> on adjacent
+        items for a heading. Set <code>children</code> to open a submenu. Search flattens nested options,
+        ranks matches and highlights the matching letters.
+      </p>
+      <p>
+        Use <code>badge</code> for a count or a status, <code>detail</code> for secondary text and{' '}
+        <code>shortcut</code> for a list of key labels. The host app handles shortcuts. Set{' '}
+        <code>intent="destructive"</code> for destructive actions.
+      </p>
+      <p>
+        Pass <code>renderIcon(item)</code> in React, Solid or Lit. In Vue use the named <code>icon</code> slot
+        with <code>item</code>. In Svelte pass an <code>icon(item)</code> snippet.
+      </p>
+      <p>
+        Pass <code>search(query, signal)</code> to the palette or a submenu. Return a promise of items and
+        pass the abort signal to your request. Local matches stay available while the spinner runs. A new
+        query cancels the previous request.
+      </p>
+      <p>
+        Use <code>onSelect(item)</code> to handle a choice and <code>onDismiss</code> to close a surrounding
+        dialog. Set <code>--command-height</code> to limit the list and <code>--command-radius</code> to
+        adjust both corner radii.
+      </p>
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        Give the field a <code>label</code>. Arrow keys cycle through enabled options. Enter chooses one.
+        Escape clears the query, then returns to the parent. With an empty query, Right opens a submenu and
+        Left or Backspace goes back. Focus stays in the search field.
+      </p>
+    </>
+  )
+}
+export function BadgePreview() {
+  return (
+    <div className="samples">
+      <Badge>24</Badge>
+      <Badge variant="accent">Current</Badge>
+      <Badge variant="outline">Beta</Badge>
+    </div>
+  )
+}
+export function BadgeGuide() {
+  return (
+    <>
+      <h2 id="composition">Composition</h2>
+      <p>Place a badge after a label to show a count or status. Numeric labels use tabular figures.</p>
+      <h2 id="api-reference">API Reference</h2>
+      <p>
+        Choose <code>default</code>, <code>outline</code> or <code>accent</code> with the <code>variant</code>{' '}
+        prop. Set <code>--badge-accent</code> to customize the accent fill.
+      </p>
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        Use visible words for status and provide context for counts. Badges are inline labels. Place them
+        inside a button or link when the surrounding action is interactive.
+      </p>
+    </>
+  )
+}

@@ -1,19 +1,8 @@
+import { DocsSearch } from './DocsSearch'
 import { useFeedback } from '../../lib/useFeedback'
 import { Link } from '@tanstack/react-router'
-import {
-  ArrowUpRight,
-  ArrowLeft,
-  ArrowRight,
-  Copy,
-  Menu,
-  X,
-  Check,
-  Search,
-  CornerDownLeft,
-  Contrast,
-  Plus,
-} from 'lucide-react'
-import { useEffect, useState, type KeyboardEvent } from 'react'
+import { ArrowUpRight, ArrowLeft, ArrowRight, Copy, Menu, X, Check, Contrast, Plus } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 import {
   headings,
@@ -26,33 +15,37 @@ import {
   mainLinks,
 } from '../../lib/docs-navigation'
 import { FrameworkPicker } from './FrameworkPicker'
+import { connectSidebar } from '../../lib/sidebar'
+import { Layers } from 'lucide-react'
 import './navigation.css'
 
 export function Library() {
   return (
     <nav className="library" aria-label="Documentation">
       <FrameworkPicker />
-      <strong>Sections</strong>
-      <Link to="/">Introduction</Link>
-      <Link to="/" hash="components">
-        Components
-      </Link>
-      <a href="#installation">Installation</a>
-      <a href="/r/registry.json">
-        Registry <ArrowUpRight size={14} />
-      </a>
-      <strong>Components</strong>
-      {componentPages.slice(1).map((page) => (
-        <Link key={page.href} {...destination(page)}>
-          {page.title}
+      <div className="library-links" ref={connectSidebar} data-scroll-mode="buttons">
+        <strong>Sections</strong>
+        <Link to="/">Introduction</Link>
+        <Link to="/" hash="components">
+          Components
         </Link>
-      ))}
-      <strong>Utils</strong>
-      {utilityPages.map((page) => (
-        <Link key={page.href} to={page.href}>
-          {page.title}
-        </Link>
-      ))}
+        <a href="#installation">Installation</a>
+        <a href="/r/registry.json">
+          Registry <ArrowUpRight size={14} />
+        </a>
+        <strong>Components</strong>
+        {componentPages.slice(1).map((page) => (
+          <Link key={page.href} {...destination(page)}>
+            {page.title}
+          </Link>
+        ))}
+        <strong>Utils</strong>
+        {utilityPages.map((page) => (
+          <Link key={page.href} to={page.href}>
+            {page.title}
+          </Link>
+        ))}
+      </div>
     </nav>
   )
 }
@@ -90,15 +83,13 @@ export function Contents({ name = 'Composer' }: { name?: string }) {
 function NavigationGroup({
   title,
   links,
-  query,
   name,
 }: {
   title: string
   links: readonly { title: string; href: string }[]
-  query: string
   name?: string
 }) {
-  const matches = links.filter((link) => link.title.toLowerCase().includes(query.trim().toLowerCase()))
+  const matches = links
   if (!matches.length) return null
   return (
     <nav aria-label={title}>
@@ -117,30 +108,6 @@ function NavigationGroup({
   )
 }
 
-function selectFirst(index: number, links: HTMLAnchorElement[]) {
-  if (index === -1) links[0]?.click()
-}
-function startingIndex(index: number, step: number) {
-  return index < 0 && step < 0 ? 0 : index
-}
-function searchKeys(event: KeyboardEvent<HTMLDivElement>) {
-  const links = [...event.currentTarget.querySelectorAll('a')]
-  const index = links.indexOf(document.activeElement as HTMLAnchorElement)
-  if (event.key === 'Enter') return selectFirst(index, links)
-  const step = { ArrowUp: -1, ArrowDown: 1 }[event.key]
-  if (step) moveFocus(event, links, index, step)
-}
-function moveFocus(
-  event: KeyboardEvent<HTMLDivElement>,
-  links: HTMLAnchorElement[],
-  index: number,
-  step: number,
-) {
-  event.preventDefault()
-  const start = startingIndex(index, step)
-  links.at((start + step) % links.length)?.focus()
-}
-
 function headingLinks(name: string) {
   return headings(name).map((title) => ({
     title: title === 'Preview' ? name : title,
@@ -148,50 +115,22 @@ function headingLinks(name: string) {
   }))
 }
 export function MobileContents({ name = 'Composer' }: { name?: string }) {
-  const [query, search] = useState('')
   return (
     <>
       <button className="jump" popoverTarget="sections">
         <Menu size={18} />
         <X size={18} /> Menu
       </button>
-      <button className="find" popoverTarget="sections">
-        Search documentation...
-      </button>
-      <div
-        popover="auto"
-        id="sections"
-        key={name}
-        onKeyDown={(event) => {
-          if (!(event.target as Element).closest('.framework-picker')) searchKeys(event)
-        }}
-        onToggle={(event) => {
-          if (event.newState === 'open') event.currentTarget.querySelector('input')?.focus()
-          else search('')
-        }}
-      >
-        <label>
-          <Search size={16} />
-          <input
-            type="search"
-            placeholder="Search documentation..."
-            aria-label="Search documentation"
-            value={query}
-            onChange={(event) => search(event.target.value)}
-          />
-        </label>
+      <DocsSearch name={name} />
+      <div popover="auto" id="sections" key={name}>
         <FrameworkPicker />
         <div className="destinations">
-          <NavigationGroup title="Menu" links={mainLinks} query={query} />
-          <NavigationGroup title="Sections" links={sectionLinks} query={query} />
-          <NavigationGroup title="Components" links={componentPages.slice(1)} name={name} query={query} />
-          <NavigationGroup title="Utils" links={utilityPages} name={name} query={query} />
-          <NavigationGroup title="On This Page" links={headingLinks(name)} query={query} />
-          <p role="status">No results found.</p>
+          <NavigationGroup title="Menu" links={mainLinks} />
+          <NavigationGroup title="Sections" links={sectionLinks} />
+          <NavigationGroup title="Components" links={componentPages.slice(1)} name={name} />
+          <NavigationGroup title="Utils" links={utilityPages} name={name} />
+          <NavigationGroup title="On This Page" links={headingLinks(name)} />
         </div>
-        <small>
-          <CornerDownLeft size={14} /> Go to Page
-        </small>
       </div>
     </>
   )
@@ -199,14 +138,17 @@ export function MobileContents({ name = 'Composer' }: { name?: string }) {
 export function DocsHeader({ toggle, light, name }: { toggle: () => void; light: boolean; name: string }) {
   return (
     <nav className="docbar" aria-label="Main">
-      <Link to="/">Home</Link>
+      <Link to="/" className="brand" aria-label="Kit home">
+        <img src="/mark.svg" width="18" height="17" alt="" />
+        Kit
+      </Link>
       <Link to="/docs/composer">Docs</Link>
       <Link to="/" hash="components">
         Components
       </Link>
       <MobileContents name={name} />
       <a className="catalog" href="/r/registry.json">
-        <img src="/mark.svg" width="16" alt="" />
+        <Layers size={16} aria-hidden />
         Registry
       </a>
       <button className="mode" aria-label={light ? 'Use dark theme' : 'Use light theme'} onClick={toggle}>

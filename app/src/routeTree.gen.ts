@@ -11,9 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DocsActionFeedbackRouteImport } from './routes/docs.action-feedback'
+import { Route as DocsBadgeRouteImport } from './routes/docs.badge'
 import { Route as DocsButtonRouteImport } from './routes/docs.button'
+import { Route as DocsCommandRouteImport } from './routes/docs.command'
 import { Route as DocsComposerRouteImport } from './routes/docs.composer'
 import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
+import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
 import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
@@ -31,9 +34,19 @@ const DocsActionFeedbackRoute = DocsActionFeedbackRouteImport.update({
   path: '/docs/action-feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsBadgeRoute = DocsBadgeRouteImport.update({
+  id: '/docs/badge',
+  path: '/docs/badge',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsButtonRoute = DocsButtonRouteImport.update({
   id: '/docs/button',
   path: '/docs/button',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsCommandRoute = DocsCommandRouteImport.update({
+  id: '/docs/command',
+  path: '/docs/command',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsComposerRoute = DocsComposerRouteImport.update({
@@ -44,6 +57,11 @@ const DocsComposerRoute = DocsComposerRouteImport.update({
 const DocsConfirmActionRoute = DocsConfirmActionRouteImport.update({
   id: '/docs/confirm-action',
   path: '/docs/confirm-action',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsKbdRoute = DocsKbdRouteImport.update({
+  id: '/docs/kbd',
+  path: '/docs/kbd',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsMenuRoute = DocsMenuRouteImport.update({
@@ -80,9 +98,12 @@ const DocsTurnTrailRoute = DocsTurnTrailRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/docs/action-feedback': typeof DocsActionFeedbackRoute
+  '/docs/badge': typeof DocsBadgeRoute
   '/docs/button': typeof DocsButtonRoute
+  '/docs/command': typeof DocsCommandRoute
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
+  '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -93,9 +114,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/docs/action-feedback': typeof DocsActionFeedbackRoute
+  '/docs/badge': typeof DocsBadgeRoute
   '/docs/button': typeof DocsButtonRoute
+  '/docs/command': typeof DocsCommandRoute
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
+  '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -107,9 +131,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/docs/action-feedback': typeof DocsActionFeedbackRoute
+  '/docs/badge': typeof DocsBadgeRoute
   '/docs/button': typeof DocsButtonRoute
+  '/docs/command': typeof DocsCommandRoute
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
+  '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -122,9 +149,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/docs/action-feedback'
+    | '/docs/badge'
     | '/docs/button'
+    | '/docs/command'
     | '/docs/composer'
     | '/docs/confirm-action'
+    | '/docs/kbd'
     | '/docs/menu'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -135,9 +165,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/docs/action-feedback'
+    | '/docs/badge'
     | '/docs/button'
+    | '/docs/command'
     | '/docs/composer'
     | '/docs/confirm-action'
+    | '/docs/kbd'
     | '/docs/menu'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -148,9 +181,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/docs/action-feedback'
+    | '/docs/badge'
     | '/docs/button'
+    | '/docs/command'
     | '/docs/composer'
     | '/docs/confirm-action'
+    | '/docs/kbd'
     | '/docs/menu'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -162,9 +198,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DocsActionFeedbackRoute: typeof DocsActionFeedbackRoute
+  DocsBadgeRoute: typeof DocsBadgeRoute
   DocsButtonRoute: typeof DocsButtonRoute
+  DocsCommandRoute: typeof DocsCommandRoute
   DocsComposerRoute: typeof DocsComposerRoute
   DocsConfirmActionRoute: typeof DocsConfirmActionRoute
+  DocsKbdRoute: typeof DocsKbdRoute
   DocsMenuRoute: typeof DocsMenuRoute
   DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsShimmerRoute: typeof DocsShimmerRoute
@@ -189,11 +228,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsActionFeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/badge': {
+      id: '/docs/badge'
+      path: '/docs/badge'
+      fullPath: '/docs/badge'
+      preLoaderRoute: typeof DocsBadgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/button': {
       id: '/docs/button'
       path: '/docs/button'
       fullPath: '/docs/button'
       preLoaderRoute: typeof DocsButtonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/command': {
+      id: '/docs/command'
+      path: '/docs/command'
+      fullPath: '/docs/command'
+      preLoaderRoute: typeof DocsCommandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/composer': {
@@ -208,6 +261,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/confirm-action'
       fullPath: '/docs/confirm-action'
       preLoaderRoute: typeof DocsConfirmActionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/kbd': {
+      id: '/docs/kbd'
+      path: '/docs/kbd'
+      fullPath: '/docs/kbd'
+      preLoaderRoute: typeof DocsKbdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/menu': {
@@ -258,9 +318,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DocsActionFeedbackRoute: DocsActionFeedbackRoute,
+  DocsBadgeRoute: DocsBadgeRoute,
   DocsButtonRoute: DocsButtonRoute,
+  DocsCommandRoute: DocsCommandRoute,
   DocsComposerRoute: DocsComposerRoute,
   DocsConfirmActionRoute: DocsConfirmActionRoute,
+  DocsKbdRoute: DocsKbdRoute,
   DocsMenuRoute: DocsMenuRoute,
   DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsShimmerRoute: DocsShimmerRoute,

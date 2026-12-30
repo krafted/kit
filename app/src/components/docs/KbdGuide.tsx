@@ -1,0 +1,39 @@
+import { Kbd } from '@kit/react/kbd'
+export function KbdPreview() {
+  return (
+    <div className="key-examples">
+      {[
+        ['Search', 'K'],
+        ['Save', 'S'],
+        ['Undo', 'Z'],
+      ].map(([action, key]) => (
+        <span key={key}>
+          {action}
+          <Kbd keys={['Command', key]} />
+        </span>
+      ))}
+    </div>
+  )
+}
+export function KbdGuide() {
+  return (
+    <>
+      <h2 id="composition">Composition</h2>
+      <p>
+        Put the shortcut next to its action label. Command uses Kbd for each item’s <code>shortcut</code>.
+      </p>
+      <h2 id="api-reference">API Reference</h2>
+      <p>
+        Pass an ordered array of strings to <code>keys</code>. Command, Control, Shift, Option, Enter, arrows
+        and other special keys use Lucide glyphs. Pass an <code>icons</code> map with lowercase names to
+        replace them. For example, import <code>CornerDownRight</code> from <code>lucide</code> and pass{' '}
+        <code>{'{ enter: CornerDownRight }'}</code>. Use <code>null</code> to show the original text.
+      </p>
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        Each icon has a spoken key name. Use <code>label</code> to name the group. Register the shortcut
+        separately and set <code>aria-keyshortcuts</code> on its control.
+      </p>
+    </>
+  )
+}

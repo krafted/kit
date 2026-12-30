@@ -5,6 +5,9 @@ const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts', svelte: 'ts' }
 const components = [
   'composer',
+  'badge',
+  'kbd',
+  'command',
   'button',
   'menu',
   'truncate',
@@ -43,7 +46,7 @@ async function makeItem(component: string, framework: string, ext: string) {
     ...(framework === 'svelte' ? await svelteParts(component) : []),
   ]
   const dependencies = [runtime(framework)]
-  if (name === 'button-react') dependencies.push('@radix-ui/react-slot')
+  addDependencies(name, dependencies)
   const item = {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name,
@@ -59,6 +62,14 @@ async function makeItem(component: string, framework: string, ext: string) {
   }
   await Bun.write('app/public/r/' + name + '.json', JSON.stringify(item))
   return item
+}
+function addDependencies(name: string, dependencies: string[]) {
+  if (name === 'button-react') dependencies.push('@radix-ui/react-slot')
+  extraDependencies(name, dependencies)
+}
+function extraDependencies(name: string, dependencies: string[]) {
+  if (name.startsWith('kbd-')) dependencies.push('lucide@^1.97.0')
+  if (name.startsWith('command-')) dependencies.push('fuzzysort@^3.1.0')
 }
 function runtime(framework: string) {
   return (
@@ -96,7 +107,7 @@ function shared(component: string) {
   ])
 }
 function edges(component: string) {
-  if (!['turn-trail', 'tabs'].includes(component)) return []
+  if (!['turn-trail', 'tabs', 'command'].includes(component)) return []
   return ['scroll-edges.ts', 'scroll-edges.css'].map((name) =>
     read('lib/' + name, 'packages/core/lib/' + name),
   )
@@ -124,7 +135,7 @@ async function makeUtility(name: Utility) {
 
 function related(component: string, framework: string) {
   const dep = companion(component)
-  return dep ? [homepage + '/r/' + dep + '-' + framework + '.json'] : []
+  return dep.map((name) => homepage + '/r/' + name + '-' + framework + '.json')
 }
 
 function title(component: string) {

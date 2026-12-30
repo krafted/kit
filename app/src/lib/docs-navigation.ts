@@ -1,7 +1,10 @@
 export const componentPages = [
   { title: 'Components', href: '/#components' },
+  { title: 'Badge', href: '/docs/badge' },
   { title: 'Button', href: '/docs/button' },
+  { title: 'Command', href: '/docs/command' },
   { title: 'Composer', href: '/docs/composer' },
+  { title: 'Kbd', href: '/docs/kbd' },
   { title: 'Menu', href: '/docs/menu' },
   { title: 'Selection group', href: '/docs/selection-group' },
   { title: 'Shimmer', href: '/docs/shimmer' },
