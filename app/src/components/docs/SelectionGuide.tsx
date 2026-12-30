@@ -22,7 +22,7 @@ export function SelectionPreview() {
     <div className="selection-preview">
       <SelectionGroup.Root>
         <p>
-          Select <span ref={passage}>a few words</span> to add them to a conversation.
+          Good design starts with <span ref={passage}>a good question</span>.
         </p>
         <SelectionGroup.Toolbar side={side} align={align}>
           <SelectionGroup.Action onClick={(text) => setResult('Chat · ' + text)}>
@@ -33,7 +33,7 @@ export function SelectionPreview() {
           </SelectionGroup.Action>
         </SelectionGroup.Toolbar>
       </SelectionGroup.Root>
-      <Button size="sm" variant="outline" onClick={select}>
+      <Button size="sm" variant="secondary" shape="pill" onClick={select}>
         <TextSelect size={14} aria-hidden /> Select text
       </Button>
       <span role="status">{result}</span>

@@ -144,6 +144,7 @@
   min-height: calc(var(--command-height) + 51px);
 }
 .home .grid .stage {
+  align-items: safe center;
   height: 332px;
   flex: 1 0 332px;
   min-height: 0;
@@ -225,4 +226,7 @@
   .install-heading .framework-picker {
     width: 116px;
   }
+}
+.home .grid > .panel > .panelhead + :is(.stage, .primitive-demo) {
+  margin-block: -10px 10px;
 }

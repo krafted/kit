@@ -6,15 +6,38 @@ import { useRef, useState } from 'react'
 import { Tabs } from '@kit/react/tabs'
 import { Button } from '@kit/react/button'
 import { Truncate } from '@kit/react/truncate'
-import { Folder, GitPullRequest, FileText, Plus, X } from 'lucide-react'
+import {
+  Folder,
+  GitPullRequest,
+  GitMerge,
+  GitPullRequestDraft,
+  FileText,
+  Plus,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
 import { Choice, PreviewControls } from './PreviewControls'
 import './tabs.css'
-const workspace = [
-  { name: 'Files', icon: Folder, rows: ['components', 'lib', 'README.md'] },
+type Row = { icon: LucideIcon; label: string; detail?: string }
+type Entry = { name: string; icon: LucideIcon; rows: Row[] }
+const workspace: Entry[] = [
+  {
+    name: 'Files',
+    icon: Folder,
+    rows: [
+      { icon: Folder, label: 'components', detail: '17 items' },
+      { icon: Folder, label: 'lib', detail: '8 items' },
+      { icon: FileText, label: 'README.md', detail: '3 KB' },
+    ],
+  },
   {
     name: 'Pull requests',
     icon: GitPullRequest,
-    rows: ['Add keyboard shortcuts', 'Update the release notes'],
+    rows: [
+      { icon: GitPullRequest, label: 'Add keyboard shortcuts', detail: '#128' },
+      { icon: GitPullRequestDraft, label: 'Update the release notes', detail: '#127' },
+      { icon: GitMerge, label: 'Fix focus in menus', detail: '#126' },
+    ],
   },
   ...[
     'Getting started with the workspace',
@@ -24,9 +47,13 @@ const workspace = [
     'Deployment checklist',
     'Release notes',
     'License',
-  ].map((name) => ({ name, icon: FileText, rows: [name + '.md', 'Last edited yesterday'] })),
+  ].map((name) => ({
+    name,
+    icon: FileText,
+    rows: [{ icon: FileText, label: name + '.md', detail: 'Yesterday' }],
+  })),
 ]
-type Entry = (typeof workspace)[number]
+
 function WorkspaceTab({ entry, close }: { entry: Entry; close: () => void }) {
   return (
     <Tabs.Item>
@@ -39,7 +66,7 @@ function WorkspaceTab({ entry, close }: { entry: Entry; close: () => void }) {
       )}
       <Tabs.Preview>
         <strong>{entry.name}</strong>
-        <div>{entry.rows[0]}</div>
+        <div>{entry.rows[0].label}</div>
       </Tabs.Preview>
     </Tabs.Item>
   )
@@ -56,7 +83,7 @@ function useWorkspace() {
   }
   function add() {
     const name = 'Untitled ' + ++id.current
-    set([...tabs, { name, icon: FileText, rows: ['Start writing…'] }])
+    set([...tabs, { name, icon: FileText, rows: [{ icon: FileText, label: 'Start writing…' }] }])
     select(name)
   }
   function close(entry: Entry) {
@@ -91,9 +118,10 @@ export function TabsPreview() {
         {tabs.map((t) => (
           <Tabs.Content key={t.name} value={t.name} hidden={value !== t.name}>
             {t.rows.map((row) => (
-              <div className="workspace-row" key={row}>
-                <t.icon aria-hidden size={15} />
-                <Truncate>{row}</Truncate>
+              <div className="workspace-row" key={row.label}>
+                <row.icon aria-hidden size={16} />
+                <Truncate>{row.label}</Truncate>
+                {row.detail && <span className="row-detail">{row.detail}</span>}
               </div>
             ))}
           </Tabs.Content>

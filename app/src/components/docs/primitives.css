@@ -120,15 +120,87 @@ article > .primitive-demo.confirm-demo {
   gap: 4px;
 }
 .context-target {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px dashed var(--line);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 16px;
   border-radius: 14px;
-  padding: 32px 22px;
-  font-size: 14px;
+  font-size: var(--ui);
   cursor: context-menu;
   user-select: none;
   color: inherit;
+}
+.context-target strong {
+  font-weight: 520;
+}
+.context-target [role='status'] {
+  font-size: 12px;
+  color: var(--muted);
+}
+.project-folder {
+  position: relative;
+  width: 54px;
+  height: 40px;
+  margin-block: 4px 8px;
+  border-radius: 5px;
+  background: linear-gradient(#3895eb, #1471c8);
+  box-shadow: 0 3px 6px #0002;
+}
+.project-folder::before,
+.project-folder::after {
+  content: '';
+  position: absolute;
+}
+.project-folder::before {
+  inset: 2px 4px 5px;
+  border-radius: 3px;
+  background: #eff9ff;
+  transform: rotate(-5deg);
+}
+.project-folder::after {
+  inset: 8px -1px 0;
+  border-radius: 5px;
+  background: linear-gradient(#86d3ff, #4ba7f8);
+  box-shadow:
+    inset 0 1px 1px #fff8,
+    0 -1px 3px #12529944;
+  transition: transform 160ms ease;
+  transform-origin: bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .context-target:is(:hover, :focus-visible, [aria-expanded='true']) .project-folder::after {
+    transform: perspective(100px) rotateX(-18deg) scaleY(0.9);
+  }
+}
+.publish-state svg {
+  color: var(--muted);
+}
+.publish-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 10%, transparent);
+  margin: 0 3px;
+}
+.publish-dot[data-step='1'] {
+  background: #e6a537;
+}
+.publish-dot[data-step='2'] {
+  background: #39b986;
+}
+.project-folder > span {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 8px;
+  background: #3895eb;
+  border-radius: 5px 4px 0 0;
+  left: 1px;
+  top: -4px;
+  transform: skew(25deg);
+  z-index: -1;
+}
+.context-target {
+  isolation: isolate;
 }

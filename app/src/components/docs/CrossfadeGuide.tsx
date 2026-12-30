@@ -1,18 +1,25 @@
 import { Crossfade } from '@kit/react/crossfade'
 import { Button } from '@kit/react/button'
-import { RefreshCw } from 'lucide-react'
+import { Repeat2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 
 const states = ['Draft', 'In review', 'Published']
 export function CrossfadePreview() {
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(1)
   return (
-    <Button variant="outline" onClick={() => setStep((n) => (n + 1) % states.length)}>
-      <RefreshCw size={14} aria-hidden />
-      <Crossfade role="status" style={{ width: '5em' }}>
+    <Button
+      className="publish-state"
+      variant="outline"
+      shape="pill"
+      aria-label={'Change status, currently ' + states[step]}
+      onClick={() => setStep((n) => (n + 1) % states.length)}
+    >
+      <span className="publish-dot" data-step={step} aria-hidden />
+      <Crossfade role="status" style={{ width: '4.8em', textAlign: 'center' }}>
         {states[step]}
       </Crossfade>
+      <Repeat2 size={16} aria-hidden />
     </Button>
   )
 }

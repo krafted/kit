@@ -1,12 +1,15 @@
 import { ContextMenu } from '@kit/react/context-menu'
-import { Copy, Folder, Pencil, Trash2 } from 'lucide-react'
+import { Copy, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 export function ContextPreview() {
-  const [value, set] = useState('Right-click here')
+  const [value, set] = useState('Right-click for actions')
   return (
     <ContextMenu.Root>
-      <ContextMenu.Trigger className="context-target" aria-label={value + ' · Project actions'}>
-        <Folder aria-hidden size={18} />
+      <ContextMenu.Trigger className="context-target" aria-label={'Projects · ' + value}>
+        <span className="project-folder" aria-hidden>
+          <span />
+        </span>
+        <strong>Projects</strong>
         <span role="status">{value}</span>
       </ContextMenu.Trigger>
       <ContextMenu.Content aria-label="Project actions">

@@ -1,11 +1,13 @@
 .selection-preview {
   width: 100%;
   text-align: center;
-  padding-top: 60px;
+  padding-top: 56px;
 }
 .docs article .selection-preview p,
 .selection-preview p {
-  margin: 0 auto 64px;
+  margin: 0 auto 22px;
+  max-width: 26ch;
+  text-wrap: balance;
   font:
     var(--ui)/1.55 'Geist Variable',
     sans-serif;
@@ -14,10 +16,10 @@
 }
 .selection-preview [role='status'] {
   display: block;
-  min-height: 24px;
+  min-height: 44px;
   font-size: var(--ui);
   padding-inline: 14px;
-  margin: 8px 0 10px;
+  margin: 10px 0 0;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -27,4 +29,14 @@
 }
 .selection-preview [data-selection-group] {
   padding-inline: 16px;
+}
+.selection-preview p span {
+  background: light-dark(#deebff, #243e65);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px light-dark(#deebff, #243e65);
+}
+.selection-preview p::selection,
+.selection-preview p ::selection {
+  background: #2763cb;
+  color: white;
 }
