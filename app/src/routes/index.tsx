@@ -21,7 +21,7 @@ function Home() {
           Get started <ArrowRight size={16} />
         </Link>
       </section>
-      <h2 className="section">
+      <h2 id="components" className="section">
         <Boxes size={21} />
         Components <small>01</small>
       </h2>

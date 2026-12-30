@@ -4,8 +4,8 @@ const initial = [
   { id: 1, text: 'Update the changelog with the new features.' },
   { id: 2, text: 'Run the tests before committing.' },
 ]
-export function useDemo() {
-  const [entries, set] = useState(initial)
+export function useDemo(seed = initial) {
+  const [entries, set] = useState(seed)
   const [busy, run] = useState(true)
   const [notice, say] = useState('')
   const [draft, write] = useState('')
@@ -44,7 +44,7 @@ export function useDemo() {
     write('')
   }
   function reset() {
-    set(initial)
+    set(seed)
     run(true)
     say('')
     write('')

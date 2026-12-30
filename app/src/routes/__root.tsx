@@ -6,7 +6,7 @@ import '@fontsource-variable/geist-mono'
 import '../site.css'
 import '../components/demo.css'
 import '../components/docs/docs.css'
-import { MobileContents } from '../components/docs/Navigation'
+import { DocsHeader } from '../components/docs/Navigation'
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -19,6 +19,7 @@ export const Route = createRootRoute({
   component: Root,
 })
 function Root() {
+  const match = useMatchRoute()
   const [light, setLight] = useState(false)
   return (
     <html lang="en" data-light={light}>
@@ -27,28 +28,11 @@ function Root() {
       </head>
       <body>
         <header>
-          <nav aria-label="Main" className="wrap topnav">
-            <Link to="/" className="brand">
-              <img width="28" height="28" src="/mark.svg" alt="" />
-              AgentKit
-            </Link>
-            <Link to="/" activeOptions={{ exact: true }}>
-              Components
-            </Link>
-            <Link to="/docs/composer">Docs</Link>
-            <div className="spacer" />
-            <PageMenu />
-            <a className="registry" href="/r/registry.json">
-              Registry <ArrowUpRight size={15} />
-            </a>
-            <button
-              className="theme"
-              aria-label={light ? 'Use dark theme' : 'Use light theme'}
-              onClick={() => setLight(!light)}
-            >
-              {light ? <Moon /> : <Sun />}
-            </button>
-          </nav>
+          {match({ to: '/docs/composer' }) ? (
+            <DocsHeader toggle={() => setLight(!light)} light={light} />
+          ) : (
+            <HomeHeader light={light} toggle={() => setLight(!light)} />
+          )}
         </header>
         <Outlet />
         <footer className="wrap">
@@ -62,8 +46,25 @@ function Root() {
     </html>
   )
 }
+function HomeHeader({ light, toggle }: { light: boolean; toggle: () => void }) {
+  return (
+    <nav aria-label="Main" className="wrap topnav">
+      <Link to="/" className="brand">
+        <img width="28" height="28" src="/mark.svg" alt="" />
+        AgentKit
+      </Link>
+      <Link to="/" activeOptions={{ exact: true }}>
+        Components
+      </Link>
+      <Link to="/docs/composer">Docs</Link>
+      <div className="spacer" />
 
-function PageMenu() {
-  const match = useMatchRoute()
-  return match({ to: '/docs/composer' }) ? <MobileContents /> : null
+      <a className="registry" href="/r/registry.json">
+        Registry <ArrowUpRight size={15} />
+      </a>
+      <button className="theme" aria-label={light ? 'Use dark theme' : 'Use light theme'} onClick={toggle}>
+        {light ? <Moon /> : <Sun />}
+      </button>
+    </nav>
+  )
 }

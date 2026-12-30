@@ -1,3 +1,4 @@
+import { frameworks } from '../../lib/frameworks'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
 import { MobileContents } from './Navigation'
@@ -22,8 +23,8 @@ it('keeps mobile navigation aligned with the article and code inside the reading
         </main>
       </>,
     )
-    await expect.poll(() => host.querySelectorAll('#sections a').length).toBe(6)
-    const links = [...host.querySelectorAll<HTMLAnchorElement>('#sections a')]
+    await expect.poll(() => host.querySelectorAll('#sections a[href^="#"]').length).toBe(6)
+    const links = [...host.querySelectorAll<HTMLAnchorElement>('#sections a[href^="#"]')]
     const headings = [...host.querySelectorAll('article :is(h1,h2)')]
     expect(links.map((link) => link.hash)).toEqual(headings.map((heading) => '#' + heading.id))
     const column = host.querySelector('article')!
@@ -33,6 +34,26 @@ it('keeps mobile navigation aligned with the article and code inside the reading
     links[1].addEventListener('click', (event) => event.preventDefault())
     links[1].click()
     expect(host.querySelector(':popover-open')).toBeNull()
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})
+
+it('switches installation instructions without losing the active framework', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  try {
+    root.render(<Instructions fw={frameworks[1]} />)
+    const button = (text: string) =>
+      [...host.querySelectorAll('button')].find((el) => el.textContent === text)!
+    const command = () => host.querySelector<HTMLElement>('.terminal .snippet')?.dataset.source
+    await expect.poll(command).toContain('composer-vue.json')
+    button('bun').click()
+    await expect.poll(command).toMatch(/^bunx .*composer-vue.json$/)
+    button('Manual').click()
+    await expect.poll(() => host.querySelector('ol a')?.getAttribute('href')).toBe('/r/composer-vue.json')
+    expect(command()).toBeUndefined()
   } finally {
     root.unmount()
     host.remove()

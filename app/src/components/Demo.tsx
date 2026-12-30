@@ -33,7 +33,7 @@ export function Demo({ children, onReset, glowColor, variant, onVariant }: Props
     </section>
   )
 }
-function Stage({
+export function Stage({
   d,
   selected,
   glowColor,
@@ -95,7 +95,7 @@ function demoMode(busy: boolean, stop: () => void) {
     : { placeholder: 'Send a message...', status: 'Idle' }
 }
 
-function VariantPicker({
+export function VariantPicker({
   value,
   select,
   reset,

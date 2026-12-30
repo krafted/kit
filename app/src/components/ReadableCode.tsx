@@ -3,7 +3,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 
 const Highlight = lazy(() => import('./Highlight'))
 
-type Props = { name: string; contents: string }
+type Props = { name: string; contents: string; numbered?: boolean }
 
 export function ReadableCode(props: Props) {
   const host = useRef<HTMLDivElement>(null)

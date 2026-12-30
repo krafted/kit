@@ -1,18 +1,22 @@
-import type { Variant } from './Demo'
-import { Check, Copy, Terminal, ArrowRight, FileCode2 } from 'lucide-react'
+import { Check, Copy, Terminal, ArrowRight } from 'lucide-react'
 import { useState, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
 import { ReadableCode } from './ReadableCode'
-function Code({ value, filename }: { value: string; filename?: string }) {
+export function Code({
+  value,
+  filename,
+  numbered,
+}: {
+  value: string
+  filename?: string
+  numbered?: boolean
+}) {
   return (
-    <div className={filename ? 'snippet' : 'command'}>
+    <div data-source={value} className={filename ? 'snippet' : 'command'}>
       {filename ? (
-        <>
-          <FileLabel filename={filename} />
-          <ReadableCode key={value} name={filename} contents={value} />
-        </>
+        <ReadableCode key={value} name={filename} contents={value} numbered={numbered} />
       ) : (
         <pre tabIndex={0}>
           <code>
@@ -47,7 +51,7 @@ function CopyButton({ value }: { value: string }) {
     </>
   )
 }
-type Settings = { glowColor?: string; variant?: Variant }
+
 function command(fw: Framework) {
   return `bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-${fw.id}.json`
 }
@@ -72,23 +76,77 @@ export function Install() {
   )
 }
 
-export function Instructions({ glowColor, variant }: Settings) {
-  const [fw, set] = useState<Framework>(frameworks[0])
+export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
+  const [manual, choose] = useState(false)
+  const imports = fw.example
+    .split('\n')
+    .filter((line) => line.startsWith('import '))
+    .join('\n')
   return (
     <>
       <h2 id="installation">Installation</h2>
-      <Picker fw={fw} set={set} />
-      <Code filename="install.sh" value={command(fw)} />
-      <p className="hint">
-        Run this in a {fw.name} project with a configured <code>components.json</code>.
-      </p>
+      <div className="methods" role="group" aria-label="Installation method">
+        <button aria-pressed={!manual} onClick={() => choose(false)}>
+          Command
+        </button>
+        <button aria-pressed={manual} onClick={() => choose(true)}>
+          Manual
+        </button>
+      </div>
+      {manual ? <Manual fw={fw} /> : <Command fw={fw} />}
       <h2 id="usage">Usage</h2>
-      <Code filename={fw.filename} value={example(fw, glowColor, variant)} />
+      <Code filename={fw.filename} value={imports} />
+      <Code filename={fw.filename} value={usage(fw)} />
       <Composition fw={fw} />
     </>
   )
 }
-function Picker({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
+function usage(fw: Framework) {
+  if (fw.id === 'lit')
+    return 'Composer.Root({ onSubmit },\n  Composer.Box(\n    Composer.Input({ label: "Prompt" }),\n    Composer.Toolbar(Composer.Action({}))\n  )\n)'
+  const submit = fw.id === 'vue' ? '@submit.prevent="send"' : 'onSubmit={send}'
+  return `<Composer.Root ${submit}>
+  <Composer.Box>
+    <Composer.Input aria-label="Prompt" />
+    <Composer.Toolbar>
+      <Composer.Action />
+    </Composer.Toolbar>
+  </Composer.Box>
+</Composer.Root>`
+}
+const runners = { pnpm: 'pnpm dlx', npm: 'npx', yarn: 'yarn dlx', bun: 'bunx' }
+function Command({ fw }: { fw: Framework }) {
+  const [runner, set] = useState('pnpm dlx')
+  return (
+    <div className="terminal">
+      <div role="group" aria-label="Package manager">
+        <Terminal size={16} />
+        {Object.entries(runners).map(([key, value]) => (
+          <button key={key} aria-pressed={runner === value} onClick={() => set(value)}>
+            {key}
+          </button>
+        ))}
+      </div>
+      <Code filename="install.sh" value={command(fw).replace('bunx', runner)} />
+    </div>
+  )
+}
+function Manual({ fw }: { fw: Framework }) {
+  return (
+    <ol>
+      <li>
+        Open the <a href={'/r/composer-' + fw.id + '.json'}>{fw.name} registry item</a> and install the
+        packages listed in <code>dependencies</code>.
+      </li>
+      <li>
+        Copy the contents of each file into its target path. Replace <code>@components</code> with your
+        components directory.
+      </li>
+      <li>Adjust the import below to match your project.</li>
+    </ol>
+  )
+}
+export function Picker({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
   return (
     <div className="frameworks" role="group" aria-label="Framework">
       {frameworks.map((f) => (
@@ -123,26 +181,5 @@ function Composition({ fw }: { fw: Framework }) {
           : 'Pass children to Composer.Action to replace the icon.'}
       </p>
     </>
-  )
-}
-
-function example(fw: Framework, glowColor = '#629fff', variant = 'default') {
-  return fw.example.replace('#629fff', glowColor).replace('default', variant)
-}
-function FileLabel({ filename }: { filename: string }) {
-  return (
-    <div className="file-label">
-      {filename === 'install.sh' ? (
-        <>
-          <Terminal size={15} />
-          Terminal
-        </>
-      ) : (
-        <>
-          <FileCode2 size={15} />
-          {filename}
-        </>
-      )}
-    </div>
   )
 }
