@@ -1,7 +1,7 @@
 import { Menu } from '@kit/react/menu'
 import { Check, ChevronDown } from 'lucide-react'
 import { TurnTrail } from '@kit/react/turn-trail'
-import { useId, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import './trail.css'
 
 const turns = [
@@ -41,13 +41,18 @@ const turns = [
   ],
   [
     'Document the API.',
-    'I added a short example for each framework and a guide to connecting the trail to your own chat.',
+    'I added examples for React, Vue, Solid and Lit. Each one shows how to match a mark to its turn, add a preview and jump to a message without scrolling the whole page.',
   ],
-  ['Ready to ship?', 'The timeline is ready for review. Select the first mark to return to the beginning.'],
+  ['Ready to ship?', 'Yes. Select the first mark to review from the start.'],
 ].map(([prompt, reply], index) => ({ prompt, reply, id: String(index + 1) }))
 export function TrailPreview() {
   const id = useId()
   const chat = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const view = chat.current!
+    view.dataset.ready = ''
+    view.scrollTop = view.scrollHeight
+  }, [])
   const [side, setSide] = useState<'left' | 'right' | 'top' | 'bottom'>('left')
   const [align, setAlign] = useState<'start' | 'center' | 'end'>('center')
   return (

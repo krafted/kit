@@ -26,6 +26,16 @@
   padding: 0 24px;
   mask-image: linear-gradient(transparent, black 18px, black calc(100% - 18px), transparent);
 }
+/* Keep the server-rendered chat at the same end before hydration. */
+.trail-chat:not([data-ready]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: clip;
+}
+.trail-chat:not([data-ready]) > div {
+  flex: none;
+}
 .trail-chat:focus-visible {
   outline-offset: -2px;
 }

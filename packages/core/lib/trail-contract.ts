@@ -55,6 +55,20 @@ export function trailTests(mount: Mount) {
       dispose()
     }
   })
+  it('reveals the latest turn on initial mount and keeps small marks readable', async () => {
+    const { frame, chat, dispose } = fixture(mount)
+    try {
+      chat.scrollTop = chat.scrollHeight
+      const nav = () => frame.querySelector<HTMLElement>('nav')!
+      await expect.poll(() => nav()?.querySelector('[aria-current]')?.getAttribute('data-value')).toBe('19')
+      expect(nav().scrollTop).toBe(nav().scrollHeight - nav().clientHeight)
+      const last = nav().querySelectorAll('button')[19]
+      last.dataset.size = '1'
+      await expect.poll(() => getComputedStyle(last, '::before').width).toBe('7px')
+    } finally {
+      dispose()
+    }
+  })
   interactionTests(mount)
 }
 function interactionTests(mount: Mount) {

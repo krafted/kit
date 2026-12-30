@@ -206,7 +206,7 @@ function scale(rows: Row[]) {
   const sizes = rows.map(magnitude)
   const max = sizes.reduce((a, b) => Math.max(a, b), 1)
   rows.forEach(({ mark }, i) =>
-    mark.style.setProperty('--length', clamp((16 * sizes[i]) / max, 5, 16) + 'px'),
+    mark.style.setProperty('--length', clamp((16 * sizes[i]) / max, 7, 16) + 'px'),
   )
 }
 // Search the ordered chat without walking every turn on each scroll.
@@ -246,12 +246,15 @@ function highlight(root: HTMLElement, row?: Row) {
   if (prev === mark) return
   unset(prev)
   mark.setAttribute('aria-current', 'location')
-  follow(root, mark)
+  follow(root, mark, prev === null)
 }
-function follow(root: HTMLElement, mark: Mark) {
+function follow(root: HTMLElement, mark: Mark, initial: boolean) {
   if (root.matches(':has(:focus-visible)')) return
   updateTabStop(root, mark)
-  if (!root.matches(':hover')) reveal(root, mark)
+  if (shouldReveal(root, initial)) reveal(root, mark)
+}
+function shouldReveal(root: HTMLElement, initial: boolean) {
+  return initial || !root.matches(':hover')
 }
 function updateTabStop(root: HTMLElement, mark: Mark) {
   const prev = root.querySelector<Mark>('button[tabindex="0"]')
