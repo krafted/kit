@@ -1,20 +1,24 @@
-import { classes } from './menu.gen'
+import { glassClass, glassPopovers } from '../glass/glass'
+import { classes as base } from './menu.gen'
 import './menu.gen.css'
-export { classes }
+export const classes = { ...base, content: base.content + ' ' + glassClass + ' kit-glass-panel' }
 
 export function connectMenu(root: HTMLElement) {
   const trigger = root.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!
   const panel = root.querySelector<HTMLElement>('[role="menu"]')!
   const events = new AbortController()
+  glassPopovers(root, events.signal)
   const { signal } = events
   label(trigger, panel)
-  trigger.popoverTargetElement = panel
+  const context = trigger.hasAttribute('data-context-trigger')
+  let point: Point | undefined
+  const place = () => (point ? atPoint(point, panel) : position(trigger, panel))
   const expanded = (open: boolean) => trigger.setAttribute('aria-expanded', String(open))
   expanded(false)
   function open(index: number) {
     panel.showPopover()
     if (!panel.matches(':popover-open')) return
-    position(trigger, panel)
+    place()
     const target = items(panel).at(index) ?? panel
     target.focus({ preventScroll: true })
   }
@@ -23,16 +27,12 @@ export function connectMenu(root: HTMLElement) {
     trigger.focus({ preventScroll: true })
   }
 
-  trigger.addEventListener('keydown', (event) => triggerKey(event, open), { signal })
-  trigger.addEventListener(
-    'click',
-    (event) => {
-      event.preventDefault()
-      if (panel.matches(':popover-open')) close()
-      else open(0)
-    },
-    { signal },
-  )
+  function showAt(p: Point) {
+    point = p
+    open(0)
+  }
+  if (context) contextTrigger(trigger, panel, showAt, signal)
+  else primaryTrigger(trigger, panel, open, close, signal)
   panel.addEventListener('beforetoggle', (event) => expanded(event.newState === 'open'), { signal })
   panel.addEventListener('pointermove', highlight, { signal })
   panel.addEventListener('keydown', (event) => navigate(event, panel, close), { signal })
@@ -44,11 +44,96 @@ export function connectMenu(root: HTMLElement) {
     { signal },
   )
   const follow = () => {
-    if (panel.matches(':popover-open')) position(trigger, panel)
+    if (panel.matches(':popover-open')) place()
   }
   window.addEventListener('resize', follow, { signal })
   document.addEventListener('scroll', follow, { capture: true, signal })
   return () => events.abort()
+}
+function primaryTrigger(
+  trigger: HTMLButtonElement,
+  panel: HTMLElement,
+  open: (index: number) => void,
+  close: () => void,
+  signal: AbortSignal,
+) {
+  trigger.popoverTargetElement = panel
+  dragSelect(trigger, panel, () => open(0), signal, false)
+  trigger.addEventListener('keydown', (event) => triggerKey(event, open), { signal })
+  trigger.addEventListener(
+    'click',
+    (event) => {
+      event.preventDefault()
+      if (panel.matches(':popover-open')) close()
+      else open(0)
+    },
+    { signal },
+  )
+}
+type Point = { x: number; y: number }
+function atPoint(point: Point, panel: HTMLElement) {
+  panel.style.maxHeight = 'calc(100dvh - 16px)'
+  panel.style.left = Math.max(8, Math.min(point.x, innerWidth - panel.offsetWidth - 8)) + 'px'
+  panel.style.top = Math.max(8, Math.min(point.y, innerHeight - panel.offsetHeight - 8)) + 'px'
+}
+function keyboardPoint(trigger: HTMLElement) {
+  const box = trigger.getBoundingClientRect()
+  return { x: box.left, y: box.bottom }
+}
+function contextTrigger(
+  trigger: HTMLElement,
+  panel: HTMLElement,
+  open: (p: Point) => void,
+  signal: AbortSignal,
+) {
+  let secondary = false
+  function reset() {
+    secondary = false
+  }
+  document.addEventListener('pointerdown', reset, { capture: true, signal })
+  dragSelect(
+    trigger,
+    panel,
+    (event) => {
+      secondary = true
+      open({ x: event.clientX, y: event.clientY })
+    },
+    signal,
+    true,
+  )
+  trigger.addEventListener(
+    'keydown',
+    (e) => {
+      reset()
+      if (!isContextKey(e)) return
+      e.preventDefault()
+      open(keyboardPoint(trigger))
+    },
+    { signal },
+  )
+  trigger.addEventListener(
+    'click',
+    (e) => {
+      if (!e.detail) open(keyboardPoint(trigger))
+    },
+    { signal },
+  )
+  function outside(e: MouseEvent) {
+    return !secondary && !trigger.contains(e.target as Node)
+  }
+  function native(e: MouseEvent) {
+    if (outside(e)) return
+    e.preventDefault()
+    if (!secondary) open(contextPoint(trigger, e))
+  }
+  document.addEventListener('contextmenu', native, { capture: true, signal })
+}
+function contextPoint(trigger: HTMLElement, e: MouseEvent) {
+  return e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : keyboardPoint(trigger)
+}
+function isContextKey(e: KeyboardEvent) {
+  if (e.shiftKey) return e.key === 'F10'
+  return ['ContextMenu', 'Enter', ' '].includes(e.key)
 }
 function highlight(event: PointerEvent) {
   if (event.pointerType === 'touch') return
@@ -97,6 +182,10 @@ function search(event: KeyboardEvent, list: HTMLElement[], index: number) {
 }
 function position(trigger: HTMLElement, panel: HTMLElement) {
   const box = trigger.getBoundingClientRect()
+  if (!panel.dataset.side || panel.dataset.side === 'center') return center(box, panel)
+  offset(box, panel)
+}
+function offset(box: DOMRect, panel: HTMLElement) {
   const above = box.top - 14
   const below = innerHeight - box.bottom - 14
   const up = preferTop(panel, above, below)
@@ -111,6 +200,7 @@ function preferTop(panel: HTMLElement, above: number, below: number) {
   return above > below
 }
 function label(trigger: HTMLElement, panel: HTMLElement) {
+  trigger.dataset.kitMenuTrigger = ''
   ensureId(panel)
   trigger.id ||= panel.id + '-trigger'
   trigger.setAttribute('aria-controls', panel.id)
@@ -118,4 +208,91 @@ function label(trigger: HTMLElement, panel: HTMLElement) {
 }
 function ensureId(panel: HTMLElement) {
   panel.id ||= 'kit-' + crypto.randomUUID()
+}
+
+function center(box: DOMRect, panel: HTMLElement) {
+  panel.style.maxHeight = 'calc(100dvh - 16px)'
+  const left = box.x + (box.width - panel.offsetWidth) / 2
+  const top = box.y + (box.height - panel.offsetHeight) / 2
+  panel.style.left = Math.max(8, Math.min(left, innerWidth - panel.offsetWidth - 8)) + 'px'
+  panel.style.top = Math.max(8, Math.min(top, innerHeight - panel.offsetHeight - 8)) + 'px'
+}
+function hit(panel: HTMLElement, event: PointerEvent) {
+  const target = document.elementFromPoint(event.clientX, event.clientY)
+  return items(panel).find((item) => item.contains(target))
+}
+// WebKit light-dismisses an auto popover before delivering pointerup to its captured trigger.
+function restore(panel: HTMLElement, open: (e: PointerEvent) => void, start: PointerEvent, context: boolean) {
+  if (!context) return
+  if (!panel.matches(':popover-open')) open(start)
+}
+function validPress(e: PointerEvent, button: number) {
+  return e.isPrimary && e.button === button
+}
+function needsOpen(dragging: boolean, context: boolean) {
+  return !dragging && !context
+}
+function dragSelect(
+  trigger: HTMLElement,
+  panel: HTMLElement,
+  open: (event: PointerEvent) => void,
+  signal: AbortSignal,
+  context: boolean,
+) {
+  const button = context ? 2 : 0
+  let start: PointerEvent | undefined
+  const state = { dragging: false }
+  function begin(e: PointerEvent) {
+    if (!validPress(e, button)) return
+    start = e
+    state.dragging = false
+    trigger.setPointerCapture(e.pointerId)
+    if (context) open(e)
+  }
+  function move(e: PointerEvent) {
+    if (e.pointerId !== start?.pointerId) return
+    continueDrag(e, start!)
+  }
+  function continueDrag(e: PointerEvent, first: PointerEvent) {
+    if (Math.hypot(e.clientX - first.clientX, e.clientY - first.clientY) < 5) return
+    if (needsOpen(state.dragging, context)) open(first)
+    state.dragging = true
+    focusItem(hit(panel, e))
+  }
+  function end(e: PointerEvent) {
+    if (e.pointerId !== start?.pointerId) return
+    restore(panel, open, start!, context)
+    start = undefined
+    select(e)
+  }
+  function select(e: PointerEvent) {
+    if (!state.dragging) return
+    hit(panel, e)?.click()
+  }
+  function cancel() {
+    start = undefined
+    if (state.dragging) panel.hidePopover()
+    state.dragging = false
+  }
+  trigger.addEventListener('pointerdown', begin, { signal })
+  trigger.addEventListener('pointermove', move, { signal })
+  trigger.addEventListener('pointerup', end, { signal })
+  trigger.addEventListener('pointercancel', cancel, { signal })
+  swallowClick(trigger, signal, state)
+}
+function swallowClick(trigger: HTMLElement, signal: AbortSignal, state: { dragging: boolean }) {
+  trigger.addEventListener(
+    'click',
+    (e) => {
+      if (!state.dragging || !e.detail) return
+      state.dragging = false
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    },
+    { signal, capture: true },
+  )
+}
+
+function focusItem(item?: HTMLElement) {
+  item?.focus({ preventScroll: true })
 }

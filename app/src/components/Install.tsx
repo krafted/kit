@@ -45,9 +45,17 @@ export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
 }
 export function Installation({ fw, component = 'composer' }: { fw: Framework; component?: string }) {
   return (
-    <InstallTabs command={installCommand(fw, component)}>
-      <Manual component={component} fw={fw} />
-    </InstallTabs>
+    <>
+      {fw.id === 'remix' && (
+        <p>
+          Use Remix 3 with <code>jsxImportSource</code> set to <code>remix/component</code>. On
+          server-rendered pages, wrap the interactive example in a <code>clientEntry</code> boundary.
+        </p>
+      )}
+      <InstallTabs command={installCommand(fw, component)}>
+        <Manual component={component} fw={fw} />
+      </InstallTabs>
+    </>
   )
 }
 export function InstallTabs({ command, children }: { command: string; children: ReactNode }) {

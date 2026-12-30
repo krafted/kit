@@ -1,0 +1,203 @@
+.ak-addon [data-questionnaire] {
+  --q-border: 0px;
+  --q-pad: 6px 12px 12px;
+  --q-bg: transparent;
+}
+[data-questionnaire] {
+  --q-muted: light-dark(#606060,#aaa);
+  --q-active: light-dark(#eee,#272727);
+  --q-pulse: light-dark(#d5d5d5,#414141);
+  overflow-wrap: anywhere;
+}
+[data-questionnaire] :is(button:not([data-slot]), input) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+[data-questionnaire] :is(button:not([data-slot]), input):focus-visible,
+[data-questionnaire]:focus-visible {
+  outline: 2px solid var(--q-muted);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+[data-q-header],
+[data-q-actions],
+[data-q-footer],
+[data-q-write] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+[data-q-header] {
+  color: var(--q-muted);
+  margin-bottom: 9px;
+}
+[data-q-header] > span:first-of-type {
+  margin-right: auto;
+}
+[data-q-header] button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+[data-q-header] button:last-child {
+  margin-right: -2px;
+}
+[data-q-header] button:enabled:hover {
+  background: var(--q-active);
+}
+[data-q-header] button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+[data-q-count] {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+[data-q-icon] {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  mask: var(--q-mask) center/contain no-repeat;
+  background: currentColor;
+  flex: none;
+}
+[data-q-prompt] {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+[data-q-note] {
+  color: var(--q-muted);
+  font-size: 12px;
+  margin: -4px 0 8px;
+}
+[data-q-row]:has([aria-pressed='true']),
+[data-q-row]:has([data-answer]:focus-visible) {
+  background: var(--q-active);
+}
+@media (hover: hover) {
+  [data-q-row]:has([data-answer]:enabled):hover {
+    background: var(--q-active);
+  }
+}
+[data-questionnaire] [data-q-row] button[data-answer] {
+  border: 1px solid light-dark(#ccc, #484848);
+  border-radius: 7px;
+  color: var(--q-muted);
+  height: 24px;
+  width: 24px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+[data-answer]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+[data-q-row]:has([data-answer]:disabled) {
+  opacity: 0.5;
+}
+[data-q-row] [aria-pressed='true'][data-answer] {
+  color: inherit;
+  border-color: currentColor;
+}
+[data-q-label] {
+  padding-block: 2px;
+  line-height: 20px;
+}
+[data-q-label] button[data-q-info] {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+  width: 24px;
+  height: 20px;
+  vertical-align: middle;
+  color: var(--q-muted);
+}
+[data-q-info] [data-q-icon] {
+  width: 12px;
+  height: 12px;
+}
+[data-q-badge] {
+  align-self: start;
+  margin-top: 2px;
+  border: 1px solid light-dark(#ddd, #404040);
+  padding: 0 7px;
+  border-radius: 99px;
+  font-size: 12px;
+  color: var(--q-muted);
+}
+[data-q-footer] {
+  margin-top: 8px;
+  justify-content: end;
+  flex-wrap: wrap;
+}
+[data-q-write] {
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  color: var(--q-muted);
+}
+[data-q-write] [data-q-icon] {
+  margin-inline: 4px;
+}
+[data-questionnaire] [data-q-write] input {
+  color: light-dark(#222, #eee);
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  cursor: text;
+}
+[data-q-write] input::placeholder {
+  color: var(--q-muted);
+}
+.ak-addon [data-q-row] {
+  column-gap: 16px;
+}
+.ak-addon [data-q-write] {
+  gap: 12px;
+}
+.ak-addon [data-q-header] > [data-q-icon] {
+  margin-inline: 4px;
+}
+.ak-addon [data-q-header] button:last-child {
+  margin-right: -2px;
+}
+@container (width < 380px) {
+  [data-q-write] {
+    flex-basis: 100%;
+  }
+  [data-q-badge] {
+    grid-column: 2;
+    justify-self: start;
+  }
+  [data-q-header] {
+    gap: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-q-flash] {
+    animation: kit-answer 180ms ease-out;
+  }
+  @keyframes kit-answer {
+    from {
+      background: var(--q-pulse);
+    }
+  }
+}
+[data-q-accept] button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+[data-q-page]:focus-visible {
+  outline: 1px solid var(--q-muted);
+  outline-offset: 5px;
+  border-radius: 12px;
+}

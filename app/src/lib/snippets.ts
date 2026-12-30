@@ -29,7 +29,11 @@ export function options(numbered: boolean | undefined, wrap: boolean) {
   } as const
 }
 export function usage(fw: Framework) {
+  if (fw.id === 'remix') return fw.example.slice(fw.example.indexOf('export function'))
   if (fw.id === 'svelte') return fw.example.split('</script>')[1].trim()
+  return markup(fw)
+}
+function markup(fw: Framework) {
   if (fw.id === 'lit')
     return 'Composer.Root({ onSubmit },\n  Composer.Box(\n    Composer.Input({ label: "Prompt" }),\n    Composer.Toolbar(Composer.Action({}))\n  )\n)'
   return composerMarkup(fw)

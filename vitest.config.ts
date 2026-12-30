@@ -13,6 +13,10 @@ const browser = () => ({
 export default defineConfig({
   test: {
     projects: [
+      {
+        oxc: { jsx: { importSource: 'remix/component', runtime: 'automatic' } },
+        test: { name: 'remix', include: ['packages/remix/**/*.browser.test.tsx'], browser: browser() },
+      },
       { test: { name: 'unit', include: ['**/*.unit.test.ts'] } },
       {
         plugins: [vue(), react()],

@@ -2,16 +2,19 @@ import { utilities, titles, type Utility } from '../app/src/lib/utilities'
 import { companion } from './manual'
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
-const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts', svelte: 'ts' }
+const frameworks = { react: 'tsx', remix: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts', svelte: 'ts' }
 const components = [
   'composer',
   'badge',
   'kbd',
+  'glass',
+  'questionnaire',
   'tooltip',
   'segmented-control',
   'command',
   'button',
   'menu',
+  'context-menu',
   'truncate',
   'turn-trail',
   'selection-group',
@@ -70,12 +73,14 @@ function addDependencies(name: string, dependencies: string[]) {
   extraDependencies(name, dependencies)
 }
 function extraDependencies(name: string, dependencies: string[]) {
-  if (/^(kbd|command)-/.test(name)) dependencies.push('lucide@^1.97.0')
+  if (/^(kbd|command|questionnaire)-/.test(name)) dependencies.push('lucide@^1.97.0')
   if (name.startsWith('command-')) dependencies.push('fuzzysort@^3.1.0')
 }
 function runtime(framework: string) {
   return (
-    ({ solid: 'solid-js@^1.9', svelte: 'svelte@^5.40.0' } as Record<string, string>)[framework] ?? framework
+    ({ remix: 'remix@^3.5.0', solid: 'solid-js@^1.9', svelte: 'svelte@^5.40.0' } as Record<string, string>)[
+      framework
+    ] ?? framework
   )
 }
 async function svelteParts(component: string) {
@@ -95,6 +100,7 @@ async function svelteParts(component: string) {
   )
 }
 function shared(component: string) {
+  if (component === 'context-menu') return []
   const dir = 'packages/core/components/' + component + '/'
   if (component === 'composer')
     return Promise.all([
@@ -110,7 +116,7 @@ function shared(component: string) {
   ])
 }
 function iconMask(component: string) {
-  return ['command', 'kbd'].includes(component)
+  return ['command', 'kbd', 'questionnaire'].includes(component)
     ? [read('lib/icon-mask.ts', 'packages/core/lib/icon-mask.ts')]
     : []
 }
@@ -123,7 +129,9 @@ function edges(component: string) {
 async function read(path: string, source: string) {
   return {
     path,
-    content: (await Bun.file(source).text()).replaceAll('../../lib/', './'),
+    content: (await Bun.file(source).text())
+      .replaceAll('../../lib/', './')
+      .replaceAll("'../glass/glass'", "'../../glass/lib/glass'"),
   }
 }
 

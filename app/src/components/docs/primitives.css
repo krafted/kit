@@ -120,3 +120,16 @@ article > .primitive-demo.confirm-demo {
   min-height: 144px;
   gap: 4px;
 }
+.context-target {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 32px 22px;
+  font-size: 14px;
+  cursor: context-menu;
+  user-select: none;
+  color: inherit;
+}

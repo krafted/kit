@@ -1,0 +1,41 @@
+.primitive-demo:has(> .q-demo) {
+  padding: 0;
+  align-items: stretch;
+}
+.q-demo {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.q-stage,
+.q-demo .stage {
+  display: grid;
+  align-items: center;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 324px;
+  padding: clamp(10px, 3vw, 26px);
+}
+.q-demo .stage {
+  min-height: 464px;
+}
+.q-result {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  overflow-wrap: anywhere;
+  font-size: var(--ui);
+}
+@media (max-width: 540px) {
+  .q-stage,
+  .q-demo .stage {
+    padding: 24px 10px;
+  }
+  .q-stage {
+    min-height: 418px;
+  }
+  .q-demo .stage {
+    min-height: 540px;
+  }
+}

@@ -1,7 +1,8 @@
 import { axis, edge, fadeLength, horizontal, scrollEdges, setOffset, wheel } from '../../lib/scroll-edges'
-import { classes } from './tabs.gen'
+import { glassClass, glassPopovers } from '../glass/glass'
+import { classes as base } from './tabs.gen'
 import './tabs.gen.css'
-export { classes }
+export const classes = { ...base, preview: base.preview + ' ' + glassClass + ' kit-glass-panel' }
 export type TabsOptions = {
   value?: string
   defaultValue?: string
@@ -64,6 +65,7 @@ function select(root: HTMLElement, list: HTMLElement, selected?: Tab) {
 }
 export function connectTabs(root: HTMLElement, change: Change) {
   const events = new AbortController()
+  glassPopovers(root, events.signal)
   let release = () => {}
   queueMicrotask(() => {
     if (events.signal.aborted) return

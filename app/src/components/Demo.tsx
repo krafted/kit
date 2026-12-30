@@ -40,9 +40,11 @@ export function Demo({ children, onReset, glow, size, onSize }: Props) {
 }
 export function Stage({
   d,
+  addon,
   selected,
   glow,
 }: {
+  addon?: ReactNode
   d: ReturnType<typeof useDemo>
   selected: Size
   glow?: boolean
@@ -59,9 +61,7 @@ export function Stage({
           d.send()
         }}
       >
-        <Composer.Addon>
-          <Queue {...d.queue} />
-        </Composer.Addon>
+        <Composer.Addon>{addon === undefined ? <Queue {...d.queue} /> : addon}</Composer.Addon>
         <Composer.Box>
           <Composer.Input
             ref={d.field}

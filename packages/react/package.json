@@ -13,9 +13,12 @@
     "./truncate": "./components/truncate/truncate.tsx",
     "./badge": "./components/badge/badge.tsx",
     "./kbd": "./components/kbd/kbd.tsx",
+    "./questionnaire": "./components/questionnaire/questionnaire.tsx",
+    "./glass": "./components/glass/glass.tsx",
     "./tooltip": "./components/tooltip/tooltip.tsx",
     "./segmented-control": "./components/segmented-control/segmented-control.tsx",
-    "./command": "./components/command/command.tsx"
+    "./command": "./components/command/command.tsx",
+    "./context-menu": "./components/context-menu/context-menu.tsx"
   },
   "peerDependencies": {
     "react": "^19"

@@ -33,7 +33,7 @@ function Trigger(p: Omit<ButtonProps, 'href'>, ...children: unknown[]) {
 function Icon(...children: unknown[]) {
   return html`<span data-menu-icon aria-hidden="true">${children}</span>`
 }
-function Content(p: { label?: string; side?: 'top' | 'bottom' }, ...children: unknown[]) {
+function Content(p: { label?: string; side?: 'center' | 'top' | 'bottom' }, ...children: unknown[]) {
   return html`<span
     class=${classes.content}
     data-side=${ifDefined(p.side)}

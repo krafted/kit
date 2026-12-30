@@ -8,9 +8,10 @@ import {
   wheel,
   fadeLength,
 } from '../../lib/scroll-edges'
-import { classes } from './turn-trail.gen'
+import { glassClass, glassPopovers } from '../glass/glass'
+import { classes as base } from './turn-trail.gen'
 import './turn-trail.gen.css'
-export { classes }
+export const classes = { ...base, preview: base.preview + ' ' + glassClass + ' kit-glass-panel' }
 export type Side = 'left' | 'right' | 'top' | 'bottom'
 export type Align = 'start' | 'center' | 'end'
 export type TrailOptions = {
@@ -29,6 +30,7 @@ type Row = { mark: Mark; turn: HTMLElement }
 const marks = (root: HTMLElement) => Array.from(root.querySelectorAll<Mark>(':scope > button[data-value]'))
 export function connectTrail(root: HTMLElement, select: (value: string) => void) {
   const events = new AbortController()
+  glassPopovers(root, events.signal)
   const { signal } = events
 
   const preview = previews(root, signal)

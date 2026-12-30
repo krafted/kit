@@ -86,10 +86,13 @@
 .grid .command-sample {
   --command-height: 344px;
 }
-.home .grid > :is(.kbd-card, .segmented-control-card, .truncate-card) {
+.home .grid > .q-card {
+  grid-column: span 8;
+}
+.home .grid > :is(.badge-card, .kbd-card, .segmented-control-card) {
   grid-column: span 4;
 }
-.home .grid > .panel:is(:has(.selection-preview), :has(.shimmer-demo), .tooltip-card) {
+.home .grid > .truncate-card {
   grid-column: span 4;
 }
 .section {
@@ -101,9 +104,6 @@
   }
   .home .grid > .panel.panel {
     grid-column: span 1;
-  }
-  .home .grid > .panel.trail-card {
-    grid-column: span 2;
   }
 }
 @media (max-width: 820px) {
@@ -184,13 +184,6 @@
 .home .grid .workspace-demo [role='tabpanel'] {
   min-height: 0;
   overflow-y: auto;
-}
-.home .workspace-demo .preview-controls > div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.home .workspace-demo .preview-controls [aria-haspopup] {
-  width: 100%;
 }
 @media (max-width: 700px) {
   .home .grid .stage {

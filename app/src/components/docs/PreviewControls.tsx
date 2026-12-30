@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { Menu } from '@kit/react/menu'
 import { Check, ChevronDown } from 'lucide-react'
 import type { Side, Align } from '@kit/core/selection-group'
@@ -45,7 +45,9 @@ export function Choice<T extends string>({ label, options, value, change }: Choi
   )
 }
 
+export const ShowControls = createContext(true)
 export function PreviewControls({ children }: { children: ReactNode }) {
+  if (!useContext(ShowControls)) return null
   return (
     <div className="preview-controls" role="group" aria-label="Preview settings">
       <div>{children}</div>

@@ -45,12 +45,9 @@ const s = stylex.create({
     fontSize: 14,
     lineHeight: 1.5,
     textAlign: 'start',
-    backgroundColor: 'light-dark(#fff,#191919)',
     color: 'light-dark(#222,#eee)',
-    borderWidth: 1,
+    borderWidth: 0,
     borderStyle: 'solid',
-    borderColor: 'light-dark(#ddd,#383838)',
-    boxShadow: '0 8px 30px #0003',
   },
 })
 export const classes = {

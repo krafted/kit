@@ -6,7 +6,7 @@ type File = { path: string; content: string }
 const registry = JSON.parse(readFileSync('app/public/r/registry.json', 'utf8')) as {
   items: { name: string; files: File[] }[]
 }
-const widgets = registry.items.filter((item) => item.name.match(/-(react|solid|lit|vue|svelte)$/))
+const widgets = registry.items.filter((item) => item.name.match(/-(react|solid|lit|vue|svelte|remix)$/))
 it.each(widgets)('ships the editable $name files shown in Manual', ({ name, files }) => {
   const component = name.split('-').slice(0, -1).join('-')
   const zip = unzipSync(readFileSync('app/public/r/' + name + '.zip'))
@@ -18,13 +18,13 @@ it.each(widgets)('ships the editable $name files shown in Manual', ({ name, file
     expect(source).toBe(file.content)
     expect(source).not.toMatch(/\.gen\.|@kit\//)
   }
-  if (component === 'composer') return
+  if (['composer', 'context-menu'].includes(component)) return
   expect(manual.files.some((file) => file.path.endsWith('.stylex.ts'))).toBe(true)
   expect(files.some((file) => file.path.endsWith('.gen.css'))).toBe(true)
 })
 
 it.each(['menu', 'selection-group'])('includes Button in registry and manual %s installs', (component) => {
-  for (const fw of ['react', 'solid', 'lit', 'vue', 'svelte']) {
+  for (const fw of ['react', 'solid', 'lit', 'vue', 'svelte', 'remix']) {
     const item = JSON.parse(readFileSync('app/public/r/' + component + '-' + fw + '.json', 'utf8'))
     expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/button-' + fw + '.json')
     const zip = unzipSync(readFileSync('app/public/r/' + component + '-' + fw + '.zip'))
@@ -33,9 +33,20 @@ it.each(['menu', 'selection-group'])('includes Button in registry and manual %s 
 })
 
 function sourcePrefix(component: string) {
-  return ['menu', 'selection-group', 'tabs', 'command'].includes(component) ? '' : component + '/'
+  return [
+    'menu',
+    'context-menu',
+    'questionnaire',
+    'tooltip',
+    'turn-trail',
+    'selection-group',
+    'tabs',
+    'command',
+  ].includes(component)
+    ? ''
+    : component + '/'
 }
-it.each(['react', 'solid', 'lit', 'vue', 'svelte'])(
+it.each(['react', 'solid', 'lit', 'vue', 'svelte', 'remix'])(
   'includes Truncate and scroll helpers in Tabs for %s',
   (fw) => {
     const path = 'app/public/r/tabs-' + fw

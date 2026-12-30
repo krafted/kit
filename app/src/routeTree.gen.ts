@@ -16,8 +16,11 @@ import { Route as DocsButtonRouteImport } from './routes/docs.button'
 import { Route as DocsCommandRouteImport } from './routes/docs.command'
 import { Route as DocsComposerRouteImport } from './routes/docs.composer'
 import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
+import { Route as DocsContextMenuRouteImport } from './routes/docs.context-menu'
+import { Route as DocsGlassRouteImport } from './routes/docs.glass'
 import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
+import { Route as DocsQuestionnaireRouteImport } from './routes/docs.questionnaire'
 import { Route as DocsSegmentedControlRouteImport } from './routes/docs.segmented-control'
 import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
@@ -61,6 +64,16 @@ const DocsConfirmActionRoute = DocsConfirmActionRouteImport.update({
   path: '/docs/confirm-action',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsContextMenuRoute = DocsContextMenuRouteImport.update({
+  id: '/docs/context-menu',
+  path: '/docs/context-menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsGlassRoute = DocsGlassRouteImport.update({
+  id: '/docs/glass',
+  path: '/docs/glass',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsKbdRoute = DocsKbdRouteImport.update({
   id: '/docs/kbd',
   path: '/docs/kbd',
@@ -69,6 +82,11 @@ const DocsKbdRoute = DocsKbdRouteImport.update({
 const DocsMenuRoute = DocsMenuRouteImport.update({
   id: '/docs/menu',
   path: '/docs/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsQuestionnaireRoute = DocsQuestionnaireRouteImport.update({
+  id: '/docs/questionnaire',
+  path: '/docs/questionnaire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsSegmentedControlRoute = DocsSegmentedControlRouteImport.update({
@@ -115,8 +133,11 @@ export interface FileRoutesByFullPath {
   '/docs/command': typeof DocsCommandRoute
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
+  '/docs/context-menu': typeof DocsContextMenuRoute
+  '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -133,8 +154,11 @@ export interface FileRoutesByTo {
   '/docs/command': typeof DocsCommandRoute
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
+  '/docs/context-menu': typeof DocsContextMenuRoute
+  '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -152,8 +176,11 @@ export interface FileRoutesById {
   '/docs/command': typeof DocsCommandRoute
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
+  '/docs/context-menu': typeof DocsContextMenuRoute
+  '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -172,8 +199,11 @@ export interface FileRouteTypes {
     | '/docs/command'
     | '/docs/composer'
     | '/docs/confirm-action'
+    | '/docs/context-menu'
+    | '/docs/glass'
     | '/docs/kbd'
     | '/docs/menu'
+    | '/docs/questionnaire'
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -190,8 +220,11 @@ export interface FileRouteTypes {
     | '/docs/command'
     | '/docs/composer'
     | '/docs/confirm-action'
+    | '/docs/context-menu'
+    | '/docs/glass'
     | '/docs/kbd'
     | '/docs/menu'
+    | '/docs/questionnaire'
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -208,8 +241,11 @@ export interface FileRouteTypes {
     | '/docs/command'
     | '/docs/composer'
     | '/docs/confirm-action'
+    | '/docs/context-menu'
+    | '/docs/glass'
     | '/docs/kbd'
     | '/docs/menu'
+    | '/docs/questionnaire'
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -227,8 +263,11 @@ export interface RootRouteChildren {
   DocsCommandRoute: typeof DocsCommandRoute
   DocsComposerRoute: typeof DocsComposerRoute
   DocsConfirmActionRoute: typeof DocsConfirmActionRoute
+  DocsContextMenuRoute: typeof DocsContextMenuRoute
+  DocsGlassRoute: typeof DocsGlassRoute
   DocsKbdRoute: typeof DocsKbdRoute
   DocsMenuRoute: typeof DocsMenuRoute
+  DocsQuestionnaireRoute: typeof DocsQuestionnaireRoute
   DocsSegmentedControlRoute: typeof DocsSegmentedControlRoute
   DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsShimmerRoute: typeof DocsShimmerRoute
@@ -289,6 +328,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsConfirmActionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/context-menu': {
+      id: '/docs/context-menu'
+      path: '/docs/context-menu'
+      fullPath: '/docs/context-menu'
+      preLoaderRoute: typeof DocsContextMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/glass': {
+      id: '/docs/glass'
+      path: '/docs/glass'
+      fullPath: '/docs/glass'
+      preLoaderRoute: typeof DocsGlassRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/kbd': {
       id: '/docs/kbd'
       path: '/docs/kbd'
@@ -301,6 +354,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/menu'
       fullPath: '/docs/menu'
       preLoaderRoute: typeof DocsMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/questionnaire': {
+      id: '/docs/questionnaire'
+      path: '/docs/questionnaire'
+      fullPath: '/docs/questionnaire'
+      preLoaderRoute: typeof DocsQuestionnaireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/segmented-control': {
@@ -363,8 +423,11 @@ const rootRouteChildren: RootRouteChildren = {
   DocsCommandRoute: DocsCommandRoute,
   DocsComposerRoute: DocsComposerRoute,
   DocsConfirmActionRoute: DocsConfirmActionRoute,
+  DocsContextMenuRoute: DocsContextMenuRoute,
+  DocsGlassRoute: DocsGlassRoute,
   DocsKbdRoute: DocsKbdRoute,
   DocsMenuRoute: DocsMenuRoute,
+  DocsQuestionnaireRoute: DocsQuestionnaireRoute,
   DocsSegmentedControlRoute: DocsSegmentedControlRoute,
   DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsShimmerRoute: DocsShimmerRoute,

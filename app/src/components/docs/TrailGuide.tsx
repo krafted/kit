@@ -1,5 +1,6 @@
 import { PlacementControls } from './PreviewControls'
 import { segmentLength } from '@kit/core/turn-trail'
+import { Truncate } from '@kit/react/truncate'
 import { TurnTrail } from '@kit/react/turn-trail'
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import './trail.css'
@@ -41,7 +42,7 @@ const turns = [
   ],
   [
     'Document the API.',
-    'I added examples for React, Vue, Solid, Lit and Svelte. Each one shows how to match a mark to its turn, add a preview and jump to a message without scrolling the whole page.',
+    'I added examples for React, Vue, Solid, Lit, Svelte and Remix. Each one shows how to match a mark to its turn, add a preview and jump to a message without scrolling the whole page.',
   ],
   ['Ready to ship?', 'Yes. Select the first mark to review from the start.'],
 ].map(([prompt, reply], index) => ({
@@ -79,8 +80,10 @@ export function TrailPreview() {
               style={{ '--length': segmentLength(t.size, largest) } as CSSProperties}
               label={'Turn ' + t.id + ': ' + t.prompt}
             >
-              <strong className="trail-meta">Turn {t.id}</strong>
-              {t.prompt}
+              <strong className="trail-meta">
+                <Truncate>{t.prompt}</Truncate>
+              </strong>
+              <span className="trail-reply">{t.reply}</span>
             </TurnTrail.Segment>
           ))}
         </TurnTrail.Root>

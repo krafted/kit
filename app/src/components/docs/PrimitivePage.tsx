@@ -1,6 +1,9 @@
 import { SegmentedPreview, SegmentedGuide } from './SegmentedGuide'
 import { KbdPreview, KbdGuide } from './KbdGuide'
 import { TooltipPreview, TooltipGuide } from './TooltipGuide'
+import { QuestionnairePreview, QuestionnaireGuide } from './QuestionnaireGuide'
+import { ContextPreview, ContextGuide } from './ContextGuide'
+import { GlassPreview, GlassGuide } from './GlassGuide'
 import { CommandGuide, CommandPreview, BadgeGuide, BadgePreview } from './CommandGuide'
 import { PreviewControls, Choice } from './PreviewControls'
 import { TabsGuide, TabsPreview } from './TabsGuide'
@@ -22,10 +25,13 @@ import { Title, Library, Pagination, Contents } from './Navigation'
 import './primitives.css'
 
 const previews = {
+  'context-menu': ContextPreview,
   command: CommandPreview,
   'segmented-control': SegmentedPreview,
   kbd: KbdPreview,
   tooltip: TooltipPreview,
+  questionnaire: QuestionnairePreview,
+  glass: GlassPreview,
   badge: BadgePreview,
   tabs: TabsPreview,
   'selection-group': SelectionPreview,
@@ -36,10 +42,13 @@ const previews = {
   truncate: TruncatePreview,
 }
 const guides = {
+  'context-menu': ContextGuide,
   command: CommandGuide,
   'segmented-control': SegmentedGuide,
   kbd: KbdGuide,
   tooltip: TooltipGuide,
+  questionnaire: QuestionnaireGuide,
+  glass: GlassGuide,
   badge: BadgeGuide,
   tabs: TabsGuide,
   'selection-group': SelectionGuide,
@@ -50,6 +59,9 @@ const guides = {
   truncate: TruncateGuide,
 }
 const descriptions = {
+  'context-menu': 'Open actions at the pointer with a right-click or drag directly to an item.',
+  glass: 'Layer content over a translucent surface that refracts the background.',
+  questionnaire: 'Collect answers one question at a time with choices, shortcuts and freeform responses.',
   'segmented-control': 'Choose one of several related options in a compact horizontal group.',
   command: 'Find and run actions with keyboard navigation, fuzzy search and nested menus.',
   kbd: 'Display a keyboard shortcut with a separate keycap for each key.',
@@ -241,14 +253,15 @@ function MenuGuide() {
       <h2 id="composition">Composition</h2>
       <p>
         Place one trigger and one content panel inside each root. Add items in reading order. The panel opens
-        above or below the trigger according to available space. The trigger uses{' '}
-        <Link to="/docs/button">Button</Link> and accepts its <code>variant</code>, <code>size</code> and{' '}
-        <code>shape</code> options.
+        centered over the trigger. Press and drag to an enabled item, then release to select it in one
+        gesture. The trigger uses <Link to="/docs/button">Button</Link> and accepts its <code>variant</code>,{' '}
+        <code>size</code> and <code>shape</code> options.
       </p>
       <h2 id="api-reference">API Reference</h2>
       <p>
         <code>Menu.Root</code> connects <code>Menu.Trigger</code> to <code>Menu.Content</code>. Set{' '}
-        <code>side="top"</code> on the content to prefer the space above the trigger.
+        <code>side</code> to <code>top</code> or <code>bottom</code> to prefer an edge instead of the default{' '}
+        <code>center</code>.
       </p>
       <p>
         Use <code>Menu.Item</code> for actions, <code>Menu.RadioItem</code> with <code>checked</code> for a

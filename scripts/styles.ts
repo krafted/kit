@@ -4,6 +4,8 @@ import stylex, { type Rule } from '@stylexjs/babel-plugin'
 for (const component of [
   'badge',
   'kbd',
+  'glass',
+  'questionnaire',
   'tooltip',
   'segmented-control',
   'command',

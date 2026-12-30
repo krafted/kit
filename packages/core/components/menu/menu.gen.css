@@ -20,15 +20,17 @@
   background-color: transparent;
   cursor: default;
 }
+[data-kit-menu-trigger]:not([data-context-trigger]) {
+  touch-action: none;
+  user-select: none;
+}
 .x1anvkwx{inset:auto}
 .x1ghz6dp{margin:0}
 .x14odnwx{padding:5px}
-.xnh9bbe:not(#\#){border-color:#424242}
 .xixl9f9:not(#\#){border-radius:14px}
 .xur7f20:not(#\#){border-radius:8px}
 .x1y0btm7:not(#\#){border-style:solid}
 .xc342km:not(#\#){border-width:0}
-.xmkeg23:not(#\#){border-width:1px}
 .x1v2ro7d:not(#\#){gap:12px}
 .x15j7jsh:not(#\#){margin-block:5px}
 .x13jr4wj:not(#\#){margin-inline:-5px}
@@ -37,12 +39,10 @@
 .xt970qd:not(#\#){padding-block:0}
 .xaeyx3t:focus-visible:not(#\#){outline:1px solid #777}
 .x6s0dn4:not(#\#):not(#\#){align-items:center}
-.x5qyhuo:not(#\#):not(#\#){background-color:#1a1a1a}
 .x1gmyw4i:not(#\#):not(#\#){background-color:#424242}
 .xjbqb8w:not(#\#):not(#\#){background-color:transparent}
-.x1izukhv:not(#\#):not(#\#){box-shadow:0 12px 36px #0008}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
-.xxzecl9:not(#\#):not(#\#){color:#eee}
+.xpf620p:not(#\#):not(#\#){color:light-dark(#181818,#eee)}
 .x1153k8b:not(#\#):not(#\#){color:var(--kit-item-color,#eee)}
 .x1ypdohk:not(#\#):not(#\#){cursor:pointer}
 .x1lliihq:not(#\#):not(#\#){display:block}

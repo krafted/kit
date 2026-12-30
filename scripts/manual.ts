@@ -6,16 +6,21 @@ type Item = { name: string; files: Source[]; dependencies: string[] }
 export function companion(component: string) {
   const companions: Record<string, string[]> = {
     command: ['badge', 'kbd'],
-    tabs: ['truncate'],
-    menu: ['button'],
-    'selection-group': ['button'],
+    tabs: ['truncate', 'glass'],
+    menu: ['button', 'glass'],
+    'context-menu': ['menu', 'button', 'glass'],
+    questionnaire: ['button', 'tooltip', 'glass'],
+    tooltip: ['glass'],
+    'turn-trail': ['glass'],
+    'selection-group': ['button', 'glass'],
   }
   return companions[component] ?? []
 }
 export async function manualSource(item: Item, items: Item[]) {
   const component = item.name.split('-').slice(0, -1).join('-')
-  const manual =
-    component === 'composer' ? { files: item.files, dependencies: [] } : await primitive(item, component)
+  const manual = ['composer', 'context-menu'].includes(component)
+    ? { files: item.files, dependencies: [] }
+    : await primitive(item, component)
   const dep = companion(component)
   const source = dep.length ? await withDependency(component, dep, item, items, manual) : manual
   const entries = source.files.map((file) => [

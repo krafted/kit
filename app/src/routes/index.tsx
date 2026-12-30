@@ -1,5 +1,9 @@
+import { ContextPreview } from '../components/docs/ContextGuide'
+import { ShowControls } from '../components/docs/PreviewControls'
 import { SegmentedPreview } from '../components/docs/SegmentedGuide'
 import { KbdPreview } from '../components/docs/KbdGuide'
+import { GlassPreview } from '../components/docs/GlassGuide'
+import { QuestionnairePreview } from '../components/docs/QuestionnaireGuide'
 import { TooltipPreview } from '../components/docs/TooltipGuide'
 import { CommandPreview, BadgePreview } from '../components/docs/CommandGuide'
 import './home.css'
@@ -22,23 +26,26 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>13</small>
+        Components <small>16</small>
       </h2>
-      <div className="grid">
-        <Demo>
-          <Link to="/docs/composer">
-            Composer <ArrowUpRight size={17} />
-          </Link>
-        </Demo>
-        <Install />
-        <CommandCard />
-        <PrimitiveCards />
-        <SelectionCard />
-        <ShimmerCard />
-        <TooltipCard />
-        <TabsCard />
-        <TrailCard />
-      </div>
+      <ShowControls value={false}>
+        <div className="grid">
+          <Demo>
+            <Link to="/docs/composer">
+              Composer <ArrowUpRight size={17} />
+            </Link>
+          </Demo>
+          <Install />
+          <CommandCard />
+          <PrimitiveCards />
+          <ExtraCards />
+          <SelectionCard />
+          <ShimmerCard />
+          <TooltipCard />
+          <TabsCard />
+          <TrailCard />
+        </div>
+      </ShowControls>
       <h2 id="utils" className="section">
         <Wrench size={21} />
         Utils <small>02</small>
@@ -86,6 +93,7 @@ function PrimitiveCards() {
           <MenuPreview />
         </div>
       </section>
+      <ContextCard />
       <BadgeCard />
       <KbdCard />
       <SegmentedCard />
@@ -163,6 +171,32 @@ function ShimmerCard() {
   )
 }
 
+function ExtraCards() {
+  return (
+    <>
+      <section className="panel q-card">
+        <div className="panelhead">
+          <Link to="/docs/questionnaire">
+            Questionnaire <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="primitive-demo">
+          <QuestionnairePreview />
+        </div>
+      </section>
+      <section className="panel glass-card">
+        <div className="panelhead">
+          <Link to="/docs/glass">
+            Glass <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="primitive-demo">
+          <GlassPreview />
+        </div>
+      </section>
+    </>
+  )
+}
 function TooltipCard() {
   return (
     <section className="panel tooltip-card">
@@ -188,8 +222,8 @@ function Hero() {
           for humans and agents.
         </h1>
         <p>
-          Accessible, composable components for React, Vue, Solid, Lit, and Svelte. Install the source and
-          make it yours.
+          Accessible, composable components for React, Vue, Solid, Lit, Svelte, and Remix. Install the source
+          and make it yours.
         </p>
         <div className="hero-actions">
           <Link className="primary" to="/docs/composer">
@@ -217,7 +251,7 @@ function CommandCard() {
 }
 function BadgeCard() {
   return (
-    <section className="panel">
+    <section className="panel badge-card">
       <div className="panelhead">
         <Link to="/docs/badge">
           Badge <ArrowUpRight size={17} />
@@ -253,6 +287,21 @@ function SegmentedCard() {
       </div>
       <div className="primitive-demo">
         <SegmentedPreview />
+      </div>
+    </section>
+  )
+}
+
+function ContextCard() {
+  return (
+    <section className="panel context-card">
+      <div className="panelhead">
+        <Link to="/docs/context-menu">
+          Context menu <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <ContextPreview />
       </div>
     </section>
   )

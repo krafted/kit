@@ -3,6 +3,9 @@ import type { Framework } from './frameworks'
 export const primitives = [
   'badge',
   'kbd',
+  'glass',
+  'context-menu',
+  'questionnaire',
   'tooltip',
   'segmented-control',
   'command',
@@ -18,6 +21,9 @@ export type Primitive = (typeof primitives)[number]
 const symbols = {
   'segmented-control': 'SegmentedControl',
   tooltip: 'Tooltip',
+  glass: 'Glass',
+  'context-menu': 'ContextMenu',
+  questionnaire: 'Questionnaire',
   kbd: 'Kbd',
   badge: 'Badge',
   command: 'Command',
@@ -32,11 +38,20 @@ const symbols = {
 }
 export const labels = {
   ...symbols,
+  'context-menu': 'Context menu',
   'segmented-control': 'Segmented control',
   'selection-group': 'Selection group',
   'turn-trail': 'Turn trail',
 }
 const examples = {
+  'context-menu': `<ContextMenu.Root>
+  <ContextMenu.Trigger>Right-click here</ContextMenu.Trigger>
+  <ContextMenu.Content>
+    <ContextMenu.Item onClick={duplicate}>Duplicate</ContextMenu.Item>
+  </ContextMenu.Content>
+</ContextMenu.Root>`,
+  glass: '<Glass>Preview</Glass>',
+  questionnaire: '<Questionnaire questions={questions} onSubmit={save} />',
   tooltip: `<Tooltip.Root>
   <button type="button">Save</button>
   <Tooltip.Content side="top">Save changes</Tooltip.Content>
@@ -104,6 +119,14 @@ const lit = {
 )`,
   tooltip:
     'Tooltip.Root(html`<button type="button">Save</button>`, Tooltip.Content({ side: "top" }, "Save changes"))',
+  'context-menu': `ContextMenu.Root(
+  ContextMenu.Trigger({}, "Right-click here"),
+  ContextMenu.Content({},
+    ContextMenu.Item({ onClick: duplicate }, "Duplicate")
+  )
+)`,
+  glass: 'Glass({}, "Preview")',
+  questionnaire: 'Questionnaire({ questions, onSubmit: save })',
   kbd: 'Kbd({keys:["Command", "K"]})',
   badge: 'Badge({ variant: "accent" }, "Current")',
   command: 'Command({ items, onSelect: select })',
@@ -160,10 +183,35 @@ function select(item: CommandItem) {
   console.log(item.id)
 }`
 function exampleHeader(name: Primitive) {
+  if (name === 'questionnaire')
+    return (
+      usageHeader(name) +
+      `
+import type { Answers } from "@/components/questionnaire/questionnaire"
+
+const questions = [{
+  id: "theme",
+  prompt: "Which theme should the preview use?",
+  options: [
+    { label: "Dark", value: "dark", recommended: true },
+    { label: "Light", value: "light" }
+  ]
+}]
+
+function save(answers: Answers) {
+  console.log(answers.theme)
+}`
+    )
   return name === 'command' ? commandHeader : usageHeader(name)
 }
+function primitiveHeader(name: Primitive) {
+  return (
+    exampleHeader(name) +
+    (name === 'context-menu' ? '\n\nfunction duplicate() { console.log("Duplicate") }' : '')
+  )
+}
 export function primitiveExample(name: Primitive, fw: Framework) {
-  const header = exampleHeader(name)
+  const header = primitiveHeader(name)
   if (fw.id === 'svelte') return svelteExample(name, header)
   if (fw.id === 'lit') return [litHeader(name, header), lit[name]]
   return templateExample(fw, header, examples[name])
@@ -174,11 +222,32 @@ function litHeader(name: Primitive, header: string) {
 }
 function templateExample(fw: Framework, header: string, example: string) {
   if (fw.id === 'vue') return [vueScript(header), vueTemplate(vueExample(example))]
+  return jsxExample(fw, header, example)
+}
+function jsxExample(fw: Framework, header: string, example: string) {
+  if (fw.id === 'remix') {
+    const body = example
+      .split('\n')
+      .map((line) => '    ' + line)
+      .join('\n')
+    const setup = example.includes('onClick={copy}')
+      ? '\n\nfunction copy() { return navigator.clipboard.writeText("Hello") }'
+      : ''
+    return [
+      header + setup,
+      `export function Example() {
+  return () => (
+${body}
+  )
+}`,
+    ]
+  }
   return [header, example]
 }
 
 function svelteExample(name: Primitive, header: string) {
   let body = examples[name]
+    .replace('onClick={duplicate}', 'onclick={duplicate}')
     .replace('style={{ position: "relative" }}', 'style="position:relative"')
     .replace('style={{ overflow: "auto", height: "320px" }}', 'style="overflow:auto;height:320px"')
   if (name === 'menu') {
@@ -189,6 +258,7 @@ function svelteExample(name: Primitive, header: string) {
 }
 function vueExample(example: string) {
   return example
+    .replace('questions={questions} onSubmit={save}', ':questions="questions" :on-submit="save"')
     .replace('items={items} onSelect={select}', ':items="items" @select="select"')
     .replace('keys={["Command", "K"]}', `:keys="['Command', 'K']"`)
     .replace('speed={120}', ':speed="120"')

@@ -23,7 +23,7 @@ function Trigger(props: Extract<ButtonProps, { href?: never }>) {
 function Icon(props: Span) {
   return <span {...props} data-menu-icon="" aria-hidden="true" />
 }
-function Content(props: Span & { side?: 'top' | 'bottom' }) {
+function Content(props: Span & { side?: 'center' | 'top' | 'bottom' }) {
   const [local, rest] = splitProps(props, ['side'])
   return (
     <span

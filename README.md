@@ -1,6 +1,6 @@
 # Kit
 
-Accessible agent UI for React, Vue, Solid, Lit and Svelte. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [SelectionGroup](https://kit.krafted.dev/docs/selection-group) · [Shimmer](https://kit.krafted.dev/docs/shimmer) · [Tabs](https://kit.krafted.dev/docs/tabs) · [Truncate](https://kit.krafted.dev/docs/truncate) · [TurnTrail](https://kit.krafted.dev/docs/turn-trail) · [Composer docs](https://kit.krafted.dev/docs/composer)
+Accessible agent UI for React, Vue, Solid, Lit, Svelte and Remix 3. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [SelectionGroup](https://kit.krafted.dev/docs/selection-group) · [Shimmer](https://kit.krafted.dev/docs/shimmer) · [Tabs](https://kit.krafted.dev/docs/tabs) · [Truncate](https://kit.krafted.dev/docs/truncate) · [TurnTrail](https://kit.krafted.dev/docs/turn-trail) · [Composer docs](https://kit.krafted.dev/docs/composer)
 
 ## Develop
 
@@ -23,6 +23,10 @@ bun dev
 | `bun run build`        | Generate registry and prerender TanStack Start into app/dist/client |
 
 ## Primitives
+
+[Questionnaire](https://kit.krafted.dev/docs/questionnaire) supports single and multiple choices, freeform answers and embedding inside Composer.Addon. [Context menu](https://kit.krafted.dev/docs/context-menu) reuses Menu actions and supports right-drag selection. [Glass](https://kit.krafted.dev/docs/glass) provides their shared translucent surface.
+
+For native Remix 3 components, set `jsxImportSource` to `remix/component` and use a client entry for interactive UI. Select Remix in the docs for examples and registry URLs.
 
 [Segmented control](https://kit.krafted.dev/docs/segmented-control) groups mutually exclusive choices. Compose `SegmentedControl.Root` with `SegmentedControl.Item` and use `value` or `defaultValue`.
 

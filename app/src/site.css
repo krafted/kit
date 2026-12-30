@@ -280,7 +280,7 @@ footer a {
     padding: 16px;
   }
 }
-@container (width < 392px) {
+@container (width < 462px) {
   .frameworks img {
     display: none;
   }
@@ -293,7 +293,7 @@ footer a {
     gap: 10px;
   }
 }
-@container (width < 270px) {
+@container (width < 304px) {
   .controls .frameworks [role='radio'] {
     --segment-item-size: 12px;
   }
@@ -338,4 +338,7 @@ footer a {
   .wrap:not(.docs) {
     padding-inline: 24px;
   }
+}
+img[src$='/remix-icon.svg'] {
+  filter: invert(1);
 }

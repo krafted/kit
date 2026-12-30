@@ -18,14 +18,14 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'Accessible UI components for humans and agents. Install the source for React, Vue, Solid, Lit, or Svelte.',
+          'Accessible UI components for humans and agents. Install the source for React, Vue, Solid, Lit, Svelte, or Remix.',
       },
       { property: 'og:site_name', content: 'Kit by Krafted' },
       { property: 'og:type', content: 'website' },
       { property: 'og:title', content: 'Kit — UI components for humans and agents' },
       {
         property: 'og:description',
-        content: 'Accessible, composable components for React, Vue, Solid, Lit, and Svelte.',
+        content: 'Accessible, composable components for React, Vue, Solid, Lit, Svelte, and Remix.',
       },
       { property: 'og:image', content: 'https://kit.krafted.dev/kit-social.png' },
       { property: 'og:image:width', content: '1200' },
@@ -35,7 +35,7 @@ export const Route = createRootRoute({
       { name: 'twitter:title', content: 'Kit — UI components for humans and agents' },
       {
         name: 'twitter:description',
-        content: 'Accessible, composable components for React, Vue, Solid, Lit, and Svelte.',
+        content: 'Accessible, composable components for React, Vue, Solid, Lit, Svelte, and Remix.',
       },
       { name: 'twitter:image', content: 'https://kit.krafted.dev/kit-social.png' },
       { name: 'twitter:image:alt', content: 'Kit by Krafted. UI components for humans and agents.' },

@@ -1,0 +1,100 @@
+import { ref, on, type Handle, type Props } from 'remix/component'
+import { submitOnEnter, actionAttributes } from '@kit/core/keyboard'
+import { observeLayout } from '@kit/core/layout'
+import '@kit/core/composer.css'
+export type ComposerProps = Props<'form'> & {
+  onStop?: () => void
+  size?: 'default' | 'compact'
+  glow?: boolean
+}
+function Root(h: Handle<ComposerProps, () => ComposerProps>) {
+  h.context.set(() => h.props)
+  return () => {
+    const { size, glow, onStop, ...p } = h.props
+    return (
+      <form
+        aria-label="Composer"
+        {...p}
+        class={['ak-composer', p.class].join(' ')}
+        data-size={size}
+        data-glow={glow}
+        data-working={String(!!onStop)}
+      />
+    )
+  }
+}
+function Box(h: Handle<Props<'div'>>) {
+  return () => (
+    <div {...h.props} class={['ak-box', h.props.class].join(' ')}>
+      <span
+        aria-hidden="true"
+        class="ak-halo"
+        mix={ref((node, s) => s.addEventListener('abort', observeLayout(node)))}
+      >
+        <span>
+          <span class="ak-flare" />
+        </span>
+      </span>
+      {h.props.children}
+    </div>
+  )
+}
+function Addon(h: Handle<Props<'div'>>) {
+  return () => <div {...h.props} class={['ak-addon', h.props.class].join(' ')} />
+}
+function Toolbar(h: Handle<Props<'div'>>) {
+  return () => <div {...h.props} class={['ak-bar', h.props.class].join(' ')} />
+}
+function Input(h: Handle<Props<'textarea'>>) {
+  return () => (
+    <textarea
+      name="message"
+      aria-label="Message"
+      placeholder="Send a message..."
+      {...h.props}
+      mix={[h.props.mix, on('keydown', (e) => submitOnEnter(e))]}
+    />
+  )
+}
+function Action(h: Handle<Props<'button'>>) {
+  const turn = h.context.get(Root)
+  return () => {
+    const stop = turn().onStop
+    const attrs = actionAttributes(!!stop)
+    return (
+      <button
+        {...attrs}
+        {...h.props}
+        type={attrs.type}
+        class={['ak-action', h.props.class].join(' ')}
+        mix={[
+          h.props.mix,
+          on('click', (e) => {
+            if (!e.defaultPrevented) stop?.()
+          }),
+        ]}
+      >
+        {h.props.children ?? glyph(!!stop)}
+      </button>
+    )
+  }
+}
+export const Composer = { Root, Box, Addon, Toolbar, Input, Action }
+function glyph(stop: boolean) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16">
+      {stop ? (
+        <rect x="2.5" y="2.5" width="11" height="11" rx="1.4" fill="currentColor" />
+      ) : (
+        <path
+          d="M8 14V2m-5 5 5-5 5 5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+    </svg>
+  )
+}

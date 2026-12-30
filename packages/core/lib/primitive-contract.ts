@@ -1,3 +1,4 @@
+import { verifyDrag } from './drag-contract'
 import { it, expect, afterEach, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import axe from 'axe-core'
@@ -28,21 +29,10 @@ export function primitiveTests(mount: Mount) {
     const { el } = setup()
     await checkAppearance(el)
   })
-  it('uses native controls and gives matching button and link styles', async () => {
-    const { el } = setup()
-    await expect.poll(() => el.querySelectorAll('[data-slot=button]').length).toBe(7)
-    const [button, link, disabled, disabledLink] = el.querySelectorAll<HTMLElement>('[data-slot=button]')
-    expect(button.getAttribute('type')).toBe('button')
-    expect(link.getAttribute('href')).toBe('#hello')
-    expect(link.className).toBe(button.className)
-    expect(getComputedStyle(button).width).toBe('36px')
-    expect(getComputedStyle(link).borderStyle).toBe('solid')
-    expect(disabled.matches(':disabled')).toBe(true)
-    expect(disabledLink.hasAttribute('href')).toBe(false)
-    expect(disabledLink.getAttribute('aria-disabled')).toBe('true')
-    button.focus()
-    expect(getComputedStyle(button).backgroundColor).toBe('rgb(229, 229, 229)')
-    expect((await axe.run(el)).violations.map((v) => v.id)).toEqual([])
+  nativeTest(setup)
+  it('selects on primary drag release', async () => {
+    const { el, choose } = setup()
+    await verifyDrag(el, choose, 0)
   })
   loadingTest(setup)
   it('skips disabled choices, wraps and restores focus after Escape or selection', async () => {
@@ -110,5 +100,24 @@ function loadingTest(setup: () => ReturnType<typeof fixture>) {
     button.click()
     link.click()
     expect(choose).not.toHaveBeenCalled()
+  })
+}
+
+function nativeTest(setup: () => ReturnType<typeof fixture>) {
+  it('uses native controls and gives matching button and link styles', async () => {
+    const { el } = setup()
+    await expect.poll(() => el.querySelectorAll('[data-slot=button]').length).toBe(7)
+    const [button, link, disabled, disabledLink] = el.querySelectorAll<HTMLElement>('[data-slot=button]')
+    expect(button.getAttribute('type')).toBe('button')
+    expect(link.getAttribute('href')).toBe('#hello')
+    expect(link.className).toBe(button.className)
+    expect(getComputedStyle(button).width).toBe('36px')
+    expect(getComputedStyle(link).borderStyle).toBe('solid')
+    expect(disabled.matches(':disabled')).toBe(true)
+    expect(disabledLink.hasAttribute('href')).toBe(false)
+    expect(disabledLink.getAttribute('aria-disabled')).toBe('true')
+    button.focus()
+    expect(getComputedStyle(button).backgroundColor).toBe('rgb(229, 229, 229)')
+    expect((await axe.run(el)).violations.map((v) => v.id)).toEqual([])
   })
 }

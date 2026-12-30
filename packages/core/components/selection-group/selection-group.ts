@@ -1,6 +1,7 @@
-import { classes } from './selection-group.gen'
+import { glassClass, glassPopovers } from '../glass/glass'
+import { classes as base } from './selection-group.gen'
 import './selection-group.gen.css'
-export { classes }
+export const classes = { ...base, toolbar: base.toolbar + ' ' + glassClass + ' kit-glass-panel' }
 
 export type Side = 'top' | 'right' | 'bottom' | 'left'
 export type Align = 'start' | 'center' | 'end'
@@ -52,6 +53,7 @@ type Snapshot = NonNullable<ReturnType<typeof snapshot>>
 export function connectSelection(toolbar: HTMLElement) {
   const controller = new AbortController()
   const { signal } = controller
+  glassPopovers(toolbar, signal)
   const doc = toolbar.ownerDocument
   let active: Snapshot | undefined
   let frame = 0

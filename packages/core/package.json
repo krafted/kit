@@ -17,6 +17,8 @@
     "./action-feedback": "./lib/action-feedback.ts",
     "./badge": "./components/badge/badge.ts",
     "./kbd": "./components/kbd/kbd.ts",
+    "./questionnaire": "./components/questionnaire/questionnaire.ts",
+    "./glass": "./components/glass/glass.ts",
     "./tooltip": "./components/tooltip/tooltip.ts",
     "./segmented-control": "./components/segmented-control/segmented-control.ts",
     "./scroll-edges": "./lib/scroll-edges.ts",
