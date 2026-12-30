@@ -21,17 +21,20 @@
   left: 50%;
   transform: translateX(-50%);
 }
-.command-sample [data-command-index]:has([data-command-detail]) [data-command-icon] {
+.command-sample .lucide-layout-dashboard {
   color: #74adff;
 }
-.command-sample [data-command-index]:nth-child(2) [data-command-icon]:has(svg.lucide-cloud) {
+.command-sample .lucide-book-open {
   color: #b38aed;
 }
-.command-sample [data-command-index]:nth-child(3) [data-command-icon]:has(svg.lucide-cloud) {
+.command-sample .lucide-store {
   color: #a8c670;
 }
-.command-sample [data-command-index]:nth-child(4) [data-command-icon]:has(svg.lucide-cloud) {
+.command-sample .lucide-smartphone {
   color: #ec9765;
+}
+.command-sample .lucide-swatch-book {
+  color: #ea92bc;
 }
 @media (max-width: 480px) {
   .primitive-demo:has(> .command-sample) {

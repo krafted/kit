@@ -8,12 +8,12 @@ const items: CommandItem[] = [
   { id: 'disabled', label: 'Unavailable', disabled: true },
   {
     id: 'search',
-    label: 'Search environments',
+    label: 'Search projects',
     group: 'Search',
     badge: 2,
     children: [
       { id: 'kit', label: 'Kit', detail: 'Local', badge: 'Current' },
-      { id: 'cloud', label: 'Cloud workspace' },
+      { id: 'design', label: 'Design system' },
     ],
   },
 ]
@@ -50,7 +50,7 @@ export function commandTests(mount: Mount) {
       expect(root.querySelectorAll('[data-command-heading]')).toHaveLength(2)
       expect(root.querySelectorAll('[data-kbd] kbd')).toHaveLength(2)
       await userEvent.keyboard('{ArrowUp}')
-      expect(active()).toBe('Search environments')
+      expect(active()).toBe('Search projects')
       await userEvent.keyboard('{ArrowDown}')
       expect(active()).toBe('Toggle sidebar')
       await userEvent.keyboard('{ArrowDown}{ArrowRight}')
@@ -61,7 +61,7 @@ export function commandTests(mount: Mount) {
       await userEvent.keyboard('{Enter}')
       expect(onSelect).toHaveBeenCalledWith(items[2].children![0])
       await userEvent.keyboard('{Escape}')
-      await expect.poll(active).toBe('Search environments')
+      await expect.poll(active).toBe('Search projects')
       expect((await axe.run(root)).violations.map((v) => v.id)).toEqual([])
     } finally {
       dispose()
@@ -71,8 +71,8 @@ export function commandTests(mount: Mount) {
   it('flattens groups and highlights noncontiguous matches', async () => {
     const { root, fill, active, onSelect, dispose } = await fixture(mount)
     try {
-      fill('clws')
-      await expect.poll(active).toBe('Cloud workspace')
+      fill('dsys')
+      await expect.poll(active).toBe('Design system')
       expect(root.querySelector('[data-command-heading]')).toBeNull()
       expect(root.querySelectorAll('mark').length).toBeGreaterThan(1)
       root.querySelector<HTMLElement>('[role=option]')!.click()
@@ -134,7 +134,7 @@ function resetTest(mount: Mount) {
     const { fill, active, dispose } = await fixture(mount)
     try {
       await userEvent.keyboard('{ArrowDown}')
-      expect(active()).toBe('Search environments')
+      expect(active()).toBe('Search projects')
       fill(' ')
       await expect.poll(active).toBe('Toggle sidebar')
     } finally {

@@ -1,26 +1,30 @@
 import { Command, type CommandItem } from '@kit/react/command'
 import { Badge } from '@kit/react/badge'
 import {
-  Cloud,
+  LayoutDashboard,
+  BookOpen,
+  Store,
+  Smartphone,
+  SwatchBook,
+  Search,
   Download,
   ExternalLink,
   Folder,
   GitPullRequest,
   PanelLeft,
-  Rocket,
-  Server,
+  Folders,
   Trash2,
   type LucideIcon,
 } from 'lucide-react'
 import { useState } from 'react'
 import './command.css'
 
-const environments: CommandItem[] = [
-  { id: 'journeys', label: 'Re-run failed journeys', detail: 'Obsidian' },
-  { id: 'issues', label: 'Review failed checks', detail: 'Obsidian' },
-  { id: 'audit', label: 'Save documents and audits', detail: 'Obsidian' },
-  { id: 'deploy', label: 'Verify the release pipeline', detail: 'Cloud' },
-  { id: 'local', label: 'Kit', badge: 'Current', detail: 'Local' },
+const projects: CommandItem[] = [
+  { id: 'dashboard', label: 'Analytics dashboard', detail: 'React' },
+  { id: 'docs', label: 'Developer docs', detail: 'Astro' },
+  { id: 'shop', label: 'Storefront', detail: 'Vue' },
+  { id: 'mobile', label: 'Mobile app', detail: 'Expo' },
+  { id: 'design', label: 'Design system', badge: 'Current', detail: 'Kit' },
 ]
 const pulls = [
   'Add keyboard shortcuts',
@@ -39,35 +43,39 @@ const items: CommandItem[] = [
   { id: 'delete', group: 'Suggested', label: 'Delete thread' },
   { id: 'sidebar', group: 'Suggested', label: 'Toggle sidebar', shortcut: ['⌘', 'B'] },
   {
-    id: 'env',
+    id: 'projects',
     group: 'Search',
-    label: 'Search environments',
-    badge: environments.length,
-    children: environments,
+    label: 'Search projects',
+    badge: projects.length,
+    children: projects,
   },
   { id: 'pulls', group: 'Search', label: 'Search pull requests', badge: pulls.length, children: pulls },
-  { id: 'editor', group: 'Current environment', label: 'Open in editor', shortcut: ['⌘', 'O'] },
+  { id: 'editor', group: 'Current project', label: 'Open in editor', shortcut: ['⌘', 'O'] },
   {
     id: 'open',
-    group: 'Current environment',
+    group: 'Current project',
     label: 'Open in',
     children: [
       { id: 'folder', label: 'File manager' },
       { id: 'browser', label: 'Browser' },
     ],
   },
-  { id: 'remove', group: 'Current environment', label: 'Remove folder', intent: 'destructive' },
+  { id: 'remove', group: 'Current project', label: 'Remove folder', intent: 'destructive' },
 ]
 const icons: Record<string, LucideIcon> = {
   updates: Download,
   delete: Trash2,
   sidebar: PanelLeft,
-  env: Server,
+  projects: Folders,
   pulls: GitPullRequest,
   editor: Folder,
   open: ExternalLink,
   remove: Trash2,
-  local: Rocket,
+  dashboard: LayoutDashboard,
+  docs: BookOpen,
+  shop: Store,
+  mobile: Smartphone,
+  design: SwatchBook,
   browser: ExternalLink,
   folder: Folder,
 }
@@ -76,7 +84,7 @@ function icon(item: CommandItem) {
   return <Icon />
 }
 function fallbackIcon(id: string) {
-  return id.startsWith('pr') ? GitPullRequest : Cloud
+  return id.startsWith('pr') ? GitPullRequest : Search
 }
 async function search(query: string, signal: AbortSignal) {
   await new Promise<void>((done) => {
@@ -112,7 +120,7 @@ export function CommandGuide() {
     <>
       <h2 id="composition">Composition</h2>
       <p>
-        Open Search environments to try a submenu, or type <code>rpl</code> to search across groups. The demo
+        Open Search projects to try a submenu, or type <code>dsys</code> to search across groups. The demo
         simulates a workspace request. Selecting a result only reports its name.
       </p>
       <h2 id="api-reference">API Reference</h2>
