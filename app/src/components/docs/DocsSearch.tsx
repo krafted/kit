@@ -3,6 +3,7 @@ import { Kbd } from '@kit/react/kbd'
 import { Search, FileText, Hash } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { componentPages, utilityPages, headings, slug } from '../../lib/docs-navigation'
+import { Hint } from '../Hint'
 import './search.css'
 
 function group(group: string, links: readonly { title: string; href: string }[]) {
@@ -45,7 +46,7 @@ export function DocsSearch({ name }: { name?: string }) {
   }
   return (
     <>
-      <Trigger show={show} />
+      <Trigger show={show} open={open} />
       <dialog
         className="docs-search"
         aria-label="Search documentation"
@@ -70,21 +71,24 @@ export function DocsSearch({ name }: { name?: string }) {
   )
 }
 
-function Trigger({ show }: { show: () => void }) {
+function Trigger({ show, open }: { show: () => void; open: boolean }) {
   return (
-    <button
-      className="find"
-      aria-label="Search documentation"
-      aria-haspopup="dialog"
-      aria-keyshortcuts="Meta+k Control+k"
-      onClick={show}
-    >
-      <Search size={16} />
-      <span>Search docs</span>
-      <span className="search-keys">
-        <Kbd keys={['Command', 'K']} />
-      </span>
-    </button>
+    <Hint label="Search documentation">
+      <button
+        className="find"
+        aria-expanded={open}
+        aria-label="Search documentation"
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+k Control+k"
+        onClick={show}
+      >
+        <Search size={17} aria-hidden />
+        <span>Search docs</span>
+        <span className="search-keys">
+          <Kbd keys={['Command', 'K']} />
+        </span>
+      </button>
+    </Hint>
   )
 }
 

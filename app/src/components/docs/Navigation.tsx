@@ -2,7 +2,7 @@ import { Hint } from '../Hint'
 import { DocsSearch } from './DocsSearch'
 import { useFeedback } from '../../lib/useFeedback'
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, ArrowLeft, ArrowRight, Copy, Menu, X, Check, Contrast, Plus } from 'lucide-react'
+import { ArrowUpRight, ArrowLeft, ArrowRight, Copy, Menu, X, Check, Sun, Moon, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import {
@@ -137,6 +137,7 @@ export function MobileContents({ name }: { name?: string }) {
   )
 }
 export function SiteHeader({ toggle, light, name }: { toggle: () => void; light: boolean; name?: string }) {
+  const themeLabel = light ? 'Use dark theme' : 'Use light theme'
   return (
     <nav className="docbar" aria-label="Main">
       <Link to="/" className="brand" aria-label="Kit home">
@@ -152,9 +153,9 @@ export function SiteHeader({ toggle, light, name }: { toggle: () => void; light:
         <Layers size={16} aria-hidden />
         Registry
       </a>
-      <Hint label={light ? 'Use dark theme' : 'Use light theme'}>
-        <button className="mode" aria-label={light ? 'Use dark theme' : 'Use light theme'} onClick={toggle}>
-          <Contrast size={17} />
+      <Hint label={themeLabel}>
+        <button className="mode" aria-label={themeLabel} onClick={toggle}>
+          {light ? <Moon size={17} aria-hidden /> : <Sun size={17} aria-hidden />}
         </button>
       </Hint>
       <a className="add" href="#installation">
