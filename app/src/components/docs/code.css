@@ -115,6 +115,9 @@
 .file-icon {
   flex: none;
 }
+.file-icon[data-icon-token='svelte'] {
+  color: #ff6733;
+}
 /* Pierre Trees uses currentColor with the colored set's dark palette. */
 .file-icon[data-icon-token='react'] {
   color: #68cdf2;

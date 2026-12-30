@@ -5,7 +5,7 @@ export function fileIcons() {
   const resolver = createFileTreeIconResolver({ set: 'complete', colored: true })
   const ids: Record<string, { name: string; token: string }> = {}
   const symbols = new Set<string>()
-  for (const ext of ['ts', 'tsx', 'vue', 'css', 'sh']) {
+  for (const ext of ['ts', 'tsx', 'vue', 'svelte', 'css', 'sh']) {
     const { name, token } = resolver.resolveIcon('file-tree-icon-file', 'example.' + ext)
     if (!token) throw new Error('Missing Pierre token for ' + ext)
     symbols.add(symbolFor(sheet, name))

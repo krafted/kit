@@ -6,7 +6,7 @@ type File = { path: string; content: string }
 const registry = JSON.parse(readFileSync('app/public/r/registry.json', 'utf8')) as {
   items: { name: string; files: File[] }[]
 }
-const widgets = registry.items.filter((item) => item.name.match(/-(react|solid|lit|vue)$/))
+const widgets = registry.items.filter((item) => item.name.match(/-(react|solid|lit|vue|svelte)$/))
 it.each(widgets)('ships the editable $name files shown in Manual', ({ name, files }) => {
   const component = name.split('-').slice(0, -1).join('-')
   const zip = unzipSync(readFileSync('app/public/r/' + name + '.zip'))
@@ -24,7 +24,7 @@ it.each(widgets)('ships the editable $name files shown in Manual', ({ name, file
 })
 
 it.each(['menu', 'selection-group'])('includes Button in registry and manual %s installs', (component) => {
-  for (const fw of ['react', 'solid', 'lit', 'vue']) {
+  for (const fw of ['react', 'solid', 'lit', 'vue', 'svelte']) {
     const item = JSON.parse(readFileSync('app/public/r/' + component + '-' + fw + '.json', 'utf8'))
     expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/button-' + fw + '.json')
     const zip = unzipSync(readFileSync('app/public/r/' + component + '-' + fw + '.zip'))
@@ -35,11 +35,14 @@ it.each(['menu', 'selection-group'])('includes Button in registry and manual %s 
 function sourcePrefix(component: string) {
   return ['menu', 'selection-group', 'tabs'].includes(component) ? '' : component + '/'
 }
-it.each(['react', 'solid', 'lit', 'vue'])('includes Truncate and scroll helpers in Tabs for %s', (fw) => {
-  const path = 'app/public/r/tabs-' + fw
-  const item = JSON.parse(readFileSync(path + '.json', 'utf8'))
-  expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/truncate-' + fw + '.json')
-  const zip = unzipSync(readFileSync(path + '.zip'))
-  expect(zip['truncate/lib/truncate.stylex.ts']).toBeDefined()
-  expect(zip['tabs/lib/scroll-edges.ts']).toBeDefined()
-})
+it.each(['react', 'solid', 'lit', 'vue', 'svelte'])(
+  'includes Truncate and scroll helpers in Tabs for %s',
+  (fw) => {
+    const path = 'app/public/r/tabs-' + fw
+    const item = JSON.parse(readFileSync(path + '.json', 'utf8'))
+    expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/truncate-' + fw + '.json')
+    const zip = unzipSync(readFileSync(path + '.zip'))
+    expect(zip['truncate/lib/truncate.stylex.ts']).toBeDefined()
+    expect(zip['tabs/lib/scroll-edges.ts']).toBeDefined()
+  },
+)

@@ -41,10 +41,10 @@ function clipEnd(range: Range, node: Element, before: boolean) {
   if (tail.toString().trim()) return
   if (before) range.setEndBefore(node)
   else range.setEnd(node, node.childNodes.length)
-  return snapshot(range)
+  // Frameworks can insert whitespace between a paragraph and the toolbar.
+  return snapshot(range, range.toString().trimEnd())
 }
-function snapshot(range: Range) {
-  const text = range.toString()
+function snapshot(range: Range, text = range.toString()) {
   if (text.trim()) return { text, range }
 }
 type Snapshot = NonNullable<ReturnType<typeof snapshot>>

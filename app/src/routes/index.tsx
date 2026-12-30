@@ -23,7 +23,7 @@ function Home() {
         <p>
           Accessible components for AI agents.
           <br />
-          One design across React, Vue, Solid, and Lit.
+          One design across React, Vue, Solid, Lit, and Svelte.
         </p>
         <Link className="primary" to="/docs/composer">
           Get started <ArrowRight size={16} />

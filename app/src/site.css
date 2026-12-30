@@ -227,6 +227,7 @@ small {
   gap: 20px;
 }
 .controls .frameworks {
+  container-type: inline-size;
   background: var(--bg);
   border: 1px solid var(--line);
   padding: 2px;
@@ -360,10 +361,15 @@ footer a {
     padding: 16px;
   }
 }
-@media (max-width: 380px) {
+@container (width < 392px) {
   .frameworks i {
     display: none;
   }
+  .controls .frameworks [data-tabs-item] {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 380px) {
   .topnav {
     gap: 10px;
   }

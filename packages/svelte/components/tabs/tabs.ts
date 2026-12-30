@@ -1,0 +1,10 @@
+import Root from './Root.svelte'
+import Bar from './Bar.svelte'
+import List from './List.svelte'
+import Item from './Item.svelte'
+import Trigger from './Trigger.svelte'
+import Badge from './Badge.svelte'
+import Close from './Close.svelte'
+import Preview from './Preview.svelte'
+import Content from './Content.svelte'
+export const Tabs = { Root, Bar, List, Item, Trigger, Badge, Close, Preview, Content }

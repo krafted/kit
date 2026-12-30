@@ -31,6 +31,15 @@ always_run = true
 pass_filenames = false
 
 [[repos.hooks]]
+id = "svelte-check"
+name = "Svelte type check"
+entry = "bun run check:svelte"
+language = "system"
+stages = ["pre-commit"]
+always_run = true
+pass_filenames = false
+
+[[repos.hooks]]
 id = "bun-test"
 name = "bun run test"
 entry = "bun run test"

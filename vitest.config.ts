@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config'
 import { playwright } from '@vitest/browser-playwright'
+import { svelte } from '@sveltejs/vite-plugin-svelte'
 import vue from '@vitejs/plugin-vue'
 import solid from 'vite-plugin-solid'
 import react from '@vitejs/plugin-react'
@@ -21,6 +22,10 @@ export default defineConfig({
           include: ['app/src/**/*.browser.test.tsx', 'packages/{core,vue,lit,react}/**/*.browser.test.ts*'],
           browser: browser(),
         },
+      },
+      {
+        plugins: [svelte({ configFile: false })],
+        test: { name: 'svelte', include: ['packages/svelte/**/*.browser.test.ts'], browser: browser() },
       },
       {
         plugins: [solid()],

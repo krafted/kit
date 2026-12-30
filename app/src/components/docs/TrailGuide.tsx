@@ -41,7 +41,7 @@ const turns = [
   ],
   [
     'Document the API.',
-    'I added examples for React, Vue, Solid and Lit. Each one shows how to match a mark to its turn, add a preview and jump to a message without scrolling the whole page.',
+    'I added examples for React, Vue, Solid, Lit and Svelte. Each one shows how to match a mark to its turn, add a preview and jump to a message without scrolling the whole page.',
   ],
   ['Ready to ship?', 'Yes. Select the first mark to review from the start.'],
 ].map(([prompt, reply], index) => ({

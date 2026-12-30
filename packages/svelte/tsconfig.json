@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["components/**/*.svelte", "components/**/*.ts"],
+  "compilerOptions": { "verbatimModuleSyntax": true, "types": ["svelte", "vite/client", "bun"] }
+}

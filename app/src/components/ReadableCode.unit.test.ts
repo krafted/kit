@@ -23,7 +23,7 @@ it.each(frameworks)('ships highlighted $name code in declarative shadow DOM', (f
 })
 
 it('distinguishes script, template and Lit tokens in the rendered Tabs examples', () => {
-  for (const fw of frameworks.filter((f) => ['lit', 'vue'].includes(f.id))) {
+  for (const fw of frameworks.filter((f) => ['lit', 'vue', 'svelte'].includes(f.id))) {
     const [header, body] = primitiveExample('tabs', fw)
     for (const contents of [header, body]) {
       const html = renderToStaticMarkup(createElement(ReadableCode, { name: fw.filename, contents }))

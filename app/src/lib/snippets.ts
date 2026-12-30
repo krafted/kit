@@ -10,6 +10,7 @@ export function installCommand(fw: Framework, component = 'composer') {
   return `bunx shadcn@latest add https://kit.krafted.dev/r/${component}-${fw.id}.json`
 }
 export function imports(fw: Framework) {
+  if (fw.id === 'svelte') return fw.example.split('</script>')[0] + '</script>'
   const source = fw.example
     .split('\n')
     .filter((line) => line.startsWith('import '))
@@ -28,6 +29,7 @@ export function options(numbered: boolean | undefined, wrap: boolean) {
   } as const
 }
 export function usage(fw: Framework) {
+  if (fw.id === 'svelte') return fw.example.split('</script>')[1].trim()
   if (fw.id === 'lit')
     return 'Composer.Root({ onSubmit },\n  Composer.Box(\n    Composer.Input({ label: "Prompt" }),\n    Composer.Toolbar(Composer.Action({}))\n  )\n)'
   return composerMarkup(fw)

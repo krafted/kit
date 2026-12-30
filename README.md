@@ -1,6 +1,6 @@
 # Kit
 
-Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [SelectionGroup](https://kit.krafted.dev/docs/selection-group) · [Shimmer](https://kit.krafted.dev/docs/shimmer) · [Tabs](https://kit.krafted.dev/docs/tabs) · [Truncate](https://kit.krafted.dev/docs/truncate) · [TurnTrail](https://kit.krafted.dev/docs/turn-trail) · [Composer docs](https://kit.krafted.dev/docs/composer)
+Accessible agent UI for React, Vue, Solid, Lit and Svelte. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [SelectionGroup](https://kit.krafted.dev/docs/selection-group) · [Shimmer](https://kit.krafted.dev/docs/shimmer) · [Tabs](https://kit.krafted.dev/docs/tabs) · [Truncate](https://kit.krafted.dev/docs/truncate) · [TurnTrail](https://kit.krafted.dev/docs/turn-trail) · [Composer docs](https://kit.krafted.dev/docs/composer)
 
 ## Develop
 
@@ -12,14 +12,15 @@ bunx playwright install chromium
 bun dev
 ```
 
-| Command         | Purpose                                                             |
-| --------------- | ------------------------------------------------------------------- |
-| `bun fmt`       | Format authored files                                               |
-| `bun lint`      | Check complexity and size limits with Bun                           |
-| `bun check`     | Type-check React, Lit, Solid, Vue and the docs                      |
-| `bun run test`  | Run Vitest and Chromium interaction and axe checks                  |
-| `bun registry`  | Generate shadcn items in app/public/r                               |
-| `bun run build` | Generate registry and prerender TanStack Start into app/dist/client |
+| Command                | Purpose                                                             |
+| ---------------------- | ------------------------------------------------------------------- |
+| `bun fmt`              | Format authored files                                               |
+| `bun lint`             | Check complexity and size limits with Bun                           |
+| `bun check`            | Type-check TypeScript sources and the docs                          |
+| `bun run check:svelte` | Type-check Svelte templates and scripts                             |
+| `bun run test`         | Run Vitest and Chromium interaction and axe checks                  |
+| `bun registry`         | Generate shadcn items in app/public/r                               |
+| `bun run build`        | Generate registry and prerender TanStack Start into app/dist/client |
 
 ## Primitives
 

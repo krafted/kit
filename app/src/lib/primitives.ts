@@ -110,11 +110,26 @@ const lit = {
 }
 export function primitiveExample(name: Primitive, fw: Framework) {
   const header = usageHeader(name)
+  if (fw.id === 'svelte') return svelteExample(name, header)
   if (fw.id === 'lit') return [header, lit[name]]
-  if (fw.id === 'vue') return [vueScript(header), vueTemplate(vueExample(examples[name]))]
-  return [header, examples[name]]
+  return templateExample(fw, header, examples[name])
 }
 
+function templateExample(fw: Framework, header: string, example: string) {
+  if (fw.id === 'vue') return [vueScript(header), vueTemplate(vueExample(example))]
+  return [header, example]
+}
+
+function svelteExample(name: Primitive, header: string) {
+  let body = examples[name]
+    .replace('style={{ position: "relative" }}', 'style="position:relative"')
+    .replace('style={{ overflow: "auto", height: "320px" }}', 'style="overflow:auto;height:320px"')
+  if (name === 'menu') {
+    body = body.replace('onClick={copy}', 'onclick={copy}')
+    header += '\n\nfunction copy() { return navigator.clipboard.writeText("Hello") }'
+  }
+  return ['<script lang="ts">\n' + header + '\n</script>', body]
+}
 function vueExample(example: string) {
   return example
     .replace('speed={120}', ':speed="120"')

@@ -2,7 +2,7 @@ import { utilities, titles, type Utility } from '../app/src/lib/utilities'
 import { companion } from './manual'
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
-const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
+const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts', svelte: 'ts' }
 const components = [
   'composer',
   'button',
@@ -40,8 +40,9 @@ async function makeItem(component: string, framework: string, ext: string) {
       content: source.replaceAll('@kit/core/', './lib/').replace('./lib/composer.css', './composer.css'),
     },
     ...(await shared(component)),
+    ...(framework === 'svelte' ? await svelteParts(component) : []),
   ]
-  const dependencies = [framework === 'solid' ? 'solid-js@^1.9' : framework]
+  const dependencies = [runtime(framework)]
   if (name === 'button-react') dependencies.push('@radix-ui/react-slot')
   const item = {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
@@ -58,6 +59,27 @@ async function makeItem(component: string, framework: string, ext: string) {
   }
   await Bun.write('app/public/r/' + name + '.json', JSON.stringify(item))
   return item
+}
+function runtime(framework: string) {
+  return (
+    ({ solid: 'solid-js@^1.9', svelte: 'svelte@^5.40.0' } as Record<string, string>)[framework] ?? framework
+  )
+}
+async function svelteParts(component: string) {
+  const dir = 'packages/svelte/components/' + component
+  const paths = [...new Bun.Glob('*.svelte').scanSync(dir)]
+    .filter((path) => !path.endsWith('.test.svelte'))
+    .sort()
+  if (component === 'composer') paths.push('turn.ts')
+  return Promise.all(
+    paths.map(async (path) => {
+      const content = await Bun.file(dir + '/' + path).text()
+      return {
+        path,
+        content: content.replaceAll('@kit/core/', './lib/').replace('./lib/composer.css', './composer.css'),
+      }
+    }),
+  )
 }
 function shared(component: string) {
   const dir = 'packages/core/components/' + component + '/'
