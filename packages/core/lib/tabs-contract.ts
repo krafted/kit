@@ -28,6 +28,7 @@ async function fixture(mount: Mount) {
 }
 export function tabsTests(mount: Mount) {
   singleTabTest(mount)
+  underlineTest(mount)
   navigationTests(mount)
   verticalTests(mount)
 }
@@ -114,4 +115,35 @@ function checkScrollButton(list: HTMLElement, vertical = false) {
   expect(button.width).toBe(button.height)
   const center = (r: DOMRect) => (vertical ? r.left + r.width / 2 : r.top + r.height / 2)
   expect(center(button)).toBeCloseTo(center(strip), 1)
+}
+function underlineTest(mount: Mount) {
+  it('includes the count in the description and moves the line with the active item', async () => {
+    const { host, list, tabs, dispose } = await fixture(mount)
+    try {
+      host.style.width = '600px'
+      host.style.setProperty('--tabs-width', '480px')
+      const badge = list.querySelector<HTMLElement>('[data-tabs-badge]')!
+      expect(list.hasAttribute('data-indicator')).toBe(true)
+      expect(badge.textContent).toBe('17')
+      expect(getComputedStyle(badge).fontVariantNumeric).toBe('tabular-nums')
+      expect(tabs[2].getAttribute('aria-describedby')).toContain(badge.id)
+      const before = list.style.getPropertyValue('--tabs-indicator')
+      await userEvent.click(badge)
+      expect(tabs[2].getAttribute('aria-selected')).toBe('true')
+      const item = badge.parentElement!
+      const line = () => list.style.getPropertyValue('--tabs-indicator')
+      expect(line()).not.toBe(before)
+      expect(document.activeElement).toBe(tabs[2])
+      expect(list.hasAttribute('data-slide')).toBe(true)
+      expect(line()).toBe('translateX(' + item.offsetLeft + 'px) scaleX(' + item.offsetWidth + ')')
+      const width = item.offsetWidth
+      badge.textContent = '100'
+      expect(item.offsetWidth).toBeGreaterThan(width)
+      await expect.poll(line).toBe('translateX(' + item.offsetLeft + 'px) scaleX(' + item.offsetWidth + ')')
+      host.firstElementChild!.setAttribute('data-tabs-variant', 'default')
+      await expect.poll(() => list.hasAttribute('data-indicator')).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
 }

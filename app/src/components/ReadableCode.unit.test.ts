@@ -1,3 +1,4 @@
+import { primitiveExample } from '../lib/primitives'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
@@ -18,5 +19,16 @@ it.each(frameworks)('ships highlighted $name code in declarative shadow DOM', (f
     expect(html).toContain('<code data-code')
     expect(html).toContain('<span style="color:')
     expect(html).not.toContain('plain-code')
+  }
+})
+
+it('distinguishes script, template and Lit tokens in the rendered Tabs examples', () => {
+  for (const fw of frameworks.filter((f) => ['lit', 'vue'].includes(f.id))) {
+    const [header, body] = primitiveExample('tabs', fw)
+    for (const contents of [header, body]) {
+      const html = renderToStaticMarkup(createElement(ReadableCode, { name: fw.filename, contents }))
+      const colors = new Set(html.match(/<span style="color:#[a-f0-9]+/gi))
+      expect(colors.size).toBeGreaterThanOrEqual(4)
+    }
   }
 })

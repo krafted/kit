@@ -7,6 +7,7 @@ function Root(props: Div & TabsOptions) {
   const [p, rest] = splitProps(props, [
     'value',
     'defaultValue',
+    'variant',
     'orientation',
     'scrollMode',
     'onValueChange',
@@ -23,6 +24,7 @@ function Root(props: Div & TabsOptions) {
       }}
       data-value={p.value}
       data-default={p.defaultValue}
+      data-tabs-variant={p.variant}
       data-orientation={p.orientation}
       data-scroll-mode={p.scrollMode}
       class={classes.root + ' ' + (p.class ?? '')}
@@ -103,4 +105,7 @@ function Content(props: Div & { value: string }) {
   const [p, rest] = splitProps(props, ['value'])
   return <div hidden tabIndex={0} role="tabpanel" data-value={p.value} {...rest} />
 }
-export const Tabs = { Root, Bar, List, Item, Trigger, Close, Preview, Content }
+function Badge(props: JSX.HTMLAttributes<HTMLSpanElement>) {
+  return <span data-tabs-badge="" {...props} />
+}
+export const Tabs = { Root, Bar, List, Item, Trigger, Badge, Close, Preview, Content }

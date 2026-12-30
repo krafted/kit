@@ -7,6 +7,7 @@ type Button = ComponentPropsWithoutRef<'button'>
 function Root({
   value,
   defaultValue,
+  variant,
   orientation,
   scrollMode,
   onValueChange,
@@ -26,6 +27,7 @@ function Root({
       ref={root}
       data-value={value}
       data-default={defaultValue}
+      data-tabs-variant={variant}
       data-orientation={orientation}
       data-scroll-mode={scrollMode}
       className={classes.root + ' ' + className}
@@ -94,4 +96,7 @@ function Preview({ className = '', ...props }: Div) {
 function Content({ value, ...props }: Div & { value: string }) {
   return <div hidden tabIndex={0} role="tabpanel" data-value={value} {...props} />
 }
-export const Tabs = { Root, Bar, List, Item, Trigger, Close, Preview, Content }
+function Badge(props: ComponentPropsWithoutRef<'span'>) {
+  return <span data-tabs-badge="" {...props} />
+}
+export const Tabs = { Root, Bar, List, Item, Trigger, Badge, Close, Preview, Content }

@@ -5,6 +5,7 @@ const Root = defineComponent({
   props: {
     value: String,
     defaultValue: String,
+    variant: String as PropType<TabsOptions['variant']>,
     orientation: String as PropType<TabsOptions['orientation']>,
     scrollMode: String as PropType<TabsOptions['scrollMode']>,
   },
@@ -25,6 +26,7 @@ const Root = defineComponent({
           'data-tabs': '',
           'data-value': p.value,
           'data-default': p.defaultValue,
+          'data-tabs-variant': p.variant,
           'data-orientation': p.orientation,
           'data-scroll-mode': p.scrollMode,
         },
@@ -112,4 +114,5 @@ const Preview = part('div', {
   'data-tabs-preview': '',
   class: classes.preview,
 })
-export const Tabs = { Root, Bar, List, Item, Trigger, Close, Preview, Content }
+const Badge = part('span', { 'data-tabs-badge': '' })
+export const Tabs = { Root, Bar, List, Item, Trigger, Badge, Close, Preview, Content }

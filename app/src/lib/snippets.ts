@@ -10,14 +10,15 @@ export function installCommand(fw: Framework, component = 'composer') {
   return `bunx shadcn@latest add https://kit.krafted.dev/r/${component}-${fw.id}.json`
 }
 export function imports(fw: Framework) {
-  return fw.example
+  const source = fw.example
     .split('\n')
     .filter((line) => line.startsWith('import '))
     .join('\n')
+  return fw.id === 'vue' ? vueScript(source) : source
 }
 export function options(numbered: boolean | undefined, wrap: boolean) {
   return {
-    theme: 'github-dark',
+    theme: 'one-dark-pro',
     themeType: 'dark',
     disableFileHeader: true,
     disableLineNumbers: !numbered,
@@ -29,8 +30,11 @@ export function options(numbered: boolean | undefined, wrap: boolean) {
 export function usage(fw: Framework) {
   if (fw.id === 'lit')
     return 'Composer.Root({ onSubmit },\n  Composer.Box(\n    Composer.Input({ label: "Prompt" }),\n    Composer.Toolbar(Composer.Action({}))\n  )\n)'
+  return composerMarkup(fw)
+}
+function composerMarkup(fw: Framework) {
   const submit = fw.id === 'vue' ? '@submit.prevent="send"' : 'onSubmit={send}'
-  return `<Composer.Root ${submit}>
+  const source = `<Composer.Root ${submit}>
   <Composer.Box>
     <Composer.Input aria-label="Prompt" />
     <Composer.Toolbar>
@@ -38,4 +42,12 @@ export function usage(fw: Framework) {
     </Composer.Toolbar>
   </Composer.Box>
 </Composer.Root>`
+  return fw.id === 'vue' ? vueTemplate(source) : source
+}
+
+export function vueScript(source: string) {
+  return ['<script setup lang="ts">', source, '</script>'].join('\n')
+}
+export function vueTemplate(source: string) {
+  return ['<template>', ...source.split('\n').map((line) => '  ' + line), '</template>'].join('\n')
 }

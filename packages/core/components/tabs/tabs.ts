@@ -6,6 +6,7 @@ export type TabsOptions = {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
+  variant?: 'default' | 'underline'
   orientation?: 'horizontal' | 'vertical'
   scrollMode?: 'buttons' | 'hover'
 }
@@ -22,15 +23,26 @@ function identify(el: HTMLElement) {
   if (!el.id) el.id = 'kit-tab-' + ++serial
   return el.id
 }
-function describe(tab: Tab, card: HTMLElement) {
-  const ids = new Set(tab.getAttribute('aria-describedby')?.split(' '))
-  ids.add(identify(card))
-  tab.setAttribute('aria-describedby', Array.from(ids).join(' '))
-}
 function details(tab: Tab) {
-  const card = itemOf(tab).querySelector<HTMLElement>('[data-tabs-preview]')
-  if (card) describe(tab, card)
-  if (itemOf(tab).querySelector('[data-tabs-close]:enabled')) tab.setAttribute('aria-keyshortcuts', 'Delete')
+  const item = itemOf(tab)
+  const descriptions = item.querySelectorAll<HTMLElement>(
+    ':scope > [data-tabs-preview],:scope > [data-tabs-badge]',
+  )
+  const ids = externalDescriptions(tab)
+  const owned = Array.from(descriptions, identify)
+  owned.forEach((id) => ids.add(id))
+  updateDescriptions(tab, owned, ids)
+  if (item.querySelector('[data-tabs-close]:enabled')) tab.setAttribute('aria-keyshortcuts', 'Delete')
+}
+function externalDescriptions(tab: Tab) {
+  const ids = new Set(tab.getAttribute('aria-describedby')?.split(' '))
+  tab.dataset.tabsDescriptions?.split(' ').forEach((id) => ids.delete(id))
+  return ids
+}
+function updateDescriptions(tab: Tab, owned: string[], ids: Set<string>) {
+  tab.dataset.tabsDescriptions = owned.join(' ')
+  if (ids.size) tab.setAttribute('aria-describedby', Array.from(ids).join(' '))
+  else tab.removeAttribute('aria-describedby')
 }
 function link(tab: Tab, panel?: HTMLElement) {
   details(tab)
@@ -70,10 +82,15 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
   const fade = scrollEdges(list, signal)
   const dismiss = previews(list, signal)
   function apply(next?: Tab) {
+    list.toggleAttribute('data-slide', canSlide(list, selected, next))
     selected = next
     value = next?.dataset.value
     select(root, list, next)
     if (next) reveal(list, itemOf(next))
+    layout()
+  }
+  function layout() {
+    indicator(root, list, selected)
     fade()
   }
   function refresh() {
@@ -96,11 +113,28 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
   list.addEventListener('keydown', (e) => keys(e, list, choose), { signal })
   list.addEventListener('wheel', (e) => wheel(list, e), { signal, passive: false })
   list.parentElement!.addEventListener('click', (e) => page(e, list), { signal })
-  const cleanup = observe(root, list, refresh, fade)
+  const cleanup = observe(root, list, refresh, layout)
   return () => {
     cleanup()
     dismiss()
   }
+}
+function canSlide(list: HTMLElement, previous?: Tab, next?: Tab) {
+  return list.hasAttribute('data-indicator') && previous !== next && previous !== undefined
+}
+// Position the line in the list's scroll coordinates so it travels with the tabs.
+function underline(root: HTMLElement, selected?: Tab) {
+  return root.dataset.tabsVariant === 'underline' && selected
+}
+function indicator(root: HTMLElement, list: HTMLElement, selected?: Tab) {
+  const visible = underline(root, selected)
+  list.toggleAttribute('data-indicator', !!visible)
+  if (!visible) return
+  const item = itemOf(visible)
+  const position = horizontal(list)
+    ? 'translateX(' + item.offsetLeft + 'px) scaleX(' + item.offsetWidth + ')'
+    : 'translateY(' + item.offsetTop + 'px) scaleY(' + item.offsetHeight + ')'
+  list.style.setProperty('--tabs-indicator', position)
 }
 function initialValue(root: HTMLElement, list: HTMLElement) {
   return (
@@ -139,7 +173,14 @@ function observe(root: HTMLElement, list: HTMLElement, refresh: () => void, fade
     subtree: true,
     childList: true,
     attributes: true,
-    attributeFilter: ['data-orientation', 'data-scroll-mode', 'data-value', 'disabled', 'aria-disabled'],
+    attributeFilter: [
+      'data-tabs-variant',
+      'data-orientation',
+      'data-scroll-mode',
+      'data-value',
+      'disabled',
+      'aria-disabled',
+    ],
   })
   update()
   return () => {
@@ -161,10 +202,14 @@ function click(event: MouseEvent, choose: (tab: Tab) => void) {
   const el = event.target as Element
   if (el.closest('[data-tabs-close],[data-tabs-preview]')) return
   const tab = targetTab(el)
-  if (tab) choose(tab)
+  if (tab) activate(el, tab, choose)
+}
+function activate(el: Element, tab: Tab, choose: (tab: Tab) => void) {
+  if (el.closest('[data-tabs-badge]')) tab.focus({ preventScroll: true })
+  choose(tab)
 }
 function targetTab(el: Element) {
-  return el.closest<Tab>('[role=tab]') ?? getTab(el)
+  return el.closest<Tab>('[role=tab]') ?? getTab(el.closest('[data-tabs-item]') ?? el)
 }
 function page(event: MouseEvent, list: HTMLElement) {
   const control = (event.target as Element).closest<HTMLElement>('[data-tabs-scroll]')

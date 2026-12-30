@@ -1,3 +1,4 @@
+import { vueScript, vueTemplate } from './snippets'
 import type { Framework } from './frameworks'
 export const primitives = ['button', 'menu', 'selection-group', 'tabs', 'truncate', 'turn-trail'] as const
 export type Primitive = (typeof primitives)[number]
@@ -12,11 +13,12 @@ const symbols = {
 }
 export const labels = { ...symbols, 'selection-group': 'Selection group', 'turn-trail': 'Turn trail' }
 const examples = {
-  tabs: `<Tabs.Root defaultValue="files">
+  tabs: `<Tabs.Root variant="underline" defaultValue="files">
   <Tabs.List aria-label="Workspace">
     <Tabs.Trigger value="files">Files</Tabs.Trigger>
     <Tabs.Item>
       <Tabs.Trigger value="pulls">Pull requests</Tabs.Trigger>
+      <Tabs.Badge>2</Tabs.Badge>
       <Tabs.Preview>Two open pull requests</Tabs.Preview>
     </Tabs.Item>
   </Tabs.List>
@@ -60,11 +62,12 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
-  tabs: `Tabs.Root({ defaultValue: "files" },
+  tabs: `Tabs.Root({ variant: "underline", defaultValue: "files" },
   Tabs.List({ label: "Workspace" },
     Tabs.Trigger({ value: "files" }, "Files"),
     Tabs.Item(
       Tabs.Trigger({ value: "pulls" }, "Pull requests"),
+      Tabs.Badge(2),
       Tabs.Preview("Two open pull requests"),
     ),
   ),
@@ -97,7 +100,7 @@ const lit = {
 export function primitiveExample(name: Primitive, fw: Framework) {
   const header = usageHeader(name)
   if (fw.id === 'lit') return [header, lit[name]]
-  if (fw.id === 'vue') return [header, vueExample(examples[name])]
+  if (fw.id === 'vue') return [vueScript(header), vueTemplate(vueExample(examples[name]))]
   return [header, examples[name]]
 }
 

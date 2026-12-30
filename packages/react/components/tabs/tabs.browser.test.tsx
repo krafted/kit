@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 tabsTests((host, onValueChange, onClick) => {
   const root = createRoot(host)
   root.render(
-    <Tabs.Root onValueChange={onValueChange}>
+    <Tabs.Root variant="underline" onValueChange={onValueChange}>
       <Tabs.List aria-label="Workspace">
         <Tabs.Trigger value="files">Files</Tabs.Trigger>
         <Tabs.Trigger value="archive" disabled>
@@ -12,6 +12,7 @@ tabsTests((host, onValueChange, onClick) => {
         </Tabs.Trigger>
         <Tabs.Item>
           <Tabs.Trigger value="notes">Notes and an extremely long title</Tabs.Trigger>
+          <Tabs.Badge>17</Tabs.Badge>
           <Tabs.Close onClick={onClick} />
           <Tabs.Preview>Preview</Tabs.Preview>
         </Tabs.Item>

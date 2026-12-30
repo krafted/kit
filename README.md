@@ -27,7 +27,7 @@ Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu
 
 [Confirm Action](https://kit.krafted.dev/docs/confirm-action) gates an existing click handler behind a second click within 3 seconds or an 800 ms hold. [Action Feedback](https://kit.krafted.dev/docs/action-feedback) updates text and icons together as an operation starts, succeeds or fails. Both utilities work across frameworks and have configurable timings. Install them individually from `/r/confirm-action.json` and `/r/action-feedback.json` on kit.krafted.dev.
 
-Tabs supports horizontal and vertical lists, Truncate labels, optional previews and close controls. Set scrollMode="hover" to scroll at the edges. The default shows scroll buttons.
+Set `variant="underline"` on Tabs.Root for an animated selection indicator. Compose a leading SVG, Tabs.Trigger and Tabs.Badge in Tabs.Item. Tabs supports horizontal and vertical lists, Truncate labels, optional previews and close controls. Set scrollMode="hover" to scroll at the edges. The default shows scroll buttons.
 
 SelectionGroup opens a floating toolbar for text selected inside its Root. Place Toolbar alongside the selectable text and pass an `onClick` handler to each Action to receive the selected text. Use `side` and `align` on Toolbar to position it. Alt+F10 focuses the actions, arrow keys move between them and Escape dismisses the toolbar. The install includes Button.
 

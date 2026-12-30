@@ -15,6 +15,7 @@ function Root(p: TabsOptions & Options, ...children: unknown[]) {
     ${ref(mount)}
     data-value=${ifDefined(p.value)}
     data-default=${ifDefined(p.defaultValue)}
+    data-tabs-variant=${ifDefined(p.variant)}
     data-orientation=${ifDefined(p.orientation)}
     data-scroll-mode=${ifDefined(p.scrollMode)}
     class=${classes.root + ' ' + (p.className ?? '')}
@@ -80,4 +81,7 @@ function Content(p: Options & { value: string }, ...children: unknown[]) {
     ${children}
   </div>`
 }
-export const Tabs = { Root, Bar, List, Item, Trigger, Close, Preview, Content }
+function Badge(...children: unknown[]) {
+  return html`<span data-tabs-badge>${children}</span>`
+}
+export const Tabs = { Root, Bar, List, Item, Trigger, Badge, Close, Preview, Content }

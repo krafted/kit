@@ -65,10 +65,17 @@ function useWorkspace() {
 export function TabsPreview() {
   const { tabs, value, count, reset, select, add, close } = useWorkspace()
   const [orientation, orient] = useState<'horizontal' | 'vertical'>('horizontal')
+  const [variant, style] = useState<'default' | 'underline'>('default')
   const [mode, scroll] = useState<'buttons' | 'hover'>('buttons')
   return (
     <div className="workspace-demo">
-      <Tabs.Root orientation={orientation} scrollMode={mode} value={value} onValueChange={select}>
+      <Tabs.Root
+        variant={variant}
+        orientation={orientation}
+        scrollMode={mode}
+        value={value}
+        onValueChange={select}
+      >
         <Tabs.Bar>
           <Tabs.List aria-label="Workspace">
             {tabs.map((t) => (
@@ -99,7 +106,38 @@ export function TabsPreview() {
           change={orient}
         />
         <Choice label="Scroll" options={['buttons', 'hover'] as const} value={mode} change={scroll} />
+        <Choice label="Style" options={['default', 'underline'] as const} value={variant} change={style} />
       </div>
+    </div>
+  )
+}
+function Reviews() {
+  return (
+    <div className="review-tabs">
+      <Tabs.Root variant="underline" defaultValue="pulls">
+        <Tabs.Bar>
+          <Tabs.List aria-label="Pull requests">
+            <Tabs.Item>
+              <Tabs.Trigger value="pulls" aria-selected="true">
+                My PRs
+              </Tabs.Trigger>
+              <Tabs.Badge>17</Tabs.Badge>
+            </Tabs.Item>
+            <Tabs.Item>
+              <Tabs.Trigger value="reviews">My reviews</Tabs.Trigger>
+              <Tabs.Badge>5</Tabs.Badge>
+            </Tabs.Item>
+          </Tabs.List>
+        </Tabs.Bar>
+        <Tabs.Content value="pulls" hidden={false}>
+          <GitPullRequest size={16} aria-hidden />
+          Add keyboard shortcuts
+        </Tabs.Content>
+        <Tabs.Content value="reviews">
+          <GitPullRequest size={16} aria-hidden />
+          Update the release notes
+        </Tabs.Content>
+      </Tabs.Root>
     </div>
   )
 }
@@ -117,6 +155,14 @@ export function TabsGuide() {
         Wrap the list and a new-tab button in <code>Tabs.Bar</code> to keep the button visible while the list
         scrolls. Your app owns the open tabs and handles close clicks.
       </p>
+      <h3>Underline</h3>
+      <p>
+        Set <code>variant="underline"</code> on the root to move a line between tabs. Add{' '}
+        <code>Tabs.Badge</code> after the trigger for a count that stays visible when the label scrolls. An
+        optional leading SVG goes before the trigger. The line follows the side of a vertical list and moves
+        instantly when reduced motion is enabled.
+      </p>
+      <Reviews />
       <h2 id="api-reference">API Reference</h2>
       <p>
         Set <code>defaultValue</code> on the root for initial selection, or control it with <code>value</code>{' '}
