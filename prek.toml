@@ -1,7 +1,43 @@
-default_install_hook_types = ["commit-msg"]
+default_install_hook_types = ["pre-commit", "commit-msg", "pre-push"]
 
 [[repos]]
 repo = "local"
+
+[[repos.hooks]]
+id = "bun-fmt"
+name = "bun fmt"
+entry = "bun fmt"
+language = "system"
+stages = ["pre-commit"]
+always_run = true
+pass_filenames = false
+
+[[repos.hooks]]
+id = "bun-lint"
+name = "bun lint"
+entry = "bun lint"
+language = "system"
+stages = ["pre-commit"]
+always_run = true
+pass_filenames = false
+
+[[repos.hooks]]
+id = "bun-check"
+name = "bun check"
+entry = "bun check"
+language = "system"
+stages = ["pre-commit"]
+always_run = true
+pass_filenames = false
+
+[[repos.hooks]]
+id = "bun-test"
+name = "bun run test"
+entry = "bun run test"
+language = "system"
+stages = ["pre-push"]
+always_run = true
+pass_filenames = false
 
 [[repos.hooks]]
 id = "conventional-title"

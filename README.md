@@ -4,7 +4,7 @@ Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://agentkit.k
 
 ## Develop
 
-Use Bun 1.5 and Node 22.12 or newer. Run `bun fmt`, `bun lint` and `bun check` directly. Bun reads formatting and lint rules from `bunfig.toml` and follows the project references in `tsconfig.json`. The root install uses the project-local prek binary to install the commit-msg hook.
+Use Bun 1.5 and Node 22.12 or newer. Run `bun fmt`, `bun lint` and `bun check` directly. Bun reads formatting and lint rules from `bunfig.toml` and follows the project references in `tsconfig.json`. The root install uses the project-local prek binary to install Git hooks.
 
 ```sh
 bun install --frozen-lockfile
@@ -42,8 +42,8 @@ Replace react with vue, solid or lit to select a different implementation. The i
 
 ## Contributing
 
-See [AGENTS.md](AGENTS.md). The commit-msg hook and GitHub pull request title check share the validator in scripts/title.ts.
+See [AGENTS.md](AGENTS.md). Pre-commit runs `bun fmt`, `bun lint` and `bun check` across the workspace. If formatting changes files, review and stage those changes before retrying the commit. Pre-push runs `bun run test`, including Chromium browser tests. The commit-msg hook and GitHub pull request title check share the validator in scripts/title.ts.
 
 The [Vercel skills](https://github.com/vercel-labs/agent-skills) are managed by skills.sh. Codex and Cursor read `.agents/skills/` directly. Claude Code uses per-skill symlinks in `.claude/skills/`. Restore them from `skills-lock.json` with `bunx skills install --frozen-lockfile -a codex claude-code cursor`.
 
-The hook configuration lives in `prek.toml`. Run `bun run prek validate-config prek.toml` to validate it or `bun run prepare` to reinstall the hook.
+The hook configuration lives in `prek.toml`. Run `bun run prek validate-config prek.toml` to validate it or `bun run prepare` to reinstall the hooks.
