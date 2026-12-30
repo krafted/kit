@@ -129,11 +129,12 @@ function ButtonReference() {
       <h2 id="api-reference">API Reference</h2>
       <p>
         <code>variant</code> defaults to <code>primary</code>. The other options are <code>secondary</code>,{' '}
-        <code>outline</code> and <code>ghost</code>.
+        <code>outline</code> and <code>ghost</code>. The outline border matches the secondary background.
       </p>
       <p>
         <code>shape</code> defaults to <code>rectangle</code>. Use <code>pill</code> for rounded ends or{' '}
-        <code>circle</code>, <code>squircle</code> and <code>square</code> for equal sides.
+        <code>circle</code>, <code>squircle</code> and <code>square</code> for equal sides. Square shares the
+        rectangle’s 8px radius. Squircle uses <code>corner-shape: squircle</code> with a rounded fallback.
       </p>
       <p>
         <code>size</code> sets the height. Choose <code>sm</code> (30px), <code>md</code> (36px, default) or{' '}

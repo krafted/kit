@@ -30,8 +30,32 @@ function checkVariant(button: HTMLButtonElement, variant: (typeof variants)[numb
   }
 }
 function checkShape(button: HTMLButtonElement, shape: string) {
+  const style = getComputedStyle(button)
+  if (['square', 'rectangle'].includes(shape)) expect(style.borderRadius).toBe('8px')
+  checkSquircle(shape, style)
   if (['square', 'circle', 'squircle'].includes(shape)) expect(button.offsetWidth).toBe(button.offsetHeight)
 }
+function checkSquircle(shape: string, style: CSSStyleDeclaration) {
+  if (shape !== 'squircle') return
+  if (!CSS.supports('corner-shape', 'squircle')) {
+    expect(style.borderRadius).toBe('28%')
+    return
+  }
+  expect(style.borderRadius).toBe('50%')
+  expect(['squircle', 'superellipse(2)']).toContain(style.getPropertyValue('corner-shape'))
+}
+it.each(['dark', 'light'])('matches the outline border to the secondary fill in %s mode', (scheme) => {
+  const button = document.body.appendChild(document.createElement('button'))
+  try {
+    button.style.colorScheme = scheme
+    button.className = buttonVariants({ variant: 'secondary' })
+    const fill = getComputedStyle(button).backgroundColor
+    button.className = buttonVariants({ variant: 'outline' })
+    expect(getComputedStyle(button).borderTopColor).toBe(fill)
+  } finally {
+    button.remove()
+  }
+})
 it('styles a slotted anchor and gives keyboard focus a matching offset ring', async () => {
   const host = document.body.appendChild(document.createElement('div'))
   const root = createRoot(host)

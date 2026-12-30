@@ -1,19 +1,19 @@
 /* Generated from button.stylex.ts by bun styles */
 .x1jb46gc{--kit-active:#e5e5e5}
 .xaa5d6h{--kit-active:light-dark(#d4d4d4,#454545)}
-.x1anwitc{--kit-active:light-dark(#e5e5e5,#303030)}
+.xtjkiou{--kit-active:var(--kit-secondary)}
 .xhmsgp3{--kit-fill:#fff}
-.xhzz2oz{--kit-fill:light-dark(#e5e5e5,#303030)}
 .x1k3a5os{--kit-fill:transparent}
+.x8n46g9{--kit-fill:var(--kit-secondary)}
 .xgnhtlv{--kit-height:30px}
 .x1lxlbij{--kit-height:36px}
 .xv5krid{--kit-height:44px}
+.x1jr76si{--kit-secondary:light-dark(#e5e5e5,#303030)}
 .xzswi0f{--kit-x:10px}
 .x8j18ib{--kit-x:14px}
 .x97ncio{--kit-x:18px}
 .x1ghz6dp:not(#\#){margin:0}
-.x1ftsj3n:not(#\#):not(#\#){border-color:#525252}
-.x2u8bby:not(#\#):not(#\#){border-radius:0}
+.x73w6ox:not(#\#):not(#\#){border-color:var(--kit-secondary)}
 .x3tzn6b:not(#\#):not(#\#){border-radius:28%}
 .x16rqkct:not(#\#):not(#\#){border-radius:50%}
 .xur7f20:not(#\#):not(#\#){border-radius:8px}

@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 const s = stylex.create({
   base: {
+    '--kit-secondary': 'light-dark(#e5e5e5, #303030)',
     appearance: 'none',
     boxSizing: 'border-box',
     display: 'inline-flex',
@@ -29,20 +30,20 @@ const s = stylex.create({
   },
   ghost: {
     '--kit-fill': 'transparent',
-    '--kit-active': 'light-dark(#e5e5e5, #303030)',
+    '--kit-active': 'var(--kit-secondary)',
     color: 'light-dark(#171717, #ededed)',
     borderWidth: 0,
   },
   outline: {
     '--kit-fill': 'transparent',
-    '--kit-active': 'light-dark(#e5e5e5, #303030)',
+    '--kit-active': 'var(--kit-secondary)',
     color: 'light-dark(#171717, #ededed)',
     borderWidth: 1.5,
     borderStyle: 'solid',
-    borderColor: '#525252',
+    borderColor: 'var(--kit-secondary)',
   },
   secondary: {
-    '--kit-fill': 'light-dark(#e5e5e5, #303030)',
+    '--kit-fill': 'var(--kit-secondary)',
     '--kit-active': 'light-dark(#d4d4d4, #454545)',
     color: 'light-dark(#171717, #ededed)',
     borderWidth: 0,
@@ -51,9 +52,10 @@ const s = stylex.create({
   sm: { '--kit-height': '30px', '--kit-x': '10px' },
   md: { '--kit-height': '36px', '--kit-x': '14px' },
   lg: { '--kit-height': '44px', '--kit-x': '18px' },
-  rectangle: { borderRadius: 8, paddingInline: 'var(--kit-x)' },
+  rounded: { borderRadius: 8 },
+  rectangle: { paddingInline: 'var(--kit-x)' },
   pill: { borderRadius: 999, paddingInline: 'var(--kit-x)' },
-  square: { borderRadius: 0, paddingInline: 0, width: 'var(--kit-height)' },
+  square: { paddingInline: 0, width: 'var(--kit-height)' },
   squircle: {
     cornerShape: 'squircle',
     borderRadius: { default: '28%', '@supports (corner-shape: squircle)': '50%' },
@@ -72,10 +74,10 @@ export const classes = {
   sm: stylex.props(s.sm).className,
   md: stylex.props(s.md).className,
   lg: stylex.props(s.lg).className,
-  rectangle: stylex.props(s.rectangle).className,
+  rectangle: stylex.props(s.rounded, s.rectangle).className,
   pill: stylex.props(s.pill).className,
   circle: stylex.props(s.circle).className,
-  square: stylex.props(s.square).className,
+  square: stylex.props(s.rounded, s.square).className,
   squircle: stylex.props(s.squircle).className,
   disabled: stylex.props(s.disabled).className,
 }
