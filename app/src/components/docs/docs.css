@@ -209,12 +209,6 @@ body:has(.docs) header {
   color: var(--muted);
   font-weight: 500;
 }
-.preview-options {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 28px;
-}
 .docs .docs-tab-list {
   padding-inline: 0 !important;
   column-gap: clamp(16px, 5vw, 24px) !important;

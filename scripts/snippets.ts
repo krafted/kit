@@ -56,9 +56,10 @@ function samples(fw: Framework, item: Item) {
     [fw.filename, fw.example.replace('default', 'compact'), true],
     [fw.filename, imports(fw)],
     [fw.filename, usage(fw)],
-    ['quick.sh', command],
   ]
-  if (component !== 'composer') {
+  if (component === 'composer') {
+    managers.forEach(({ runner }) => entries.push(['quick.sh', command.replace('bunx', runner)]))
+  } else {
     entries.length = 0
     for (const value of primitiveExample(component as Primitive, fw)) entries.push([fw.filename, value])
   }
@@ -66,7 +67,8 @@ function samples(fw: Framework, item: Item) {
 }
 function addCommands(entries: [string, string, boolean?][], command: string, item: Item) {
   for (const { runner, install } of managers) {
-    entries.push(['install.sh', command.replace('bunx', runner)])
+    const value = command.replace('bunx', runner)
+    entries.push(['install.sh', value])
     if (item.dependencies.length) entries.push(['install.sh', install + ' ' + item.dependencies.join(' ')])
   }
   return entries

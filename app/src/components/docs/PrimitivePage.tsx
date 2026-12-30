@@ -9,10 +9,10 @@ import { useState } from 'react'
 import { Button } from '@kit/react/button'
 import { Menu } from '@kit/react/menu'
 import { Check, ChevronDown, Copy, Plus, Send, Trash2 } from 'lucide-react'
-import { frameworks } from '../../lib/frameworks'
+import { useFramework } from '../../lib/preferences'
 import { type Primitive, labels, primitiveExample } from '../../lib/primitives'
 import { Code } from './Code'
-import { Installation, Picker } from '../Install'
+import { Installation } from '../Install'
 import { Title, Library, Pagination, Contents } from './Navigation'
 import './primitives.css'
 
@@ -48,7 +48,7 @@ const descriptions = {
 export function PrimitivePage({ name }: { name: Primitive }) {
   const Preview = previews[name]
   const Guide = guides[name]
-  const [fw, set] = useState(frameworks[0])
+  const [fw] = useFramework()
   const [imports, example] = primitiveExample(name, fw)
   return (
     <main className="wrap docs">
@@ -56,9 +56,6 @@ export function PrimitivePage({ name }: { name: Primitive }) {
       <article>
         <Title name={labels[name]} />
         <p className="lead">{descriptions[name]}</p>
-        <div className="preview-options">
-          <Picker fw={fw} set={set} />
-        </div>
         <section className="example" aria-label={'Interactive ' + labels[name]}>
           <div className="primitive-demo">
             <Preview />

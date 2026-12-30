@@ -4,12 +4,14 @@ import { startTransition, Suspense, useState, type ReactNode, type CSSProperties
 import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
+import { useFramework, usePackageManager } from '../lib/preferences'
 import { Manual } from './docs/Manual'
 import { Code, TerminalCommand } from './docs/Code'
 import { installCommand, imports, usage } from '../lib/snippets'
 export function Install() {
-  const [fw, set] = useState<Framework>(frameworks[0])
-  const command = installCommand(fw)
+  const [fw, set] = useFramework()
+  const [manager] = usePackageManager()
+  const command = installCommand(fw).replace('bunx', manager.runner)
   return (
     <section className="panel install">
       <div className="panelhead">
@@ -19,7 +21,7 @@ export function Install() {
         </strong>
       </div>
       <div className="controls">
-        <Picker home fw={fw} set={set} />
+        <Picker fw={fw} set={set} />
         <Code value={command} />
         <Link to="/docs/composer">
           View documentation <ArrowRight size={16} />
@@ -76,22 +78,13 @@ export function InstallTabs({ command, children }: { command: string; children: 
     </>
   )
 }
-export function Picker({ fw, set, home }: { fw: Framework; set: (fw: Framework) => void; home?: boolean }) {
-  function select(id: string) {
-    const next = frameworks.find((f) => f.id === id)
-    if (next) startTransition(() => set(next))
-  }
+function Picker({ fw, set }: { fw: Framework; set: (id: string) => void }) {
   return (
-    <Tabs.Root
-      className="frameworks"
-      value={fw.id}
-      variant={home ? 'default' : 'underline'}
-      onValueChange={select}
-    >
-      <Tabs.List className={home ? undefined : 'docs-tab-list'} aria-label="Framework">
+    <Tabs.Root className="frameworks" value={fw.id} onValueChange={set}>
+      <Tabs.List aria-label="Framework">
         {frameworks.map((f) => (
           <Tabs.Item key={f.id}>
-            {home && <i aria-hidden style={{ '--icon': `url("${f.icon}")` } as CSSProperties} />}
+            <i aria-hidden style={{ '--icon': `url("${f.icon}")` } as CSSProperties} />
             <Tabs.Trigger value={f.id} aria-selected={fw.id === f.id}>
               {f.name}
             </Tabs.Trigger>

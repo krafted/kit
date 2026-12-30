@@ -2,7 +2,7 @@ import { Tabs } from '@kit/react/tabs'
 import { useFeedback } from '../../lib/useFeedback'
 import { FileIcon } from './FileIcon'
 import { Check, Copy } from 'lucide-react'
-import { useState } from 'react'
+import { usePackageManager } from '../../lib/preferences'
 import { managers } from '../../lib/snippets'
 import { ReadableCode } from '../ReadableCode'
 export function Code({
@@ -58,7 +58,7 @@ function CopyButton({ value }: { value: string }) {
 }
 
 export function TerminalCommand({ command = '', packages }: { command?: string; packages?: string }) {
-  const [selected, set] = useState(managers[0].name)
+  const [{ name: selected }, set] = usePackageManager()
   return (
     <Tabs.Root variant="underline" className="terminal" value={selected} onValueChange={set}>
       <Tabs.Bar>

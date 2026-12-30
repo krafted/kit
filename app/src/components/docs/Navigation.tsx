@@ -25,11 +25,13 @@ import {
   sectionLinks,
   mainLinks,
 } from '../../lib/docs-navigation'
+import { FrameworkPicker } from './FrameworkPicker'
 import './navigation.css'
 
 export function Library() {
   return (
     <nav className="library" aria-label="Documentation">
+      <FrameworkPicker />
       <strong>Sections</strong>
       <Link to="/">Introduction</Link>
       <Link to="/" hash="components">
@@ -160,7 +162,9 @@ export function MobileContents({ name = 'Composer' }: { name?: string }) {
         popover="auto"
         id="sections"
         key={name}
-        onKeyDown={searchKeys}
+        onKeyDown={(event) => {
+          if (!(event.target as Element).closest('.framework-picker')) searchKeys(event)
+        }}
         onToggle={(event) => {
           if (event.newState === 'open') event.currentTarget.querySelector('input')?.focus()
           else search('')
@@ -176,6 +180,7 @@ export function MobileContents({ name = 'Composer' }: { name?: string }) {
             onChange={(event) => search(event.target.value)}
           />
         </label>
+        <FrameworkPicker />
         <div className="destinations">
           <NavigationGroup title="Menu" links={mainLinks} query={query} />
           <NavigationGroup title="Sections" links={sectionLinks} query={query} />

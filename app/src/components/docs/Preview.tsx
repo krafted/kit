@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { useDemo } from '../../lib/useDemo'
 import { Stage, ComposerControls, type Variant } from '../Demo'
-import { Picker } from '../Install'
 import { Code } from './Code'
 import type { Framework } from '../../lib/frameworks'
 
 const sample = [{ id: 1, text: 'Run the tests before committing.' }]
 
-export function Preview({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
+export function Preview({ fw }: { fw: Framework }) {
   const d = useDemo(sample)
   const [variant, select] = useState<Variant>('default')
   const [glow, toggleGlow] = useState(true)
@@ -18,16 +17,11 @@ export function Preview({ fw, set }: { fw: Framework; set: (fw: Framework) => vo
     select('default')
   }
   return (
-    <>
-      <div className="preview-options">
-        <Picker fw={fw} set={set} />
-      </div>
-      <section aria-label="Interactive Composer" className="example">
-        <Stage d={d} selected={variant} glow={glow} />
-        <ComposerControls value={variant} select={select} glow={glow} toggle={toggleGlow} reset={reset} />
-        <Source value={source} name={fw.filename} />
-      </section>
-    </>
+    <section aria-label="Interactive Composer" className="example">
+      <Stage d={d} selected={variant} glow={glow} />
+      <ComposerControls value={variant} select={select} glow={glow} toggle={toggleGlow} reset={reset} />
+      <Source value={source} name={fw.filename} />
+    </section>
   )
 }
 function Source({ value, name }: { value: string; name: string }) {

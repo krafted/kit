@@ -1,5 +1,6 @@
 import { userEvent } from 'vitest/browser'
-import { frameworks } from '../../lib/frameworks'
+import { useFramework } from '../../lib/preferences'
+import { FrameworkPicker } from './FrameworkPicker'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
 import { MobileContents } from './Navigation'
@@ -53,17 +54,22 @@ it('switches installation instructions without losing the active framework', asy
       <>
         <FileSprite />
         <article>
-          <Instructions fw={frameworks[1]} />
+          <PreferredInstructions />
         </article>
       </>,
     )
     const button = (text: string) =>
       [...host.querySelectorAll('button')].find((el) => el.textContent === text)!
     const command = () => host.querySelector<HTMLElement>('.terminal .snippet')?.dataset.source
+    await expect.poll(command).toContain('composer-react.json')
+    button('React').click()
+    button('Vue').click()
     await expect.poll(command).toContain('composer-vue.json')
     button('pnpm').focus()
     await userEvent.keyboard('{End}')
     await expect.poll(command).toMatch(/^bunx .*composer-vue.json$/)
+    expect(localStorage.getItem('kit.framework')).toBe('vue')
+    expect(localStorage.getItem('kit.packageManager')).toBe('bun')
     checkControls(host)
     await checkLine(button('Command'))
     button('Command').focus()
@@ -81,8 +87,20 @@ it('switches installation instructions without losing the active framework', asy
   } finally {
     root.unmount()
     host.remove()
+    localStorage.removeItem('kit.framework')
+    localStorage.removeItem('kit.packageManager')
   }
 })
+
+function PreferredInstructions() {
+  const [fw] = useFramework()
+  return (
+    <>
+      <FrameworkPicker />
+      <Instructions fw={fw} />
+    </>
+  )
+}
 
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')

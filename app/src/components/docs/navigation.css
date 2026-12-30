@@ -137,3 +137,42 @@
     text-decoration: underline;
   }
 }
+.framework-picker {
+  container-type: inline-size;
+  width: min(210px, calc(100% - 28px));
+  margin: 0 8px 24px;
+  flex-shrink: 0;
+}
+.framework-picker [aria-haspopup] {
+  width: 100%;
+  gap: 9px;
+}
+.framework-picker [role='menu'] {
+  min-width: 0 !important;
+  width: 100cqi;
+}
+.framework-picker i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+.framework-picker [aria-haspopup] svg,
+.framework-picker .chosen {
+  margin-left: auto;
+  color: var(--muted);
+}
+#sections .framework-picker {
+  display: none;
+}
+@media (max-width: 1023px) {
+  #sections .framework-picker {
+    display: flex;
+    width: 100%;
+    margin-inline: 0;
+  }
+  #sections .framework-picker svg {
+    display: block;
+  }
+}
