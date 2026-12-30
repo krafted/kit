@@ -136,7 +136,8 @@ function position(tip: HTMLElement, trigger: HTMLElement, size: Size, point?: Po
   )
 }
 
-type Control = { transfer: () => DOMRect; open: (point?: Point) => void; close: () => void }
+type Handoff = { rect: DOMRect; label: HTMLElement }
+type Control = { transfer: () => Handoff; open: (point?: Point) => void; close: () => void }
 const triggers = new Map<Element, Control>()
 let current: Control | undefined
 let stop: AbortController | undefined
@@ -288,13 +289,23 @@ function whileOpen(trigger: HTMLElement, tip: HTMLElement, layout: () => void, c
     controller.abort()
   }
 }
-function nearby(from: DOMRect | undefined, to: DOMRect): from is DOMRect {
-  // Crossing unrelated areas of a page should start a fresh reveal.
-  return !!from && Math.hypot(from.x - to.x, from.y - to.y) <= 320
+function nearby(from: Handoff | undefined, to: DOMRect): from is Handoff {
+  return !!from && Math.hypot(from.rect.x - to.x, from.rect.y - to.y) <= 320
+}
+function snapshot(tip: HTMLElement) {
+  const active = tip.querySelector<HTMLElement>('[data-tip-label]')!
+  const previous = tip.querySelector<HTMLElement>('[data-outgoing]')
+  const visible = previous && Number(getComputedStyle(active).opacity) < 0.5 ? previous : active
+  const label = visible.cloneNode(true) as HTMLElement
+  label.dataset.outgoing = ''
+  label.inert = true
+  label.setAttribute('aria-hidden', 'true')
+  label.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'))
+  return { label, rect: tip.getBoundingClientRect() }
 }
 // Measure at the final coordinates before starting any movement. The current
 // visual rectangle also makes an interrupted handoff the next starting point.
-function reveal(tip: HTMLElement, from?: DOMRect) {
+function reveal(tip: HTMLElement, from?: Handoff) {
   const to = tip.getBoundingClientRect()
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (!nearby(from, to))
@@ -307,17 +318,50 @@ function reveal(tip: HTMLElement, from?: DOMRect) {
     )
   return slide(tip, from, to)
 }
-function slide(tip: HTMLElement, from: DOMRect, to: DOMRect) {
-  const timing = { duration: 165, easing: 'cubic-bezier(.2,.75,.25,1)' }
-  const delta = 'translate(' + (from.x - to.x) + 'px,' + (from.y - to.y) + 'px)'
-  tip.querySelector('[data-tip-label]')?.animate([{ opacity: 0 }, { opacity: 1 }], timing)
-  return tip.animate(
+const duration = 200
+function crossfade(tip: HTMLElement, old: HTMLElement) {
+  const next = tip.querySelector<HTMLElement>('[data-tip-label]')!
+  tip.append(old)
+  const fade = [{ opacity: 0 }, { opacity: 0, offset: 0.32 }, { opacity: 1, offset: 0.68 }, { opacity: 1 }]
+  const incoming = next.animate(fade, duration)
+  const outgoing = old.animate(fade, { duration, direction: 'reverse', fill: 'forwards' })
+  return () => {
+    old.remove()
+    outgoing.cancel()
+    incoming.cancel()
+  }
+}
+// Move the center independently of the width. Both labels fit at full size
+// during the overlap, even when moving from a long label to a short one.
+function centered(rect: DOMRect, to: DOMRect) {
+  const x = rect.left + rect.width / 2 - to.left
+  const y = rect.top + rect.height / 2 - to.top
+  const left = 'clamp(' + (8 - to.left) + 'px,' + x + 'px - 50%,' + (innerWidth - 8 - to.left) + 'px - 100%)'
+  return 'translate(' + left + ',calc(' + y + 'px - 50%))'
+}
+function slide(tip: HTMLElement, previous: Handoff, to: DOMRect) {
+  const from = previous.rect
+  const release = crossfade(tip, previous.label)
+  const full = {
+    width: Math.max(from.width, to.width) + 'px',
+    height: Math.max(from.height, to.height) + 'px',
+  }
+  const animation = tip.animate(
     [
-      { transform: delta, width: from.width + 'px', height: from.height + 'px' },
-      { transform: 'translate(0px,0px)', width: to.width + 'px', height: to.height + 'px' },
+      {
+        transform: centered(from, to),
+        width: from.width + 'px',
+        height: from.height + 'px',
+        easing: 'cubic-bezier(.25,.65,.4,1)',
+      },
+      { ...full, offset: 0.32 },
+      { ...full, offset: 0.68, easing: 'ease-in-out' },
+      { transform: centered(to, to), width: to.width + 'px', height: to.height + 'px' },
     ],
-    timing,
+    duration,
   )
+  animation.finished.then(release, release)
+  return animation
 }
 function motion(tip: HTMLElement, trigger: HTMLElement) {
   const effect = glass(tip)
@@ -333,7 +377,7 @@ function motion(tip: HTMLElement, trigger: HTMLElement) {
     position(tip, trigger, size, point)
     if (resting()) effect.apply()
   }
-  function enter(from: DOMRect | undefined, point?: Point) {
+  function enter(from: Handoff | undefined, point?: Point) {
     delete tip.dataset.follow
     tip.showPopover()
     target = tip.getBoundingClientRect()
@@ -375,10 +419,10 @@ function bind(trigger: HTMLElement, tip: HTMLElement) {
     cleanup = whileOpen(trigger, tip, layout, close)
   }
   function transfer() {
-    const rect = tip.getBoundingClientRect()
+    const visible = snapshot(tip)
     delete tip.dataset.follow
     close()
-    return rect
+    return visible
   }
   function close() {
     if (current !== control) return

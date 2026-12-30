@@ -10,7 +10,7 @@
     0 1px 2px light-dark(#21201c14, #0006);
   translate: var(--tip-x) var(--tip-y);
   transform-origin: var(--tip-origin);
-  overflow: clip;
+  overflow: visible;
   opacity: 0;
   scale: 0.94;
 }
@@ -25,6 +25,12 @@
   flex: none;
   width: max-content;
   max-width: min(20rem - 24px, 100vw - 40px);
+}
+[data-kit-tip] > [data-outgoing] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
 }
 [data-kit-tip]:popover-open {
   display: inline-flex;

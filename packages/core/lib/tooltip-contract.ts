@@ -92,6 +92,27 @@ function pointerTests(mount: Mount) {
 function hover(button: HTMLElement) {
   button.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
 }
+function checkCrossfade(tip: HTMLElement) {
+  const labels = tip.querySelectorAll<HTMLElement>('[data-tip-label]')
+  expect(labels).toHaveLength(2)
+  expect(labels[1].getAttribute('aria-hidden')).toBe('true')
+  expect(labels[1].inert).toBe(true)
+  const animations = tip.getAnimations({ subtree: true })
+  for (const a of animations) {
+    a.pause()
+    a.currentTime = Number(a.effect!.getTiming().duration) / 2
+  }
+  const shell = tip.getBoundingClientRect()
+  expect(shell.left).toBeGreaterThanOrEqual(7.9)
+  expect(shell.right).toBeLessThanOrEqual(innerWidth - 7.9)
+  for (const label of labels) {
+    const rect = label.getBoundingClientRect()
+    expect(parseFloat(getComputedStyle(label).opacity)).toBeCloseTo(0.5)
+    expect(rect.left).toBeGreaterThan(shell.left)
+    expect(rect.right).toBeLessThan(shell.right)
+  }
+  animations.forEach((a) => a.finish())
+}
 function motionTests(mount: Mount) {
   it('pops in at the anchor and continues from the visible width when reversing', async () => {
     const { host, button, tip, dispose } = await fixture(mount)
@@ -116,13 +137,20 @@ function motionTests(mount: Mount) {
       animation.pause()
       animation.currentTime = 0
       expect(wider.getBoundingClientRect().width).toBeCloseTo(initial.width, 0)
-      animation.currentTime = 45
+      animation.currentTime = 30
       const midway = wider.getBoundingClientRect()
       expect(midway.width).toBeGreaterThan(initial.width)
       expect(midway.width).toBeLessThan(234)
       hover(button)
       expect(tip.getBoundingClientRect().x).toBeCloseTo(midway.x, 0)
       expect(tip.getBoundingClientRect().width).toBeCloseTo(midway.width, 0)
+      await Promise.all(tip.getAnimations().map((a) => a.finished))
+      hover(next)
+      checkCrossfade(wider)
+      await expect.poll(() => host.querySelector('[data-outgoing]')).toBeNull()
+      hover(button)
+      checkCrossfade(tip)
+      await expect.poll(() => host.querySelector('[data-outgoing]')).toBeNull()
     } finally {
       release()
       dispose()
