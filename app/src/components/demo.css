@@ -106,7 +106,7 @@
 }
 @media (max-width: 640px) {
   .stage {
-    padding: 34px 9px;
+    padding: 34px 16px;
   }
   .queue {
     padding-inline: 6px;

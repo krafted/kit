@@ -38,7 +38,9 @@
 .ak-halo {
   display: none;
   position: absolute;
-  inset: -1px;
+  /* Leave the filter room to spread beyond the border, including at the corners. */
+  --ak-bleed: 24px;
+  inset: calc(-1px - var(--ak-bleed));
   pointer-events: none;
   border-radius: inherit;
   filter: drop-shadow(0 0 2px var(--ak-glow)) drop-shadow(0 0 7px var(--ak-glow));
@@ -49,9 +51,8 @@
 }
 .ak-halo > span {
   position: absolute;
-  inset: 0;
+  inset: var(--ak-bleed);
   padding: 1.5px;
-  overflow: hidden;
   border-radius: inherit;
   mask:
     linear-gradient(black 0 0) content-box,
@@ -67,22 +68,48 @@
   will-change: transform;
   animation: ak-orbit 4s linear infinite;
 }
+/* The layer is twice the box size. Its center travels between corner centers,
+   rotating the radius around each one. Counter-rotation keeps the layer aligned. */
 @keyframes ak-orbit {
-  0%,
+  0% {
+    transform: translate3d(0, calc(25% - var(--ak-radius)), 0) rotate(0deg) translateY(var(--ak-radius))
+      rotate(0deg);
+  }
+  20% {
+    transform: translate3d(calc(-25% + var(--ak-radius)), calc(25% - var(--ak-radius)), 0) rotate(0deg)
+      translateY(var(--ak-radius)) rotate(0deg);
+  }
+  22.5% {
+    transform: translate3d(calc(-25% + var(--ak-radius)), calc(25% - var(--ak-radius)), 0) rotate(90deg)
+      translateY(var(--ak-radius)) rotate(-90deg);
+  }
+  27.5% {
+    transform: translate3d(calc(-25% + var(--ak-radius)), calc(-25% + var(--ak-radius)), 0) rotate(90deg)
+      translateY(var(--ak-radius)) rotate(-90deg);
+  }
+  30% {
+    transform: translate3d(calc(-25% + var(--ak-radius)), calc(-25% + var(--ak-radius)), 0) rotate(180deg)
+      translateY(var(--ak-radius)) rotate(-180deg);
+  }
+  70% {
+    transform: translate3d(calc(25% - var(--ak-radius)), calc(-25% + var(--ak-radius)), 0) rotate(180deg)
+      translateY(var(--ak-radius)) rotate(-180deg);
+  }
+  72.5% {
+    transform: translate3d(calc(25% - var(--ak-radius)), calc(-25% + var(--ak-radius)), 0) rotate(270deg)
+      translateY(var(--ak-radius)) rotate(-270deg);
+  }
+  77.5% {
+    transform: translate3d(calc(25% - var(--ak-radius)), calc(25% - var(--ak-radius)), 0) rotate(270deg)
+      translateY(var(--ak-radius)) rotate(-270deg);
+  }
+  80% {
+    transform: translate3d(calc(25% - var(--ak-radius)), calc(25% - var(--ak-radius)), 0) rotate(360deg)
+      translateY(var(--ak-radius)) rotate(-360deg);
+  }
   100% {
-    transform: translate3d(0, 25%, 0);
-  }
-  21% {
-    transform: translate3d(-25%, 25%, 0);
-  }
-  29% {
-    transform: translate3d(-25%, -25%, 0);
-  }
-  71% {
-    transform: translate3d(25%, -25%, 0);
-  }
-  79% {
-    transform: translate3d(25%, 25%, 0);
+    transform: translate3d(0, calc(25% - var(--ak-radius)), 0) rotate(360deg) translateY(var(--ak-radius))
+      rotate(-360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {

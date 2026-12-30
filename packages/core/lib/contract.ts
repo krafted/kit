@@ -62,4 +62,19 @@ function checkGlow(root: HTMLElement) {
   expect(getComputedStyle(halo).getPropertyValue('--ak-glow').trim()).toBe('#f04291')
   const [motion] = root.getAnimations({ subtree: true })
   expect(motion.effect?.getTiming()).toMatchObject({ duration: 4000, iterations: Infinity })
+  checkCorners(halo.querySelector('span')!, motion)
+}
+
+// At each corner midpoint the light must stay on the rounded border.
+function checkCorners(track: HTMLElement, motion: Animation) {
+  const radius = parseFloat(getComputedStyle(track).borderRadius)
+  motion.pause()
+  for (const time of [850, 1150, 2850, 3150]) {
+    motion.currentTime = time
+    const position = new DOMMatrix(getComputedStyle(track, '::before').transform)
+    const dx = track.clientWidth / 2 - Math.abs(position.m41) - radius
+    const dy = track.clientHeight / 2 - Math.abs(position.m42) - radius
+    expect(Math.abs(Math.hypot(dx, dy) - radius)).toBeLessThan(1)
+  }
+  motion.play()
 }
