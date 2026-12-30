@@ -109,6 +109,10 @@ function controls(root: HTMLElement, move: Move, signal: AbortSignal) {
   return clear
 }
 
+function displaced(index: number, from: number, to: number) {
+  if (index < Math.min(from, to) || index > Math.max(from, to)) return 0
+  return Math.sign(from - to)
+}
 function place(list: HTMLElement[], from: number, delta: number) {
   const row = list[from]
   const height = row.offsetHeight
@@ -123,8 +127,8 @@ function place(list: HTMLElement[], from: number, delta: number) {
   const y = Math.min(max, Math.max(list[0].offsetTop, top)) - row.offsetTop
   row.toggleAttribute('data-queue-ghost', true)
   list.forEach((el, i) => {
-    const direction = Number(i > from) - Number(i > target)
-    el.style.translate = '0 ' + (i === from ? y : -direction * height) + 'px'
+    const shift = displaced(i, from, target) * height
+    el.style.translate = '0 ' + (i === from ? y : shift) + 'px'
   })
   return target
 }
@@ -186,7 +190,8 @@ function drag(root: HTMLElement, button: HTMLElement, start: PointerEvent, move:
   )
   button.addEventListener(
     'pointerup',
-    () => {
+    (e) => {
+      if (dragging) ghost.update(e.clientY)
       finish()
       if (!dragging) return
       commit(root, move, from, ghost.target())

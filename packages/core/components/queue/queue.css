@@ -16,7 +16,7 @@
   inset: 0 0 auto;
   inset-inline-start: var(--queue-inset);
   height: 1px;
-  background: color-mix(in srgb, var(--divider) 68%, transparent);
+  background: color-mix(in srgb, var(--divider) 52%, transparent);
 }
 [data-queue-handle] {
   display: grid;

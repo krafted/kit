@@ -61,3 +61,25 @@ it('commits once when dragging across rows and clears the ghost', async () => {
     cleanup()
   }
 })
+
+it('opens a gap above the first row when dragging the second upward', async () => {
+  const { root, buttons, move, cleanup } = mount()
+  try {
+    const first = buttons[0].parentElement!
+    const distance = buttons[1].parentElement!.offsetHeight
+    let preview = ''
+    root.addEventListener(
+      'pointerup',
+      () => {
+        preview = first.style.translate
+      },
+      true,
+    )
+    await userEvent.dragAndDrop(buttons[1], buttons[0])
+    expect(preview).toBe('0px ' + distance + 'px')
+    expect(move).toHaveBeenCalledExactlyOnceWith(1, 0)
+    expect(first.style.translate).toBe('')
+  } finally {
+    cleanup()
+  }
+})
