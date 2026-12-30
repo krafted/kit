@@ -68,7 +68,7 @@
   background: light-dark(#f1f1f1, #1d1d1d);
 }
 [data-tabs-list] > :is([data-tabs-item]:has([aria-selected='true']), [role='tab'][aria-selected='true']) {
-  background: var(--tabs-selection, var(--tabs-active, light-dark(#e8e8e8, #2b2b2b)));
+  background: var(--tabs-selection, var(--tabs-active, light-dark(#ededed, #242424)));
   color: light-dark(#111, #fff);
 }
 [data-tabs-close],
