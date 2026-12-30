@@ -79,6 +79,9 @@ it('switches installation instructions without losing the active framework', asy
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
   expect(files).toHaveLength(8)
+  const shell = host.querySelector('.terminal .file-icon')!.getBoundingClientRect()
+  const first = host.querySelector('.terminal [role=group] button')!.getBoundingClientRect()
+  expect(first.left - shell.right).toBe(12)
   for (const file of files) {
     const icon = file.querySelector('use')!
     expect(icon.parentElement!.getAttribute('data-icon-token')).toBeTruthy()

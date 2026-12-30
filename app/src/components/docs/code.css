@@ -73,7 +73,7 @@
   color: #aaa;
 }
 .terminal > [role='group'] > svg {
-  margin-right: 4px;
+  margin-right: 12px;
 }
 .terminal > [role='group'] button {
   font: var(--ui) var(--mono);
@@ -102,9 +102,6 @@
   }
   .terminal > [role='group'] {
     padding-right: 4px;
-  }
-  .terminal > [role='group'] > svg {
-    margin-right: 7px;
   }
 }
 .docs .snippet diffs-container {
