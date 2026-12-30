@@ -229,6 +229,9 @@ footer a {
 .snippet button:hover {
   color: var(--text);
 }
+diffs-container {
+  color-scheme: inherit;
+}
 :is(.snippet, .command) diffs-container {
   display: block;
   min-width: 0;

@@ -1,6 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useLocation } from '@tanstack/react-router'
-import { Theme } from '../lib/theme'
-import { useState } from 'react'
+import { Theme, themeScript, useTheme } from '../lib/theme'
 import '../fonts.css'
 import '../site.css'
 import '../components/demo.css'
@@ -47,16 +46,17 @@ function Root() {
   const name = useLocation({
     select: (location) => pages.find((page) => page.href === location.pathname)?.title,
   })
-  const [light, setLight] = useState(false)
+  const { light, toggle } = useTheme()
   return (
-    <html lang="en" data-light={light}>
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
       <body>
         <FileSprite />
         <header>
-          <SiteHeader name={name} toggle={() => setLight(!light)} light={light} />
+          <SiteHeader name={name} toggle={toggle} light={light} />
         </header>
         <Theme value={light ? 'light' : 'dark'}>
           <Outlet />

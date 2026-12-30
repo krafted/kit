@@ -75,9 +75,6 @@ body > header {
   margin: auto;
   font-size: var(--ui);
 }
-.docbar .catalog {
-  margin-left: auto;
-}
 .docbar .menu-trigger {
   display: none;
 }
@@ -86,13 +83,15 @@ body > header {
   font-size: var(--ui);
   gap: 5px;
 }
-.catalog {
-  color: var(--muted);
-}
 .header-tools {
   display: flex;
   align-items: center;
-  gap: 2px;
+  margin-left: auto;
+  gap: 10px;
+}
+:root[data-light='true'] .mode .lucide-sun,
+:root:not([data-light='true']) .mode .lucide-moon {
+  display: none;
 }
 .docbar .add {
   background: var(--text);
@@ -290,11 +289,11 @@ body > header {
   }
   .library,
   .contents,
-  .docbar > a:not(.add, .brand) {
+  .docbar > a:not(.brand) {
     display: none;
   }
   .header-tools {
-    margin-left: auto;
+    gap: 1px;
   }
   .docbar .menu-trigger {
     display: flex;

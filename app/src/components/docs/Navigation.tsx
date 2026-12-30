@@ -169,14 +169,15 @@ export function SiteHeader({ toggle, light, name }: { toggle: () => void; light:
         <DocsSearch name={name} />
         <Hint label={themeLabel}>
           <Button variant="ghost" shape="square" className="mode" aria-label={themeLabel} onClick={toggle}>
-            {light ? <Moon size={17} aria-hidden /> : <Sun size={17} aria-hidden />}
+            <Moon size={17} aria-hidden />
+            <Sun size={17} aria-hidden />
           </Button>
         </Hint>
+        <a className="add" href="#installation">
+          <Plus size={14} />
+          Add
+        </a>
       </div>
-      <a className="add" href="#installation">
-        <Plus size={14} />
-        Add
-      </a>
     </nav>
   )
 }

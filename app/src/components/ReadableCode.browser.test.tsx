@@ -34,6 +34,7 @@ it('changes token and gutter colors together without remounting the code block',
   const host = document.body.appendChild(document.createElement('div'))
   const root = createRoot(host)
   const render = (theme: 'light' | 'dark') => {
+    host.style.colorScheme = theme
     host.style.setProperty('--code-bg', theme === 'dark' ? '#171717' : '#f6f7f8')
     root.render(
       <Theme value={theme}>
