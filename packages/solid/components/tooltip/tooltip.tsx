@@ -16,7 +16,7 @@ function Root(props: Props) {
   )
 }
 function Content(props: Props & TooltipOptions) {
-  const [p, rest] = splitProps(props, ['class', 'side', 'align', 'sideOffset', 'alignOffset'])
+  const [p, rest] = splitProps(props, ['children', 'class', 'side', 'align', 'sideOffset', 'alignOffset'])
   return (
     <span
       {...rest}
@@ -28,7 +28,9 @@ function Content(props: Props & TooltipOptions) {
       data-align={p.align}
       data-side-offset={p.sideOffset}
       data-align-offset={p.alignOffset}
-    />
+    >
+      <span data-tip-label="">{p.children}</span>
+    </span>
   )
 }
 export const Tooltip = { Root, Content }

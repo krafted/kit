@@ -46,7 +46,8 @@ export function TooltipGuide() {
       <h2 id="composition">Composition</h2>
       <p>
         Hover or focus a reaction above. On touchscreens, start beside the buttons and slide across them to
-        preview each label. Lift to dismiss, or tap a button directly to react.
+        preview each label. The glass moves and resizes as you cross each button. Lift to dismiss, or tap a
+        button directly to react.
       </p>
       <p>
         Place a button or link inside <code>Tooltip.Root</code>, immediately followed by{' '}

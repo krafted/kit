@@ -7,7 +7,15 @@ function Root({ className = '', ...props }: Props) {
   useLayoutEffect(() => connectTooltip(root.current!), [])
   return <span {...props} className={classes.root + ' ' + className} ref={root} />
 }
-function Content({ className = '', side, align, sideOffset, alignOffset, ...props }: Props & TooltipOptions) {
+function Content({
+  children,
+  className = '',
+  side,
+  align,
+  sideOffset,
+  alignOffset,
+  ...props
+}: Props & TooltipOptions) {
   return (
     <span
       {...props}
@@ -19,7 +27,9 @@ function Content({ className = '', side, align, sideOffset, alignOffset, ...prop
       data-align={align}
       data-side-offset={sideOffset}
       data-align-offset={alignOffset}
-    />
+    >
+      <span data-tip-label="">{children}</span>
+    </span>
   )
 }
 export const Tooltip = { Root, Content }

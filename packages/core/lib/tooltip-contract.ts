@@ -52,6 +52,7 @@ export function tooltipTests(mount: Mount) {
     }
   })
   pointerTests(mount)
+  motionTests(mount)
 }
 function pointerTests(mount: Mount) {
   it('allows hover without enabling a disabled trigger', async () => {
@@ -83,6 +84,47 @@ function pointerTests(mount: Mount) {
       touch(host, 'cancel')
       expect(opened()).toBe(false)
     } finally {
+      dispose()
+    }
+  })
+}
+
+function hover(button: HTMLElement) {
+  button.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
+}
+function motionTests(mount: Mount) {
+  it('pops in at the anchor and continues from the visible width when reversing', async () => {
+    const { host, button, tip, dispose } = await fixture(mount)
+    const other = host.appendChild(document.createElement('div'))
+    const release = mount(other)
+    try {
+      await expect.poll(() => other.querySelector('[data-kit-tip-trigger]')).toBeTruthy()
+      const next = other.querySelector('button')!
+      const wider = other.querySelector<HTMLElement>('[role=tooltip]')!
+      next.style.marginLeft = '90px'
+      hover(button)
+      const rect = button.getBoundingClientRect()
+      const start = tip.getBoundingClientRect()
+      expect(Math.abs(start.bottom - rect.top)).toBeLessThan(10)
+      expect(Math.abs(start.x + start.width / 2 - rect.x - rect.width / 2)).toBeLessThan(2)
+      await Promise.all(tip.getAnimations().map((a) => a.finished))
+      const initial = tip.getBoundingClientRect()
+      wider.querySelector<HTMLElement>('[data-tip-label]')!.style.setProperty('width', '210px')
+      hover(next)
+      expect(tip.offsetWidth).toBe(0)
+      const animation = wider.getAnimations()[0]
+      animation.pause()
+      animation.currentTime = 0
+      expect(wider.getBoundingClientRect().width).toBeCloseTo(initial.width, 0)
+      animation.currentTime = 45
+      const midway = wider.getBoundingClientRect()
+      expect(midway.width).toBeGreaterThan(initial.width)
+      expect(midway.width).toBeLessThan(234)
+      hover(button)
+      expect(tip.getBoundingClientRect().x).toBeCloseTo(midway.x, 0)
+      expect(tip.getBoundingClientRect().width).toBeCloseTo(midway.width, 0)
+    } finally {
+      release()
       dispose()
     }
   })

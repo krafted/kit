@@ -20,5 +20,5 @@
   data-side={side}
   data-align={align}
   data-side-offset={sideOffset}
-  data-align-offset={alignOffset}>{@render children?.()}</span
+  data-align-offset={alignOffset}><span data-tip-label="">{@render children?.()}</span></span
 >

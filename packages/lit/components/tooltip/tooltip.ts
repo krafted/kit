@@ -23,7 +23,7 @@ function Content(p: Props & TooltipOptions, ...children: unknown[]) {
     data-align=${ifDefined(p.align)}
     data-side-offset=${ifDefined(p.sideOffset)}
     data-align-offset=${ifDefined(p.alignOffset)}
-    >${children}</span
+    ><span data-tip-label>${children}</span></span
   >`
 }
 export const Tooltip = { Root, Content }

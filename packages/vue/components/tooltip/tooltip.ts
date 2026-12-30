@@ -32,7 +32,7 @@ const Content = defineComponent({
           'data-side-offset': p.sideOffset,
           'data-align-offset': p.alignOffset,
         },
-        slots.default?.(),
+        [h('span', { 'data-tip-label': '' }, slots.default?.())],
       )
   },
 })

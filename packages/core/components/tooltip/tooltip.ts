@@ -108,9 +108,8 @@ function placement(side: Side, anchor: DOMRect, popup: Size, gap: number) {
   const other = reverse[side]
   return space[side] >= space[other] ? side : other
 }
-function locate(tip: HTMLElement, anchor: DOMRect, gap: number, align: Align) {
-  const width = tip.offsetWidth,
-    height = tip.offsetHeight
+function locate(tip: HTMLElement, anchor: DOMRect, gap: number, align: Align, size: Size) {
+  const { width, height } = size
   const side = placement((tip.dataset.side as Side) || 'top', anchor, { width, height }, gap)
   const ratio = { start: 0, center: 0.5, end: 1 }[align]
   const offset = Number(tip.dataset.alignOffset || 0)
@@ -125,13 +124,19 @@ function locate(tip: HTMLElement, anchor: DOMRect, gap: number, align: Align) {
 function alignment(tip: HTMLElement) {
   return (tip.dataset.align as Align) || 'center'
 }
-function position(tip: HTMLElement, trigger: HTMLElement, point?: Point) {
-  if (point) return locate(tip, new DOMRect(point.x, point.y, 0, 0), 28, 'center')
+function position(tip: HTMLElement, trigger: HTMLElement, size: Size, point?: Point) {
+  if (point) return locate(tip, new DOMRect(point.x, point.y, 0, 0), 28, 'center', size)
   const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
-  locate(tip, trigger.getBoundingClientRect(), Number(tip.dataset.sideOffset ?? 6) * scale, alignment(tip))
+  locate(
+    tip,
+    trigger.getBoundingClientRect(),
+    Number(tip.dataset.sideOffset ?? 6) * scale,
+    alignment(tip),
+    size,
+  )
 }
 
-type Control = { open: (point?: Point) => void; close: () => void }
+type Control = { transfer: () => DOMRect; open: (point?: Point) => void; close: () => void }
 const triggers = new Map<Element, Control>()
 let current: Control | undefined
 let stop: AbortController | undefined
@@ -143,9 +148,11 @@ function closest(target: EventTarget | null) {
 function watchTouch() {
   const controller = new AbortController()
   const options = { signal: controller.signal, passive: true }
+  let leave = 0
   let armed = false,
     frame = 0
   function end() {
+    clearTimeout(leave)
     cancelAnimationFrame(frame)
     armed = false
     current?.close()
@@ -153,8 +160,11 @@ function watchTouch() {
   function move(touch: Touch) {
     const { clientX: x, clientY: y } = touch
     const target = closest(document.elementFromPoint(x, y))
-    if (target) target.open({ x, y })
-    else current?.close()
+    if (target) {
+      clearTimeout(leave)
+      leave = 0
+      target.open({ x, y })
+    } else if (!leave) leave = window.setTimeout(() => current?.close(), 100)
   }
   window.addEventListener(
     'touchstart',
@@ -233,9 +243,10 @@ function hoverBridge(trigger: HTMLElement, tip: HTMLElement, close: () => void, 
   }
   function track(event: PointerEvent) {
     const rect = tip.getBoundingClientRect()
-    if (inside(rect, event)) clearTimeout(timer)
-    else if (inGap(rect, trigger.getBoundingClientRect(), event)) return
-    else close()
+    if (inside(rect, event)) {
+      clearTimeout(timer)
+      timer = 0
+    } else if (!timer) close()
   }
   function clear() {
     clearTimeout(timer)
@@ -250,18 +261,13 @@ function inside(r: DOMRect, e: PointerEvent) {
     y = e.clientY - r.y
   return Math.min(x, y, r.width - x, r.height - y) >= 0
 }
-function inGap(a: DOMRect, b: DOMRect, e: PointerEvent) {
-  const x = Math.min(a.left, b.left),
-    y = Math.min(a.top, b.top)
-  return inside(new DOMRect(x, y, Math.max(a.right, b.right) - x, Math.max(a.bottom, b.bottom) - y), e)
-}
 function whileOpen(trigger: HTMLElement, tip: HTMLElement, layout: () => void, close: () => void) {
   const controller = new AbortController()
   const { signal } = controller
   hoverBridge(trigger, tip, close, signal)
   const resize = new ResizeObserver(layout)
   resize.observe(trigger)
-  resize.observe(tip)
+  resize.observe(tip.querySelector('[data-tip-label]')!)
   const observer = new MutationObserver(layout)
   observer.observe(tip, {
     attributes: true,
@@ -282,35 +288,106 @@ function whileOpen(trigger: HTMLElement, tip: HTMLElement, layout: () => void, c
     controller.abort()
   }
 }
+function nearby(from: DOMRect | undefined, to: DOMRect): from is DOMRect {
+  // Crossing unrelated areas of a page should start a fresh reveal.
+  return !!from && Math.hypot(from.x - to.x, from.y - to.y) <= 320
+}
+// Measure at the final coordinates before starting any movement. The current
+// visual rectangle also makes an interrupted handoff the next starting point.
+function reveal(tip: HTMLElement, from?: DOMRect) {
+  const to = tip.getBoundingClientRect()
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!nearby(from, to))
+    return tip.animate(
+      [
+        { scale: '.94', opacity: 0 },
+        { scale: '1', opacity: 1 },
+      ],
+      { duration: 130, easing: 'ease-out' },
+    )
+  return slide(tip, from, to)
+}
+function slide(tip: HTMLElement, from: DOMRect, to: DOMRect) {
+  const timing = { duration: 165, easing: 'cubic-bezier(.2,.75,.25,1)' }
+  const delta = 'translate(' + (from.x - to.x) + 'px,' + (from.y - to.y) + 'px)'
+  tip.querySelector('[data-tip-label]')?.animate([{ opacity: 0 }, { opacity: 1 }], timing)
+  return tip.animate(
+    [
+      { transform: delta, width: from.width + 'px', height: from.height + 'px' },
+      { transform: 'translate(0px,0px)', width: to.width + 'px', height: to.height + 'px' },
+    ],
+    timing,
+  )
+}
+function motion(tip: HTMLElement, trigger: HTMLElement) {
+  const effect = glass(tip)
+  let animation: Animation | undefined
+  let target: Size | undefined
+  let latest: Point | undefined
+  function resting() {
+    return !target && !latest
+  }
+  function layout(point?: Point) {
+    latest = point
+    const size = target ?? { width: tip.offsetWidth, height: tip.offsetHeight }
+    position(tip, trigger, size, point)
+    if (resting()) effect.apply()
+  }
+  function enter(from: DOMRect | undefined, point?: Point) {
+    delete tip.dataset.follow
+    tip.showPopover()
+    target = tip.getBoundingClientRect()
+    layout(point)
+    animation = reveal(tip, from)
+    tip.dataset.follow = ''
+    function settle() {
+      target = undefined
+      layout(latest)
+    }
+    if (animation) animation.onfinish = settle
+    else settle()
+  }
+  function reset() {
+    if (animation) {
+      animation.onfinish = null
+      animation.cancel()
+    }
+    target = undefined
+    effect.reset()
+  }
+  return { enter, layout, reset }
+}
 function bind(trigger: HTMLElement, tip: HTMLElement) {
   const controller = new AbortController()
-  const effect = glass(tip)
+  const transition = motion(tip, trigger)
   const restore = describe(trigger, tip)
   let point: Point | undefined
   let cleanup = () => {}
   function layout() {
-    if (current !== control) return
-    position(tip, trigger, point)
-    if (!point) effect.apply()
+    if (current === control) transition.layout(point)
   }
   function open(next?: Point) {
     point = next
-    if (current !== control) {
-      current?.close()
-      current = control
-      tip.showPopover()
-      cleanup = whileOpen(trigger, tip, layout, close)
-    }
-    layout()
+    if (current === control) return layout()
+    const from = current?.transfer()
+    current = control
+    transition.enter(from, point)
+    cleanup = whileOpen(trigger, tip, layout, close)
+  }
+  function transfer() {
+    const rect = tip.getBoundingClientRect()
+    delete tip.dataset.follow
+    close()
+    return rect
   }
   function close() {
     if (current !== control) return
     current = undefined
     cleanup()
-    effect.reset()
+    transition.reset()
     if (tip.matches(':popover-open')) tip.hidePopover()
   }
-  const control = { open, close }
+  const control = { open, close, transfer }
   listen(trigger, control, controller.signal)
   return () => {
     close()
