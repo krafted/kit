@@ -121,9 +121,12 @@
   object-fit: contain;
   flex: none;
 }
+.framework-picker .chosen {
+  display: inline-flex;
+}
 .framework-picker [aria-haspopup] svg,
 .framework-picker .chosen {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--muted);
 }
 #sections .framework-picker {
