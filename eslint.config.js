@@ -8,7 +8,17 @@ const rules = {
   '@typescript-eslint/no-explicit-any': 'error',
 }
 export default [
-  { ignores: ['.tools/**', '**/dist/**', '**/.tanstack/**', 'skills/**', '**/*.gen.ts', '**/.vercel/**'] },
+  {
+    ignores: [
+      '.tools/**',
+      '**/dist/**',
+      '**/.tanstack/**',
+      '.agents/skills/**',
+      '.claude/skills/**',
+      '**/*.gen.ts',
+      '**/.vercel/**',
+    ],
+  },
   {
     files: ['**/*.{js,ts,tsx,vue}'],
     languageOptions: { parser: ts.parser },

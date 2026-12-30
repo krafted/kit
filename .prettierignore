@@ -1,7 +1,9 @@
 .tools
 **/dist
 **/.tanstack
-skills
+.agents/skills
+.claude/skills
+skills-lock.json
 **/*.gen.ts
 app/public/r
 .vercel

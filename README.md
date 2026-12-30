@@ -4,7 +4,7 @@ Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://agentkit.k
 
 ## Develop
 
-Use Bun 1.5 and Node 22.12 or newer. The root install enables the commit message hook.
+Use Bun 1.5 and Node 22.12 or newer. The root install uses the project-local prek binary to install the commit-msg hook.
 
 ```sh
 bun install --frozen-lockfile
@@ -43,4 +43,7 @@ Replace react with vue, solid or lit to select a different implementation. The i
 ## Contributing
 
 See [AGENTS.md](AGENTS.md). The commit-msg hook and GitHub pull request title check share the validator in scripts/title.ts.
-The skills in skills/ come from [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills) under MIT. Codex, Claude and Cursor use symlinks to this directory.
+
+The [Vercel skills](https://github.com/vercel-labs/agent-skills) are managed by skills.sh. Codex and Cursor read `.agents/skills/` directly. Claude Code uses per-skill symlinks in `.claude/skills/`. Restore them from `skills-lock.json` with `bunx skills install --frozen-lockfile -a codex claude-code cursor`.
+
+The hook configuration lives in `prek.toml`. Run `bun run prek validate-config prek.toml` to validate it or `bun run prepare` to reinstall the hook.

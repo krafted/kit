@@ -1,7 +1,7 @@
 # AgentKit
 
-Read [vercel-react-best-practices](skills/vercel-react-best-practices/SKILL.md) and
-[vercel-composition-patterns](skills/vercel-composition-patterns/SKILL.md) before editing components.
+Read [vercel-react-best-practices](.agents/skills/vercel-react-best-practices/SKILL.md) and
+[vercel-composition-patterns](.agents/skills/vercel-composition-patterns/SKILL.md) before editing components.
 Apply composition, state ownership and performance principles across React, Lit, Solid and Vue.
 Use idiomatic slots, templates and children. Keep framework-specific hooks in their framework.
 
@@ -10,4 +10,4 @@ Use idiomatic slots, templates and children. Keep framework-specific hooks in th
 - Expose accessible names, descriptions, keyboard interaction and replaceable icons. Preserve native form semantics and test focus and disabled states.
 - Limit functions to 50 lines, files to 500 lines and cyclomatic complexity to 3. Keep generated artifacts and upstream skills intact.
 - Colocate Vitest unit tests and Vitest Browser Mode component tests. Run `bun fmt`, `bun lint`, `bun check`, `bun run test` and `bun run build`.
-- Use Conventional Commits for commits and PR titles. Example: `feat(composer): add attachment controls`.
+- Use Conventional Commits for commits and PR titles. Keep the prek commit-msg hook and GitHub PR check on the shared validator. Example: `feat(composer): add attachment controls`.

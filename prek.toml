@@ -1,0 +1,12 @@
+default_install_hook_types = ["commit-msg"]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "conventional-title"
+name = "Check Conventional Commit title"
+entry = "bun scripts/title.ts --file"
+language = "system"
+stages = ["commit-msg"]
+always_run = true
