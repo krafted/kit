@@ -295,6 +295,9 @@ body > header {
   .header-tools {
     gap: 1px;
   }
+  .docbar .add {
+    margin-inline-start: 9px;
+  }
   .docbar .menu-trigger {
     display: flex;
     margin-inline-start: -10px;
