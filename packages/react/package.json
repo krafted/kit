@@ -13,6 +13,7 @@
     "./truncate": "./components/truncate/truncate.tsx",
     "./badge": "./components/badge/badge.tsx",
     "./kbd": "./components/kbd/kbd.tsx",
+    "./tooltip": "./components/tooltip/tooltip.tsx",
     "./segmented-control": "./components/segmented-control/segmented-control.tsx",
     "./command": "./components/command/command.tsx"
   },

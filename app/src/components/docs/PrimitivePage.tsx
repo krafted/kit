@@ -1,5 +1,6 @@
 import { SegmentedPreview, SegmentedGuide } from './SegmentedGuide'
 import { KbdPreview, KbdGuide } from './KbdGuide'
+import { TooltipPreview, TooltipGuide } from './TooltipGuide'
 import { CommandGuide, CommandPreview, BadgeGuide, BadgePreview } from './CommandGuide'
 import { PreviewControls, Choice } from './PreviewControls'
 import { TabsGuide, TabsPreview } from './TabsGuide'
@@ -24,6 +25,7 @@ const previews = {
   command: CommandPreview,
   'segmented-control': SegmentedPreview,
   kbd: KbdPreview,
+  tooltip: TooltipPreview,
   badge: BadgePreview,
   tabs: TabsPreview,
   'selection-group': SelectionPreview,
@@ -37,6 +39,7 @@ const guides = {
   command: CommandGuide,
   'segmented-control': SegmentedGuide,
   kbd: KbdGuide,
+  tooltip: TooltipGuide,
   badge: BadgeGuide,
   tabs: TabsGuide,
   'selection-group': SelectionGuide,
@@ -50,6 +53,7 @@ const descriptions = {
   'segmented-control': 'Choose one of several related options in a compact horizontal group.',
   command: 'Find and run actions with keyboard navigation, fuzzy search and nested menus.',
   kbd: 'Display a keyboard shortcut with a separate keycap for each key.',
+  tooltip: 'Show a glass label on hover, keyboard focus or a swipe across a control.',
   badge: 'Show a count, status or short label next to content.',
   tabs: 'Switch between related views in a horizontal or vertical tab list.',
   'selection-group': 'Show a floating group of actions when someone selects text.',

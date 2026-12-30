@@ -1,3 +1,4 @@
+import { Hint } from './Hint'
 import { Truncate } from '@kit/react/truncate'
 import { useState, useLayoutEffect } from 'react'
 import { CornerDownRight, ListTodo, Pencil, Trash2 } from 'lucide-react'
@@ -23,21 +24,27 @@ export function Queue({ entries, edit, steer, remove }: Props) {
         <li key={item.id}>
           <ListTodo />
           <Truncate>{item.text}</Truncate>
-          <button
-            type="button"
-            aria-label={`Steer with message ${index + 1}`}
-            title="Use immediately"
-            onClick={() => steer(item)}
-          >
-            <CornerDownRight />
-            Steer
-          </button>
-          <button type="button" aria-label={`Edit message ${index + 1}`} onClick={() => edit(item)}>
-            <Pencil />
-          </button>
-          <button type="button" aria-label={`Delete message ${index + 1}`} onClick={() => remove(item.id)}>
-            <Trash2 />
-          </button>
+          <Hint label="Use immediately">
+            <button
+              type="button"
+              className="steer"
+              aria-label={`Steer with message ${index + 1}`}
+              onClick={() => steer(item)}
+            >
+              <CornerDownRight />
+              Steer
+            </button>
+          </Hint>
+          <Hint label="Edit message">
+            <button type="button" aria-label={`Edit message ${index + 1}`} onClick={() => edit(item)}>
+              <Pencil />
+            </button>
+          </Hint>
+          <Hint label="Delete message">
+            <button type="button" aria-label={`Delete message ${index + 1}`} onClick={() => remove(item.id)}>
+              <Trash2 />
+            </button>
+          </Hint>
         </li>
       ))}
     </ol>

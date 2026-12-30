@@ -1,5 +1,6 @@
 import { SegmentedPreview } from '../components/docs/SegmentedGuide'
 import { KbdPreview } from '../components/docs/KbdGuide'
+import { TooltipPreview } from '../components/docs/TooltipGuide'
 import { CommandPreview, BadgePreview } from '../components/docs/CommandGuide'
 import './home.css'
 import { ShimmerPreview } from '../components/docs/ShimmerGuide'
@@ -21,7 +22,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>12</small>
+        Components <small>13</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -34,6 +35,7 @@ function Home() {
         <PrimitiveCards />
         <SelectionCard />
         <ShimmerCard />
+        <TooltipCard />
         <TabsCard />
         <TrailCard />
       </div>
@@ -156,6 +158,21 @@ function ShimmerCard() {
       </div>
       <div className="primitive-demo">
         <ShimmerPreview />
+      </div>
+    </section>
+  )
+}
+
+function TooltipCard() {
+  return (
+    <section className="panel tooltip-card">
+      <div className="panelhead">
+        <Link to="/docs/tooltip">
+          Tooltip <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <TooltipPreview />
       </div>
     </section>
   )

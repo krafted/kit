@@ -104,9 +104,6 @@
 .terminal .snippet button {
   top: -38px;
 }
-.terminal .snippet [role='status'] {
-  top: -58px;
-}
 .docs .snippet diffs-container {
   background: transparent !important;
 }
@@ -152,7 +149,7 @@
   padding: 0 16px;
   margin: -6px -12px 0;
 }
-.docs .snippet:has(.snippet-heading) > button {
+.docs .snippet:has(.snippet-heading) button {
   top: 8px;
 }
 .source[data-open='false'] .snippet {

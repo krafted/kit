@@ -10,6 +10,7 @@ export const componentPages = [
   { title: 'Selection group', href: '/docs/selection-group' },
   { title: 'Shimmer', href: '/docs/shimmer' },
   { title: 'Tabs', href: '/docs/tabs' },
+  { title: 'Tooltip', href: '/docs/tooltip' },
   { title: 'Truncate', href: '/docs/truncate' },
   { title: 'Turn trail', href: '/docs/turn-trail' },
 ] as const

@@ -1,3 +1,4 @@
+import { Hint } from '../Hint'
 import { Menu } from '@kit/react/menu'
 import { Check, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
@@ -12,17 +13,13 @@ export function ModelPicker() {
   const [model, setModel] = useState<(typeof models)[number]>(models[0])
   return (
     <Menu.Root>
-      <Menu.Trigger
-        variant="ghost"
-        size="sm"
-        className="model"
-        aria-label={`Model: ${model.name}`}
-        title={model.name}
-      >
-        <ModelLogo mark={model.mark} />
-        <span>{model.name}</span>
-        <ChevronDown size={12} />
-      </Menu.Trigger>
+      <Hint label={model.name}>
+        <Menu.Trigger variant="ghost" size="sm" className="model" aria-label={`Model: ${model.name}`}>
+          <ModelLogo mark={model.mark} />
+          <span>{model.name}</span>
+          <ChevronDown size={12} />
+        </Menu.Trigger>
+      </Hint>
       <Menu.Content side="top" aria-label="Choose a model">
         {models.map((option) => (
           <Menu.RadioItem key={option.mark} checked={model === option} onClick={() => setModel(option)}>

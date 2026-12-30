@@ -1,3 +1,4 @@
+import { Hint } from '../Hint'
 import { PreviewControls, Choice } from './PreviewControls'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
@@ -10,6 +11,7 @@ import './shimmer.css'
 export function ShimmerPreview() {
   const [speed, setSpeed] = useState('120 px/s')
   const [paused, toggle] = useState(false)
+  const label = paused ? 'Play shimmer' : 'Pause shimmer'
   return (
     <div className="shimmer-demo">
       <div className="shimmer-sample">
@@ -22,15 +24,17 @@ export function ShimmerPreview() {
           value={speed}
           change={setSpeed}
         />
-        <Button
-          size="sm"
-          variant="outline"
-          shape="square"
-          aria-label={paused ? 'Play shimmer' : 'Pause shimmer'}
-          onClick={() => toggle(!paused)}
-        >
-          {playbackIcon(paused)}
-        </Button>
+        <Hint label={label}>
+          <Button
+            size="sm"
+            variant="outline"
+            shape="square"
+            aria-label={label}
+            onClick={() => toggle(!paused)}
+          >
+            {playbackIcon(paused)}
+          </Button>
+        </Hint>
       </PreviewControls>
     </div>
   )

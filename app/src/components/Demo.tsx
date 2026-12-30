@@ -1,3 +1,4 @@
+import { Hint } from './Hint'
 import { PreviewControls, Choice } from './docs/PreviewControls'
 import { Button } from '@kit/react/button'
 import { Composer } from '@kit/react/composer'
@@ -87,16 +88,18 @@ function Tools({ say }: { say: (text: string) => void }) {
     <>
       <input hidden ref={files} type="file" onChange={(e) => say(e.target.value.split('\\').pop() ?? '')} />
       <span className="composer-tools">
-        <Button
-          variant="ghost"
-          size="sm"
-          shape="circle"
-          className="attachment"
-          aria-label="Choose local attachment"
-          onClick={() => files.current?.click()}
-        >
-          <Plus size={16} />
-        </Button>
+        <Hint label="Choose local attachment">
+          <Button
+            variant="ghost"
+            size="sm"
+            shape="circle"
+            className="attachment"
+            aria-label="Choose local attachment"
+            onClick={() => files.current?.click()}
+          >
+            <Plus size={16} />
+          </Button>
+        </Hint>
         <ModelPicker />
       </span>
     </>
@@ -125,16 +128,11 @@ export function ComposerControls({ value, select, glow, toggle, reset }: Control
         value={glow ? 'on' : 'off'}
         change={(v) => toggle(v === 'on')}
       />
-      <Button
-        variant="outline"
-        size="sm"
-        shape="square"
-        title="Reset example"
-        aria-label="Reset example"
-        onClick={reset}
-      >
-        <RotateCcw size={14} aria-hidden />
-      </Button>
+      <Hint label="Reset example">
+        <Button variant="outline" size="sm" shape="square" aria-label="Reset example" onClick={reset}>
+          <RotateCcw size={14} aria-hidden />
+        </Button>
+      </Hint>
     </PreviewControls>
   )
 }

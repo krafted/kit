@@ -7,6 +7,7 @@ const components = [
   'composer',
   'badge',
   'kbd',
+  'tooltip',
   'segmented-control',
   'command',
   'button',

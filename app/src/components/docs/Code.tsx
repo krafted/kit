@@ -1,3 +1,4 @@
+import { Hint } from '../Hint'
 import { SegmentedControl } from '@kit/react/segmented-control'
 import { useFeedback } from '../../lib/useFeedback'
 import { FileIcon } from './FileIcon'
@@ -49,9 +50,11 @@ function CopyButton({ value }: { value: string }) {
   const copy = () => run(() => navigator.clipboard.writeText(value))
   return (
     <>
-      <button onClick={copy} aria-label={status} title={status}>
-        {status === 'Copied' ? <Check /> : <Copy />}
-      </button>
+      <Hint label={status}>
+        <button onClick={copy} aria-label={status}>
+          {status === 'Copied' ? <Check /> : <Copy />}
+        </button>
+      </Hint>
       <span role="status">{status !== 'Copy code' && status}</span>
     </>
   )

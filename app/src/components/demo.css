@@ -20,6 +20,7 @@
   margin: 0;
   /* Both toolbar controls are centered 24px from the box edge. */
   --queue-icon: 12px;
+  --glass-blur: 3px;
   --queue-action: 24px;
   padding-block: 0 3px;
   padding-inline: calc(24px - var(--queue-icon) / 2) calc(24px - var(--queue-action) / 2);
@@ -155,7 +156,7 @@
     height: 34px;
     gap: 6px;
   }
-  .queue button:first-of-type {
+  .queue button.steer {
     grid-column: 2;
     justify-self: end;
   }

@@ -55,7 +55,7 @@ article > .primitive-demo {
   align-items: center;
   width: min(100%, 340px);
   min-width: 0;
-  font-size: var(--body);
+  font-size: var(--ui);
   line-height: 1.6;
 }
 .truncate-preview svg {
@@ -105,4 +105,18 @@ article > .primitive-demo.confirm-demo {
 
 .view-picker {
   --segment-padding: 9px;
+}
+.primitive-demo:has(> .tooltip-demo) {
+  padding: 0;
+  align-items: stretch;
+}
+.tooltip-demo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.tooltip-demo .samples {
+  flex: 1;
+  min-height: 144px;
+  gap: 4px;
 }

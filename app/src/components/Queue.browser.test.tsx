@@ -26,7 +26,7 @@ it.each([320, 720])('aligns both queue edges with the toolbar at %ipx', async (w
       const stop = center(host.querySelector('.ak-action')!)
       for (const row of rows) {
         expect(center(row.querySelector(':scope > svg')!)).toBeCloseTo(plus)
-        expect(center(row.querySelector('button:last-child svg')!)).toBeCloseTo(stop)
+        expect(center(row.querySelector('button[aria-label^="Delete message"] svg')!)).toBeCloseTo(stop)
       }
     }
   } finally {

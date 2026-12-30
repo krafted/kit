@@ -1,3 +1,4 @@
+import { Hint } from '../Hint'
 import { useHydrated, useSearch, useNavigate } from '@tanstack/react-router'
 import { routingExample } from '../../lib/tabs-routing'
 import { Code } from './Code'
@@ -85,9 +86,7 @@ export function TabsPreview() {
               <WorkspaceTab key={t.name} entry={t} close={() => close(t)} />
             ))}
           </Tabs.List>
-          <Button variant="ghost" shape="square" size="sm" aria-label="New tab" onClick={add}>
-            <Plus size={17} aria-hidden />
-          </Button>
+          <NewTab add={add} />
         </Tabs.Bar>
         {tabs.map((t) => (
           <Tabs.Content key={t.name} value={t.name} hidden={value !== t.name}>
@@ -222,5 +221,15 @@ function Routing() {
         <Code filename="ReviewTabs.tsx" value={routingExample} />
       </details>
     </>
+  )
+}
+
+function NewTab({ add }: { add: () => void }) {
+  return (
+    <Hint label="New tab">
+      <Button variant="ghost" shape="square" size="sm" aria-label="New tab" onClick={add}>
+        <Plus size={17} aria-hidden />
+      </Button>
+    </Hint>
   )
 }

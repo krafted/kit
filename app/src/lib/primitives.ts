@@ -3,6 +3,7 @@ import type { Framework } from './frameworks'
 export const primitives = [
   'badge',
   'kbd',
+  'tooltip',
   'segmented-control',
   'command',
   'button',
@@ -16,6 +17,7 @@ export const primitives = [
 export type Primitive = (typeof primitives)[number]
 const symbols = {
   'segmented-control': 'SegmentedControl',
+  tooltip: 'Tooltip',
   kbd: 'Kbd',
   badge: 'Badge',
   command: 'Command',
@@ -35,6 +37,10 @@ export const labels = {
   'turn-trail': 'Turn trail',
 }
 const examples = {
+  tooltip: `<Tooltip.Root>
+  <button type="button">Save</button>
+  <Tooltip.Content side="top">Save changes</Tooltip.Content>
+</Tooltip.Root>`,
   'segmented-control': `<SegmentedControl.Root aria-label="View" defaultValue="list">
   <SegmentedControl.Item value="list">List</SegmentedControl.Item>
   <SegmentedControl.Item value="grid">Grid</SegmentedControl.Item>
@@ -96,6 +102,8 @@ const lit = {
   SegmentedControl.Item({ value: "list" }, "List"),
   SegmentedControl.Item({ value: "grid" }, "Grid"),
 )`,
+  tooltip:
+    'Tooltip.Root(html`<button type="button">Save</button>`, Tooltip.Content({ side: "top" }, "Save changes"))',
   kbd: 'Kbd({keys:["Command", "K"]})',
   badge: 'Badge({ variant: "accent" }, "Current")',
   command: 'Command({ items, onSelect: select })',
@@ -157,10 +165,13 @@ function exampleHeader(name: Primitive) {
 export function primitiveExample(name: Primitive, fw: Framework) {
   const header = exampleHeader(name)
   if (fw.id === 'svelte') return svelteExample(name, header)
-  if (fw.id === 'lit') return [header, lit[name]]
+  if (fw.id === 'lit') return [litHeader(name, header), lit[name]]
   return templateExample(fw, header, examples[name])
 }
 
+function litHeader(name: Primitive, header: string) {
+  return name === 'tooltip' ? 'import { html } from "lit"\n' + header : header
+}
 function templateExample(fw: Framework, header: string, example: string) {
   if (fw.id === 'vue') return [vueScript(header), vueTemplate(vueExample(example))]
   return [header, example]

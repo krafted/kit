@@ -67,9 +67,6 @@
 .docs .manual-file .snippet button {
   top: -39px;
 }
-.docs .manual-file .snippet [role='status'] {
-  top: -60px;
-}
 .manual-file[data-expanded='false'] diffs-container {
   max-height: 144px;
   overflow: hidden;

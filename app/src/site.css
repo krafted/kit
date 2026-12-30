@@ -219,14 +219,12 @@ code {
 :is(.snippet, .command) svg {
   width: 16px;
 }
-:is(.snippet, .command) span:not(:empty) {
+:is(.snippet, .command) > [role='status'] {
   position: absolute;
-  right: 12px;
-  top: -14px;
-  background: var(--soft);
-  border-radius: 4px;
-  padding: 5px;
-  font-size: var(--ui);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .controls a {
   margin-top: auto;
@@ -309,10 +307,10 @@ footer a {
   --diffs-font-size: var(--ui);
   --diffs-line-height: 26px;
 }
-.snippet > button {
+.snippet button {
   color: #ccc;
 }
-.snippet > button:hover {
+.snippet button:hover {
   color: white;
 }
 :is(.snippet, .command) diffs-container {

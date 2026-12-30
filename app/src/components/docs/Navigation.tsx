@@ -1,3 +1,4 @@
+import { Hint } from '../Hint'
 import { DocsSearch } from './DocsSearch'
 import { useFeedback } from '../../lib/useFeedback'
 import { Link } from '@tanstack/react-router'
@@ -151,9 +152,11 @@ export function DocsHeader({ toggle, light, name }: { toggle: () => void; light:
         <Layers size={16} aria-hidden />
         Registry
       </a>
-      <button className="mode" aria-label={light ? 'Use dark theme' : 'Use light theme'} onClick={toggle}>
-        <Contrast size={17} />
-      </button>
+      <Hint label={light ? 'Use dark theme' : 'Use light theme'}>
+        <button className="mode" aria-label={light ? 'Use dark theme' : 'Use light theme'} onClick={toggle}>
+          <Contrast size={17} />
+        </button>
+      </Hint>
       <a className="add" href="#installation">
         <Plus size={14} />
         Add
@@ -186,16 +189,20 @@ function PageLinks({ name, labels }: { name: string; labels?: boolean }) {
   return (
     <>
       {previous && (
-        <Link {...destination(previous)} aria-label={'Previous, ' + previous.title} title={previous.title}>
-          <ArrowLeft size={16} />
-          {pageLabel(labels, previous.title)}
-        </Link>
+        <Hint label={previous.title}>
+          <Link {...destination(previous)} aria-label={'Previous, ' + previous.title}>
+            <ArrowLeft size={16} />
+            {pageLabel(labels, previous.title)}
+          </Link>
+        </Hint>
       )}
       {next && (
-        <Link {...destination(next)} aria-label={'Next, ' + next.title} title={next.title}>
-          {pageLabel(labels, next.title)}
-          <ArrowRight size={16} />
-        </Link>
+        <Hint label={next.title}>
+          <Link {...destination(next)} aria-label={'Next, ' + next.title}>
+            {pageLabel(labels, next.title)}
+            <ArrowRight size={16} />
+          </Link>
+        </Hint>
       )}
     </>
   )
