@@ -27,6 +27,7 @@ const components = [
   'questionnaire',
   'queue',
   'lightbox',
+  'suggestion-menu',
   'tooltip',
   'segmented-control',
   'command',
@@ -102,8 +103,21 @@ function queueDependency(name: string, dependencies: string[]) {
   if (name.startsWith('queue-')) dependencies.push('@pierre/trees@1.5.0')
 }
 function extraDependencies(name: string, dependencies: string[]) {
-  if (/^(kbd|command|questionnaire|queue|lightbox)-/.test(name)) dependencies.push('lucide@^1.97.0')
-  if (name.startsWith('command-')) dependencies.push('fuzzysort@^3.1.0')
+  if (/^(kbd|command|questionnaire|queue|suggestion-menu|lightbox)-/.test(name))
+    dependencies.push('lucide@^1.97.0')
+  suggestionDependencies(name, dependencies)
+}
+function suggestionDependencies(name: string, dependencies: string[]) {
+  if (name.startsWith('suggestion-menu-'))
+    dependencies.push(
+      'prosemirror-commands@^1.7.3',
+      'prosemirror-history@^1.5.3',
+      'prosemirror-keymap@^1.2.3',
+      'prosemirror-model@^1.26.0',
+      'prosemirror-state@^1.4.4',
+      'prosemirror-view@^1.46.0',
+    )
+  if (/^(command|suggestion-menu)-/.test(name)) dependencies.push('fuzzysort@^3.1.0')
 }
 function runtime(framework: string) {
   return (
@@ -141,28 +155,34 @@ function shared(component: string) {
   return Promise.all([
     ...['.ts', '.gen.ts', '.gen.css'].map((ext) => read('lib/' + component + ext, dir + component + ext)),
     ...swipeFiles(component),
+    ...searchFiles(component),
     ...edges(component),
     ...rowHighlight(component),
     ...iconMask(component),
   ])
+}
+function searchFiles(component: string) {
+  if (!['command', 'suggestion-menu'].includes(component)) return []
+  const parts = component === 'command' ? ['fuzzy'] : ['fuzzy', 'suggestion-editor', 'suggestion-list']
+  return parts.map((name) => read('lib/' + name + '.ts', 'packages/core/lib/' + name + '.ts'))
 }
 function swipeFiles(component: string) {
   if (component !== 'lightbox') return []
   return [read('lib/lightbox-swipe.ts', 'packages/core/lib/lightbox-swipe.ts')]
 }
 function rowHighlight(component: string) {
-  if (!['command', 'menu', 'questionnaire'].includes(component)) return []
+  if (!['suggestion-menu', 'command', 'menu', 'questionnaire'].includes(component)) return []
   return ['row-highlight.ts', 'row-highlight.css'].map((name) =>
     read('lib/' + name, 'packages/core/lib/' + name),
   )
 }
 function iconMask(component: string) {
-  return ['command', 'kbd', 'questionnaire', 'queue', 'lightbox'].includes(component)
+  return ['suggestion-menu', 'command', 'kbd', 'questionnaire', 'queue', 'lightbox'].includes(component)
     ? [read('lib/icon-mask.ts', 'packages/core/lib/icon-mask.ts')]
     : []
 }
 function edges(component: string) {
-  if (!['turn-trail', 'tabs', 'command'].includes(component)) return []
+  if (!['suggestion-menu', 'turn-trail', 'tabs', 'command'].includes(component)) return []
   return ['scroll-edges.ts', 'scroll-edges.css'].map((name) =>
     read('lib/' + name, 'packages/core/lib/' + name),
   )
@@ -172,6 +192,7 @@ async function read(path: string, source: string) {
     path,
     content: (await Bun.file(source).text())
       .replace("@import '../../theme.css'", "@import '../theme.css'")
+      .replaceAll("'../components/suggestion-menu/suggestion-menu'", "'./suggestion-menu'")
       .replaceAll('../../lib/', './')
       .replaceAll("'../components/glass/glass'", "'../../glass/lib/glass'")
       .replaceAll("'../tooltip/tooltip'", "'../../tooltip/lib/tooltip'")

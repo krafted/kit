@@ -27,6 +27,7 @@ import { Route as DocsQueueRouteImport } from './routes/docs.queue'
 import { Route as DocsSegmentedControlRouteImport } from './routes/docs.segmented-control'
 import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
+import { Route as DocsSuggestionMenuRouteImport } from './routes/docs.suggestion-menu'
 import { Route as DocsTabsRouteImport } from './routes/docs.tabs'
 import { Route as DocsThemeRouteImport } from './routes/docs.theme'
 import { Route as DocsTooltipRouteImport } from './routes/docs.tooltip'
@@ -123,6 +124,11 @@ const DocsShimmerRoute = DocsShimmerRouteImport.update({
   path: '/docs/shimmer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsSuggestionMenuRoute = DocsSuggestionMenuRouteImport.update({
+  id: '/docs/suggestion-menu',
+  path: '/docs/suggestion-menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsTabsRoute = DocsTabsRouteImport.update({
   id: '/docs/tabs',
   path: '/docs/tabs',
@@ -168,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
+  '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/tooltip': typeof DocsTooltipRoute
@@ -193,6 +200,7 @@ export interface FileRoutesByTo {
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
+  '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/tooltip': typeof DocsTooltipRoute
@@ -219,6 +227,7 @@ export interface FileRoutesById {
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
+  '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/tooltip': typeof DocsTooltipRoute
@@ -246,6 +255,7 @@ export interface FileRouteTypes {
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
+    | '/docs/suggestion-menu'
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/tooltip'
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
+    | '/docs/suggestion-menu'
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/tooltip'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
+    | '/docs/suggestion-menu'
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/tooltip'
@@ -322,6 +334,7 @@ export interface RootRouteChildren {
   DocsSegmentedControlRoute: typeof DocsSegmentedControlRoute
   DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsShimmerRoute: typeof DocsShimmerRoute
+  DocsSuggestionMenuRoute: typeof DocsSuggestionMenuRoute
   DocsTabsRoute: typeof DocsTabsRoute
   DocsThemeRoute: typeof DocsThemeRoute
   DocsTooltipRoute: typeof DocsTooltipRoute
@@ -457,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsShimmerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/suggestion-menu': {
+      id: '/docs/suggestion-menu'
+      path: '/docs/suggestion-menu'
+      fullPath: '/docs/suggestion-menu'
+      preLoaderRoute: typeof DocsSuggestionMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/tabs': {
       id: '/docs/tabs'
       path: '/docs/tabs'
@@ -514,6 +534,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsSegmentedControlRoute: DocsSegmentedControlRoute,
   DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsShimmerRoute: DocsShimmerRoute,
+  DocsSuggestionMenuRoute: DocsSuggestionMenuRoute,
   DocsTabsRoute: DocsTabsRoute,
   DocsThemeRoute: DocsThemeRoute,
   DocsTooltipRoute: DocsTooltipRoute,

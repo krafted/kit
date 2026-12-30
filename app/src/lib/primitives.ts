@@ -8,6 +8,7 @@ export const primitives = [
   'context-menu',
   'questionnaire',
   'queue',
+  'suggestion-menu',
   'lightbox',
   'tooltip',
   'segmented-control',
@@ -29,6 +30,7 @@ const symbols = {
   'context-menu': 'ContextMenu',
   questionnaire: 'Questionnaire',
   queue: 'Queue',
+  'suggestion-menu': 'SuggestionMenu',
   lightbox: 'Lightbox',
   kbd: 'Kbd',
   badge: 'Badge',
@@ -45,12 +47,20 @@ const symbols = {
 }
 export const labels = {
   ...symbols,
+  'suggestion-menu': 'Suggestion menu',
   'context-menu': 'Context menu',
   'segmented-control': 'Segmented control',
   'selection-group': 'Selection group',
   'turn-trail': 'Turn trail',
 }
 const examples = {
+  'suggestion-menu': `<Composer.Root>
+  <Composer.Addon><SuggestionMenu items={items} /></Composer.Addon>
+  <Composer.Box>
+    <Composer.Input aria-label="Message" />
+    <Composer.Toolbar><Composer.Action /></Composer.Toolbar>
+  </Composer.Box>
+</Composer.Root>`,
   lightbox: `<Lightbox.Root aria-label="Gallery">
   <Lightbox.Trigger src="/lake.jpg" alt="Lake">
     <img src="/lake.jpg" width="80" alt="" />
@@ -130,6 +140,13 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  'suggestion-menu': `<kit-composer>
+  <kit-composer-addon><kit-suggestion-menu .items=\${items}></kit-suggestion-menu></kit-composer-addon>
+  <kit-composer-box>
+    <kit-composer-input></kit-composer-input>
+    <kit-composer-toolbar><kit-composer-action></kit-composer-action></kit-composer-toolbar>
+  </kit-composer-box>
+</kit-composer>`,
   lightbox: `<kit-lightbox aria-label="Gallery">
   <kit-lightbox-trigger src="/lake.jpg" alt="Lake">
     <img src="/lake.jpg" width="80" alt="" />
@@ -248,6 +265,21 @@ function save(answers: Answers) {
   return name === 'command' ? commandHeader : usageHeader(name)
 }
 function primitiveHeader(name: Primitive) {
+  if (name === 'suggestion-menu')
+    return (
+      usageHeader(name) +
+      `
+import { Composer } from "@/components/composer/composer"
+
+const items = [
+  { trigger: "@", id: "brief", value: "Brief", label: "Project brief", group: "Files" },
+  { trigger: "/", id: "plan", value: "/plan", label: "/plan", group: "Commands" },
+  { trigger: "$", id: "review", value: "$review", label: "$review", group: "Skills" }
+]`
+    )
+  return otherHeader(name)
+}
+function otherHeader(name: Primitive) {
   if (name === 'crossfade') return usageHeader(name) + '\n\nconst status = "Saved"'
   return (
     exampleHeader(name) +
@@ -267,7 +299,7 @@ function standardExample(name: Exclude<Primitive, 'queue'>, fw: Framework) {
 
 function litHeader(name: Primitive, header: string) {
   const path = `"@/components/${name}/${name}"`
-  const setup = header.replace(/^[^\n]*/, '')
+  const setup = header.replace(/^[^\n]*/, '').replace('import { Composer } from', 'import')
   const lines = ['import { html } from "lit"', 'import ' + path]
   if (name === 'command') lines.push('import type { CommandItem } from ' + path)
   if (name === 'menu') lines.push('\nfunction copy() { return navigator.clipboard.writeText("Hello") }')
@@ -314,6 +346,7 @@ function vueExample(example: string) {
     .replace('onReorder={reorder}', '@reorder="reorder"')
     .replace('questions={questions} onSubmit={save}', ':questions="questions" :on-submit="save"')
     .replace('items={items} onSelect={select}', ':items="items" @select="select"')
+    .replace('items={items}', ':items="items"')
     .replace('keys={["Command", "K"]}', `:keys="['Command', 'K']"`)
     .replace('{status}', '{{ status }}')
     .replace('speed={120}', ':speed="120"')

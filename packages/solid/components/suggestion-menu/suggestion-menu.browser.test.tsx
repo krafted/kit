@@ -1,0 +1,19 @@
+import { items, suggestionTests } from '../../../core/lib/suggestion-contract'
+import { SuggestionMenu } from './suggestion-menu'
+import { Composer } from '../composer/composer'
+import { render } from 'solid-js/web'
+suggestionTests((host) =>
+  render(
+    () => (
+      <Composer.Root>
+        <Composer.Addon>
+          <SuggestionMenu items={items} />
+        </Composer.Addon>
+        <Composer.Box>
+          <Composer.Input />
+        </Composer.Box>
+      </Composer.Root>
+    ),
+    host,
+  ),
+)

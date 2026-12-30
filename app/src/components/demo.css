@@ -85,6 +85,7 @@
     grid-column: 1;
     grid-row: 1;
   }
+  & .ak-box > .ak-editor,
   & .ak-box > textarea {
     grid-column: 2;
     padding-inline: 4px;

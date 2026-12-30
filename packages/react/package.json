@@ -17,6 +17,7 @@
     "./questionnaire": "./components/questionnaire/questionnaire.tsx",
     "./queue": "./components/queue/queue.tsx",
     "./lightbox": "./components/lightbox/lightbox.tsx",
+    "./suggestion-menu": "./components/suggestion-menu/suggestion-menu.tsx",
     "./glass": "./components/glass/glass.tsx",
     "./tooltip": "./components/tooltip/tooltip.tsx",
     "./segmented-control": "./components/segmented-control/segmented-control.tsx",

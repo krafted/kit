@@ -28,7 +28,7 @@ export function Queue({ entries, edit, steer, remove, reorder }: Props) {
     <List.Root onReorder={reorder} className="queue" inert={leaving} onAnimationEnd={() => remember([])}>
       {visible.map((item, index) => (
         <List.Item key={item.id} label={'Move message ' + (index + 1)}>
-          <Truncate>{item.text}</Truncate>
+          <Truncate>{item.text.replace(/\[([^\]]+)\]\(kit:[^()\s]+\)/g, '$1')}</Truncate>
           <Files files={item.files} />
           <div className="queue-actions">
             <MessageActions item={item} index={index} steer={steer} edit={edit} />

@@ -15,6 +15,7 @@ export const componentPages = [
   { title: 'Segmented control', href: '/docs/segmented-control' },
   { title: 'Selection group', href: '/docs/selection-group' },
   { title: 'Shimmer', href: '/docs/shimmer' },
+  { title: 'Suggestion menu', href: '/docs/suggestion-menu' },
   { title: 'Tabs', href: '/docs/tabs' },
   { title: 'Tooltip', href: '/docs/tooltip' },
   { title: 'Truncate', href: '/docs/truncate' },

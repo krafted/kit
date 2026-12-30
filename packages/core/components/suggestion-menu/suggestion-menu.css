@@ -1,0 +1,154 @@
+.ak-addon:has([data-suggestions]:not([hidden])) > :not([data-suggestions]) {
+  display: none;
+}
+[data-suggestions][hidden] {
+  display: none;
+}
+[data-suggestions] {
+  container-type: inline-size;
+  --axis: to bottom;
+  --kit-item-highlight: var(--control-fill);
+  display: block;
+  margin-inline: 1px;
+  padding-inline: 5px;
+}
+[data-suggestions][data-row-highlight]::before {
+  border-radius: 10px;
+}
+[data-suggestions] > div:not([role]),
+[data-suggestions] [role='option'] {
+  padding-inline: 11px;
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  gap: 9px;
+  white-space: nowrap;
+}
+[data-suggestions] > div:not([role]),
+[data-suggestions] small {
+  font: inherit;
+  color: var(--muted-foreground);
+}
+[data-suggestions] > div:not([role]):not(:first-child) {
+  margin-top: 6px;
+}
+[data-suggestions] [role='option'] {
+  cursor: pointer;
+  user-select: none;
+}
+[data-suggestions] [role='option'] span,
+[data-suggestions] small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-suggestions] small {
+  border: 0;
+  padding: 0;
+  flex-shrink: 4;
+}
+[data-suggestions] mark {
+  color: var(--foreground);
+  font-weight: 650;
+  background: var(--control-fill);
+  border-radius: 3px;
+}
+:is([data-suggestions], [data-suggestion-token]) i {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  font-style: normal;
+  display: inline-grid;
+  place-content: center;
+}
+:is([data-suggestions], [data-suggestion-token]) i[hidden] {
+  display: none;
+}
+:is([data-suggestions], [data-suggestion-token]) i:empty {
+  background: currentColor;
+}
+.ak-box:has(.ak-editor) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ak-box:has(.ak-editor) textarea,
+.ak-editor {
+  grid-column: 1/-1;
+  grid-row: 1;
+}
+.ak-box:has(.ak-editor) textarea {
+  pointer-events: none;
+}
+.ak-box:has(.ak-editor) textarea:not(:placeholder-shown) {
+  opacity: 0;
+}
+.ak-editor {
+  position: relative;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: -8px;
+  padding: 15px 11px 3px;
+  height: 79px;
+  overflow: auto;
+  scrollbar-width: none;
+  color: var(--secondary-foreground);
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+  --axis: to bottom;
+  --edge: min(14px,25%);
+}
+.ak-composer[data-size='compact'] .ak-editor {
+  padding-block: 14px 6px;
+  margin-bottom: -4px;
+  height: auto;
+  min-height: 42px;
+  max-height: calc(8lh + 20px);
+}
+.ak-composer[data-size='compact']:not([data-filled]) .ak-editor {
+  grid-column: 1;
+}
+.ak-composer .ak-editor [data-suggestion-token] {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  vertical-align: baseline;
+  padding: 0;
+  line-height: inherit;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.ak-editor button[data-suggestion-token]:hover {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.ak-editor .ProseMirror-separator {
+  display: inline !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+}
+
+@container (width < 360px) {
+  [data-suggestions] small {
+    display: none;
+  }
+}
+.ak-composer[data-size='compact'][data-filled] .ak-box:has(.ak-editor) textarea:not([inert]) {
+  height: 42px;
+}
+.ak-editor [data-suggestion-token]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+.ak-composer:has(.ak-addon [data-suggestions]:not([hidden]))::before {
+  background: var(--card);
+}
+[data-suggestions] [role='option'] span {
+  min-width: 0;
+}
+[data-suggestions] [role='option'] small {
+  min-width: 0;
+}

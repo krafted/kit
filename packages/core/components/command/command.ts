@@ -1,7 +1,7 @@
 import '../../theme.css'
 import { ArrowLeft, ChevronRight, Search } from 'lucide'
 import { mask } from '../../lib/icon-mask'
-import fuzzysort from 'fuzzysort'
+import { fuzzy } from '../../lib/fuzzy'
 import { highlightRow } from '../../lib/row-highlight'
 import { scrollEdges } from '../../lib/scroll-edges'
 import { connectGlass, glassClass } from '../glass/glass'
@@ -70,12 +70,6 @@ function flatten(items: readonly CommandItem[]): CommandItem[] {
     item.children && !item.disabled ? [item, ...flatten(item.children)] : [item],
   )
 }
-function matched(result: Fuzzysort.KeyResult<CommandItem>): Row {
-  const parts = result
-    .highlight((text) => ({ text, match: true }))
-    .map((part) => (typeof part === 'string' ? { text: part, match: false } : part))
-  return { item: result.obj, parts }
-}
 export function rank(
   items: readonly CommandItem[],
   query: string,
@@ -91,7 +85,7 @@ function searchItems(query: string, items: readonly CommandItem[]) {
   return query ? flatten(items) : items
 }
 function matches(items: CommandItem[], query: string, remote: readonly CommandItem[]) {
-  const rows = fuzzysort.go(query, items, { key: 'label' }).map(matched)
+  const rows = fuzzy(items, query)
   const found = new Set(rows.map((row) => row.item.id))
   return rows.concat(remote.filter((item) => !found.has(item.id)).map((item) => plain(item)))
 }

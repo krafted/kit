@@ -5,6 +5,7 @@ type Item = { name: string; files: Source[]; dependencies: string[] }
 
 export function companion(component: string) {
   const companions: Record<string, string[]> = {
+    'suggestion-menu': ['composer', 'glass'],
     command: ['badge', 'kbd', 'glass'],
     composer: ['glass'],
     tabs: ['truncate', 'tooltip', 'glass'],
@@ -60,7 +61,8 @@ async function withDependency(
   const dependencies = new Set(source.dependencies)
   for (const dep of deps) {
     const dependency = items.find((other) => other.name === item.name.replace(component + '-', dep + '-'))!
-    const extra = await primitive(dependency, dep)
+    const extra =
+      dep === 'composer' ? { files: dependency.files, dependencies: [] } : await primitive(dependency, dep)
     files.push(...folder(dep, extra.files))
     extra.dependencies.forEach((d) => dependencies.add(d))
   }

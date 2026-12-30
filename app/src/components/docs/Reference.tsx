@@ -66,6 +66,11 @@ function Details() {
         toolbar for up to eight lines before scrolling. Clear the text to collapse it. In both sizes, a fade
         at the top or bottom indicates more text in that direction.
       </p>
+      <h3>Suggestions</h3>
+      <p>
+        Install the <a href="/docs/suggestion-menu">suggestion menu</a> and place it in{' '}
+        <code>Composer.Addon</code> to enable the @, / and $ shortcuts in the preview.
+      </p>
       <h3>Placeholder</h3>
       <p>
         The empty field crossfades to “Queue a follow-up message…” during a turn. Set <code>placeholder</code>{' '}

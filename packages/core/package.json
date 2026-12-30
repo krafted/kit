@@ -22,6 +22,7 @@
     "./questionnaire": "./components/questionnaire/questionnaire.ts",
     "./queue": "./components/queue/queue.ts",
     "./lightbox": "./components/lightbox/lightbox.ts",
+    "./suggestion-menu": "./components/suggestion-menu/suggestion-menu.ts",
     "./glass": "./components/glass/glass.ts",
     "./tooltip": "./components/tooltip/tooltip.ts",
     "./segmented-control": "./components/segmented-control/segmented-control.ts",
@@ -29,9 +30,15 @@
     "./command": "./components/command/command.ts"
   },
   "dependencies": {
-    "@pierre/trees": "1.5.0",
     "@chenglou/pretext": "^1",
+    "@pierre/trees": "1.5.0",
     "fuzzysort": "3",
-    "lucide": "^1.97.0"
+    "lucide": "^1.97.0",
+    "prosemirror-commands": "^1.7.3",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.26.0",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.46.0"
   }
 }

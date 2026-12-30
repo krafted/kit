@@ -29,15 +29,11 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>19</small>
+        Components <small>20</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
-          <Demo>
-            <Link to="/docs/composer">
-              Composer <ArrowUpRight size={17} />
-            </Link>
-          </Demo>
+          <ComposerCard />
           <CommandCard />
           <PrimitiveCards />
           <ExtraCards />
@@ -343,5 +339,18 @@ function ContextCard() {
         <ContextPreview />
       </div>
     </section>
+  )
+}
+
+function ComposerCard() {
+  return (
+    <Demo>
+      <Link to="/docs/composer">
+        Composer <ArrowUpRight size={17} />
+      </Link>
+      <Link to="/docs/suggestion-menu">
+        Suggestion menu <ArrowUpRight size={17} />
+      </Link>
+    </Demo>
   )
 }

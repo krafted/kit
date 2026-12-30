@@ -1,3 +1,4 @@
+import { DraftSuggestions } from './DraftSuggestions'
 import { Hint } from './Hint'
 import { PreviewControls, Choice } from './docs/PreviewControls'
 import { Button } from '@kit/react/button'
@@ -61,7 +62,10 @@ export function Stage({
           d.send()
         }}
       >
-        <Composer.Addon>{addon === undefined ? <Queue {...d.queue} /> : addon}</Composer.Addon>
+        <Composer.Addon>
+          <DraftSuggestions />
+          {addon === undefined ? <Queue {...d.queue} /> : addon}
+        </Composer.Addon>
         <Composer.Box>
           <Composer.Input ref={d.field} value={d.draft} onChange={(e) => d.write(e.target.value)} />
           <Composer.Toolbar>
