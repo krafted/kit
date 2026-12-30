@@ -59,7 +59,7 @@ export function measureField(form: HTMLElement) {
 function sizeCompact(form: HTMLElement, field: HTMLTextAreaElement) {
   const filled = field.value.length > 0
   form.toggleAttribute('data-filled', filled)
-  const height = filled ? contentHeight(field) : 30
+  const height = filled ? contentHeight(field) : 42
   form.style.setProperty('--ak-field-size', height + 'px')
 }
 

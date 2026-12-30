@@ -157,7 +157,7 @@
   max-height: 124px;
 }
 .home .stage .ak-composer[data-size='compact'] textarea {
-  max-height: calc(3lh + 8px);
+  max-height: calc(3lh + 20px);
 }
 @container (max-width:540px) {
   .home .stage .queue {

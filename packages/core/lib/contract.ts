@@ -150,6 +150,12 @@ async function checkFades(root: HTMLElement) {
   input.scrollTop = 0
   await expect.poll(edges).toEqual([false, true])
   expect(getComputedStyle(input).maskImage).toContain('linear-gradient')
+  const box = root.querySelector('.ak-box')!
+  const bar = root.querySelector('.ak-bar')!
+  await expect.poll(() => input.getBoundingClientRect().top - box.getBoundingClientRect().top).toBeCloseTo(1)
+  await expect
+    .poll(() => bar.getBoundingClientRect().top - input.getBoundingClientRect().bottom)
+    .toBeCloseTo(0)
   input.scrollTop = 72
   await expect.poll(edges).toEqual([true, true])
   input.scrollTop = input.scrollHeight
