@@ -4,7 +4,7 @@ import { DocsSearch } from './DocsSearch'
 import { useFeedback } from '../../lib/useFeedback'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, ArrowLeft, ArrowRight, Copy, Check, Sun, Moon, Plus } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import {
   headings,
@@ -52,32 +52,48 @@ export function Library() {
   )
 }
 
-function currentSection(sections: string[]) {
-  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2)
-    return sections.at(-1)!
+function reachedHeading(title: string) {
+  const heading = document.getElementById(slug(title))
+  return heading && heading.getBoundingClientRect().top <= 110
+}
+
+function atPageEnd() {
   return (
-    sections.findLast((title) => document.getElementById(slug(title))!.getBoundingClientRect().top <= 110) ??
-    sections[0]
+    window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
   )
 }
 
+function currentSection(sections: string[]) {
+  if (atPageEnd()) return sections.at(-1)!
+  return sections.findLast(reachedHeading) ?? sections[0]
+}
+
 export function Contents({ name = 'Composer' }: { name?: string }) {
-  const sections = headings(name)
+  const sections = useMemo(() => headings(name).slice(1), [name])
   const [active, setActive] = useState(sections[0])
   useEffect(() => {
     const update = () => setActive(currentSection(sections))
+    const resize = new ResizeObserver(update)
+    resize.observe(document.querySelector('.docs article') ?? document.body)
     update()
     window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    window.addEventListener('resize', update)
+    return () => {
+      resize.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [sections])
   return (
     <nav aria-label="On this page" className="contents">
       <strong>On this page</strong>
-      {sections.slice(1).map((title) => (
-        <a href={'#' + slug(title)} key={title} aria-current={title === active ? 'location' : undefined}>
-          {title}
-        </a>
-      ))}
+      <div className="library-links" ref={connectSidebar} data-scroll-mode="buttons">
+        {sections.map((title) => (
+          <a href={'#' + slug(title)} key={title} aria-current={title === active ? 'location' : undefined}>
+            {title}
+          </a>
+        ))}
+      </div>
     </nav>
   )
 }

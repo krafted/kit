@@ -33,6 +33,8 @@ export function connectSidebar(node: HTMLElement | null) {
     fade()
   })
   resize.observe(list)
+  const selection = new MutationObserver(current)
+  selection.observe(list, { subtree: true, attributeFilter: ['aria-current'] })
   const active = list.querySelector<HTMLElement>('a[aria-current]')
   if (active) revealLink(list, active)
   list.addEventListener('pointerover', point, { signal })
@@ -42,6 +44,7 @@ export function connectSidebar(node: HTMLElement | null) {
   current()
   fade()
   return () => {
+    selection.disconnect()
     resize.disconnect()
     controller.abort()
   }

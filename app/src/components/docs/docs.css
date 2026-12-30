@@ -143,7 +143,7 @@ body > header {
 .library a + strong {
   margin-top: 30px;
 }
-.library a {
+.library-links a {
   padding: 0 9px;
   min-height: 30px;
   border-radius: 8px;
@@ -154,11 +154,11 @@ body > header {
   color: var(--text);
 }
 .contents {
-  padding-left: clamp(0px, 10vw - 104px, 40px);
+  padding-left: clamp(9px, 10vw - 104px, 40px);
   color: var(--muted-foreground);
 }
-.contents a {
-  padding: 5px 0;
+.contents .library-links {
+  margin-left: -9px;
 }
 .contents a:hover,
 .contents [aria-current] {

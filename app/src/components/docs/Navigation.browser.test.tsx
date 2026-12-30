@@ -4,7 +4,7 @@ import { FrameworkPicker } from './FrameworkPicker'
 import { lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
-import { MobileContents } from './Navigation'
+import { Contents, MobileContents } from './Navigation'
 import { FileSprite } from './FileIcon'
 import { InstallTabs, Instructions } from '../Install'
 import { Reference } from './Reference'
@@ -179,6 +179,40 @@ it('keeps the command panel in place until the manual is ready', async () => {
     expect(tabs.textContent).toContain('Manual steps')
   } finally {
     resolve()
+    root.unmount()
+    host.remove()
+  }
+})
+
+it('returns the contents highlight to the current section after hovering another link', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  try {
+    root.render(
+      <>
+        <style>{'.contents { display: flex !important; position: fixed; top: 0; right: 0; }'}</style>
+        <Contents />
+        <div style={{ height: '150vh' }} />
+        <h2 id="usage">Usage</h2>
+        <div style={{ height: '150vh' }} />
+      </>,
+    )
+    const current = () => host.querySelector('[aria-current="location"]')?.textContent
+    await expect.poll(current).toBe('Installation')
+    host.querySelector('h2')!.scrollIntoView()
+    await expect.poll(current).toBe('Usage')
+    const list = host.querySelector<HTMLElement>('.library-links')!
+    const y = () => list.style.getPropertyValue('--link-y')
+    const [first, second] = list.querySelectorAll('a')
+    await expect.poll(y).toBe(second.offsetTop + 'px')
+    await userEvent.hover(first)
+    expect(y()).toBe(first.offsetTop + 'px')
+    expect(current()).toBe('Usage')
+    await userEvent.unhover(first)
+    await expect.poll(y).toBe(second.offsetTop + 'px')
+    window.scrollTo(0, document.body.scrollHeight)
+    await expect.poll(current).toBe('Accessibility')
+  } finally {
     root.unmount()
     host.remove()
   }
