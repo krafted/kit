@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router'
 import { FrameworkPicker } from './docs/FrameworkPicker'
 import { Tabs } from '@kit/react/tabs'
 import { useTransition, Suspense, useState, type ReactNode } from 'react'
@@ -116,7 +115,7 @@ function Composition({ fw }: { fw: Framework }) {
       <h2 id="composition">Composition</h2>
       <h3>Message queue</h3>
       <p>
-        Use <Link to="/docs/queue">Queue</Link> inside the addon to reorder messages and display attachments.
+        Use <a href="/docs/queue">Queue</a> inside the addon to reorder messages and display attachments.
       </p>
       <p>
         Place <code>Composer.Addon</code> before <code>Composer.Box</code>. The outer shell expands from the
