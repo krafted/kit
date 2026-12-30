@@ -20,6 +20,9 @@ it.each([320, 720])('aligns both queue edges with the toolbar at %ipx', async (w
       const rows = host.querySelectorAll('.queue li')
       expect(rows).toHaveLength(2)
       const plus = center(host.querySelector('.attachment')!)
+      const model = host.querySelector('.model')!.getBoundingClientRect()
+      const attachment = host.querySelector('.attachment')!.getBoundingClientRect()
+      expect(model.left - attachment.right).toBe(1)
       const stop = center(host.querySelector('.ak-action')!)
       for (const row of rows) {
         expect(center(row.querySelector(':scope > svg')!)).toBeCloseTo(plus)

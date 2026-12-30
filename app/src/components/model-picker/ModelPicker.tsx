@@ -2,7 +2,7 @@ import { Menu } from '@kit/react/menu'
 import { Bot, Check, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import './model-picker.css'
-const models = ['5.6 Sol High', '5.6 Sol Fast', '5.5 Mini']
+const models = ['Aster Bloom', 'Ember Kite', 'Cedar Mist']
 export function ModelPicker() {
   const [model, setModel] = useState(models[0])
   return (

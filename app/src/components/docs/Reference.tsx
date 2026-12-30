@@ -63,7 +63,8 @@ function Details() {
       <h3>Compact mode</h3>
       <p>
         Set <code>size="compact"</code> to start with a single row. As you type, the field grows above the
-        toolbar for up to eight lines before scrolling. Clear the text to collapse it.
+        toolbar for up to eight lines before scrolling. Clear the text to collapse it. In both sizes, a fade
+        at the top or bottom indicates more text in that direction.
       </p>
       <h3>Active glow</h3>
       <p>

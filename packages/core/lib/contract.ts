@@ -19,6 +19,10 @@ export function composerTests(mount: Mount) {
   afterEach(() => {
     dispose()
   })
+  it.each(['default', 'compact'] as const)('fades only scrollable text edges in %s size', async (size) => {
+    dispose = mount(root, { onSubmit, size })
+    await checkFades(root)
+  })
   it('can disable the working glow without disabling Stop', async () => {
     dispose = mount(root, { onSubmit, onStop: vi.fn(), glow: false })
     await expect.element(page.getByRole('button', { name: /stop/i })).toBeEnabled()
@@ -38,12 +42,7 @@ export function composerTests(mount: Mount) {
     onSubmit.mockClear()
     const onStop = vi.fn()
     dispose = mount(root, { onSubmit, onStop, addon: 'Queued' })
-    await expect.element(page.getByText('Queued')).toBeVisible()
-    await checkGlow(root)
-    expect(getComputedStyle(root.querySelector('form')!).borderRadius).toBe('28px')
-    await page.getByRole('textbox', { name: 'Prompt' }).fill('follow-up')
-    await userEvent.keyboard('{Enter}')
-    await page.getByRole('button', { name: 'Stop generating' }).click()
+    await exerciseQueue(root)
     expect(onStop).toHaveBeenCalledOnce()
     expect(onSubmit).toHaveBeenCalledOnce()
     const result = await axe.run(root)
@@ -141,4 +140,30 @@ async function checkAddon(root: HTMLElement) {
   slot.append('Next')
   await vi.waitFor(() => expect(form.dataset.addon).toBe('open'))
   await vi.waitFor(() => expect(getComputedStyle(slot).opacity).toBe('1'))
+}
+
+async function checkFades(root: HTMLElement) {
+  const field = page.getByRole('textbox', { name: 'Prompt' })
+  await field.fill('Test line\n'.repeat(32))
+  const input = root.querySelector('textarea')!
+  const edges = () => [input.hasAttribute('data-before'), input.hasAttribute('data-after')]
+  input.scrollTop = 0
+  await expect.poll(edges).toEqual([false, true])
+  expect(getComputedStyle(input).maskImage).toContain('linear-gradient')
+  input.scrollTop = 72
+  await expect.poll(edges).toEqual([true, true])
+  input.scrollTop = input.scrollHeight
+  await expect.poll(edges).toEqual([true, false])
+  await field.fill('Short')
+  await expect.poll(edges).toEqual([false, false])
+  expect(getComputedStyle(input).maskImage).toBe('none')
+}
+
+async function exerciseQueue(root: HTMLElement) {
+  await expect.element(page.getByText('Queued')).toBeVisible()
+  await checkGlow(root)
+  expect(getComputedStyle(root.querySelector('form')!).borderRadius).toBe('28px')
+  await page.getByRole('textbox', { name: 'Prompt' }).fill('follow-up')
+  await userEvent.keyboard('{Enter}')
+  await page.getByRole('button', { name: 'Stop generating' }).click()
 }

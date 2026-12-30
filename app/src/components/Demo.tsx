@@ -86,17 +86,19 @@ function Tools({ say }: { say: (text: string) => void }) {
   return (
     <>
       <input hidden ref={files} type="file" onChange={(e) => say(e.target.value.split('\\').pop() ?? '')} />
-      <Button
-        variant="ghost"
-        size="sm"
-        shape="circle"
-        className="attachment"
-        aria-label="Choose local attachment"
-        onClick={() => files.current?.click()}
-      >
-        <Plus size={16} />
-      </Button>
-      <ModelPicker />
+      <span className="composer-tools">
+        <Button
+          variant="ghost"
+          size="sm"
+          shape="circle"
+          className="attachment"
+          aria-label="Choose local attachment"
+          onClick={() => files.current?.click()}
+        >
+          <Plus size={16} />
+        </Button>
+        <ModelPicker />
+      </span>
     </>
   )
 }

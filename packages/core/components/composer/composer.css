@@ -152,6 +152,35 @@
   min-height: 60px;
   resize: none;
 }
+@media (forced-colors: none) {
+  .ak-box > textarea {
+    scrollbar-width: none;
+  }
+  .ak-box > textarea::-webkit-scrollbar {
+    display: none;
+  }
+}
+.ak-box > textarea:is([data-before], [data-after]) {
+  --ak-fade: min(0.85lh,25%);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--ak-top, 0px),
+    black calc(100% - var(--ak-bottom, 0px)),
+    transparent
+  );
+}
+.ak-box > textarea[data-before] {
+  --ak-top: var(--ak-fade);
+}
+.ak-box > textarea[data-after] {
+  --ak-bottom: var(--ak-fade);
+}
+@media (forced-colors: active) {
+  .ak-box > textarea:is([data-before], [data-after]) {
+    mask-image: none;
+  }
+}
 .ak-box > textarea::placeholder {
   color: #888;
   opacity: 1;

@@ -68,14 +68,36 @@
   background: #292929;
   color: white;
 }
-.ak-composer[data-size='compact']:not([data-filled]):has(.queue) {
-  & .ak-bar > .attachment {
-    position: absolute;
-    inset-inline-start: 8px;
-    bottom: 8px;
+.composer-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+}
+.stage .ak-composer[data-size='compact']:not([data-filled]) {
+  & > .ak-box {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    column-gap: 4px;
+  }
+  & .ak-bar {
+    display: contents;
+  }
+  & .composer-tools {
+    grid-column: 1;
+    grid-row: 1;
   }
   & .ak-box > textarea {
-    padding-inline-start: 37px;
+    grid-column: 2;
+    padding-inline: 4px;
+  }
+  & .meter {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+  }
+  & .ak-action {
+    grid-column: 4;
+    grid-row: 1;
   }
 }
 .meter {

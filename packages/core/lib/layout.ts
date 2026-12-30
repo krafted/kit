@@ -3,11 +3,13 @@ import { observeOrbit } from './orbit'
 export function observeLayout(anchor: Element) {
   const form = anchor.closest('form')!
   const orbit = observeOrbit(form)
+  const edges = observeEdges(form)
   const resize = new ResizeObserver(refresh)
   let addon: HTMLElement | null = null
   let width = 0
   function refresh() {
     orbit.sync()
+    edges.watch()
     const next = form.querySelector<HTMLElement>(':scope > .ak-addon')
     if (next !== addon) {
       resize.disconnect()
@@ -32,6 +34,7 @@ export function observeLayout(anchor: Element) {
   refresh()
   return () => {
     orbit.disconnect()
+    edges.disconnect()
     changes.disconnect()
     resize.disconnect()
     bounds.disconnect()
@@ -47,8 +50,13 @@ function measureAddon(form: HTMLElement, addon: HTMLElement | null) {
 }
 
 export function measureField(form: HTMLElement) {
-  const field = form.querySelector<HTMLTextAreaElement>(':scope[data-size=compact] > .ak-box > textarea')
+  const field = messageField(form)
   if (!field) return
+  updateEdges(field)
+  if (form.dataset.size !== 'compact') return
+  sizeCompact(form, field)
+}
+function sizeCompact(form: HTMLElement, field: HTMLTextAreaElement) {
   const filled = field.value.length > 0
   form.toggleAttribute('data-filled', filled)
   const height = filled ? contentHeight(field) : 30
@@ -69,4 +77,35 @@ function contentHeight(field: HTMLTextAreaElement) {
   const height = copy.scrollHeight
   copy.remove()
   return height
+}
+
+function messageField(form: HTMLElement) {
+  return form.querySelector<HTMLTextAreaElement>(':scope > .ak-box > textarea:not([inert])')
+}
+function updateEdges(field: HTMLTextAreaElement) {
+  const remaining = field.scrollHeight - field.clientHeight - field.scrollTop
+  field.toggleAttribute('data-before', field.scrollTop > 0.5)
+  field.toggleAttribute('data-after', remaining > 0.5)
+}
+function observeEdges(form: HTMLElement) {
+  let field: HTMLTextAreaElement | null = null
+  const update = () => {
+    if (field) updateEdges(field)
+  }
+  const resize = new ResizeObserver(update)
+  function disconnect() {
+    resize.disconnect()
+    field?.removeEventListener('scroll', update)
+    field = null
+  }
+  function watch() {
+    const next = messageField(form)
+    if (next === field) return
+    disconnect()
+    field = next
+    if (!field) return
+    resize.observe(field)
+    field.addEventListener('scroll', update, { passive: true })
+  }
+  return { watch, disconnect }
 }
