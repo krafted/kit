@@ -16,16 +16,9 @@
   padding: 6px 38px 6px 12px;
   min-height: 54px;
 }
-.docs .snippet .plain-code {
-  font: var(--ui)/26px var(--mono);
-  white-space: pre;
-}
 .docs .snippet button {
   top: 12px;
   right: 7px;
-}
-.docs .syntax[aria-hidden='true'] {
-  inset: 6px 38px auto 12px;
 }
 .source {
   position: relative;

@@ -267,14 +267,12 @@ pre {
 code {
   font-family: var(--mono);
 }
-.command pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: var(--muted);
-}
-.command b {
-  color: var(--text);
-  font-weight: 500;
+.command {
+  background: #171717;
+  padding: 8px 40px 8px 12px;
+  --diffs-font-family: var(--mono);
+  --diffs-font-size: var(--ui);
+  --diffs-line-height: 26px;
 }
 :is(.snippet, .command) button {
   position: absolute;
@@ -389,22 +387,9 @@ footer a {
 .snippet > button:hover {
   color: white;
 }
-.snippet diffs-container {
+:is(.snippet, .command) diffs-container {
   display: block;
   min-width: 0;
-}
-
-.snippet .plain-code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  padding: 8px 0;
-  line-height: 26px;
-}
-.syntax[aria-hidden='true'] {
-  position: absolute;
-  inset: 8px 46px auto 12px;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 .brand img,

@@ -1,47 +1,29 @@
-import { CatchBoundary, ClientOnly } from '@tanstack/react-router'
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { File } from '@pierre/diffs/react'
+import snippets from '../../generated/snippets.json'
+import { options } from '../lib/snippets'
 
-const Highlight = lazy(() => import('./Highlight'))
+const blocks: Record<string, string> = snippets.blocks
+type Props = { name: string; contents: string; numbered?: boolean; markup?: string }
 
-type Props = { name: string; contents: string; numbered?: boolean }
-
-export function ReadableCode(props: Props) {
-  const host = useRef<HTMLDivElement>(null)
-  const [ready, setReady] = useState(false)
-  useLayoutEffect(() => {
-    const element = host.current!
-    // The lazy module can resolve before Pierre has painted any lines.
-    const observer = new ResizeObserver(([entry]) => {
-      const code = renderedCode(element)
-      setReady(entry.contentRect.height >= 20 && !!code?.textContent.trim())
-    })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
+export function ReadableCode({ name, contents, numbered, markup }: Props) {
+  const body = markup ?? example(name, contents)
   return (
-    <>
-      {!ready && (
-        <pre className="plain-code">
-          <code>{props.contents}</code>
-        </pre>
-      )}
-      <div ref={host} className="syntax" aria-hidden={!ready}>
-        <ClientOnly>
-          <CatchBoundary getResetKey={() => props.contents} errorComponent={Unavailable}>
-            <Suspense fallback={null}>
-              <Highlight {...props} />
-            </Suspense>
-          </CatchBoundary>
-        </ClientOnly>
-      </div>
-    </>
+    <File
+      file={{ name, contents }}
+      options={options(numbered, name === 'quick.sh')}
+      prerenderedHTML={snippets.styles + body}
+    />
   )
 }
 
-function Unavailable() {
-  return null
+function example(name: string, contents: string) {
+  // Only substitute a validated hex color into the pre-highlighted preview.
+  const color = contents.match(/#[0-9a-f]{6}\b/i)?.[0] || '#629fff'
+  const body = blocks[name + '\n' + contents.replace(color, '#629fff')]
+  assertRendered(body, name)
+  return body.replace('#629fff', color)
 }
 
-function renderedCode(element: HTMLElement) {
-  return element.querySelector('diffs-container')?.shadowRoot?.querySelector('code')
+function assertRendered(body: string, name: string) {
+  if (!body) throw new Error('Missing prerendered example for ' + name)
 }

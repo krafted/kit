@@ -61,7 +61,7 @@
 .docs .manual-file .snippet [role='status'] {
   top: -60px;
 }
-.manual-file[data-expanded='false'] :is(.syntax, .plain-code) {
+.manual-file[data-expanded='false'] diffs-container {
   max-height: 144px;
   overflow: hidden;
   mask-image: linear-gradient(black 45%, transparent);

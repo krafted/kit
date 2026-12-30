@@ -8,7 +8,7 @@
   ],
   "packageManager": "bun@1.5.0",
   "scripts": {
-    "test": "vitest run",
+    "test": "bun registry && vitest run",
     "registry": "bun scripts/registry.ts",
     "dev": "bun registry && cd app && vite",
     "build": "bun registry && cd app && vite build",

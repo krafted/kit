@@ -1,20 +1,14 @@
 import { Terminal, ArrowRight } from 'lucide-react'
-import { useState, type CSSProperties } from 'react'
-import { Link, useHydrated } from '@tanstack/react-router'
+import { startTransition, Suspense, useState, type CSSProperties } from 'react'
+import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
 import { Manual } from './docs/Manual'
 import { Code, TerminalCommand } from './docs/Code'
-function useCommand(fw: Framework) {
-  const canonical = 'https://kit.krafted.dev'
-  // Keep copied install commands usable on the original domain during DNS migration.
-  const legacy = 'https://agentkit.krafted.dev'
-  const origin = useHydrated() && location.origin === legacy ? legacy : canonical
-  return `bunx shadcn@latest add ${origin}/r/composer-${fw.id}.json`
-}
+import { installCommand, imports, usage } from '../lib/snippets'
 export function Install() {
   const [fw, set] = useState<Framework>(frameworks[0])
-  const command = useCommand(fw)
+  const command = installCommand(fw)
   return (
     <section className="panel install">
       <div className="panelhead">
@@ -35,12 +29,8 @@ export function Install() {
 }
 
 export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
-  const command = useCommand(fw)
+  const command = installCommand(fw)
   const [manual, choose] = useState(false)
-  const imports = fw.example
-    .split('\n')
-    .filter((line) => line.startsWith('import '))
-    .join('\n')
   return (
     <>
       <h2 id="installation">Installation</h2>
@@ -48,36 +38,25 @@ export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
         <button aria-pressed={!manual} onClick={() => choose(false)}>
           Command
         </button>
-        <button aria-pressed={manual} onClick={() => choose(true)}>
+        <button aria-pressed={manual} onClick={() => startTransition(() => choose(true))}>
           Manual
         </button>
       </div>
-      {manual ? <Manual key={fw.id} fw={fw} /> : <TerminalCommand command={command} />}
+      <Suspense fallback={<TerminalCommand command={command} />}>
+        {manual ? <Manual fw={fw} /> : <TerminalCommand command={command} />}
+      </Suspense>
       <h2 id="usage">Usage</h2>
-      <Code filename={fw.filename} value={imports} />
+      <Code filename={fw.filename} value={imports(fw)} />
       <Code filename={fw.filename} value={usage(fw)} />
       <Composition fw={fw} />
     </>
   )
 }
-function usage(fw: Framework) {
-  if (fw.id === 'lit')
-    return 'Composer.Root({ onSubmit },\n  Composer.Box(\n    Composer.Input({ label: "Prompt" }),\n    Composer.Toolbar(Composer.Action({}))\n  )\n)'
-  const submit = fw.id === 'vue' ? '@submit.prevent="send"' : 'onSubmit={send}'
-  return `<Composer.Root ${submit}>
-  <Composer.Box>
-    <Composer.Input aria-label="Prompt" />
-    <Composer.Toolbar>
-      <Composer.Action />
-    </Composer.Toolbar>
-  </Composer.Box>
-</Composer.Root>`
-}
 export function Picker({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
   return (
     <div className="frameworks" role="group" aria-label="Framework">
       {frameworks.map((f) => (
-        <button key={f.id} aria-pressed={f === fw} onClick={() => set(f)}>
+        <button key={f.id} aria-pressed={f === fw} onClick={() => startTransition(() => set(f))}>
           <i style={{ '--icon': `url("${f.icon}")` } as CSSProperties} />
           {f.name}
         </button>

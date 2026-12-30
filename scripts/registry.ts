@@ -1,6 +1,8 @@
+import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
 const items = await Promise.all(Object.entries(frameworks).map(makeItem))
+await generateSnippets(items)
 await Bun.write(
   'app/public/r/registry.json',
   JSON.stringify({

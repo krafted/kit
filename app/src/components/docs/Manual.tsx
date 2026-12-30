@@ -1,37 +1,36 @@
-import { useEffect, useState } from 'react'
+import { lazy, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import type { Framework } from '../../lib/frameworks'
+import { frameworks, type Framework } from '../../lib/frameworks'
 import { Code, TerminalCommand } from './Code'
 import './manual.css'
 
-type Source = { path: string; content: string }
+type Source = { path: string; content: string; markup: string }
 type Item = { files: Source[]; dependencies: string[] }
 
+// Keep the larger highlighted source files out of the initial page bundle.
+const manuals = new Map(
+  frameworks.map((fw) => [
+    fw.id,
+    lazy(async () => {
+      const url = '/r/composer-' + fw.id + '.json'
+      try {
+        const { default: item } = await import(`../../../generated/composer-${fw.id}.json`)
+        return { default: () => <Steps fw={fw} item={item} url={url} /> }
+      } catch {
+        return {
+          default: () => (
+            <p role="status">
+              Could not load the source files. Open the <a href={url}>{fw.name} registry item</a>.
+            </p>
+          ),
+        }
+      }
+    }),
+  ]),
+)
 export function Manual({ fw }: { fw: Framework }) {
-  const url = '/r/composer-' + fw.id + '.json'
-  const [item, load] = useState<Item>()
-  const [failed, fail] = useState(false)
-  useEffect(() => {
-    const controller = new AbortController()
-    fetch(url, { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(response.statusText)
-        const result: Item = await response.json()
-        if (!controller.signal.aborted) load(result)
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) fail(true)
-      })
-    return () => controller.abort()
-  }, [url])
-  if (!item)
-    return (
-      <p role="status">
-        {failed ? 'Could not load the source files. Open the ' : 'Loading the '}
-        <a href={url}>{fw.name} registry item</a>.
-      </p>
-    )
-  return <Steps fw={fw} url={url} item={item} />
+  const Guide = manuals.get(fw.id)!
+  return <Guide />
 }
 function Steps({ fw, url, item }: { fw: Framework; url: string; item: Item }) {
   return (
@@ -81,7 +80,7 @@ function File({ file }: { file: Source }) {
         <ChevronDown size={16} />
       </button>
       <div id={file.path}>
-        <Code filename={file.path} value={file.content} numbered />
+        <Code filename={file.path} value={file.content} markup={file.markup} numbered />
       </div>
     </div>
   )

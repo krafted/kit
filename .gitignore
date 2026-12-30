@@ -9,3 +9,5 @@ dist
 app/public/r
 __screenshots__
 .vitest-attachments
+
+app/generated/*.json
