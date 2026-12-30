@@ -6,6 +6,15 @@ body:has(.docs) header {
   z-index: 15;
   border: 0;
 }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    body:has(.docs) header {
+      background: color-mix(in srgb, var(--bg) 76%, transparent);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+  }
+}
 .docbar {
   display: flex;
   align-items: center;
