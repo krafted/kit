@@ -5,7 +5,7 @@ export function ContextPreview() {
   const [value, set] = useState('Right-click here')
   return (
     <ContextMenu.Root>
-      <ContextMenu.Trigger className="context-target" aria-label="Project actions">
+      <ContextMenu.Trigger className="context-target" aria-label={value + ' · Project actions'}>
         <Folder aria-hidden size={18} />
         <span role="status">{value}</span>
       </ContextMenu.Trigger>

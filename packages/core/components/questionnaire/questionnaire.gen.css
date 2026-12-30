@@ -103,7 +103,7 @@
   border-radius: 12px;
 }
 [data-q-row]:has([data-answer]:disabled) {
-  opacity: 0.5;
+  color: var(--q-muted);
 }
 [data-q-row] [aria-pressed='true'][data-answer] {
   color: inherit;

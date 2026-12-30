@@ -57,7 +57,7 @@
             value={o.value}
             disabled={o.disabled}
             aria-pressed="false"
-            aria-label={o.label}
+            aria-label={j + 1 + '. ' + o.label}
             aria-keyshortcuts={shortcut(j)}>{j + 1}</button
           >
           <span data-q-label=""

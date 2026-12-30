@@ -1,3 +1,4 @@
+import axe from 'axe-core'
 import { it, expect, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import type { QuestionnaireOptions } from '../components/questionnaire/questionnaire'
@@ -36,6 +37,16 @@ async function fixture(mount: Mount) {
   }
 }
 export function questionnaireTests(mount: Mount) {
+  it('exposes the visible shortcut and option name together', async () => {
+    const { page, dispose } = await fixture(mount)
+    try {
+      expect(page().querySelector('[data-answer]')?.getAttribute('aria-label')).toBe('1. Dark')
+      expect((await axe.run(page())).violations.map((v) => v.id)).toEqual([])
+    } finally {
+      dispose()
+    }
+  })
+
   it('flashes then advances, preserves multiple answers and skips disabled options', async () => {
     const { page, save, dispose } = await fixture(mount)
     try {

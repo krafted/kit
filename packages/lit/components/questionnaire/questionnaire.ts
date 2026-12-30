@@ -85,7 +85,7 @@ function option(p: Props, o: Choice, j: number) {
       value=${o.value}
       ?disabled=${o.disabled}
       aria-pressed="false"
-      aria-label=${o.label}
+      aria-label=${j + 1 + '. ' + o.label}
       aria-keyshortcuts=${ifDefined(shortcut(j))}
     >
       ${j + 1}
