@@ -25,10 +25,10 @@ export function SelectionPreview() {
           Select <span ref={passage}>a few words</span> to add them to a conversation.
         </p>
         <SelectionGroup.Toolbar side={side} align={align}>
-          <SelectionGroup.Action onAction={(text) => setResult('Chat · ' + text)}>
+          <SelectionGroup.Action onClick={(text) => setResult('Chat · ' + text)}>
             <MessageSquareText aria-hidden /> Add to chat
           </SelectionGroup.Action>
-          <SelectionGroup.Action onAction={(text) => setResult('Side chat · ' + text)}>
+          <SelectionGroup.Action onClick={(text) => setResult('Side chat · ' + text)}>
             <MessageSquareShare aria-hidden /> Add to side chat
           </SelectionGroup.Action>
         </SelectionGroup.Toolbar>
@@ -57,7 +57,7 @@ export function SelectionGuide() {
         the viewport edge.
       </p>
       <p>
-        Each action receives the selected string through <code>onAction</code> or Vue’s <code>@action</code>.
+        Each action receives the selected string through <code>onClick</code> or Vue’s <code>@click</code>.
         The demo shows the destination and excerpt locally. It does not send messages.
       </p>
       <p>

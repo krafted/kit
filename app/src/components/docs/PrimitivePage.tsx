@@ -1,3 +1,4 @@
+import { TabsGuide, TabsPreview } from './TabsGuide'
 import { SelectionPreview, SelectionGuide } from './SelectionGuide'
 import { TrailGuide, TrailPreview } from './TrailGuide'
 import { confirmAction } from '@kit/core/confirm-action'
@@ -15,6 +16,7 @@ import { Title, Library, Pagination, Contents } from './Navigation'
 import './primitives.css'
 
 const previews = {
+  tabs: TabsPreview,
   'selection-group': SelectionPreview,
   'turn-trail': TrailPreview,
   button: ButtonPreview,
@@ -22,6 +24,7 @@ const previews = {
   truncate: TruncatePreview,
 }
 const guides = {
+  tabs: TabsGuide,
   'selection-group': SelectionGuide,
   'turn-trail': TrailGuide,
   button: ButtonGuide,
@@ -29,6 +32,7 @@ const guides = {
   truncate: TruncateGuide,
 }
 const descriptions = {
+  tabs: 'Switch between related views in a horizontal or vertical tab list.',
   'selection-group': 'Show a floating group of actions when someone selects text.',
   'turn-trail':
     'Navigate a conversation by turn. Scroll the chat to follow your position, or select a mark to jump.',

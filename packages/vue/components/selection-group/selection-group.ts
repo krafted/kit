@@ -37,7 +37,7 @@ const Toolbar = defineComponent({
 const Action = defineComponent({
   inheritAttrs: false,
   props: buttonProps,
-  emits: { action: (_text: string) => true },
+  emits: { click: (_text: string) => true },
   setup(p, { attrs, emit, slots }) {
     return () =>
       h(
@@ -49,7 +49,7 @@ const Action = defineComponent({
           variant: p.variant ?? 'ghost',
           size: p.size ?? 'sm',
           type: 'button',
-          onClick: (e: MouseEvent) => performAction(e, (text) => emit('action', text)),
+          onClick: (e: MouseEvent) => performAction(e, (text) => emit('click', text)),
         },
         slots,
       )

@@ -1,0 +1,24 @@
+import { tabsTests } from '../../../core/lib/tabs-contract'
+import { Tabs } from './tabs'
+import { createRoot } from 'react-dom/client'
+tabsTests((host, onValueChange, onClick) => {
+  const root = createRoot(host)
+  root.render(
+    <Tabs.Root onValueChange={onValueChange}>
+      <Tabs.List aria-label="Workspace">
+        <Tabs.Trigger value="files">Files</Tabs.Trigger>
+        <Tabs.Trigger value="archive" disabled>
+          Archive
+        </Tabs.Trigger>
+        <Tabs.Item>
+          <Tabs.Trigger value="notes">Notes and an extremely long title</Tabs.Trigger>
+          <Tabs.Close onClick={onClick} />
+          <Tabs.Preview>Preview</Tabs.Preview>
+        </Tabs.Item>
+      </Tabs.List>
+      <Tabs.Content value="files">Files</Tabs.Content>
+      <Tabs.Content value="notes">Notes</Tabs.Content>
+    </Tabs.Root>,
+  )
+  return () => root.unmount()
+})

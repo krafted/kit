@@ -1,15 +1,15 @@
 import { selectionTests } from '../../../core/lib/selection-contract'
 import { SelectionGroup as Group } from './selection-group'
 import { render, html, nothing } from 'lit'
-selectionTests((host, onAction) => {
+selectionTests((host, onClick) => {
   render(
     Group.Root(
       html`<p>Selected words</p>`,
       Group.Toolbar(
         {},
-        Group.Action({ onAction }, 'Add'),
-        Group.Action({ onAction, disabled: true }, 'Disabled'),
-        Group.Action({ onAction }, 'Share'),
+        Group.Action({ onClick }, 'Add'),
+        Group.Action({ onClick, disabled: true }, 'Disabled'),
+        Group.Action({ onClick }, 'Share'),
       ),
     ),
     host,

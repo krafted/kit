@@ -1,23 +1,6 @@
 [data-turn-trail] {
   --pitch: 10px;
   --axis: to bottom;
-  --edge: min(32px, 25%);
-  mask-image: linear-gradient(
-    var(--axis),
-    transparent,
-    black var(--start, 0px),
-    black calc(100% - var(--end, 0px)),
-    transparent
-  );
-}
-[data-turn-trail][data-before] {
-  --start: var(--edge);
-}
-[data-turn-trail][data-after] {
-  --end: var(--edge);
-}
-[data-turn-trail]::-webkit-scrollbar {
-  display: none;
 }
 [data-turn-trail]:is([data-side='left'], [data-side='right']) {
   flex-direction: column;

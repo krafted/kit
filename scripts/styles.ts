@@ -1,7 +1,7 @@
 import { transformFileSync } from '@babel/core'
 import stylex, { type Rule } from '@stylexjs/babel-plugin'
 
-for (const component of ['button', 'menu', 'truncate', 'turn-trail', 'selection-group']) {
+for (const component of ['button', 'menu', 'truncate', 'turn-trail', 'selection-group', 'tabs']) {
   const prefix = 'packages/core/components/' + component + '/' + component
   const result = transformFileSync(prefix + '.stylex.ts', {
     plugins: [[stylex, { dev: false, runtimeInjection: false }]],

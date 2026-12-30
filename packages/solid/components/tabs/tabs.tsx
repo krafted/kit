@@ -1,0 +1,106 @@
+import { onMount, onCleanup, splitProps, type JSX } from 'solid-js'
+import { classes, connectTabs, type TabsOptions, type ListOptions } from '@kit/core/tabs'
+import { Truncate } from '../truncate/truncate'
+type Div = JSX.HTMLAttributes<HTMLDivElement>
+type Button = JSX.ButtonHTMLAttributes<HTMLButtonElement>
+function Root(props: Div & TabsOptions) {
+  const [p, rest] = splitProps(props, [
+    'value',
+    'defaultValue',
+    'orientation',
+    'scrollMode',
+    'onValueChange',
+    'class',
+  ])
+  let root!: HTMLDivElement
+  onMount(() => onCleanup(connectTabs(root, (v) => p.onValueChange?.(v))))
+  return (
+    <div
+      {...rest}
+      data-tabs=""
+      ref={(el) => {
+        root = el
+      }}
+      data-value={p.value}
+      data-default={p.defaultValue}
+      data-orientation={p.orientation}
+      data-scroll-mode={p.scrollMode}
+      class={classes.root + ' ' + (p.class ?? '')}
+    />
+  )
+}
+function Bar(props: Div) {
+  return <div data-tabs-bar="" {...props} />
+}
+function List(props: Div & ListOptions) {
+  const [p, rest] = splitProps(props, [
+    'class',
+    'children',
+    'aria-label',
+    'aria-labelledby',
+    'aria-describedby',
+    'previousLabel',
+    'nextLabel',
+  ])
+  return (
+    <div data-tabs-strip="">
+      <button
+        type="button"
+        data-tabs-scroll="previous"
+        aria-label={p.previousLabel ?? 'Scroll to previous tabs'}
+      />
+      <div
+        data-tabs-list=""
+
+        {...rest}
+        class={[classes.list, p.class].join(' ')}
+      >
+        <div
+          role="tablist"
+          aria-label={p['aria-label']}
+          aria-labelledby={p['aria-labelledby']}
+          aria-describedby={p['aria-describedby']}
+        />
+        {p.children}
+      </div>
+      <button type="button" data-tabs-scroll="next" aria-label={p.nextLabel ?? 'Scroll to next tabs'} />
+    </div>
+  )
+}
+function Item(props: Div) {
+  return <div role="presentation" data-tabs-item="" {...props} />
+}
+function Trigger(props: Button & { value: string }) {
+  const [p, rest] = splitProps(props, ['class', 'value', 'children'])
+  return (
+    <button
+      type="button"
+      role="tab"
+      {...rest}
+      data-value={p.value}
+      class={[classes.trigger, p.class].join(' ')}
+    >
+      <Truncate>{p.children}</Truncate>
+    </button>
+  )
+}
+function Close(props: Button) {
+  return <button type="button" tabIndex={-1} data-tabs-close="" aria-label="Close tab" {...props} />
+}
+function Preview(props: Div) {
+  const [p, rest] = splitProps(props, ['class'])
+  return (
+    <div
+      data-tabs-preview=""
+      popover="manual"
+      role="tooltip"
+      {...rest}
+      class={[classes.preview, p.class].join(' ')}
+    />
+  )
+}
+function Content(props: Div & { value: string }) {
+  const [p, rest] = splitProps(props, ['value'])
+  return <div hidden tabIndex={0} role="tabpanel" data-value={p.value} {...rest} />
+}
+export const Tabs = { Root, Bar, List, Item, Trigger, Close, Preview, Content }

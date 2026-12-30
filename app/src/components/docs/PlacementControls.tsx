@@ -22,7 +22,7 @@ type ChoiceProps<T extends string> = {
   value: T
   change: (v: T) => void
 }
-function Choice<T extends string>({ label, options, value, change }: ChoiceProps<T>) {
+export function Choice<T extends string>({ label, options, value, change }: ChoiceProps<T>) {
   return (
     <Menu.Root>
       <Menu.Trigger variant="outline" size="sm">

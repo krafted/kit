@@ -1,0 +1,139 @@
+import { useRef, useState } from 'react'
+import { Tabs } from '@kit/react/tabs'
+import { Button } from '@kit/react/button'
+import { Truncate } from '@kit/react/truncate'
+import { Folder, GitPullRequest, FileText, Plus, X } from 'lucide-react'
+import { Choice } from './PlacementControls'
+import './tabs.css'
+const workspace = [
+  { name: 'Files', icon: Folder, rows: ['components', 'lib', 'README.md'] },
+  {
+    name: 'Pull requests',
+    icon: GitPullRequest,
+    rows: ['Add keyboard shortcuts', 'Update the release notes'],
+  },
+  ...[
+    'Getting started with the workspace',
+    'Contributing',
+    'Changelog',
+    'Roadmap',
+    'Deployment checklist',
+    'Release notes',
+    'License',
+  ].map((name) => ({ name, icon: FileText, rows: [name + '.md', 'Last edited yesterday'] })),
+]
+type Entry = (typeof workspace)[number]
+function WorkspaceTab({ entry, close }: { entry: Entry; close: () => void }) {
+  return (
+    <Tabs.Item>
+      <entry.icon aria-hidden />
+      <Tabs.Trigger value={entry.name}>{entry.name}</Tabs.Trigger>
+      {entry !== workspace[0] && (
+        <Tabs.Close aria-label={'Close ' + entry.name} onClick={close}>
+          <X aria-hidden />
+        </Tabs.Close>
+      )}
+      <Tabs.Preview>
+        <strong>{entry.name}</strong>
+        <div>{entry.rows[0]}</div>
+      </Tabs.Preview>
+    </Tabs.Item>
+  )
+}
+function useWorkspace() {
+  const [count, size] = useState<'few' | 'many'>('few')
+  const [tabs, set] = useState(workspace.slice(0, 2))
+  const [value, select] = useState('Pull requests')
+  const id = useRef(0)
+  function reset(next: typeof count) {
+    size(next)
+    set(next === 'few' ? workspace.slice(0, 2) : workspace)
+    select('Pull requests')
+  }
+  function add() {
+    const name = 'Untitled ' + ++id.current
+    set([...tabs, { name, icon: FileText, rows: ['Start writing…'] }])
+    select(name)
+  }
+  function close(entry: Entry) {
+    const remaining = tabs.filter((t) => t !== entry)
+    if (entry.name === value) select(remaining[Math.min(tabs.indexOf(entry), remaining.length - 1)].name)
+    set(remaining)
+  }
+  return { tabs, value, count, reset, select, add, close }
+}
+export function TabsPreview() {
+  const { tabs, value, count, reset, select, add, close } = useWorkspace()
+  const [orientation, orient] = useState<'horizontal' | 'vertical'>('horizontal')
+  const [mode, scroll] = useState<'buttons' | 'hover'>('buttons')
+  return (
+    <div className="workspace-demo">
+      <Tabs.Root orientation={orientation} scrollMode={mode} value={value} onValueChange={select}>
+        <Tabs.Bar>
+          <Tabs.List aria-label="Workspace">
+            {tabs.map((t) => (
+              <WorkspaceTab key={t.name} entry={t} close={() => close(t)} />
+            ))}
+          </Tabs.List>
+          <Button variant="ghost" shape="square" size="sm" aria-label="New tab" onClick={add}>
+            <Plus size={17} aria-hidden />
+          </Button>
+        </Tabs.Bar>
+        {tabs.map((t) => (
+          <Tabs.Content key={t.name} value={t.name} hidden={value !== t.name}>
+            {t.rows.map((row) => (
+              <div className="workspace-row" key={row}>
+                <t.icon aria-hidden size={15} />
+                <Truncate>{row}</Truncate>
+              </div>
+            ))}
+          </Tabs.Content>
+        ))}
+      </Tabs.Root>
+      <div className="placement-controls">
+        <Choice label="Tabs" options={['few', 'many'] as const} value={count} change={reset} />
+        <Choice
+          label="Layout"
+          options={['horizontal', 'vertical'] as const}
+          value={orientation}
+          change={orient}
+        />
+        <Choice label="Scroll" options={['buttons', 'hover'] as const} value={mode} change={scroll} />
+      </div>
+    </div>
+  )
+}
+export function TabsGuide() {
+  return (
+    <>
+      <h2 id="composition">Composition</h2>
+      <p>
+        Pair each <code>Tabs.Trigger</code> with a <code>Tabs.Content</code> using the same unique value.
+        Labels use Truncate automatically. For an icon, close button or hover card, group them with the
+        trigger inside <code>Tabs.Item</code>. Place an SVG before the trigger and <code>Tabs.Close</code> or{' '}
+        <code>Tabs.Preview</code> after it.
+      </p>
+      <p>
+        Wrap the list and a new-tab button in <code>Tabs.Bar</code> to keep the button visible while the list
+        scrolls. Your app owns the open tabs and handles close clicks.
+      </p>
+      <h2 id="api-reference">API Reference</h2>
+      <p>
+        Set <code>defaultValue</code> on the root for initial selection, or control it with <code>value</code>{' '}
+        and <code>onValueChange</code> (Vue’s <code>@value-change</code>). The first enabled tab is the
+        default.
+      </p>
+      <p>
+        Set <code>orientation</code> to horizontal or vertical. Switch <code>scrollMode</code> from buttons to
+        hover to scroll faster as the pointer approaches an edge. Set <code>--tabs-width</code> for the
+        maximum label area and <code>--tabs-height</code> for the vertical list height.
+      </p>
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        Name the list and each close button. Use the arrow keys along the list to switch tabs, or Home and End
+        to jump to either end. Disabled tabs are skipped. Delete activates the focused tab’s close button.
+        Previews open on hover or keyboard focus and dismiss with Escape. Keep preview content noninteractive.
+      </p>
+    </>
+  )
+}

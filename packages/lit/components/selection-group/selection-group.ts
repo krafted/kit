@@ -37,10 +37,10 @@ function Toolbar(
     ${children}
   </div>`
 }
-type ActionProps = Omit<ButtonProps, 'href' | 'onClick' | 'type'> & { onAction: ActionHandler }
-function Action({ onAction, ...props }: ActionProps, ...children: unknown[]) {
+type ActionProps = Omit<ButtonProps, 'href' | 'onClick' | 'type'> & { onClick: ActionHandler }
+function Action({ onClick, ...props }: ActionProps, ...children: unknown[]) {
   return Button(
-    { variant: 'ghost', size: 'sm', ...props, type: 'button', onClick: (e) => performAction(e, onAction) },
+    { variant: 'ghost', size: 'sm', ...props, type: 'button', onClick: (e) => performAction(e, onClick) },
     children,
   )
 }

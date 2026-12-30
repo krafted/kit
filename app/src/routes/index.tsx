@@ -1,3 +1,4 @@
+import { TabsPreview } from '../components/docs/TabsGuide'
 import { SelectionPreview } from '../components/docs/SelectionGuide'
 import { TrailPreview } from '../components/docs/TrailGuide'
 import { TruncatePreview } from '../components/docs/TruncateGuide'
@@ -29,7 +30,7 @@ function Home() {
       </section>
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>06</small>
+        Components <small>07</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -40,6 +41,7 @@ function Home() {
         <Install />
         <PrimitiveCards />
         <SelectionCard />
+        <TabsCard />
         <TrailCard />
       </div>
       <h2 id="utils" className="section">
@@ -108,7 +110,7 @@ function TrailCard() {
     <section className="panel trail-card">
       <div className="panelhead">
         <Link to="/docs/turn-trail">
-          TurnTrail <ArrowUpRight size={17} />
+          Turn trail <ArrowUpRight size={17} />
         </Link>
       </div>
       <div className="primitive-demo">
@@ -123,11 +125,26 @@ function SelectionCard() {
     <section className="panel">
       <div className="panelhead">
         <Link to="/docs/selection-group">
-          SelectionGroup <ArrowUpRight size={17} />
+          Selection group <ArrowUpRight size={17} />
         </Link>
       </div>
       <div className="primitive-demo">
         <SelectionPreview />
+      </div>
+    </section>
+  )
+}
+
+function TabsCard() {
+  return (
+    <section className="panel">
+      <div className="panelhead">
+        <Link to="/docs/tabs">
+          Tabs <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <TabsPreview />
       </div>
     </section>
   )

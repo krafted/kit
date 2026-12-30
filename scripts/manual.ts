@@ -3,15 +3,18 @@ import { strToU8, zipSync } from 'fflate'
 type Source = { path: string; content: string }
 type Item = { name: string; files: Source[]; dependencies: string[] }
 
+export function companion(component: string) {
+  if (component === 'tabs') return 'truncate'
+  return ['menu', 'selection-group'].includes(component) ? 'button' : undefined
+}
 export async function manualSource(item: Item, items: Item[]) {
   const component = item.name.split('-').slice(0, -1).join('-')
   const manual =
     component === 'composer' ? { files: item.files, dependencies: [] } : await primitive(item, component)
-  const source = ['menu', 'selection-group'].includes(component)
-    ? await withButton(component, item, items, manual)
-    : manual
+  const dep = companion(component)
+  const source = dep ? await withDependency(component, dep, item, items, manual) : manual
   const entries = source.files.map((file) => [
-    ['menu', 'selection-group'].includes(component) ? file.path : component + '/' + file.path,
+    dep ? file.path : component + '/' + file.path,
     strToU8(file.content),
   ])
   await Bun.write('app/public/r/' + item.name + '.zip', zipSync(Object.fromEntries(entries)))
@@ -32,21 +35,23 @@ async function primitive(item: Item, component: string) {
     { path: helper.path, content },
     { path: 'lib/' + component + '.stylex.ts', content: styles },
   ]
+  files.push(...item.files.slice(4))
   if (cssImport) files.push({ path: 'lib/' + component + '.css', content: await css.text() })
   return { files, dependencies: ['@stylexjs/stylex', ...item.dependencies.slice(1)] }
 }
 
-async function withButton(
+async function withDependency(
   component: string,
+  dep: string,
   item: Item,
   items: Item[],
   source: { files: Source[]; dependencies: string[] },
 ) {
-  const dependency = items.find((other) => other.name === item.name.replace(component + '-', 'button-'))!
-  const button = await primitive(dependency, 'button')
+  const dependency = items.find((other) => other.name === item.name.replace(component + '-', dep + '-'))!
+  const extra = await primitive(dependency, dep)
   return {
-    files: [...folder(component, source.files), ...folder('button', button.files)],
-    dependencies: Array.from(new Set([...source.dependencies, ...button.dependencies])),
+    files: [...folder(component, source.files), ...folder(dep, extra.files)],
+    dependencies: Array.from(new Set([...source.dependencies, ...extra.dependencies])),
   }
 }
 function folder(name: string, files: Source[]) {

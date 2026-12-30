@@ -10,7 +10,7 @@ import {
 } from '@kit/core/selection-group'
 type Box = ComponentPropsWithoutRef<'div'>
 type ActionProps = Omit<Extract<ButtonProps, { href?: never }>, 'onClick' | 'asChild' | 'type'> & {
-  onAction: ActionHandler
+  onClick: ActionHandler
 }
 function Root(props: Box) {
   return <div {...props} data-selection-group="" />
@@ -34,9 +34,9 @@ function Toolbar({ side, align, className = '', ...props }: Box & Placement) {
     />
   )
 }
-function Action({ onAction, ...props }: ActionProps) {
+function Action({ onClick, ...props }: ActionProps) {
   return (
-    <Button variant="ghost" size="sm" {...props} type="button" onClick={(e) => performAction(e, onAction)} />
+    <Button variant="ghost" size="sm" {...props} type="button" onClick={(e) => performAction(e, onClick)} />
   )
 }
 export const SelectionGroup = { Root, Toolbar, Action }

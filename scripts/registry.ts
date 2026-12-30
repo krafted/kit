@@ -1,8 +1,9 @@
 import { utilities, titles, type Utility } from '../app/src/lib/utilities'
+import { companion } from './manual'
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
-const components = ['composer', 'button', 'menu', 'truncate', 'turn-trail', 'selection-group']
+const components = ['composer', 'button', 'menu', 'truncate', 'turn-trail', 'selection-group', 'tabs']
 const items = await Promise.all(
   components.flatMap((component) =>
     Object.entries(frameworks).map(([framework, ext]) => makeItem(component, framework, ext)),
@@ -58,12 +59,22 @@ function shared(component: string) {
       read('lib/keyboard.ts', 'packages/core/lib/keyboard.ts'),
       read('composer.css', dir + 'composer.css'),
     ])
-  return Promise.all(
-    ['.ts', '.gen.ts', '.gen.css'].map((ext) => read('lib/' + component + ext, dir + component + ext)),
+  return Promise.all([
+    ...['.ts', '.gen.ts', '.gen.css'].map((ext) => read('lib/' + component + ext, dir + component + ext)),
+    ...edges(component),
+  ])
+}
+function edges(component: string) {
+  if (!['turn-trail', 'tabs'].includes(component)) return []
+  return ['scroll-edges.ts', 'scroll-edges.css'].map((name) =>
+    read('lib/' + name, 'packages/core/lib/' + name),
   )
 }
 async function read(path: string, source: string) {
-  return { path, content: await Bun.file(source).text() }
+  return {
+    path,
+    content: (await Bun.file(source).text()).replaceAll('../../lib/scroll-edges', './scroll-edges'),
+  }
 }
 
 async function makeUtility(name: Utility) {
@@ -81,9 +92,8 @@ async function makeUtility(name: Utility) {
 }
 
 function related(component: string, framework: string) {
-  return ['menu', 'selection-group'].includes(component)
-    ? [homepage + '/r/button-' + framework + '.json']
-    : []
+  const dep = companion(component)
+  return dep ? [homepage + '/r/' + dep + '-' + framework + '.json'] : []
 }
 
 function title(component: string) {

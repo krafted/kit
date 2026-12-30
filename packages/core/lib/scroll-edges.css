@@ -1,0 +1,19 @@
+:is([data-turn-trail], [data-tabs-list]) {
+  --edge: min(32px, 25%);
+  mask-image: linear-gradient(
+    var(--axis),
+    transparent,
+    black var(--start, 0px),
+    black calc(100% - var(--end, 0px)),
+    transparent
+  );
+}
+:is([data-turn-trail], [data-tabs-list])[data-before] {
+  --start: var(--edge);
+}
+:is([data-turn-trail], [data-tabs-list])[data-after] {
+  --end: var(--edge);
+}
+:is([data-turn-trail], [data-tabs-list])::-webkit-scrollbar {
+  display: none;
+}

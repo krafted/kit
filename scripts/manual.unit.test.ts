@@ -33,5 +33,13 @@ it.each(['menu', 'selection-group'])('includes Button in registry and manual %s 
 })
 
 function sourcePrefix(component: string) {
-  return ['menu', 'selection-group'].includes(component) ? '' : component + '/'
+  return ['menu', 'selection-group', 'tabs'].includes(component) ? '' : component + '/'
 }
+it.each(['react', 'solid', 'lit', 'vue'])('includes Truncate and scroll helpers in Tabs for %s', (fw) => {
+  const path = 'app/public/r/tabs-' + fw
+  const item = JSON.parse(readFileSync(path + '.json', 'utf8'))
+  expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/truncate-' + fw + '.json')
+  const zip = unzipSync(readFileSync(path + '.zip'))
+  expect(zip['truncate/lib/truncate.stylex.ts']).toBeDefined()
+  expect(zip['tabs/lib/scroll-edges.ts']).toBeDefined()
+})

@@ -3,9 +3,10 @@ export const componentPages = [
   { title: 'Button', href: '/docs/button' },
   { title: 'Composer', href: '/docs/composer' },
   { title: 'Menu', href: '/docs/menu' },
-  { title: 'SelectionGroup', href: '/docs/selection-group' },
+  { title: 'Selection group', href: '/docs/selection-group' },
+  { title: 'Tabs', href: '/docs/tabs' },
   { title: 'Truncate', href: '/docs/truncate' },
-  { title: 'TurnTrail', href: '/docs/turn-trail' },
+  { title: 'Turn trail', href: '/docs/turn-trail' },
 ] as const
 
 export const utilityPages = [

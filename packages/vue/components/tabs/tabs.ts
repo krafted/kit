@@ -1,0 +1,115 @@
+import { defineComponent, h, onMounted, onBeforeUnmount, ref, type PropType } from 'vue'
+import { classes, connectTabs, type TabsOptions } from '@kit/core/tabs'
+import { Truncate } from '../truncate/truncate'
+const Root = defineComponent({
+  props: {
+    value: String,
+    defaultValue: String,
+    orientation: String as PropType<TabsOptions['orientation']>,
+    scrollMode: String as PropType<TabsOptions['scrollMode']>,
+  },
+  emits: ['valueChange'],
+  setup(p, { emit, slots }) {
+    const root = ref<HTMLElement>()
+    let dispose: () => void
+    onMounted(() => {
+      dispose = connectTabs(root.value!, (v) => emit('valueChange', v))
+    })
+    onBeforeUnmount(() => dispose())
+    return () =>
+      h(
+        'div',
+        {
+          ref: root,
+          class: classes.root,
+          'data-tabs': '',
+          'data-value': p.value,
+          'data-default': p.defaultValue,
+          'data-orientation': p.orientation,
+          'data-scroll-mode': p.scrollMode,
+        },
+        slots.default?.(),
+      )
+  },
+})
+const List = defineComponent({
+  inheritAttrs: false,
+  props: {
+    ariaLabel: String,
+    ariaLabelledby: String,
+    ariaDescribedby: String,
+    previousLabel: { type: String, default: 'Scroll to previous tabs' },
+    nextLabel: { type: String, default: 'Scroll to next tabs' },
+  },
+  setup(p, { attrs, slots }) {
+    return () =>
+      h('div', { 'data-tabs-strip': '' }, [
+        h('button', {
+          type: 'button',
+          'data-tabs-scroll': 'previous',
+          'aria-label': p.previousLabel,
+        }),
+        h(
+          'div',
+          {
+            'data-tabs-list': '',
+            ...attrs,
+            class: [classes.list, attrs.class],
+          },
+          [
+            h('div', {
+              role: 'tablist',
+              'aria-label': p.ariaLabel,
+              'aria-labelledby': p.ariaLabelledby,
+              'aria-describedby': p.ariaDescribedby,
+            }),
+            slots.default?.(),
+          ],
+        ),
+        h('button', {
+          type: 'button',
+          'data-tabs-scroll': 'next',
+          'aria-label': p.nextLabel,
+        }),
+      ])
+  },
+})
+const value = { type: String, required: true } as const
+const Trigger = defineComponent({
+  props: { value },
+  setup(p, { slots }) {
+    return () =>
+      h('button', { type: 'button', role: 'tab', 'data-value': p.value, class: classes.trigger }, [
+        h(Truncate, null, slots),
+      ])
+  },
+})
+const Content = defineComponent({
+  props: { value },
+  setup(p, { slots }) {
+    return () =>
+      h('div', { role: 'tabpanel', tabindex: 0, hidden: true, 'data-value': p.value }, slots.default?.())
+  },
+})
+function part(tag: string, attrs: Record<string, unknown>) {
+  return defineComponent({
+    setup(_, { slots }) {
+      return () => h(tag, attrs, slots.default?.())
+    },
+  })
+}
+const Close = part('button', {
+  type: 'button',
+  tabindex: -1,
+  'data-tabs-close': '',
+  'aria-label': 'Close tab',
+})
+const Item = part('div', { role: 'presentation', 'data-tabs-item': '' })
+const Bar = part('div', { 'data-tabs-bar': '' })
+const Preview = part('div', {
+  popover: 'manual',
+  role: 'tooltip',
+  'data-tabs-preview': '',
+  class: classes.preview,
+})
+export const Tabs = { Root, Bar, List, Item, Trigger, Close, Preview, Content }

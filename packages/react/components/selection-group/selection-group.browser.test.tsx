@@ -7,11 +7,11 @@ selectionTests((host, action) => {
     <Group.Root>
       <p>Selected words</p>
       <Group.Toolbar>
-        <Group.Action onAction={action}>Add</Group.Action>
-        <Group.Action onAction={action} disabled>
+        <Group.Action onClick={action}>Add</Group.Action>
+        <Group.Action onClick={action} disabled>
           Disabled
         </Group.Action>
-        <Group.Action onAction={action}>Share</Group.Action>
+        <Group.Action onClick={action}>Share</Group.Action>
       </Group.Toolbar>
     </Group.Root>,
   )

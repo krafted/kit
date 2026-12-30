@@ -62,13 +62,7 @@ function Steps({ fw, url, item, component }: { fw: Framework; url: string; item:
         Add the component.
         <p>
           Unzip into <code>components/</code> or copy the files below, keeping the folder structure.{' '}
-          {['menu', 'selection-group'].includes(component) ? (
-            'This component uses Button. Skip the button folder if you already have it.'
-          ) : (
-            <>
-              Keep the files inside <code>{component}/</code>.
-            </>
-          )}
+          {folders(component)}
         </p>
         <a className="source-download" href={url} download>
           <Download size={15} aria-hidden="true" />
@@ -96,5 +90,17 @@ function File({ file }: { file: Source }) {
         <Code filename={file.path} value={file.content} markup={file.markup} numbered />
       </div>
     </div>
+  )
+}
+
+function folders(component: string) {
+  if (component === 'tabs')
+    return 'Keep tabs/ and truncate/ side by side. Skip truncate/ if it is already installed.'
+  if (['menu', 'selection-group'].includes(component))
+    return 'This component uses Button. Skip the button folder if you already have it.'
+  return (
+    <>
+      Keep the files inside <code>{component}/</code>.
+    </>
   )
 }

@@ -1,7 +1,8 @@
 import type { Framework } from './frameworks'
-export const primitives = ['button', 'menu', 'selection-group', 'truncate', 'turn-trail'] as const
+export const primitives = ['button', 'menu', 'selection-group', 'tabs', 'truncate', 'turn-trail'] as const
 export type Primitive = (typeof primitives)[number]
-export const labels = {
+const symbols = {
+  tabs: 'Tabs',
   'selection-group': 'SelectionGroup',
   'turn-trail': 'TurnTrail',
   button: 'Button',
@@ -9,14 +10,26 @@ export const labels = {
   composer: 'Composer',
   truncate: 'Truncate',
 }
+export const labels = { ...symbols, 'selection-group': 'Selection group', 'turn-trail': 'Turn trail' }
 const examples = {
+  tabs: `<Tabs.Root defaultValue="files">
+  <Tabs.List aria-label="Workspace">
+    <Tabs.Trigger value="files">Files</Tabs.Trigger>
+    <Tabs.Item>
+      <Tabs.Trigger value="pulls">Pull requests</Tabs.Trigger>
+      <Tabs.Preview>Two open pull requests</Tabs.Preview>
+    </Tabs.Item>
+  </Tabs.List>
+  <Tabs.Content value="files">Project files</Tabs.Content>
+  <Tabs.Content value="pulls">Open pull requests</Tabs.Content>
+</Tabs.Root>`,
   'selection-group': `<SelectionGroup.Root>
   <p>Select a passage to add it to your conversation.</p>
   <SelectionGroup.Toolbar side="top" align="center">
-    <SelectionGroup.Action onAction={addToChat}>
+    <SelectionGroup.Action onClick={addToChat}>
       Add to chat
     </SelectionGroup.Action>
-    <SelectionGroup.Action onAction={addToSideChat}>
+    <SelectionGroup.Action onClick={addToSideChat}>
       Add to side chat
     </SelectionGroup.Action>
   </SelectionGroup.Toolbar>
@@ -47,11 +60,22 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  tabs: `Tabs.Root({ defaultValue: "files" },
+  Tabs.List({ label: "Workspace" },
+    Tabs.Trigger({ value: "files" }, "Files"),
+    Tabs.Item(
+      Tabs.Trigger({ value: "pulls" }, "Pull requests"),
+      Tabs.Preview("Two open pull requests"),
+    ),
+  ),
+  Tabs.Content({ value: "files" }, "Project files"),
+  Tabs.Content({ value: "pulls" }, "Open pull requests"),
+)`,
   'selection-group': `SelectionGroup.Root(
   "Select a passage to add it to your conversation.",
   SelectionGroup.Toolbar({ side: "top", align: "center" },
-    SelectionGroup.Action({ onAction: addToChat }, "Add to chat"),
-    SelectionGroup.Action({ onAction: addToSideChat }, "Add to side chat"),
+    SelectionGroup.Action({ onClick: addToChat }, "Add to chat"),
+    SelectionGroup.Action({ onClick: addToSideChat }, "Add to side chat"),
   ),
 )`,
   'turn-trail': `TurnTrail.Root(
@@ -79,15 +103,14 @@ export function primitiveExample(name: Primitive, fw: Framework) {
 
 function vueExample(example: string) {
   return example
-    .replace(/onAction=\{(\w+)\}/g, '@action="$1"')
-    .replace('onClick={copy}', '@click="copy"')
+    .replace(/onClick=\{(\w+)\}/g, '@click="$1"')
     .replace('onTurnSelect={jumpToTurn}', '@turn-select="jumpToTurn"')
     .replace('style={{ position: "relative" }}', 'style="position:relative"')
     .replace('style={{ overflow: "auto", height: "320px" }}', 'style="overflow:auto;height:320px"')
 }
 
 function usageHeader(name: Primitive) {
-  const header = `import { ${labels[name]} } from "@/components/${name}/${name}"`
+  const header = `import { ${symbols[name]} } from "@/components/${name}/${name}"`
   if (name === 'selection-group')
     return (
       header +
