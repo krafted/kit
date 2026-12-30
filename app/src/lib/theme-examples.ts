@@ -7,6 +7,6 @@ export const themeOverrides = `:root {
 }
 
 .workspace {
-  --selected: light-dark(#f2f1ff, #25213a);
+  --tabs-active: light-dark(#f2f1ff, #25213a);
   --tabs-underline: var(--accent);
 }`

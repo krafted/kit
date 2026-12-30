@@ -24,7 +24,7 @@ it('resolves the active color scheme and scoped overrides without remounting', (
 
 it('keeps per-component settings above shared defaults', () => {
   const scope = document.body.appendChild(document.createElement('div'))
-  scope.style.cssText = '--selected:#123456;--accent:#13579b'
+  scope.style.cssText = '--border:#123456;--accent:#13579b'
   scope.innerHTML =
     '<div data-tabs-list><button role="tab" aria-selected="true">Files</button></div><div class="ak-composer"></div>'
   const tab = scope.querySelector('button')!
