@@ -9,19 +9,16 @@ const turns = [
     'Build a conversation timeline.',
     'I’ll map each turn to a small mark beside the chat. Longer responses will get wider marks.',
   ],
-  ['Keep it subtle.', 'I’ll use thin gray marks and brighten just the current turn.'],
+  ['Keep it subtle.', 'Only the current mark will stand out.'],
   [
     'How does it track my place?',
-    'As you scroll down, the last visible turn lights up. Scroll back up and the highlight moves to the first visible turn.',
+    'Scroll down and the highlight follows the last visible turn. Scroll up and it follows the first. That way the mark always points to the part of the conversation coming into view.',
   ],
   ['Can I jump to a turn?', 'Yes. Select a mark to jump.'],
-  [
-    'Add a preview.',
-    'Hover or focus any mark to read a short preview without losing your place in the conversation.',
-  ],
+  ['Add a preview.', 'Hover over a mark or focus it with the keyboard to preview the prompt.'],
   [
     'What about long conversations?',
-    'The trail scrolls independently. Fades at either edge reveal when more turns are available.',
+    'You can scroll the trail without moving the chat. A fade at the top means there are earlier turns. A fade at the bottom means there are more ahead.',
   ],
   [
     'Make the edges interactive.',
@@ -31,8 +28,8 @@ const turns = [
     'Support keyboard navigation.',
     'Arrow keys step between turns. Home and End go to the first and last. Enter selects a turn and Escape dismisses the preview.',
   ],
-  ['Allow custom sizes.', 'You can now size marks by token count.'],
-  ['Will streaming change the widths?', 'Yes. The marks update as each response grows.'],
+  ['Allow custom sizes.', 'Pass a token count as the size.'],
+  ['Will streaming change the widths?', 'Yes, as the reply grows.'],
   ['Try it on the right.', 'Switch the side to right and the marks line up against the opposite edge.'],
   [
     'How about the corners?',
@@ -64,7 +61,12 @@ export function TrailPreview() {
           onTurnSelect={(value) => jump(chat.current!, value)}
         >
           {turns.map((t) => (
-            <TurnTrail.Segment key={t.id} value={t.id} label={'Turn ' + t.id + ': ' + t.prompt}>
+            <TurnTrail.Segment
+              key={t.id}
+              value={t.id}
+              size={t.prompt.length + t.reply.length}
+              label={'Turn ' + t.id + ': ' + t.prompt}
+            >
               <strong className="trail-meta">Turn {t.id}</strong>
               {t.prompt}
             </TurnTrail.Segment>
@@ -107,10 +109,10 @@ export function TrailGuide() {
         when moving down and the top edge when moving up.
       </p>
       <p>
-        Each mark scales with the turn’s rendered height. Supply a positive <code>size</code> on each segment
-        to compare token counts or other measurements. Set <code>--trail-limit</code> to change the 240px
-        scroll limit. Override <code>--trail-muted</code>, <code>--trail-hover</code> and{' '}
-        <code>--trail-active</code> to customize the neutral colors.
+        By default, marks scale with rendered turn height. The demo sets <code>size</code> to the combined
+        character count of each prompt and reply. You can also use token counts. Set{' '}
+        <code>--trail-limit</code> to change the 240px scroll limit. Override <code>--trail-muted</code>,{' '}
+        <code>--trail-hover</code> and <code>--trail-active</code> to customize the neutral colors.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

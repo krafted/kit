@@ -1,5 +1,5 @@
 [data-turn-trail] {
-  --pitch: 9px;
+  --pitch: 10px;
   --axis: to bottom;
   --edge: min(32px, 25%);
   mask-image: linear-gradient(
@@ -96,7 +96,7 @@
 }
 @media (pointer: coarse) {
   [data-turn-trail] {
-    --pitch: 18px;
+    --pitch: 20px;
   }
 }
 @media (forced-colors: active) {

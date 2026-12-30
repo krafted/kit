@@ -32,7 +32,7 @@ export function trailTests(mount: Mount) {
       const nav = await ready(frame)
       const current = () => nav.querySelector('[aria-current]')?.getAttribute('data-value')
       const [first, second] = nav.querySelectorAll('button')
-      expect(second.offsetTop - first.offsetTop).toBe(9)
+      expect(second.offsetTop - first.offsetTop).toBe(10)
       expect(getComputedStyle(first, '::before').width).toBe('8px')
       expect(getComputedStyle(second, '::before').width).toBe('16px')
       expect(getComputedStyle(first, '::before').backgroundColor).toBe('rgb(184, 184, 184)')
