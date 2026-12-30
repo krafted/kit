@@ -419,3 +419,48 @@ aside .active {
     gap: 10px;
   }
 }
+.snippet {
+  background: #0a0a0a;
+  padding: 8px 46px 8px 12px;
+  color: #eee;
+  --diffs-font-family: var(--mono);
+  --diffs-font-size: 13px;
+  --diffs-line-height: 22px;
+}
+.snippet > button {
+  color: #ccc;
+}
+.snippet > button:hover {
+  color: #65ebbc;
+}
+.snippet diffs-container {
+  display: block;
+  min-width: 0;
+}
+
+.swatch,
+.swatch label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.swatch {
+  margin: 18px 0;
+  justify-content: space-between;
+}
+.swatch input {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 36px;
+  height: 32px;
+  cursor: pointer;
+}
+.swatch code,
+.swatch button {
+  color: var(--muted);
+}
+.swatch button:hover {
+  color: var(--green);
+}

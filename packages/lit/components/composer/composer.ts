@@ -3,37 +3,53 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
 import '@agentkit/core/composer.css'
 
+import { styleMap } from 'lit/directives/style-map.js'
 export interface ComposerProps {
   label?: string
-  addon?: unknown
-  tools?: unknown
-  input?: {
-    label?: string
-    descriptionId?: string
-    placeholder?: string
-    disabled?: boolean
-    onInput?: (event: Event) => void
-    onKeyDown?: (event: KeyboardEvent) => void
-  }
-  action?: { label?: string; icon?: unknown; disabled?: boolean; descriptionId?: string }
+  glowColor?: string
   onSubmit: (event: SubmitEvent) => void
+}
+export interface InputOptions {
+  label?: string
+  descriptionId?: string
+  placeholder?: string
+  disabled?: boolean
+  name?: string
+  onInput?: (event: Event) => void
+  onKeyDown?: (event: KeyboardEvent) => void
+}
+interface ActionOptions {
+  label?: string
+  disabled?: boolean
+  descriptionId?: string
   onStop?: () => void
 }
-
-export function composer({ label, addon, input, tools, action, onStop, onSubmit }: ComposerProps) {
-  return html`<form class="ak-composer" aria-label=${label ?? 'Composer'} @submit=${onSubmit}>
-    <div class="ak-addon">${addon}</div>
-    <div class="ak-box">
-      ${field(input)}
-      <div class="ak-bar">${tools}${button(action, onStop)}</div>
-    </div>
+function Root({ label, glowColor, onSubmit }: ComposerProps, ...children: unknown[]) {
+  return html`<form
+    class="ak-composer"
+    style=${styleMap({ '--ak-glow': glowColor })}
+    aria-label=${label ?? 'Composer'}
+    @submit=${onSubmit}
+  >
+    ${children}
   </form>`
 }
-function field(options: ComposerProps['input'] = {}) {
+function Addon(...children: unknown[]) {
+  return html`<div class="ak-addon">${children}</div>`
+}
+function Box(...children: unknown[]) {
+  return html`<div class="ak-box">
+    <span aria-hidden="true" class="ak-halo"><span></span></span>${children}
+  </div>`
+}
+function Toolbar(...children: unknown[]) {
+  return html`<div class="ak-bar">${children}</div>`
+}
+function Input(options: InputOptions = {}) {
   const input = { label: 'Message', placeholder: 'Send a message...', onInput: nothing, ...options }
   return html`<textarea
     aria-label=${input.label}
-    name="message"
+    name=${input.name ?? 'message'}
     aria-describedby=${ifDefined(input.descriptionId)}
     placeholder=${input.placeholder}
     ?disabled=${input.disabled}
@@ -44,20 +60,24 @@ function field(options: ComposerProps['input'] = {}) {
     }}
   ></textarea>`
 }
-function button(options: ComposerProps['action'], onStop?: () => void) {
-  const attrs = actionAttributes(!!onStop)
-  const action = { label: attrs['aria-label'], icon: glyph(!!onStop), ...options }
+
+function actionLabel(options: ActionOptions) {
+  return options.label ?? actionAttributes(!!options.onStop)['aria-label']
+}
+function Action(options: ActionOptions = {}, icon?: unknown) {
+  const attrs = actionAttributes(!!options.onStop)
   return html`<button
     class="ak-action"
-    aria-label=${action.label}
-    aria-describedby=${ifDefined(action.descriptionId)}
-    ?disabled=${action.disabled}
-    @click=${onStop ?? nothing}
+    aria-label=${actionLabel(options)}
+    aria-describedby=${ifDefined(options.descriptionId)}
+    ?disabled=${options.disabled}
+    @click=${options.onStop}
     type=${attrs.type}
   >
-    ${action.icon}
+    ${icon ?? glyph(!!options.onStop)}
   </button>`
 }
+export const Composer = { Root, Addon, Box, Input, Toolbar, Action }
 function glyph(stop: boolean) {
   return html`<svg aria-hidden="true" viewBox="0 0 16 16">
     ${stop ? html`<rect x="2.5" y="2.5" width="11" height="11" rx="1.4" fill="currentColor" />` : html`<path d="M8 14V2m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />`}

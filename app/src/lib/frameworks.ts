@@ -2,34 +2,31 @@ import react from 'simple-icons/icons/react.svg'
 import solid from 'simple-icons/icons/solid.svg'
 import vue from 'simple-icons/icons/vuedotjs.svg'
 import lit from 'simple-icons/icons/lit.svg'
-export const frameworks = [
-  {
-    id: 'react',
-    name: 'React',
-    icon: react,
-    color: '#64d9fb',
-    example: `import { Composer } from "@/components/composer/composer"
+const jsx = `import { Composer } from "@/components/composer/composer"
 
-export function Chat() {
+export function Chat(props: { onStop?: () => void }) {
   return (
-    <Composer
-      input={{ "aria-label": "Prompt" }}
+    <Composer.Root
+      glowColor="#629fff"
+      onStop={props.onStop}
       onSubmit={event => {
         event.preventDefault()
         console.log(new FormData(event.currentTarget).get("message"))
       }}
-    />
+    >
+      <Composer.Box>
+        <Composer.Input aria-label="Prompt" />
+        <Composer.Toolbar>
+          <Composer.Action />
+        </Composer.Toolbar>
+      </Composer.Box>
+    </Composer.Root>
   )
-}`,
-  },
-  {
-    id: 'vue',
-    name: 'Vue',
-    icon: vue,
-    color: '#4bcc95',
-    example: `<script setup lang="ts">
-import Composer from "@/components/composer/composer.vue"
+}`
+const vueExample = `<script setup lang="ts">
+import { Composer } from "@/components/composer/composer"
 
+defineProps<{ onStop?: () => void }>()
 function send(event: SubmitEvent) {
   const form = event.currentTarget as HTMLFormElement
   console.log(new FormData(form).get("message"))
@@ -37,44 +34,39 @@ function send(event: SubmitEvent) {
 </script>
 
 <template>
-  <Composer :input="{ 'aria-label': 'Prompt' }" @submit.prevent="send" />
-</template>`,
-  },
-  {
-    id: 'solid',
-    name: 'Solid',
-    icon: solid,
-    color: '#74aff6',
-    example: `import { Composer } from "@/components/composer/composer"
+  <Composer.Root glow-color="#629fff" :on-stop="onStop" @submit.prevent="send">
+    <Composer.Box>
+      <Composer.Input aria-label="Prompt" />
+      <Composer.Toolbar>
+        <Composer.Action />
+      </Composer.Toolbar>
+    </Composer.Box>
+  </Composer.Root>
+</template>`
+const litExample = `import { render } from "lit"
+import { Composer } from "@/components/composer/composer"
 
-export function Chat() {
-  return (
-    <Composer
-      input={{ "aria-label": "Prompt" }}
-      onSubmit={event => {
-        event.preventDefault()
-        console.log(new FormData(event.currentTarget).get("message"))
-      }}
-    />
+function chat(onStop?: () => void) {
+  return Composer.Root({
+    glowColor: "#629fff",
+    onSubmit(event) {
+      event.preventDefault()
+      const form = event.currentTarget as HTMLFormElement
+      console.log(new FormData(form).get("message"))
+    }
+  },
+    Composer.Box(
+      Composer.Input({ label: "Prompt" }),
+      Composer.Toolbar(Composer.Action({ onStop }))
+    )
   )
-}`,
-  },
-  {
-    id: 'lit',
-    name: 'Lit',
-    icon: lit,
-    color: '#53b8ff',
-    example: `import { render } from "lit"
-import { composer } from "@/components/composer/composer"
+}
 
-render(composer({
-  input: { label: "Prompt" },
-  onSubmit(event) {
-    event.preventDefault()
-    const form = event.currentTarget as HTMLFormElement
-    console.log(new FormData(form).get("message"))
-  }
-}), document.body)`,
-  },
+render(chat(), document.body)`
+export const frameworks = [
+  { id: 'react', name: 'React', icon: react, color: '#64d9fb', example: jsx, filename: 'Chat.tsx' },
+  { id: 'vue', name: 'Vue', icon: vue, color: '#4bcc95', example: vueExample, filename: 'Chat.vue' },
+  { id: 'solid', name: 'Solid', icon: solid, color: '#74aff6', example: jsx, filename: 'Chat.tsx' },
+  { id: 'lit', name: 'Lit', icon: lit, color: '#53b8ff', example: litExample, filename: 'chat.ts' },
 ]
 export type Framework = (typeof frameworks)[number]

@@ -1,5 +1,5 @@
 const homepage = 'https://agentkit.krafted.dev'
-const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'vue' }
+const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
 const items = await Promise.all(Object.entries(frameworks).map(makeItem))
 await Bun.write(
   'app/public/r/registry.json',

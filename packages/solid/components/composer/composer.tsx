@@ -1,47 +1,94 @@
-import { splitProps, type JSX } from 'solid-js'
+import { createContext, useContext, splitProps, type JSX } from 'solid-js'
 import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
 import '@agentkit/core/composer.css'
-export type ComposerProps = Omit<JSX.FormHTMLAttributes<HTMLFormElement>, 'action'> & {
-  addon?: JSX.Element
-  input?: Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, 'onKeyDown'> & {
-    onKeyDown?: (event: KeyboardEvent) => void
-  }
-  action?: JSX.ButtonHTMLAttributes<HTMLButtonElement>
+
+const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
+export type ComposerProps = JSX.FormHTMLAttributes<HTMLFormElement> & {
   onStop?: () => void
+  glowColor?: string
 }
-export function Composer(props: ComposerProps) {
-  const [p, form] = splitProps(props, ['addon', 'children', 'input', 'action', 'onStop', 'class'])
-  const attributes = () => actionAttributes(!!p.onStop)
+type Layer = JSX.HTMLAttributes<HTMLDivElement>
+function theme(color: string | undefined, style: ComposerProps['style']) {
+  if (typeof style === 'string') return '--ak-glow:' + (color ?? '#629fff') + ';' + style
+  return { '--ak-glow': color, ...style }
+}
+function Root(props: ComposerProps) {
+  const [p, form] = splitProps(props, ['onStop', 'glowColor', 'class', 'children', 'style'])
   return (
-    <form aria-label="Composer" {...form} class={formClass(p.class)}>
-      <div class="ak-addon">{p.addon}</div>
-      <div class="ak-box">
-        <textarea
-          aria-label="Message"
-          name="message"
-          placeholder="Send a message..."
-          {...p.input}
-          onKeyDown={(event) => {
-            p.input?.onKeyDown?.(event)
-            submitOnEnter(event)
-          }}
-        />
-        <div class="ak-bar">
-          {p.children}
-          <button
-            onClick={() => p.onStop?.()}
-            {...p.action}
-            aria-label={p.action?.['aria-label'] ?? attributes()['aria-label']}
-            class={actionClass(p.action)}
-            type={attributes().type}
-          >
-            {icon(p.action, !!p.onStop)}
-          </button>
-        </div>
-      </div>
-    </form>
+    <Turn.Provider value={() => p.onStop}>
+      <form
+        aria-label="Composer"
+        {...form}
+        data-working={!!p.onStop}
+        class={'ak-composer ' + (p.class ?? '')}
+        style={theme(p.glowColor, p.style)}
+      >
+        {p.children}
+      </form>
+    </Turn.Provider>
   )
 }
+function Addon(props: Layer) {
+  return <div {...props} class={'ak-addon ' + (props.class ?? '')} />
+}
+function Box(props: Layer) {
+  const [p, div] = splitProps(props, ['children', 'class'])
+  return (
+    <div {...div} class={'ak-box ' + (p.class ?? '')}>
+      <span aria-hidden="true" class="ak-halo">
+        <span />
+      </span>
+      {p.children}
+    </div>
+  )
+}
+type Field = Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, 'onKeyDown'> & {
+  onKeyDown?: (event: KeyboardEvent) => void
+}
+function Input(props: Field) {
+  const [p, field] = splitProps(props, ['onKeyDown'])
+  return (
+    <textarea
+      aria-label="Message"
+      name="message"
+      placeholder="Send a message..."
+      {...field}
+      onKeyDown={(event) => {
+        p.onKeyDown?.(event)
+        submitOnEnter(event)
+      }}
+    />
+  )
+}
+function Toolbar(props: Layer) {
+  return <div {...props} class={'ak-bar ' + (props.class ?? '')} />
+}
+type Button = Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> & {
+  onClick?: (event: MouseEvent) => void
+}
+function Action(props: Button) {
+  const stop = useContext(Turn)
+  const [p, button] = splitProps(props, ['children', 'class', 'onClick'])
+  const attrs = () => actionAttributes(!!stop())
+  function cancel(event: MouseEvent) {
+    if (!event.defaultPrevented) stop()?.()
+  }
+  return (
+    <button
+      {...attrs()}
+      {...button}
+      type={attrs().type}
+      class={'ak-action ' + (p.class ?? '')}
+      onClick={(event) => {
+        p.onClick?.(event)
+        cancel(event)
+      }}
+    >
+      {p.children ?? <Glyph stop={!!stop()} />}
+    </button>
+  )
+}
+export const Composer = { Root, Addon, Box, Input, Toolbar, Action }
 function Glyph(props: { stop: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16">
@@ -59,14 +106,4 @@ function Glyph(props: { stop: boolean }) {
       )}
     </svg>
   )
-}
-
-function formClass(value?: string) {
-  return 'ak-composer ' + (value ?? '')
-}
-function actionClass(action: ComposerProps['action']) {
-  return 'ak-action ' + (action?.class ?? '')
-}
-function icon(action: ComposerProps['action'], stop: boolean) {
-  return action?.children ?? <Glyph stop={stop} />
 }

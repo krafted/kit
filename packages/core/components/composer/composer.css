@@ -31,28 +31,71 @@
   position: relative;
   isolation: isolate;
 }
-.ak-box:before,
-.ak-box:after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  bottom: -1px;
-  left: 11%;
-  width: 78%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--ak-glow), transparent);
-}
-.ak-box:before {
-  height: 8px;
-  bottom: -4px;
-  filter: blur(7px);
-  opacity: 0.42;
-}
+
 .ak-box:focus-within {
   border-color: #526484;
 }
-.ak-box:focus-within:before {
-  opacity: 0.85;
+.ak-halo {
+  display: none;
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  filter: drop-shadow(0 0 2px var(--ak-glow)) drop-shadow(0 0 7px var(--ak-glow));
+}
+.ak-composer[data-working='true'] > .ak-box > .ak-halo,
+.ak-composer:not([data-working]) > .ak-box:has(> .ak-bar > .ak-action[type='button']) > .ak-halo {
+  display: block;
+}
+.ak-halo > span {
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  overflow: hidden;
+  border-radius: inherit;
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+/* Move a prepainted highlight under a fixed rounded mask. */
+.ak-halo > span::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle 110px, var(--ak-glow) 6%, transparent 100%);
+  will-change: transform;
+  animation: ak-orbit 4s linear infinite;
+}
+@keyframes ak-orbit {
+  0%,
+  100% {
+    transform: translate3d(0, 25%, 0);
+  }
+  21% {
+    transform: translate3d(-25%, 25%, 0);
+  }
+  29% {
+    transform: translate3d(-25%, -25%, 0);
+  }
+  71% {
+    transform: translate3d(25%, -25%, 0);
+  }
+  79% {
+    transform: translate3d(25%, 25%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-halo > span::before {
+    animation: none;
+    background: var(--ak-glow);
+    will-change: auto;
+  }
+}
+@media (forced-colors: active) {
+  .ak-halo {
+    visibility: hidden;
+  }
 }
 .ak-box > textarea {
   display: block;

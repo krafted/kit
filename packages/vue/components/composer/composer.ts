@@ -1,0 +1,86 @@
+import { defineComponent, provide, inject, h, mergeProps, type InjectionKey, type PropType } from 'vue'
+import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
+import '@agentkit/core/composer.css'
+
+const Turn: InjectionKey<() => (() => void) | undefined> = Symbol('turn')
+const Root = defineComponent({
+  inheritAttrs: false,
+  props: { onStop: Function as PropType<() => void>, glowColor: String },
+  setup(props, { attrs, slots }) {
+    provide(Turn, () => props.onStop)
+    return () =>
+      h(
+        'form',
+        mergeProps(
+          {
+            'aria-label': 'Composer',
+            class: 'ak-composer',
+            style: { '--ak-glow': props.glowColor },
+            'data-working': !!props.onStop,
+          },
+          attrs,
+        ),
+        slots.default?.(),
+      )
+  },
+})
+function layer(name: string) {
+  return defineComponent({
+    setup(_, { slots }) {
+      return () => h('div', { class: name }, slots.default?.())
+    },
+  })
+}
+const Box = defineComponent({
+  setup(_, { slots }) {
+    return () =>
+      h('div', { class: 'ak-box' }, [
+        h('span', { 'aria-hidden': 'true', class: 'ak-halo' }, h('span')),
+        slots.default?.(),
+      ])
+  },
+})
+const Input = defineComponent({
+  inheritAttrs: false,
+  setup(_, { attrs }) {
+    return () =>
+      h(
+        'textarea',
+        mergeProps({ 'aria-label': 'Message', name: 'message', placeholder: 'Send a message...' }, attrs, {
+          onKeydown: submitOnEnter,
+        }),
+      )
+  },
+})
+const Action = defineComponent({
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    const stop = inject(Turn, () => undefined)
+    function handleClick(event: MouseEvent) {
+      if (!event.defaultPrevented) stop()?.()
+    }
+    return () => {
+      const defaults = actionAttributes(!!stop())
+      return h(
+        'button',
+        mergeProps(defaults, attrs, { type: defaults.type, class: 'ak-action', onClick: handleClick }),
+        slots.default?.() ?? glyph(!!stop()),
+      )
+    }
+  },
+})
+function glyph(stop: boolean) {
+  return h('svg', { 'aria-hidden': 'true', viewBox: '0 0 16 16' }, [
+    stop
+      ? h('rect', { x: 2.5, y: 2.5, width: 11, height: 11, rx: 1.4, fill: 'currentColor' })
+      : h('path', {
+          d: 'M8 14V2m-5 5 5-5 5 5',
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': 1.8,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+        }),
+  ])
+}
+export const Composer = { Root, Addon: layer('ak-addon'), Box, Input, Toolbar: layer('ak-bar'), Action }

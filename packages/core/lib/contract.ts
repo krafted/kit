@@ -6,6 +6,7 @@ type Options = {
   onSubmit: (event: { preventDefault: () => void }) => void
   onStop?: () => void
   addon?: string
+  disabled?: boolean
 }
 type Mount = (el: HTMLElement, options: Options) => () => void
 export function composerTests(mount: Mount) {
@@ -21,6 +22,7 @@ export function composerTests(mount: Mount) {
     dispose = mount(root, { onSubmit })
     const input = page.getByRole('textbox', { name: 'Prompt' })
     await input.fill('hello')
+    expect(root.getAnimations({ subtree: true })).toHaveLength(0)
     expect(getComputedStyle(root.querySelector('form')!).paddingTop).toBe('0px')
     await userEvent.keyboard('{Shift>}{Enter}{/Shift}')
     expect(onSubmit).not.toHaveBeenCalled()
@@ -34,6 +36,7 @@ export function composerTests(mount: Mount) {
     const onStop = vi.fn()
     dispose = mount(root, { onSubmit, onStop, addon: 'Queued' })
     await expect.element(page.getByText('Queued')).toBeVisible()
+    checkGlow(root)
     expect(getComputedStyle(root.querySelector('form')!).borderRadius).toBe('28px')
     await page.getByRole('textbox', { name: 'Prompt' }).fill('follow-up')
     await userEvent.keyboard('{Enter}')
@@ -43,4 +46,20 @@ export function composerTests(mount: Mount) {
     const result = await axe.run(root)
     expect(result.violations.map((v) => v.id)).toEqual([])
   })
+
+  it('keeps keyboard focus and respects disabled submission', async () => {
+    onSubmit.mockClear()
+    dispose = mount(root, { onSubmit, disabled: true })
+    const field = page.getByRole('textbox', { name: 'Prompt' })
+    await field.fill('test')
+    await userEvent.keyboard('{Enter}')
+    await expect.element(field).toHaveFocus()
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+}
+function checkGlow(root: HTMLElement) {
+  const halo = root.querySelector('.ak-halo')!
+  expect(getComputedStyle(halo).getPropertyValue('--ak-glow').trim()).toBe('#f04291')
+  const [motion] = root.getAnimations({ subtree: true })
+  expect(motion.effect?.getTiming()).toMatchObject({ duration: 4000, iterations: Infinity })
 }

@@ -22,6 +22,10 @@ bun dev
 | `bun run build` | Generate registry and prerender TanStack Start into app/dist/client |
 
 Each framework exports its own Composer from `@agentkit/<framework>/composer` within the workspace.
+Compose `Composer.Root` with an optional `Composer.Addon`, then `Composer.Box` containing `Composer.Input` and `Composer.Toolbar`. Place `Composer.Action` after your toolbar controls. This replaces the original flat component and its input prop. Vue now uses a named export from composer.ts. Lit uses template functions under the same Composer namespace.
+
+During a turn, supply `onStop` on Root (Action for Lit) and set `glowColor` on Root. The four-second border loop respects reduced motion. Clear the callback when the agent finishes.
+
 The core package owns the stylesheet and keyboard handling. The example queue, model selection and local file picker in the React showcase are demo controls. Connect your own agent through form submission and the stop callback.
 
 ## Registry

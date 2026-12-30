@@ -1,24 +1,33 @@
 import { Check, Copy, Terminal, ArrowRight } from 'lucide-react'
-import { useEffect, useState, type CSSProperties } from 'react'
-import { Link } from '@tanstack/react-router'
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react'
+import { Link, ClientOnly } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
-export function Code({ value, command }: { value: string; command?: boolean }) {
+
+const Highlight = lazy(() => import('./Highlight'))
+function Code({ value, filename }: { value: string; filename?: string }) {
+  const fallback = (
+    <pre tabIndex={0}>
+      <code>{value}</code>
+    </pre>
+  )
   return (
-    <div className={command ? 'command' : 'snippet'}>
-      <pre tabIndex={0}>
-        <code>
-          {command ? (
-            <>
-              <b>bunx</b>
-              {value.slice(4, value.lastIndexOf('/') + 1)}
-              <wbr />
-              {value.slice(value.lastIndexOf('/') + 1)}
-            </>
-          ) : (
-            value
-          )}
-        </code>
-      </pre>
+    <div className={filename ? 'snippet' : 'command'}>
+      {filename ? (
+        <ClientOnly fallback={fallback}>
+          <Suspense fallback={fallback}>
+            <Highlight name={filename} contents={value} />
+          </Suspense>
+        </ClientOnly>
+      ) : (
+        <pre tabIndex={0}>
+          <code>
+            <b>bunx</b>
+            {value.slice(4, value.lastIndexOf('/') + 1)}
+            <wbr />
+            {value.slice(value.lastIndexOf('/') + 1)}
+          </code>
+        </pre>
+      )}
       <CopyButton value={value} />
     </div>
   )
@@ -36,7 +45,6 @@ function CopyButton({ value }: { value: string }) {
   }
   return (
     <>
-      {' '}
       <button onClick={copy} aria-label={status} title={status}>
         {status === 'Copied' ? <Check /> : <Copy />}
       </button>
@@ -44,7 +52,7 @@ function CopyButton({ value }: { value: string }) {
     </>
   )
 }
-export function Install({ docs }: { docs?: boolean }) {
+export function Install({ docs, glowColor }: { docs?: boolean; glowColor?: string }) {
   const origin = useRegistryOrigin()
   const [fw, set] = useState<Framework>(frameworks[0])
   return (
@@ -58,43 +66,17 @@ export function Install({ docs }: { docs?: boolean }) {
         </div>
         <div className="controls">
           <Picker fw={fw} set={set} />
-          <Code command value={`bunx shadcn@latest add ${origin}/r/composer-${fw.id}.json`} />
-          {docs ? (
-            <p>
-              Run in a {fw.name} project with a configured components.json. The registry copies the component,
-              styles and keyboard helper into your components folder.
-            </p>
-          ) : (
-            <Link to="/docs/composer">
-              View documentation <ArrowRight size={16} />
-            </Link>
-          )}
+          <Code
+            filename={docs ? 'install.sh' : undefined}
+            value={`bunx shadcn@latest add ${origin}/r/composer-${fw.id}.json`}
+          />
+          <InstallLink docs={docs} name={fw.name} />
         </div>
       </section>
-      {docs && (
-        <>
-          <h2>Usage in {fw.name}</h2>
-          <Code value={fw.example} />
-          <h2>Composition</h2>
-          <p>{details[fw.id]}</p>
-          <p>
-            Provide <code>onStop</code> to switch the action to Stop. Enter still submits the form so you can
-            queue a follow-up. Omit the addon for a single surface.
-          </p>
-        </>
-      )}
+      {docs && <Usage fw={fw} glowColor={glowColor} />}
     </>
   )
 }
-const details: Record<string, string> = {
-  react:
-    'Pass a queue as addon and toolbar controls as children. Supply native attributes in input and action. Replace the icon using action.children.',
-  solid:
-    'Use addon for the queue and children for toolbar controls. Pass native attributes in input and action, including action.children for a custom icon.',
-  vue: 'Use the addon, default and icon slots for the queue, toolbar and action glyph. Bind native attributes through input and action. Use :on-stop for the stop callback.',
-  lit: 'Pass Lit templates in addon, tools and action.icon. Set label on the form options, input and action. Use descriptionId for additional context. In a shadow root, include composer.css in the shadow styles.',
-}
-
 function Picker({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
   return (
     <div className="frameworks" role="group" aria-label="Framework">
@@ -114,4 +96,39 @@ function useRegistryOrigin() {
     if (location.hostname === 'agentkit.krafted.dev') setOrigin(location.origin)
   }, [])
   return origin
+}
+
+function InstallLink({ docs, name }: { docs?: boolean; name: string }) {
+  return docs ? (
+    <p>
+      Run in a {name} project with a configured components.json. The registry copies the component, styles and
+      keyboard helper into your components folder.
+    </p>
+  ) : (
+    <Link to="/docs/composer">
+      View documentation <ArrowRight size={16} />
+    </Link>
+  )
+}
+function Usage({ fw, glowColor = '#629fff' }: { fw: Framework; glowColor?: string }) {
+  return (
+    <>
+      <h2>Usage in {fw.name}</h2>
+      <Code filename={fw.filename} value={fw.example.replace('#629fff', glowColor)} />
+      <h2>Composition</h2>
+      <p>
+        Put <code>Composer.Addon</code> before <code>Composer.Box</code> for a queue. Place tools before{' '}
+        <code>Composer.Action</code> in the toolbar. An empty addon leaves the outer shell hidden.
+      </p>
+      <p>
+        {fw.id === 'lit'
+          ? 'Pass onStop to Composer.Action while working. Supply a Lit template as its second argument to replace the icon. Include composer.css in shadow styles when rendering in a shadow root.'
+          : 'Pass onStop to Composer.Root while working. Composer.Action reads the current turn from context. Give it children to replace the icon.'}
+      </p>
+      <p>
+        Clear the callback when the turn ends. Enter still submits the form during a turn so you can queue a
+        follow-up. Omit the addon for a single surface.
+      </p>
+    </>
+  )
 }

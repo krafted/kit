@@ -4,41 +4,41 @@ import { Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 import { useDemo } from '../lib/useDemo'
 import { Queue } from './Queue'
-export function Demo({ docs }: { docs?: boolean }) {
+export function Demo({ docs, glowColor }: { docs?: boolean; glowColor?: string }) {
   const d = useDemo()
   const mode = demoMode(d.busy, d.stop)
   return (
     <section className="panel example" aria-label="Interactive Composer">
       <div className="panelhead">
-        {docs ? (
-          <strong>Preview</strong>
-        ) : (
-          <Link to="/docs/composer">
-            Composer <ArrowUpRight size={17} />
-          </Link>
-        )}
+        <DemoTitle docs={docs} />
         <button title="Reset example" aria-label="Reset example" onClick={d.reset}>
           <RotateCcw size={16} />
         </button>
       </div>
       <div className="stage">
-        <Composer
-          addon={d.queue.entries.length ? <Queue {...d.queue} /> : null}
-          input={{
-            ref: d.field,
-            value: d.draft,
-            onChange: (e) => d.write(e.target.value),
-            placeholder: mode.placeholder,
-          }}
+        <Composer.Root
+          glowColor={glowColor}
           onStop={mode.stop}
           onSubmit={(e) => {
             e.preventDefault()
             d.send()
           }}
         >
-          <Tools say={d.say} />
-          <span className="meter" role="img" aria-label={mode.status} />
-        </Composer>
+          <Composer.Addon>{d.queue.entries.length ? <Queue {...d.queue} /> : null}</Composer.Addon>
+          <Composer.Box>
+            <Composer.Input
+              ref={d.field}
+              value={d.draft}
+              onChange={(e) => d.write(e.target.value)}
+              placeholder={mode.placeholder}
+            />
+            <Composer.Toolbar>
+              <Tools say={d.say} />
+              <span className="meter" role="img" aria-label={mode.status} />
+              <Composer.Action />
+            </Composer.Toolbar>
+          </Composer.Box>
+        </Composer.Root>
         <span className="notice" role="status">
           {d.notice}
         </span>
@@ -70,4 +70,14 @@ function demoMode(busy: boolean, stop: () => void) {
   return busy
     ? { placeholder: 'Queue a follow-up message...', stop, status: 'Generating' }
     : { placeholder: 'Send a message...', status: 'Idle' }
+}
+
+function DemoTitle({ docs }: { docs?: boolean }) {
+  return docs ? (
+    <strong>Preview</strong>
+  ) : (
+    <Link to="/docs/composer">
+      Composer <ArrowUpRight size={17} />
+    </Link>
+  )
 }

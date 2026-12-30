@@ -1,48 +1,76 @@
 'use client'
-import type { ComponentProps, ReactNode } from 'react'
+import { createContext, use, type ComponentProps } from 'react'
 import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
 import '@agentkit/core/composer.css'
 
-export type ComposerProps = Omit<ComponentProps<'form'>, 'action'> & {
-  addon?: ReactNode
-  input?: ComponentProps<'textarea'>
-  action?: ComponentProps<'button'>
-  onStop?: () => void
-}
-
-export function Composer({ addon, input, action, onStop, children, className, ...form }: ComposerProps) {
-  const attributes = () => actionAttributes(!!onStop)
+const Turn = createContext<(() => void) | undefined>(undefined)
+export type ComposerProps = ComponentProps<'form'> & { onStop?: () => void; glowColor?: string }
+function Root({ onStop, glowColor, style, className = '', ...form }: ComposerProps) {
+  const theme = { '--ak-glow': glowColor, ...style }
   return (
-    <form aria-label="Composer" {...form} className={formClass(className)}>
-      <div className="ak-addon">{addon}</div>
-      <div className="ak-box">
-        <textarea
-          aria-label="Message"
-          name="message"
-          placeholder="Send a message..."
-          {...input}
-          onKeyDown={(event) => {
-            input?.onKeyDown?.(event)
-            submitOnEnter(event.nativeEvent)
-          }}
-        />
-        <div className="ak-bar">
-          {children}
-          <button
-            onClick={onStop}
-            {...action}
-            aria-label={action?.['aria-label'] ?? attributes()['aria-label']}
-            className={actionClass(action)}
-            type={attributes().type}
-          >
-            {icon(action, !!onStop)}
-          </button>
-        </div>
-      </div>
-    </form>
+    <Turn value={onStop}>
+      <form
+        aria-label="Composer"
+        {...form}
+        data-working={!!onStop}
+        className={'ak-composer ' + className}
+        style={theme}
+      />
+    </Turn>
   )
 }
-
+function Addon({ className = '', ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={'ak-addon ' + className} />
+}
+function Box({ className = '', children, ...props }: ComponentProps<'div'>) {
+  return (
+    <div {...props} className={'ak-box ' + className}>
+      <span aria-hidden="true" className="ak-halo">
+        <span />
+      </span>
+      {children}
+    </div>
+  )
+}
+function Input({ onKeyDown, ...props }: ComponentProps<'textarea'>) {
+  return (
+    <textarea
+      aria-label="Message"
+      name="message"
+      placeholder="Send a message..."
+      {...props}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        submitOnEnter(event.nativeEvent)
+      }}
+    />
+  )
+}
+function Toolbar({ className = '', ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={'ak-bar ' + className} />
+}
+function requestStop(stop?: () => void) {
+  stop?.()
+}
+function Action({ children, className = '', onClick, ...props }: ComponentProps<'button'>) {
+  const stop = use(Turn)
+  const attrs = actionAttributes(!!stop)
+  return (
+    <button
+      {...attrs}
+      {...props}
+      type={attrs.type}
+      className={'ak-action ' + className}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) requestStop(stop)
+      }}
+    >
+      {children ?? <Glyph stop={!!stop} />}
+    </button>
+  )
+}
+export const Composer = { Root, Addon, Box, Input, Toolbar, Action }
 function Glyph({ stop }: { stop: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16">
@@ -60,14 +88,4 @@ function Glyph({ stop }: { stop: boolean }) {
       )}
     </svg>
   )
-}
-
-function formClass(value?: string) {
-  return 'ak-composer ' + (value ?? '')
-}
-function actionClass(action: ComposerProps['action']) {
-  return 'ak-action ' + (action?.className ?? '')
-}
-function icon(action: ComposerProps['action'], stop: boolean) {
-  return action?.children ?? <Glyph stop={stop} />
 }
