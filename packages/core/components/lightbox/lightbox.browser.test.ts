@@ -64,3 +64,30 @@ it('zooms and pans from wheel gestures, then resets on navigation', async () => 
     cleanup()
   }
 })
+
+function swipe(stage: HTMLElement, dx: number, dy: number) {
+  const init = { pointerId: 1, pointerType: 'touch', bubbles: true, clientX: 300, clientY: 200 }
+  const end = { ...init, clientX: 300 + dx, clientY: 200 + dy }
+  stage.dispatchEvent(new PointerEvent('pointerdown', init))
+  stage.dispatchEvent(new PointerEvent('pointermove', end))
+  stage.dispatchEvent(new PointerEvent('pointerup', end))
+}
+it('swipes a gallery in both directions and dismisses only past the pull threshold', async () => {
+  const { dialog, cleanup } = gallery()
+  try {
+    const stage = dialog.querySelector<HTMLElement>('.lb-stage')!
+    stage.setPointerCapture = () => {}
+    const title = () => stage.querySelector('img')?.alt
+    swipe(stage, -160, 0)
+    await expect.poll(title).toBe('Road')
+    swipe(stage, 160, 0)
+    await expect.poll(title).toBe('Lake')
+    swipe(stage, 0, 20)
+    await expect.poll(() => stage.style.transform).toBe('')
+    expect(dialog.open).toBe(true)
+    swipe(stage, 0, 160)
+    await expect.poll(() => dialog.isConnected).toBe(false)
+  } finally {
+    cleanup()
+  }
+})

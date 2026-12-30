@@ -41,8 +41,9 @@ export function LightboxGuide() {
         thumbnail or other content.
       </p>
       <p>
-        Pinch to zoom, drag or scroll to pan, or double-click an image to switch between fit and 200%. The
-        percentage button resets the view.
+        Swipe left or right to browse the gallery. Drag down to return to the current thumbnail. Pinch to
+        zoom, drag or scroll to pan, or double-click an image to switch between fit and 200%. The percentage
+        button resets the view.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

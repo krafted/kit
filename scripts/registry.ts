@@ -140,10 +140,15 @@ function shared(component: string) {
     ])
   return Promise.all([
     ...['.ts', '.gen.ts', '.gen.css'].map((ext) => read('lib/' + component + ext, dir + component + ext)),
+    ...swipeFiles(component),
     ...edges(component),
     ...rowHighlight(component),
     ...iconMask(component),
   ])
+}
+function swipeFiles(component: string) {
+  if (component !== 'lightbox') return []
+  return [read('lib/lightbox-swipe.ts', 'packages/core/lib/lightbox-swipe.ts')]
 }
 function rowHighlight(component: string) {
   if (!['command', 'menu', 'questionnaire'].includes(component)) return []

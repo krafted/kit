@@ -1,3 +1,4 @@
+import { swipe } from '../../lib/lightbox-swipe'
 import '../../theme.css'
 import { ChevronLeft, ChevronRight, Minus, Plus, Play, X, type IconNode } from 'lucide'
 import { mask } from '../../lib/icon-mask'
@@ -57,28 +58,50 @@ function pair(points: Map<number, Point>) {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) }
 }
 function nativeVideo(e: PointerEvent, view: View) {
-  return e.target instanceof HTMLVideoElement && !view.active()
+  if (!(e.target instanceof HTMLVideoElement) || view.active()) return false
+  return useVideoControls(e, e.target)
+}
+function useVideoControls(e: PointerEvent, video: HTMLVideoElement) {
+  return e.pointerType !== 'touch' || e.clientY > video.getBoundingClientRect().bottom - 54
+}
+function skipPointer(e: PointerEvent, view: View) {
+  return e.button !== 0 || nativeVideo(e, view)
 }
 function wheelUnit(e: WheelEvent) {
   return e.deltaMode === 1 ? 16 : 1
 }
-function gestures(stage: HTMLElement, view: View) {
+function panOrPinch(view: View, prev: ReturnType<typeof pair>, now: ReturnType<typeof pair>) {
+  if (now.distance !== prev.distance) view.zoom(now.distance / prev.distance, prev)
+  view.pan(now.x - prev.x, now.y - prev.y)
+}
+function gestures(stage: HTMLElement, view: View, close: () => void, step: (by: number) => void) {
+  const drag = swipe(stage, { close, step, zoomed: view.active, reduced })
   const points = new Map<number, Point>()
   stage.onpointerdown = (e) => {
-    if (e.button !== 0) return
-    if (nativeVideo(e, view)) return
+    if (skipPointer(e, view)) return drag.reset()
+    if (points.size) drag.reset()
+    else drag.down(e)
     points.set(e.pointerId, point(e))
     ;(e.target as Element).setPointerCapture(e.pointerId)
   }
   stage.onpointermove = (e) => {
     if (!points.has(e.pointerId)) return
+    if (drag.move(e)) {
+      points.set(e.pointerId, point(e))
+      return
+    }
     const prev = pair(points)
     points.set(e.pointerId, point(e))
     const now = pair(points)
-    if (now.distance !== prev.distance) view.zoom(now.distance / prev.distance, prev)
-    view.pan(now.x - prev.x, now.y - prev.y)
+    panOrPinch(view, prev, now)
   }
-  stage.onlostpointercapture = (e) => points.delete(e.pointerId)
+  stage.onpointerup = (e) => {
+    if (points.delete(e.pointerId)) drag.end(e)
+  }
+  stage.onlostpointercapture = (e) => {
+    if (points.delete(e.pointerId)) drag.reset()
+  }
+  stage.onpointercancel = drag.reset
   stage.ondblclick = (e) => {
     if (e.target instanceof HTMLVideoElement) return
     view.zoom(view.active() ? 0 : 2, point(e))
@@ -146,24 +169,27 @@ function transition(media: HTMLElement, source: HTMLElement, closing: boolean) {
   return fly(media, source, closing)
 }
 function fly(media: HTMLElement, source: HTMLElement, closing: boolean) {
+  const stage = media.parentElement!
+  const released = getComputedStyle(stage).transform
+  stage.style.transform = ''
   const a = source.getBoundingClientRect()
   const b = media.getBoundingClientRect()
   if (!(b.width * a.width)) return
   const dx = a.left + a.width / 2 - b.left - b.width / 2
   const dy = a.top + a.height / 2 - b.top - b.height / 2
   const scale = Math.min(a.width / b.width, a.height / b.height)
-  return media.animate(
+  return stage.animate(
     [
       { transform: 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + scale + ')', opacity: 0.45 },
-      { transform: 'none', opacity: 1 },
+      { transform: released, opacity: 1 },
     ],
     closing
-      ? { duration: 180, direction: 'reverse', easing: 'ease-in' }
+      ? { duration: 240, direction: 'reverse', easing: 'cubic-bezier(.7,0,.8,.35)' }
       : { duration: 270, easing: 'cubic-bezier(.2,.75,.25,1)' },
   )
 }
-function fade(media: HTMLElement) {
-  if (!reduced()) media.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 })
+function fade(media: HTMLElement, sliding: boolean) {
+  if (!sliding && !reduced()) media.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 })
 }
 function reveal(
   stage: HTMLElement,
@@ -171,12 +197,13 @@ function reveal(
   source: HTMLElement,
   initial: boolean,
 ) {
+  const sliding = stage.querySelector('.lb-neighbor') !== null
   function ready() {
     if (media.parentElement !== stage) return
     media.onload = null
     media.style.visibility = ''
     if (initial) transition(media, source, false)
-    else fade(media)
+    else fade(media, sliding)
   }
   media.style.visibility = 'hidden'
   media.onload = ready
@@ -228,7 +255,7 @@ function chrome(dialog: HTMLDialogElement, close: () => void, step: (by: number)
     dismiss,
   )
   dialog.append(toolbar, stage, back, next, strip)
-  gestures(stage, view)
+  gestures(stage, view, close, step)
   keyboard(dialog, view, step)
   stage.onclick = (e) => {
     if (e.target === stage && !view.active()) close()
@@ -273,6 +300,7 @@ function show(sources: HTMLElement[], origin: HTMLElement, label: string) {
     after(animation, dispose)
   }
   function select(index: number, initial = false) {
+    if (dialog.hasAttribute('data-closing')) return
     current = (index + sources.length) % sources.length
     const source = sources[current]
     stopPlayback(stage)
