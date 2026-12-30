@@ -91,17 +91,57 @@ function navigate(event: KeyboardEvent, root: HTMLElement) {
   reveal(root, next)
   next.focus({ preventScroll: true })
 }
+// A smooth jump passes many turns. Keep the chosen mark and the trail
+// stationary until scrolling settles or the reader takes over.
+function selectionGuard(root: HTMLElement, chat: HTMLElement) {
+  const controller = new AbortController()
+  const { signal } = controller
+  let timer: number | undefined
+  function clear() {
+    window.clearTimeout(timer)
+    timer = undefined
+  }
+  function settle() {
+    window.clearTimeout(timer)
+    timer = window.setTimeout(clear, 150)
+  }
+  function choose(event: MouseEvent) {
+    const mark = target(event)
+    if (!mark) return
+    unset(root.querySelector('button[aria-current]'))
+    mark.setAttribute('aria-current', 'location')
+    tabStops(root, mark)
+    settle()
+  }
+  root.addEventListener('click', choose, { signal, capture: true })
+  chat.addEventListener(
+    'scroll',
+    () => {
+      if (timer !== undefined) settle()
+    },
+    { signal, passive: true },
+  )
+  for (const type of ['wheel', 'pointerdown', 'keydown'])
+    chat.addEventListener(type, clear, { signal, passive: true })
+  return {
+    pending: () => timer !== undefined,
+    dispose() {
+      controller.abort()
+      clear()
+    },
+  }
+}
 function track(root: HTMLElement, chat: HTMLElement, signal: AbortSignal, fade: () => void) {
   let rows: Row[] = []
   let last = chat.scrollTop,
     down = last > 0,
     frame = 0
+  const selection = selectionGuard(root, chat)
   const update = () => {
     if (last !== chat.scrollTop) down = chat.scrollTop > last
     last = chat.scrollTop
-    const row = visible(rows, chat, down)
-    if (row) activate(root, row.mark)
-    else unset(root.querySelector('button[aria-current]'))
+    if (selection.pending()) return
+    highlight(root, visible(rows, chat, down))
   }
   function measure() {
     cancelAnimationFrame(frame)
@@ -125,6 +165,7 @@ function track(root: HTMLElement, chat: HTMLElement, signal: AbortSignal, fade: 
   chat.addEventListener('scroll', update, { signal, passive: true })
   refresh()
   return () => {
+    selection.dispose()
     chat.removeEventListener('scroll', update)
     resize.disconnect()
     changes.disconnect()
@@ -165,7 +206,7 @@ function scale(rows: Row[]) {
   const sizes = rows.map(magnitude)
   const max = sizes.reduce((a, b) => Math.max(a, b), 1)
   rows.forEach(({ mark }, i) =>
-    mark.style.setProperty('--length', clamp((28 * sizes[i]) / max, 8, 28) + 'px'),
+    mark.style.setProperty('--length', clamp((16 * sizes[i]) / max, 5, 16) + 'px'),
   )
 }
 // Search the ordered chat without walking every turn on each scroll.
@@ -198,27 +239,33 @@ function intersects(row: Row | undefined, top: number, bottom: number) {
 function unset(prev: Element | null) {
   prev?.removeAttribute('aria-current')
 }
-function activate(root: HTMLElement, mark: Mark) {
+function highlight(root: HTMLElement, row?: Row) {
+  if (!row) return unset(root.querySelector('button[aria-current]'))
+  const { mark } = row
   const prev = root.querySelector('button[aria-current]')
   if (prev === mark) return
   unset(prev)
   mark.setAttribute('aria-current', 'location')
-  if (!root.matches(':has(:focus-visible)')) follow(root, mark)
+  follow(root, mark)
 }
 function follow(root: HTMLElement, mark: Mark) {
+  if (root.matches(':has(:focus-visible)')) return
+  updateTabStop(root, mark)
+  if (!root.matches(':hover')) reveal(root, mark)
+}
+function updateTabStop(root: HTMLElement, mark: Mark) {
   const prev = root.querySelector<Mark>('button[tabindex="0"]')
   if (!mark.disabled) {
     if (prev) prev.tabIndex = -1
     mark.tabIndex = 0
   }
-  reveal(root, mark)
 }
 function reveal(root: HTMLElement, mark: Mark) {
   const x = horizontal(root)
   const pos = x ? mark.offsetLeft : mark.offsetTop
   const length = x ? mark.offsetWidth : mark.offsetHeight
   const { current, total } = axis(root)
-  const margin = Math.min(24, Math.max(0, (total - length) / 2))
+  const margin = Math.min(16, Math.max(0, (total - length) / 2))
   const next = clamp(current, pos + length + margin - total, pos - margin)
   setOffset(root, next)
 }
@@ -231,49 +278,65 @@ function axis(root: HTMLElement) {
     : { current: root.scrollTop, total: root.clientHeight, extent: root.scrollHeight }
 }
 function scrollEdges(root: HTMLElement, signal: AbortSignal) {
-  let direction = 0,
+  let speed = 0,
     frame = 0,
     last = 0,
-    offset = 0
+    fraction = 0
   function fade() {
     const { current, total, extent } = axis(root)
     root.toggleAttribute('data-before', current > 0.5)
     root.toggleAttribute('data-after', extent - current - total > 0.5)
-    if (direction !== 0 && !canMove(root, direction)) stop()
+    if (speed && !canMove(root, speed)) stop()
   }
   function stop() {
-    direction = 0
+    speed = fraction = 0
     cancelAnimationFrame(frame)
   }
   function tick(time: number) {
-    offset += direction * Math.min(50, time - last) * 0.045
+    const current = axis(root).current
+    const delta = fraction + (speed * clamp(time - last, 0, 50)) / 1000
     last = time
-    if (horizontal(root)) root.scrollLeft = offset
-    else root.scrollTop = offset
+    setOffset(root, current + delta)
+    fraction = delta - (axis(root).current - current)
     fade()
-    if (direction) frame = requestAnimationFrame(tick)
+    if (speed) frame = requestAnimationFrame(tick)
   }
   function move(event: PointerEvent) {
     const next = edge(root, event)
-    if (next === direction) return
-    stop()
-    direction = next
-    last = performance.now()
-    offset = axis(root).current
-    if (next) frame = requestAnimationFrame(tick)
+    if (!next) return stop()
+    if (!speed) {
+      last = performance.now()
+      frame = requestAnimationFrame(tick)
+    }
+    speed = next
   }
-  root.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType === 'mouse') move(e)
-    },
-    { signal },
-  )
+  physicalMotion(root, signal, move)
+  root.addEventListener('wheel', stop, { signal, passive: true })
+  window.addEventListener('blur', stop, { signal })
   root.addEventListener('pointerleave', stop, { signal })
   root.addEventListener('pointerdown', stop, { signal })
   root.addEventListener('scroll', fade, { signal, passive: true })
   signal.addEventListener('abort', stop)
   return fade
+}
+// WebKit also sends pointer moves when a scrolled mark slides under a stationary cursor.
+function physicalMotion(root: HTMLElement, signal: AbortSignal, move: (e: PointerEvent) => void) {
+  let last = ''
+  function motion(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return
+    const point = event.clientX + ',' + event.clientY
+    if (last === point) return
+    last = point
+    move(event)
+  }
+  root.addEventListener('pointermove', motion, { signal })
+  root.addEventListener(
+    'pointerleave',
+    () => {
+      last = ''
+    },
+    { signal },
+  )
 }
 function wheel(root: HTMLElement, event: WheelEvent) {
   if (!horizontal(root)) return
@@ -295,9 +358,20 @@ function edge(root: HTMLElement, event: PointerEvent) {
   const rect = root.getBoundingClientRect()
   const pos = horizontal(root) ? event.clientX - rect.left : event.clientY - rect.top
   const { total } = axis(root)
-  const zone = Math.min(24, total / 4)
-  const dir = Number(pos > total - zone) - Number(pos < zone)
-  return canMove(root, dir) ? dir : 0
+  const zone = Math.min(16, total / 4)
+  if (outside(event, rect)) return 0
+  return edgeSpeed(root, pos, total, zone)
+}
+function edgeSpeed(root: HTMLElement, pos: number, total: number, zone: number) {
+  const depth = Math.max(0, 1 - Math.min(pos, total - pos) / zone)
+  const speed = Math.sign(pos - total / 2) * 96 * depth * depth
+  return canMove(root, speed) ? speed : 0
+}
+function outside(e: PointerEvent, r: DOMRect) {
+  return !within(e.clientX, r.left, r.right) || !within(e.clientY, r.top, r.bottom)
+}
+function within(n: number, min: number, max: number) {
+  return n >= min && n <= max
 }
 function previews(root: HTMLElement, signal: AbortSignal) {
   let card: HTMLElement | undefined

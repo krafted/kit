@@ -21,7 +21,10 @@ const s = stylex.create({
     borderRadius: 4,
     outline: { default: 'none', ':focus-visible': '1px solid currentColor' },
     outlineOffset: -1,
-    color: { default: 'var(--trail-muted, #888)', ':hover': 'var(--trail-hover, #eee)' },
+    color: {
+      default: 'var(--current-ink, var(--trail-muted, #555))',
+      ':hover': 'var(--current-ink, var(--trail-hover, #aaa))',
+    },
   },
   preview: {
     position: 'fixed',

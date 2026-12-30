@@ -32,8 +32,11 @@ export function trailTests(mount: Mount) {
       const nav = await ready(frame)
       const current = () => nav.querySelector('[aria-current]')?.getAttribute('data-value')
       const [first, second] = nav.querySelectorAll('button')
-      expect(getComputedStyle(first, '::before').width).toBe('14px')
-      expect(getComputedStyle(second, '::before').width).toBe('28px')
+      expect(getComputedStyle(first, '::before').width).toBe('8px')
+      expect(getComputedStyle(second, '::before').width).toBe('16px')
+      expect(getComputedStyle(first, '::before').backgroundColor).toBe('rgb(255, 255, 255)')
+      expect(getComputedStyle(second, '::before').backgroundColor).not.toBe('rgb(255, 255, 255)')
+      expect(getComputedStyle(first, '::before').boxShadow).toBe('none')
       expect(nav.hasAttribute('data-after')).toBe(true)
       chat.scrollTop = 150
       await expect.poll(current).toBe('3')
@@ -47,6 +50,29 @@ export function trailTests(mount: Mount) {
       await expect.poll(() => nav.hasAttribute('data-before')).toBe(false)
       expect(current()).toBe('19')
       expect(chat.scrollTop).toBe(chat.scrollHeight - chat.clientHeight)
+    } finally {
+      dispose()
+    }
+  })
+  interactionTests(mount)
+}
+function interactionTests(mount: Mount) {
+  it('keeps the trail still during a jump and resumes tracking on wheel input', async () => {
+    const { frame, chat, dispose } = fixture(mount)
+    try {
+      const nav = await ready(frame)
+      const current = () => nav.querySelector('[aria-current]')?.getAttribute('data-value')
+      nav.scrollTop = 80
+      const mark = nav.querySelectorAll('button')[11]
+      mark.click()
+      chat.scrollTop = 250
+      chat.dispatchEvent(new Event('scroll'))
+      expect(current()).toBe('11')
+      expect(nav.scrollTop).toBe(80)
+      chat.dispatchEvent(new WheelEvent('wheel'))
+      chat.scrollTop = 190
+      chat.dispatchEvent(new Event('scroll'))
+      expect(current()).toBe('2')
     } finally {
       dispose()
     }

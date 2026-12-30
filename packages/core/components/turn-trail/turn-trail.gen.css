@@ -1,8 +1,8 @@
 /* Generated from turn-trail.stylex.ts by bun styles */
 [data-turn-trail] {
-  --pitch: 16px;
+  --pitch: 12px;
   --axis: to bottom;
-  --edge: min(24px, 25%);
+  --edge: min(16px, 25%);
   mask-image: linear-gradient(
     var(--axis),
     transparent,
@@ -76,8 +76,8 @@
   display: block;
   background: currentColor;
   border-radius: 99px;
-  width: var(--length, 16px);
-  height: 2px;
+  width: var(--length, 12px);
+  height: 1.5px;
 }
 [data-turn-trail]:is([data-side='top'], [data-side='bottom']) > button {
   flex-direction: column;
@@ -86,24 +86,18 @@
   padding: 8px 0;
 }
 [data-turn-trail]:is([data-side='top'], [data-side='bottom']) > button::before {
-  height: var(--length, 16px);
-  width: 2px;
+  height: var(--length, 12px);
+  width: 1.5px;
 }
 [data-turn-trail]:is([data-side='right'], [data-side='bottom']) > button {
   justify-content: flex-end;
 }
 [data-turn-trail] > button[aria-current] {
-  color: var(--trail-active, #fff);
-}
-[data-turn-trail] > button[aria-current]::before {
-  box-shadow:
-    0 0 4px 1px currentColor,
-    0 0 10px currentColor;
-  background: currentColor;
+  --current-ink: var(--trail-active, #fff);
 }
 @media (pointer: coarse) {
   [data-turn-trail] {
-    --pitch: 28px;
+    --pitch: 24px;
   }
 }
 @media (forced-colors: active) {
@@ -136,7 +130,7 @@
 .x1lmv7gt:not(#\#):not(#\#){box-shadow:0 8px 32px #0006}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
 .xxzecl9:not(#\#):not(#\#){color:#eee}
-.x1ouko2s:not(#\#):not(#\#){color:var(--trail-muted,#888)}
+.xo6punb:not(#\#):not(#\#){color:var(--current-ink,var(--trail-muted,#555))}
 .x1ypdohk:not(#\#):not(#\#){cursor:pointer}
 .xzt5al7:not(#\#):not(#\#){direction:ltr}
 .x78zum5:not(#\#):not(#\#){display:flex}
@@ -150,6 +144,6 @@
 .x1rohswg:not(#\#):not(#\#){scrollbar-width:none}
 .x1yc453h:not(#\#):not(#\#){text-align:start}
 .x1vjfegm:not(#\#):not(#\#){z-index:1}
-.x1ydp9pg:hover:not(#\#):not(#\#){color:var(--trail-hover,#eee)}
+.x3f8e1m:hover:not(#\#):not(#\#){color:var(--current-ink,var(--trail-hover,#aaa))}
 .x5igue9:not(#\#):not(#\#):not(#\#){max-height:min(220px,45dvh)}
 .xwve9sy:not(#\#):not(#\#):not(#\#){width:min(260px,100vw - 24px)}

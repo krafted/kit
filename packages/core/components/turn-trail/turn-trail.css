@@ -1,7 +1,7 @@
 [data-turn-trail] {
-  --pitch: 16px;
+  --pitch: 12px;
   --axis: to bottom;
-  --edge: min(24px, 25%);
+  --edge: min(16px, 25%);
   mask-image: linear-gradient(
     var(--axis),
     transparent,
@@ -75,8 +75,8 @@
   display: block;
   background: currentColor;
   border-radius: 99px;
-  width: var(--length, 16px);
-  height: 2px;
+  width: var(--length, 12px);
+  height: 1.5px;
 }
 [data-turn-trail]:is([data-side='top'], [data-side='bottom']) > button {
   flex-direction: column;
@@ -85,24 +85,18 @@
   padding: 8px 0;
 }
 [data-turn-trail]:is([data-side='top'], [data-side='bottom']) > button::before {
-  height: var(--length, 16px);
-  width: 2px;
+  height: var(--length, 12px);
+  width: 1.5px;
 }
 [data-turn-trail]:is([data-side='right'], [data-side='bottom']) > button {
   justify-content: flex-end;
 }
 [data-turn-trail] > button[aria-current] {
-  color: var(--trail-active, #fff);
-}
-[data-turn-trail] > button[aria-current]::before {
-  box-shadow:
-    0 0 4px 1px currentColor,
-    0 0 10px currentColor;
-  background: currentColor;
+  --current-ink: var(--trail-active, #fff);
 }
 @media (pointer: coarse) {
   [data-turn-trail] {
-    --pitch: 28px;
+    --pitch: 24px;
   }
 }
 @media (forced-colors: active) {

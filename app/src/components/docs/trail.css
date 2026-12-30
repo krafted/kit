@@ -6,7 +6,7 @@
   display: block;
 }
 .trail-sample {
-  --trail-limit: 172px;
+  --trail-limit: 144px;
   --trail-inset: 4px;
   font:
     var(--ui)/1.55 'Geist Variable',
@@ -73,23 +73,17 @@
 .trail-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 8px;
   padding: 14px;
   justify-content: center;
   border-top: 1px solid #242424;
 }
-.trail-controls label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.trail-controls button {
+  text-transform: capitalize;
+}
+.trail-controls [aria-haspopup] > span {
   color: #aaa;
 }
-.trail-controls select {
-  font: inherit;
-  background: #171717;
-  color: #eee;
-  border: 1px solid #333;
-  border-radius: 8px;
-  padding: 6px 8px;
-  text-transform: capitalize;
+.trail-controls [role='menu'] {
+  min-width: 140px;
 }

@@ -1,3 +1,5 @@
+import { Menu } from '@kit/react/menu'
+import { Check, ChevronDown } from 'lucide-react'
 import { TurnTrail } from '@kit/react/turn-trail'
 import { useId, useRef, useState } from 'react'
 import './trail.css'
@@ -7,7 +9,7 @@ const turns = [
     'Build a conversation timeline.',
     'I’ll map each turn to a small mark beside the chat. Longer responses will get wider marks.',
   ],
-  ['Keep it subtle.', 'I’ll use thin strokes and reserve the glow for the turn you’re reading.'],
+  ['Keep it subtle.', 'I’ll use thin gray marks and brighten just the current turn.'],
   [
     'How does it track my place?',
     'As you scroll down, the last visible turn lights up. Scroll back up and the highlight moves to the first visible turn.',
@@ -23,7 +25,7 @@ const turns = [
   ],
   [
     'Make the edges interactive.',
-    'Hold the pointer over a fade to move slowly through the trail. Move away to stop.',
+    'Hover over a fade to scroll. Move closer to the edge to speed up, or away to stop.',
   ],
   [
     'Support keyboard navigation.',
@@ -70,22 +72,13 @@ export function TrailPreview() {
         </TurnTrail.Root>
       </div>
       <div className="trail-controls">
-        <label>
-          Side
-          <select value={side} onChange={(e) => setSide(e.target.value as typeof side)}>
-            {['left', 'right', 'top', 'bottom'].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Align
-          <select value={align} onChange={(e) => setAlign(e.target.value as typeof align)}>
-            {['start', 'center', 'end'].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
+        <Choice
+          label="Side"
+          options={['left', 'right', 'top', 'bottom'] as const}
+          value={side}
+          change={setSide}
+        />
+        <Choice label="Align" options={['start', 'center', 'end'] as const} value={align} change={setAlign} />
       </div>
     </div>
   )
@@ -160,5 +153,33 @@ function Conversation({ id, chat }: { id: string; chat: React.RefObject<HTMLDivE
         </div>
       ))}
     </div>
+  )
+}
+
+type ChoiceProps<T extends string> = {
+  label: string
+  options: readonly T[]
+  value: T
+  change: (v: T) => void
+}
+function Choice<T extends string>({ label, options, value, change }: ChoiceProps<T>) {
+  return (
+    <Menu.Root>
+      <Menu.Trigger variant="outline" size="sm">
+        <span>{label}</span> {value} <ChevronDown size={13} aria-hidden />
+      </Menu.Trigger>
+      <Menu.Content side="top" aria-label={label}>
+        {options.map((option) => (
+          <Menu.RadioItem key={option} checked={option === value} onClick={() => change(option)}>
+            {option === value && (
+              <Menu.Icon>
+                <Check size={14} />
+              </Menu.Icon>
+            )}
+            {option}
+          </Menu.RadioItem>
+        ))}
+      </Menu.Content>
+    </Menu.Root>
   )
 }
