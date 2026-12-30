@@ -1,23 +1,9 @@
 {
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "types": ["vite/client", "bun"],
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "jsx": "react-jsx",
-    "allowImportingTsExtensions": true
-  },
-  "include": [
-    "packages/core",
-    "packages/react",
-    "packages/lit",
-    "app/src",
-    "app/vite.config.ts",
-    "scripts",
-    "vitest.config.ts"
+  "extends": "./tsconfig.base.json",
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./packages/solid" },
+    { "path": "./packages/vue" }
   ]
 }

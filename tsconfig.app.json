@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "packages/core",
+    "packages/react",
+    "packages/lit",
+    "app/src",
+    "app/vite.config.ts",
+    "scripts",
+    "vitest.config.ts"
+  ]
+}

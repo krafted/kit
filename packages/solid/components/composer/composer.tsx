@@ -40,7 +40,13 @@ function Box(props: Layer) {
   const [p, div] = splitProps(props, ['children', 'class'])
   return (
     <div {...div} class={'ak-box ' + (p.class ?? '')}>
-      <span ref={halo} aria-hidden="true" class="ak-halo">
+      <span
+        ref={(element) => {
+          halo = element
+        }}
+        aria-hidden="true"
+        class="ak-halo"
+      >
         <span>
           <span class="ak-flare" />
         </span>

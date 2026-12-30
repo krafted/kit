@@ -4,7 +4,7 @@ Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://agentkit.k
 
 ## Develop
 
-Use Bun 1.5 and Node 22.12 or newer. The root install uses the project-local prek binary to install the commit-msg hook.
+Use Bun 1.5 and Node 22.12 or newer. Run `bun fmt`, `bun lint` and `bun check` directly. Bun reads formatting and lint rules from `bunfig.toml` and follows the project references in `tsconfig.json`. The root install uses the project-local prek binary to install the commit-msg hook.
 
 ```sh
 bun install --frozen-lockfile
@@ -15,7 +15,7 @@ bun dev
 | Command         | Purpose                                                             |
 | --------------- | ------------------------------------------------------------------- |
 | `bun fmt`       | Format authored files                                               |
-| `bun lint`      | Check complexity and size limits with ESLint                        |
+| `bun lint`      | Check complexity and size limits with Bun                           |
 | `bun check`     | Type-check React, Lit, Solid, Vue and the docs                      |
 | `bun run test`  | Run Vitest and Chromium interaction and axe checks                  |
 | `bun registry`  | Generate shadcn items in app/public/r                               |
