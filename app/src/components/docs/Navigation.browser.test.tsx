@@ -1,11 +1,12 @@
 import { userEvent } from 'vitest/browser'
 import { useFramework } from '../../lib/preferences'
 import { FrameworkPicker } from './FrameworkPicker'
+import { lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
 import { MobileContents } from './Navigation'
 import { FileSprite } from './FileIcon'
-import { Instructions } from '../Install'
+import { InstallTabs, Instructions } from '../Install'
 import { Reference } from './Reference'
 import '../../site.css'
 import './docs.css'
@@ -148,3 +149,38 @@ async function checkLine(tab: HTMLButtonElement) {
   expect(list.scrollWidth).toBe(list.clientWidth)
   expect(list.matches('[data-before],[data-after]')).toBe(false)
 }
+
+it('keeps the command panel in place until the manual is ready', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  const { promise, resolve } = Promise.withResolvers<void>()
+  const Guide = lazy(async () => {
+    await promise
+    return { default: () => <p>Manual steps</p> }
+  })
+  try {
+    host.className = 'docs'
+    root.render(
+      <InstallTabs command="bunx shadcn@latest add https://kit.krafted.dev/r/button-react.json">
+        <Guide />
+      </InstallTabs>,
+    )
+    await expect.poll(() => host.querySelector('.terminal')).toBeTruthy()
+    const tabs = host.querySelector<HTMLElement>('.install-tabs')!
+    const height = tabs.offsetHeight
+    const manual = tabs.querySelector<HTMLButtonElement>('[role=tab][data-value=manual]')!
+    manual.click()
+    await expect.poll(() => tabs.ariaBusy).toBe('true')
+    expect(tabs.offsetHeight).toBe(height)
+    expect(manual.ariaSelected).toBe('false')
+    expect(tabs.querySelector('.terminal')).toBeTruthy()
+    resolve()
+    await expect.poll(() => tabs.ariaBusy).toBe('false')
+    expect(manual.ariaSelected).toBe('true')
+    expect(tabs.textContent).toContain('Manual steps')
+  } finally {
+    resolve()
+    root.unmount()
+    host.remove()
+  }
+})

@@ -1,6 +1,6 @@
 import { Tabs } from '@kit/react/tabs'
 import { Terminal, ArrowRight } from 'lucide-react'
-import { startTransition, Suspense, useState, type ReactNode, type CSSProperties } from 'react'
+import { useTransition, Suspense, useState, type ReactNode, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
@@ -51,30 +51,34 @@ export function Installation({ fw, component = 'composer' }: { fw: Framework; co
 }
 export function InstallTabs({ command, children }: { command: string; children: ReactNode }) {
   const [method, choose] = useState('command')
+  const [pending, startTransition] = useTransition()
   return (
     <>
       <h2 id="installation">Installation</h2>
-      <Tabs.Root
-        className="install-tabs"
-        variant="underline"
-        value={method}
-        onValueChange={(value) => startTransition(() => choose(value))}
-      >
-        <Tabs.List className="docs-tab-list" aria-label="Installation method">
-          <Tabs.Trigger value="command" aria-selected={method === 'command'}>
-            Command
-          </Tabs.Trigger>
-          <Tabs.Trigger value="manual" aria-selected={method === 'manual'}>
-            Manual
-          </Tabs.Trigger>
-        </Tabs.List>
-        <Tabs.Content value="command" hidden={method !== 'command'}>
-          {method === 'command' && <TerminalCommand command={command} />}
-        </Tabs.Content>
-        <Tabs.Content value="manual" hidden={method !== 'manual'}>
-          {method === 'manual' && <Suspense fallback={null}>{children}</Suspense>}
-        </Tabs.Content>
-      </Tabs.Root>
+      <Suspense fallback={null}>
+        <Tabs.Root
+          aria-busy={pending}
+          className="install-tabs"
+          variant="underline"
+          value={method}
+          onValueChange={(value) => startTransition(() => choose(value))}
+        >
+          <Tabs.List className="docs-tab-list" aria-label="Installation method">
+            <Tabs.Trigger value="command" aria-selected={method === 'command'}>
+              Command
+            </Tabs.Trigger>
+            <Tabs.Trigger value="manual" aria-selected={method === 'manual'}>
+              Manual
+            </Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="command" hidden={method !== 'command'}>
+            {method === 'command' && <TerminalCommand command={command} />}
+          </Tabs.Content>
+          <Tabs.Content value="manual" hidden={method !== 'manual'}>
+            {method === 'manual' && children}
+          </Tabs.Content>
+        </Tabs.Root>
+      </Suspense>
     </>
   )
 }
