@@ -16,9 +16,17 @@ const s = stylex.create({
   track: {
     display: 'flex',
     width: 'max-content',
-    columnGap: 'var(--truncate-gap, 2rem)',
+    position: 'relative',
   },
-  copy: { userSelect: 'none', pointerEvents: 'none' },
+  // The repeat must not contribute to the track's intrinsic width.
+  copy: {
+    position: 'absolute',
+    insetInlineStart: 'calc(100% + var(--truncate-gap, 2rem))',
+    top: 0,
+    width: 'max-content',
+    userSelect: 'none',
+    pointerEvents: 'none',
+  },
 })
 export const classes = {
   root: stylex.props(s.root).className,

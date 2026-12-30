@@ -6,11 +6,13 @@
   initial-value: 0px;
 }
 .x6oj90t:focus-visible{outline:2px solid currentColor}
-.x16xm8ic:not(#\#){column-gap:var(--truncate-gap,2rem)}
 .x1lliihq:not(#\#){display:block}
 .x78zum5:not(#\#){display:flex}
+.x2ukppw:not(#\#){inset-inline-start:calc(100% + var(--truncate-gap,2rem))}
 .x2ssjo2:not(#\#){outline-offset:-2px}
 .x47corl:not(#\#){pointer-events:none}
+.x10l6tqk:not(#\#){position:absolute}
+.x1n2onr6:not(#\#){position:relative}
 .x1rohswg:not(#\#){scrollbar-width:none}
 .x87ps6o:not(#\#){user-select:none}
 .xuxw1ft:not(#\#){white-space:nowrap}
@@ -19,4 +21,5 @@
 .xw2csxc:not(#\#):not(#\#){overflow-x:auto}
 .x10wlt62:not(#\#):not(#\#){overflow-y:hidden}
 .x7p5m3t:not(#\#):not(#\#){overscroll-behavior-x:contain}
+.x13vifvy:not(#\#):not(#\#){top:0}
 .xezivpi:not(#\#):not(#\#){width:max-content}

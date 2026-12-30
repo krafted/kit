@@ -15,6 +15,7 @@ export function truncateTests(mount: Mount) {
       expect(root.style.maskImage).toContain('gradient')
       root.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))
       await expect.poll(() => track.children.length).toBe(2)
+      expect(track.offsetWidth).toBe((track.firstElementChild as HTMLElement).offsetWidth)
       checkLoop(track)
       checkFade(root)
       root.dispatchEvent(new PointerEvent('pointerleave'))

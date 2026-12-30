@@ -27,6 +27,11 @@ async function fixture(mount: Mount) {
   }
 }
 export function tabsTests(mount: Mount) {
+  singleTabTest(mount)
+  navigationTests(mount)
+  verticalTests(mount)
+}
+function navigationTests(mount: Mount) {
   it('links panels, skips disabled tabs, wraps and handles close requests', async () => {
     const { tabs, list, panels, change, close, dispose } = await fixture(mount)
     try {
@@ -39,6 +44,7 @@ export function tabsTests(mount: Mount) {
       expect(panels[0].getAttribute('aria-labelledby')).toBe(tabs[0].id)
       expect(tabs[2].querySelector('span > span > span')).toBeTruthy()
       expect(list.hasAttribute('data-after')).toBe(true)
+      checkScrollButton(list)
       tabs[0].focus()
       await userEvent.keyboard('{ArrowRight}')
       expect(document.activeElement).toBe(tabs[2])
@@ -54,6 +60,8 @@ export function tabsTests(mount: Mount) {
       dispose()
     }
   })
+}
+function verticalTests(mount: Mount) {
   it('uses vertical navigation and dismisses the preview on Escape', async () => {
     const { host, tabs, list, card, dispose } = await fixture(mount)
     try {
@@ -61,6 +69,9 @@ export function tabsTests(mount: Mount) {
       await expect
         .poll(() => list.querySelector('[role=tablist]')?.getAttribute('aria-orientation'))
         .toBe('vertical')
+      list.style.setProperty('--tabs-height', '84px')
+      await expect.poll(() => list.hasAttribute('data-after')).toBe(true)
+      checkScrollButton(list, true)
       tabs[0].focus()
       await userEvent.keyboard('{ArrowRight}')
       expect(document.activeElement).toBe(tabs[0])
@@ -75,4 +86,32 @@ export function tabsTests(mount: Mount) {
       dispose()
     }
   })
+}
+
+function singleTabTest(mount: Mount) {
+  it('fits a lone tab without a fade or marquee and keeps its width on hover', async () => {
+    const { tabs, list, dispose } = await fixture(mount)
+    try {
+      tabs[1].style.display = 'none'
+      tabs[2].parentElement!.style.display = 'none'
+      const label = tabs[0].firstElementChild as HTMLElement
+      const width = list.getBoundingClientRect().width
+      expect(label.scrollWidth).toBe(label.clientWidth)
+      await userEvent.hover(label)
+      expect(label.style.maskImage).toBe('')
+      expect(label.querySelector('[aria-hidden=true]')).toBeNull()
+      expect(list.getBoundingClientRect().width).toBe(width)
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function checkScrollButton(list: HTMLElement, vertical = false) {
+  const button = list.parentElement!.querySelector('[data-tabs-scroll=next]')!.getBoundingClientRect()
+  const strip = list.getBoundingClientRect()
+  expect(button.width).toBeGreaterThanOrEqual(24)
+  expect(button.width).toBe(button.height)
+  const center = (r: DOMRect) => (vertical ? r.left + r.width / 2 : r.top + r.height / 2)
+  expect(center(button)).toBeCloseTo(center(strip), 1)
 }
