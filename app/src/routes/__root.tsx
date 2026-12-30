@@ -65,10 +65,12 @@ function Root() {
         </header>
         <Outlet />
         <footer className="wrap">
-          <span>Kit</span>
-          <span>
-            Built by <a href="https://krafted.dev">Krafted</a>
-          </span>
+          <div>
+            <span>Kit</span>
+            <span>
+              Built by <a href="https://krafted.dev">Krafted</a>
+            </span>
+          </div>
         </footer>
         <Scripts />
       </body>
