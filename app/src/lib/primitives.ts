@@ -12,6 +12,7 @@ export const primitives = [
   'button',
   'menu',
   'selection-group',
+  'crossfade',
   'shimmer',
   'tabs',
   'truncate',
@@ -27,6 +28,7 @@ const symbols = {
   kbd: 'Kbd',
   badge: 'Badge',
   command: 'Command',
+  crossfade: 'Crossfade',
   shimmer: 'Shimmer',
   tabs: 'Tabs',
   'selection-group': 'SelectionGroup',
@@ -63,6 +65,7 @@ const examples = {
   kbd: '<Kbd keys={["Command", "K"]} />',
   badge: '<Badge variant="accent">Current</Badge>',
   command: '<Command items={items} onSelect={select} />',
+  crossfade: '<Crossfade role="status">{status}</Crossfade>',
   shimmer: '<Shimmer speed={120}>Thinking…</Shimmer>',
   tabs: `<Tabs.Root variant="underline" defaultValue="files">
   <Tabs.List aria-label="Workspace">
@@ -130,6 +133,7 @@ const lit = {
   kbd: 'Kbd({keys:["Command", "K"]})',
   badge: 'Badge({ variant: "accent" }, "Current")',
   command: 'Command({ items, onSelect: select })',
+  crossfade: 'Crossfade({ role: "status" }, status)',
   shimmer: 'Shimmer({ speed: 120 }, "Thinking…")',
   tabs: `Tabs.Root({ variant: "underline", defaultValue: "files" },
   Tabs.List({ label: "Workspace" },
@@ -205,6 +209,7 @@ function save(answers: Answers) {
   return name === 'command' ? commandHeader : usageHeader(name)
 }
 function primitiveHeader(name: Primitive) {
+  if (name === 'crossfade') return usageHeader(name) + '\n\nconst status = "Saved"'
   return (
     exampleHeader(name) +
     (name === 'context-menu' ? '\n\nfunction duplicate() { console.log("Duplicate") }' : '')
@@ -261,6 +266,7 @@ function vueExample(example: string) {
     .replace('questions={questions} onSubmit={save}', ':questions="questions" :on-submit="save"')
     .replace('items={items} onSelect={select}', ':items="items" @select="select"')
     .replace('keys={["Command", "K"]}', `:keys="['Command', 'K']"`)
+    .replace('{status}', '{{ status }}')
     .replace('speed={120}', ':speed="120"')
     .replace(/onClick=\{(\w+)\}/g, '@click="$1"')
     .replace('onTurnSelect={jumpToTurn}', '@turn-select="jumpToTurn"')

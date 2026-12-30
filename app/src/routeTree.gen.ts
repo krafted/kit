@@ -17,6 +17,7 @@ import { Route as DocsCommandRouteImport } from './routes/docs.command'
 import { Route as DocsComposerRouteImport } from './routes/docs.composer'
 import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
 import { Route as DocsContextMenuRouteImport } from './routes/docs.context-menu'
+import { Route as DocsCrossfadeRouteImport } from './routes/docs.crossfade'
 import { Route as DocsGlassRouteImport } from './routes/docs.glass'
 import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
@@ -67,6 +68,11 @@ const DocsConfirmActionRoute = DocsConfirmActionRouteImport.update({
 const DocsContextMenuRoute = DocsContextMenuRouteImport.update({
   id: '/docs/context-menu',
   path: '/docs/context-menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsCrossfadeRoute = DocsCrossfadeRouteImport.update({
+  id: '/docs/crossfade',
+  path: '/docs/crossfade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsGlassRoute = DocsGlassRouteImport.update({
@@ -134,6 +140,7 @@ export interface FileRoutesByFullPath {
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
+  '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
@@ -155,6 +162,7 @@ export interface FileRoutesByTo {
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
+  '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
@@ -177,6 +185,7 @@ export interface FileRoutesById {
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
+  '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
@@ -200,6 +209,7 @@ export interface FileRouteTypes {
     | '/docs/composer'
     | '/docs/confirm-action'
     | '/docs/context-menu'
+    | '/docs/crossfade'
     | '/docs/glass'
     | '/docs/kbd'
     | '/docs/menu'
@@ -221,6 +231,7 @@ export interface FileRouteTypes {
     | '/docs/composer'
     | '/docs/confirm-action'
     | '/docs/context-menu'
+    | '/docs/crossfade'
     | '/docs/glass'
     | '/docs/kbd'
     | '/docs/menu'
@@ -242,6 +253,7 @@ export interface FileRouteTypes {
     | '/docs/composer'
     | '/docs/confirm-action'
     | '/docs/context-menu'
+    | '/docs/crossfade'
     | '/docs/glass'
     | '/docs/kbd'
     | '/docs/menu'
@@ -264,6 +276,7 @@ export interface RootRouteChildren {
   DocsComposerRoute: typeof DocsComposerRoute
   DocsConfirmActionRoute: typeof DocsConfirmActionRoute
   DocsContextMenuRoute: typeof DocsContextMenuRoute
+  DocsCrossfadeRoute: typeof DocsCrossfadeRoute
   DocsGlassRoute: typeof DocsGlassRoute
   DocsKbdRoute: typeof DocsKbdRoute
   DocsMenuRoute: typeof DocsMenuRoute
@@ -333,6 +346,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/context-menu'
       fullPath: '/docs/context-menu'
       preLoaderRoute: typeof DocsContextMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/crossfade': {
+      id: '/docs/crossfade'
+      path: '/docs/crossfade'
+      fullPath: '/docs/crossfade'
+      preLoaderRoute: typeof DocsCrossfadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/glass': {
@@ -424,6 +444,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsComposerRoute: DocsComposerRoute,
   DocsConfirmActionRoute: DocsConfirmActionRoute,
   DocsContextMenuRoute: DocsContextMenuRoute,
+  DocsCrossfadeRoute: DocsCrossfadeRoute,
   DocsGlassRoute: DocsGlassRoute,
   DocsKbdRoute: DocsKbdRoute,
   DocsMenuRoute: DocsMenuRoute,

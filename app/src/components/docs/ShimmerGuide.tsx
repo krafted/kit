@@ -3,6 +3,7 @@ import { Hint } from '../Hint'
 import { PreviewControls, Choice } from './PreviewControls'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
+import { Crossfade } from '@kit/react/crossfade'
 import { Shimmer } from '@kit/react/shimmer'
 import { Truncate } from '@kit/react/truncate'
 import { Button } from '@kit/react/button'
@@ -17,8 +18,8 @@ export function ShimmerPreview() {
   return (
     <div className="shimmer-demo">
       <div className="shimmer-sample">
-        <Shimmer key={word} speed={paused ? 0 : parseFloat(speed)}>
-          {word}
+        <Shimmer speed={paused ? 0 : parseFloat(speed)}>
+          <Crossfade className="shimmer-word">{word}</Crossfade>
         </Shimmer>
       </div>
       <PreviewControls>

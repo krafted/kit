@@ -20,3 +20,7 @@
   width: min(100%, 290px);
   font-weight: 500;
 }
+.shimmer-word {
+  width: 7em;
+  text-align: center;
+}

@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, X, MessageCircleQuestionMark, Pencil, Info, type IconNode } from 'lucide'
+import { highlightRow } from '../../lib/row-highlight'
 import { mask } from '../../lib/icon-mask'
 import { classes } from './questionnaire.gen'
 import './questionnaire.gen.css'
@@ -115,6 +116,10 @@ function advance(button: HTMLElement, current: () => HTMLElement, go: (by: numbe
     clear()
   }
 }
+function hidePage(page: HTMLElement) {
+  highlightRow(page)
+  page.hidden = true
+}
 type Actions = ReturnType<typeof controls>
 function controls(root: HTMLElement, get: () => QuestionnaireOptions) {
   const pages = () => Array.from(root.querySelectorAll<HTMLElement>('[data-q-page]'))
@@ -126,7 +131,7 @@ function controls(root: HTMLElement, get: () => QuestionnaireOptions) {
     const index = all.indexOf(page) + by
     if (!all[index]) return
     cancel()
-    page.hidden = true
+    hidePage(page)
     const next = all[index]
     next.hidden = false
     update(next)
@@ -224,10 +229,35 @@ function turn(e: KeyboardEvent, a: Actions) {
   e.preventDefault()
   a.go(e.key === 'ArrowRight' ? 1 : -1)
 }
+function trackAnswers(root: HTMLElement, current: Actions['current'], signal: AbortSignal) {
+  let hovered: HTMLElement | null = null
+  function refresh() {
+    highlightRow(current(), hovered ?? undefined)
+  }
+  function clear() {
+    hovered = null
+    refresh()
+  }
+  function point(event: PointerEvent) {
+    if (event.pointerType === 'touch') return
+    const target = event.target as Element
+    if (target === current()) return
+    hovered = target.closest<HTMLElement>('[data-q-row]:has([data-answer]:enabled)')
+    refresh()
+  }
+  root.addEventListener('pointerover', point, { signal })
+  root.addEventListener('pointerleave', clear, { signal })
+  root.addEventListener('pointercancel', clear, { signal })
+  const resize = new ResizeObserver(refresh)
+  resize.observe(root)
+  signal.addEventListener('abort', () => resize.disconnect())
+}
+
 export function connectQuestionnaire(root: HTMLElement, get: () => QuestionnaireOptions) {
   const events = new AbortController()
   const { signal } = events
   const a = controls(root, get)
+  trackAnswers(root, a.current, signal)
   queueMicrotask(() => {
     if (!signal.aborted) root.querySelectorAll<HTMLElement>('[data-q-page]').forEach(update)
   })

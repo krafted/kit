@@ -41,7 +41,24 @@ function focusInput(page: HTMLElement) {
   input.focus()
   expect(getComputedStyle(input).outlineStyle).toBe('none')
 }
-export function questionnaireTests(mount: Mount) {
+function hoverTest(mount: Mount) {
+  it('tracks hovered answers without selecting them and skips disabled answers', async () => {
+    const { page, dispose } = await fixture(mount)
+    try {
+      const rows = page().querySelectorAll<HTMLElement>('[data-q-row]')
+      for (const row of [rows[0], rows[1]]) {
+        await userEvent.hover(row)
+        expect(page().style.getPropertyValue('--kit-row-y')).toBe(row.offsetTop + 'px')
+        expect(row.querySelector('[aria-pressed=true]')).toBeNull()
+      }
+      await userEvent.hover(rows[2])
+      expect(page().hasAttribute('data-row-highlight')).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+}
+function accessibilityTest(mount: Mount) {
   it('exposes the visible shortcut and option name together', async () => {
     const { page, dispose } = await fixture(mount)
     try {
@@ -51,7 +68,10 @@ export function questionnaireTests(mount: Mount) {
       dispose()
     }
   })
-
+}
+export function questionnaireTests(mount: Mount) {
+  hoverTest(mount)
+  accessibilityTest(mount)
   it('flashes then advances, preserves multiple answers and skips disabled options', async () => {
     const { page, save, dispose } = await fixture(mount)
     try {

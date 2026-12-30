@@ -17,22 +17,30 @@
 .workspace-demo [role='tabpanel'] {
   border: 1px solid #282828;
   border-radius: 12px;
-  padding: 6px 0;
+  --row-inset: 12px;
+  --row-icon: 15px;
+  --row-gap: 9px;
+  padding: 3px 0;
   min-height: 116px;
 }
 .workspace-row {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--row-gap);
   color: #ccc;
-  padding: 9px 15px;
+  padding: 9px var(--row-inset);
+  position: relative;
   min-width: 0;
 }
 .workspace-row svg {
   color: #999;
+  width: var(--row-icon);
   flex: none;
 }
-.workspace-row + .workspace-row {
+.workspace-row + .workspace-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto calc(var(--row-inset) + var(--row-icon) + var(--row-gap));
   border-top: 1px solid #242424;
 }
 @container (width < 480px) {

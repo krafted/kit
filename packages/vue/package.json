@@ -7,6 +7,7 @@
     "./button": "./components/button/button.ts",
     "./menu": "./components/menu/menu.ts",
     "./selection-group": "./components/selection-group/selection-group.ts",
+    "./crossfade": "./components/crossfade/crossfade.ts",
     "./shimmer": "./components/shimmer/shimmer.ts",
     "./tabs": "./components/tabs/tabs.ts",
     "./turn-trail": "./components/turn-trail/turn-trail.ts",

@@ -7,6 +7,7 @@ import { QuestionnairePreview } from '../components/docs/QuestionnaireGuide'
 import { TooltipPreview } from '../components/docs/TooltipGuide'
 import { CommandPreview, BadgePreview } from '../components/docs/CommandGuide'
 import './home.css'
+import { CrossfadePreview } from '../components/docs/CrossfadeGuide'
 import { ShimmerPreview } from '../components/docs/ShimmerGuide'
 import { TabsPreview } from '../components/docs/TabsGuide'
 import { SelectionPreview } from '../components/docs/SelectionGuide'
@@ -26,7 +27,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>16</small>
+        Components <small>17</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -95,6 +96,7 @@ function PrimitiveCards() {
       <ContextCard />
       <BadgeCard />
       <KbdCard />
+      <CrossfadeCard />
       <SegmentedCard />
       <section className="panel truncate-card">
         <div className="panelhead">
@@ -165,6 +167,21 @@ function ShimmerCard() {
       </div>
       <div className="primitive-demo">
         <ShimmerPreview />
+      </div>
+    </section>
+  )
+}
+
+function CrossfadeCard() {
+  return (
+    <section className="panel crossfade-card">
+      <div className="panelhead">
+        <Link to="/docs/crossfade">
+          Crossfade <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <CrossfadePreview />
       </div>
     </section>
   )

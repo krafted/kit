@@ -10,7 +10,7 @@ Run this command in a project with shadcn configured.
 bunx shadcn@latest add https://kit.krafted.dev/r/all-react.json
 ```
 
-Replace `react` with `vue`, `solid`, `lit`, `svelte` or `remix`. This installs all 16 components for that framework. Utilities are available separately.
+Replace `react` with `vue`, `solid`, `lit`, `svelte` or `remix`. This installs all 17 components for that framework. Utilities are available separately.
 
 ## Develop
 
@@ -45,6 +45,8 @@ For native Remix 3 components, set `jsxImportSource` to `remix/component` and us
 Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu`. Button defaults to primary, rectangle and md. Pass `href` to render an anchor. Menu uses native popovers and supports keyboard selection, disabled items and radio choices. Menu.Trigger uses Button’s variant, size and shape. Place an SVG or Menu.Icon inside any item to align the whole menu to an icon column. Use intent="destructive" for destructive actions.
 
 [Confirm Action](https://kit.krafted.dev/docs/confirm-action) gates an existing click handler behind a second click within 3 seconds or an 800 ms hold. [Action Feedback](https://kit.krafted.dev/docs/action-feedback) updates text and icons together as an operation starts, succeeds or fails. Both utilities work across frameworks and have configurable timings. Install them individually from `/r/confirm-action.json` and `/r/action-feedback.json` on kit.krafted.dev.
+
+Crossfade blends successive text values over 220ms by default. Set `duration` in milliseconds or use zero for instant updates.
 
 Shimmer moves one highlight across text at 120 pixels per second by default. Set `speed` to change the rate or zero to stop. Wrap Truncate inside Shimmer to highlight the visible label during a marquee.
 

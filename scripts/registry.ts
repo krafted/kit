@@ -18,6 +18,7 @@ const components = [
   'truncate',
   'turn-trail',
   'selection-group',
+  'crossfade',
   'shimmer',
   'tabs',
 ]
@@ -118,7 +119,7 @@ function shared(component: string) {
   ])
 }
 function rowHighlight(component: string) {
-  if (!['command', 'menu'].includes(component)) return []
+  if (!['command', 'menu', 'questionnaire'].includes(component)) return []
   return ['row-highlight.ts', 'row-highlight.css'].map((name) =>
     read('lib/' + name, 'packages/core/lib/' + name),
   )

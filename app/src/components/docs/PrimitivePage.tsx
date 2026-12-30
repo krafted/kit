@@ -11,6 +11,7 @@ import { SelectionPreview, SelectionGuide } from './SelectionGuide'
 import { TrailGuide, TrailPreview } from './TrailGuide'
 import { confirmAction } from '@kit/core/confirm-action'
 import { Link } from '@tanstack/react-router'
+import { CrossfadeGuide, CrossfadePreview } from './CrossfadeGuide'
 import { ShimmerGuide, ShimmerPreview } from './ShimmerGuide'
 import { TruncateGuide, TruncatePreview } from './TruncateGuide'
 import { useState } from 'react'
@@ -38,6 +39,7 @@ const previews = {
   'turn-trail': TrailPreview,
   button: ButtonPreview,
   menu: MenuPreview,
+  crossfade: CrossfadePreview,
   shimmer: ShimmerPreview,
   truncate: TruncatePreview,
 }
@@ -55,6 +57,7 @@ const guides = {
   'turn-trail': TrailGuide,
   button: ButtonGuide,
   menu: MenuGuide,
+  crossfade: CrossfadeGuide,
   shimmer: ShimmerGuide,
   truncate: TruncateGuide,
 }
@@ -71,6 +74,7 @@ const descriptions = {
   'selection-group': 'Show a floating group of actions when someone selects text.',
   'turn-trail':
     'Navigate a conversation by turn. Scroll the chat to follow your position, or select a mark to jump.',
+  crossfade: 'Fade between text values when a label changes.',
   shimmer: 'Move a single highlight across text at a constant speed, whatever the length of the label.',
   truncate:
     'Fade overflowing text at the edges of a single line. Hover to scroll continuously or swipe to read at your own pace.',

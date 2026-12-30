@@ -90,12 +90,9 @@
 .home .grid > :is(.q-card, .truncate-card) {
   grid-column: span 6;
 }
-.home .grid > :is(.badge-card, .kbd-card, .segmented-control-card) {
-  grid-column: span 4;
-}
 
 .section {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 88px;
 }
 @media (max-width: 1120px) {
   .home .grid {

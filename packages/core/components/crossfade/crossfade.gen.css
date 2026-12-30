@@ -1,0 +1,14 @@
+/* Generated from crossfade.stylex.ts by bun styles */
+[data-crossfade-current],
+[data-crossfade-previous] {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+[data-crossfade-previous] {
+  pointer-events: none;
+  user-select: none;
+}
+.xwz0xwf{display:inline-grid}
+.x1n2onr6{position:relative}
+.x11njtxf{vertical-align:baseline}
+.x193iq5w:not(#\#){max-width:100%}

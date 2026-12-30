@@ -5,6 +5,7 @@ export const componentPages = [
   { title: 'Command', href: '/docs/command' },
   { title: 'Composer', href: '/docs/composer' },
   { title: 'Context menu', href: '/docs/context-menu' },
+  { title: 'Crossfade', href: '/docs/crossfade' },
   { title: 'Glass', href: '/docs/glass' },
   { title: 'Kbd', href: '/docs/kbd' },
   { title: 'Menu', href: '/docs/menu' },

@@ -14,6 +14,7 @@ for (const component of [
   'truncate',
   'turn-trail',
   'selection-group',
+  'crossfade',
   'shimmer',
   'tabs',
 ]) {

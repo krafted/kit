@@ -91,10 +91,14 @@
 [data-q-row]:has([data-answer]:focus-visible) {
   background: var(--q-active);
 }
-@media (hover: hover) {
-  [data-q-row]:has([data-answer]:enabled):hover {
-    background: var(--q-active);
-  }
+[data-q-page] {
+  position: relative;
+  isolation: isolate;
+}
+[data-q-page][data-row-highlight]::before {
+  inset-inline: -6px;
+  border-radius: 12px;
+  background: var(--q-active);
 }
 [data-questionnaire] [data-q-row] button[data-answer] {
   border: 1px solid light-dark(#ccc, #484848);

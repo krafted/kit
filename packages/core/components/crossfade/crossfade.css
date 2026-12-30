@@ -1,0 +1,9 @@
+[data-crossfade-current],
+[data-crossfade-previous] {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+[data-crossfade-previous] {
+  pointer-events: none;
+  user-select: none;
+}
