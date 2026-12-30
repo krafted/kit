@@ -2,6 +2,7 @@ import { frameworks } from '../../lib/frameworks'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
 import { MobileContents } from './Navigation'
+import { FileSprite } from './FileIcon'
 import { Instructions } from '../Install'
 import { Reference } from './Reference'
 import '../../site.css'
@@ -46,7 +47,15 @@ it('switches installation instructions without losing the active framework', asy
   const host = document.body.appendChild(document.createElement('div'))
   const root = createRoot(host)
   try {
-    root.render(<Instructions fw={frameworks[1]} />)
+    host.className = 'docs'
+    root.render(
+      <>
+        <FileSprite />
+        <article>
+          <Instructions fw={frameworks[1]} />
+        </article>
+      </>,
+    )
     const button = (text: string) =>
       [...host.querySelectorAll('button')].find((el) => el.textContent === text)!
     const command = () => host.querySelector<HTMLElement>('.terminal .snippet')?.dataset.source
@@ -58,6 +67,7 @@ it('switches installation instructions without losing the active framework', asy
     expect(command()).toBe('pnpm add vue')
     expect(host.querySelectorAll('.steps > li')).toHaveLength(4)
     expect(host.querySelector<HTMLElement>('.manual-file .snippet')?.dataset.source).toContain("from 'vue'")
+    checkHeaders(host)
     button('composer.ts').click()
     await expect.poll(() => button('composer.ts').ariaExpanded).toBe('true')
   } finally {
@@ -65,3 +75,19 @@ it('switches installation instructions without losing the active framework', asy
     host.remove()
   }
 })
+
+function checkHeaders(host: HTMLElement) {
+  const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
+  expect(files).toHaveLength(8)
+  for (const file of files) {
+    const icon = file.querySelector('use')!
+    expect(icon.parentElement?.getAttribute('data-icon-token')).toBeTruthy()
+    expect(icon.getBoundingClientRect().width).toBeGreaterThan(0)
+    const title = file.querySelector('button > span, [role=group] button,.snippet-heading')!
+    const range = document.createRange()
+    range.selectNodeContents(title.lastChild!)
+    const code = file.querySelector('diffs-container')!.shadowRoot!
+    const token = code.querySelector('[data-content] span')!
+    expect(Math.abs(range.getBoundingClientRect().x - token.getBoundingClientRect().x)).toBeLessThan(1)
+  }
+}

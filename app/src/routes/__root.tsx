@@ -6,6 +6,7 @@ import '@fontsource-variable/geist-mono'
 import '../site.css'
 import '../components/demo.css'
 import '../components/docs/docs.css'
+import { FileSprite } from '../components/docs/FileIcon'
 import { DocsHeader } from '../components/docs/Navigation'
 export const Route = createRootRoute({
   head: () => ({
@@ -27,6 +28,7 @@ function Root() {
         <HeadContent />
       </head>
       <body>
+        <FileSprite />
         <header>
           {name ? (
             <DocsHeader

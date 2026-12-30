@@ -1,3 +1,4 @@
+import { TruncatePreview } from '../components/docs/TruncateGuide'
 import { Button } from '@kit/react/button'
 import { MenuPreview } from '../components/docs/PrimitivePage'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -25,7 +26,7 @@ function Home() {
       </section>
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>03</small>
+        Components <small>04</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -69,6 +70,16 @@ function PrimitiveCards() {
         </div>
         <div className="primitive-demo">
           <MenuPreview />
+        </div>
+      </section>
+      <section className="panel truncate-card">
+        <div className="panelhead">
+          <Link to="/docs/truncate">
+            Truncate <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="primitive-demo">
+          <TruncatePreview />
         </div>
       </section>
     </>

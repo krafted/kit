@@ -39,12 +39,24 @@
 }
 .manual-file > button {
   width: 100%;
-  padding: 0 48px 0 16px;
+  padding: 0 48px 0 12px;
+  display: grid;
+  grid-template-columns: calc(6ch + 2px) minmax(0, 1fr) 16px;
+  gap: 1ch;
+  text-align: left;
   height: 46px;
   justify-content: space-between;
   font: var(--ui) var(--mono);
 }
-.manual-file[data-expanded='true'] > button svg {
+.manual-file > button .file-icon {
+  justify-self: end;
+  margin-right: 1ch;
+}
+.manual-file > button span {
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.manual-file[data-expanded='true'] > button svg:last-child {
   transform: rotate(180deg);
 }
 .manual-file > div {

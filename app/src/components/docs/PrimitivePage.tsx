@@ -1,3 +1,4 @@
+import { TruncateGuide, TruncatePreview } from './TruncateGuide'
 import { useState } from 'react'
 import { Button } from '@kit/react/button'
 import { Menu } from '@kit/react/menu'
@@ -9,11 +10,17 @@ import { Installation, Picker } from '../Install'
 import { Title, Library, Pagination, Contents } from './Navigation'
 import './primitives.css'
 
+const previews = { button: ButtonPreview, menu: MenuPreview, truncate: TruncatePreview }
+const guides = { button: ButtonGuide, menu: MenuGuide, truncate: TruncateGuide }
 const descriptions = {
+  truncate:
+    'Fade overflowing text at the edges of a single line. Hover to scroll continuously or swipe to read at your own pace.',
   button: 'A button or link with four visual variants, five shapes and three sizes.',
   menu: 'A keyboard-accessible list of actions or choices anchored to a trigger.',
 }
 export function PrimitivePage({ name }: { name: Primitive }) {
+  const Preview = previews[name]
+  const Guide = guides[name]
   const [fw, set] = useState(frameworks[0])
   const [imports, example] = primitiveExample(name, fw)
   return (
@@ -26,13 +33,15 @@ export function PrimitivePage({ name }: { name: Primitive }) {
           <Picker fw={fw} set={set} />
         </div>
         <section className="example" aria-label={'Interactive ' + labels[name]}>
-          <div className="primitive-demo">{name === 'button' ? <ButtonPreview /> : <MenuPreview />}</div>
+          <div className="primitive-demo">
+            <Preview />
+          </div>
         </section>
         <Installation fw={fw} component={name} />
         <h2 id="usage">Usage</h2>
         <Code filename={fw.filename} value={imports} />
         <Code filename={fw.filename} value={example} />
-        {name === 'button' ? <ButtonGuide /> : <MenuGuide />}
+        <Guide />
         <Pagination name={labels[name]} />
       </article>
       <Contents name={labels[name]} />

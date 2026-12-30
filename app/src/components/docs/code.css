@@ -2,6 +2,7 @@
 .terminal,
 .source {
   --diffs-font-size: var(--ui);
+  --diffs-min-number-column-width: 3ch;
   --diffs-line-height: 26px;
   --diffs-bg: #171717;
   background: #171717;
@@ -13,7 +14,7 @@
   border: 0;
   border-radius: 18px;
   margin: 16px -4px 0;
-  padding: 6px 38px 6px 12px;
+  padding: 6px 12px;
   min-height: 54px;
 }
 .docs .snippet button {
@@ -64,14 +65,15 @@
 }
 .terminal > [role='group'] {
   height: 45px;
-  padding: 0 12px;
+  padding: 0 16px;
+  font: var(--ui) var(--mono);
   display: flex;
   align-items: center;
   border-bottom: 1px solid #242424;
   color: #aaa;
 }
 .terminal > [role='group'] > svg {
-  margin-right: 8px;
+  margin-right: 4px;
 }
 .terminal > [role='group'] button {
   font: var(--ui) var(--mono);
@@ -99,7 +101,10 @@
     padding-inline: 5px;
   }
   .terminal > [role='group'] {
-    padding-inline: 6px;
+    padding-right: 4px;
+  }
+  .terminal > [role='group'] > svg {
+    margin-right: 7px;
   }
 }
 .docs .snippet diffs-container {
@@ -112,4 +117,51 @@
 .docs :is(.snippet, .terminal, .manual-file, .source) {
   --text: #fafafa;
   --soft: #303030;
+}
+.file-icon {
+  flex: none;
+}
+/* Pierre Trees uses currentColor with the colored set's dark palette. */
+.file-icon[data-icon-token='react'] {
+  color: #68cdf2;
+}
+.file-icon[data-icon-token='typescript'] {
+  color: #69b1ff;
+}
+.file-icon[data-icon-token='css'] {
+  color: #9d6afb;
+}
+.file-icon:is([data-icon-token='vue'], [data-icon-token='bash']) {
+  color: #5ecc71;
+}
+.docs article > .snippet diffs-container,
+.terminal diffs-container {
+  font: var(--ui) var(--mono);
+  margin-left: calc(32px - 1ch);
+}
+.snippet-heading {
+  display: flex;
+  align-items: center;
+  font: var(--ui) var(--mono);
+  height: 46px;
+  gap: 12px;
+  padding: 0 16px;
+  margin: -6px -12px 0;
+  border-bottom: 1px solid #303030;
+}
+.docs .snippet:has(.snippet-heading) > button {
+  top: 8px;
+}
+.source[data-open='false'] .snippet-heading {
+  display: none;
+}
+.source .snippet:has(.snippet-heading) {
+  padding-inline: 12px;
+}
+.source .snippet-heading {
+  padding-left: 12px;
+  gap: calc(2ch + 2px);
+}
+.source .file-icon {
+  margin-left: calc(5ch - 16px);
 }

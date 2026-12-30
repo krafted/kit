@@ -5,7 +5,8 @@
   "exports": {
     "./composer": "./components/composer/composer.ts",
     "./button": "./components/button/button.ts",
-    "./menu": "./components/menu/menu.ts"
+    "./menu": "./components/menu/menu.ts",
+    "./truncate": "./components/truncate/truncate.ts"
   },
   "peerDependencies": {
     "vue": "^3.5"

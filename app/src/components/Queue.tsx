@@ -1,3 +1,4 @@
+import { Truncate } from '@kit/react/truncate'
 import { useState, useLayoutEffect } from 'react'
 import { CornerDownRight, ListTodo, Pencil, Trash2 } from 'lucide-react'
 export type Entry = { id: number; text: string }
@@ -21,7 +22,7 @@ export function Queue({ entries, edit, steer, remove }: Props) {
       {visible.map((item, index) => (
         <li key={item.id}>
           <ListTodo />
-          <span title={item.text}>{item.text}</span>
+          <Truncate>{item.text}</Truncate>
           <button
             type="button"
             aria-label={`Steer with message ${index + 1}`}

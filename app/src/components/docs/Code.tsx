@@ -1,4 +1,5 @@
-import { Check, Copy, Terminal } from 'lucide-react'
+import { FileIcon } from './FileIcon'
+import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 import { managers } from '../../lib/snippets'
 import { ReadableCode } from '../ReadableCode'
@@ -15,6 +16,7 @@ export function Code({
 }) {
   return (
     <div data-source={value} className={filename ? 'snippet' : 'command'}>
+      <Heading filename={filename} markup={markup} />
       <ReadableCode
         key={value}
         name={filename ?? 'quick.sh'}
@@ -23,6 +25,19 @@ export function Code({
         markup={markup}
       />
       <CopyButton value={value} />
+    </div>
+  )
+}
+function hiddenHeading(filename: string, markup?: string) {
+  return markup || filename === 'install.sh'
+}
+function Heading({ filename, markup }: { filename?: string; markup?: string }) {
+  if (!filename) return null
+  if (hiddenHeading(filename, markup)) return null
+  return (
+    <div className="snippet-heading">
+      <FileIcon name={filename} />
+      {filename}
     </div>
   )
 }
@@ -54,7 +69,7 @@ export function TerminalCommand({ command = '', packages }: { command?: string; 
   return (
     <div className="terminal">
       <div role="group" aria-label="Package manager">
-        <Terminal size={16} />
+        <FileIcon name="install.sh" />
         {managers.map(({ name: key }, index) => (
           <button key={key} aria-pressed={selected === index} onClick={() => set(index)}>
             {key}

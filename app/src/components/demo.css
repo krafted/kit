@@ -37,13 +37,12 @@
 .queue li + li {
   border-top: 1px solid #222;
 }
-.queue span,
 .notice {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.queue span {
+.queue li > span {
   flex: 1;
 }
 .queue svg {
@@ -105,10 +104,8 @@
     gap: 4px;
     padding: 10px 0 5px;
   }
-  .queue span {
+  .queue li > span {
     grid-column: 2/-1;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
     color: #d2d2d2;
     line-height: 1.5;
   }

@@ -2,6 +2,7 @@ import { lazy, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { primitives } from '../../lib/primitives'
 import { frameworks, type Framework } from '../../lib/frameworks'
+import { FileIcon } from './FileIcon'
 import { Code, TerminalCommand } from './Code'
 import './manual.css'
 
@@ -79,7 +80,8 @@ function File({ file }: { file: Source }) {
   return (
     <div className="manual-file" data-expanded={open}>
       <button aria-expanded={open} aria-controls={file.path} onClick={() => set(!open)}>
-        {file.path}
+        <FileIcon name={file.path} />
+        <span>{file.path}</span>
         <ChevronDown size={16} />
       </button>
       <div id={file.path}>

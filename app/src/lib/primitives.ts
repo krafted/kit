@@ -1,8 +1,9 @@
 import type { Framework } from './frameworks'
-export const primitives = ['button', 'menu'] as const
+export const primitives = ['button', 'menu', 'truncate'] as const
 export type Primitive = (typeof primitives)[number]
-export const labels = { button: 'Button', menu: 'Menu', composer: 'Composer' }
+export const labels = { button: 'Button', menu: 'Menu', composer: 'Composer', truncate: 'Truncate' }
 const examples = {
+  truncate: '<Truncate>Review the updated release notes before publishing.</Truncate>',
   button: '<Button variant="outline" size="md">Send</Button>',
   menu: `<Menu.Root>
   <Menu.Trigger>Actions</Menu.Trigger>
@@ -13,6 +14,7 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  truncate: 'Truncate({}, "Review the updated release notes before publishing.")',
   button: 'Button({ variant: "outline", size: "md" }, "Send")',
   menu: `Menu.Root(
   Menu.Trigger({}, "Actions"),

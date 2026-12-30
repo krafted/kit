@@ -1,4 +1,8 @@
 declare module '*generated/snippets.json' {
-  const snippets: { styles: string; blocks: Record<string, string> }
+  const snippets: {
+    icons: { ids: Record<string, { name: string; token: string }>; symbols: string }
+    styles: string
+    blocks: Record<string, string>
+  }
   export default snippets
 }

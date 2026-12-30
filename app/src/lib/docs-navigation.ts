@@ -3,6 +3,7 @@ export const pages = [
   { title: 'Button', href: '/docs/button' },
   { title: 'Composer', href: '/docs/composer' },
   { title: 'Menu', href: '/docs/menu' },
+  { title: 'Truncate', href: '/docs/truncate' },
 ] as const
 
 export function neighbors(name: string) {

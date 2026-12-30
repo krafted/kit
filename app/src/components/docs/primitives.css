@@ -47,3 +47,19 @@ article > .primitive-demo {
     gap: 6px;
   }
 }
+.truncate-preview {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: min(100%, 340px);
+  min-width: 0;
+  font-size: var(--body);
+  line-height: 1.6;
+}
+.truncate-preview svg {
+  flex: none;
+  color: #aaa;
+}
+.grid .truncate-card {
+  grid-column: 1/-1;
+}

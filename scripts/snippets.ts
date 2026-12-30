@@ -1,3 +1,4 @@
+import { fileIcons } from './file-icons'
 import { primitiveExample, type Primitive } from '../app/src/lib/primitives'
 import { preloadFile } from '@pierre/diffs/ssr'
 import { frameworks, type Framework } from '../app/src/lib/frameworks'
@@ -36,7 +37,7 @@ export async function generateSnippets(items: Item[]) {
       JSON.stringify({ files, dependencies: item.dependencies }),
     )
   }
-  await Bun.write('app/generated/snippets.json', JSON.stringify({ styles, blocks }))
+  await Bun.write('app/generated/snippets.json', JSON.stringify({ styles, blocks, icons: fileIcons() }))
 }
 
 function samples(fw: Framework, item: Item) {

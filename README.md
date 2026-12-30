@@ -1,6 +1,6 @@
 # Kit
 
-Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [Composer docs](https://kit.krafted.dev/docs/composer)
+Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [Truncate](https://kit.krafted.dev/docs/truncate) · [Composer docs](https://kit.krafted.dev/docs/composer)
 
 ## Develop
 
@@ -25,7 +25,7 @@ bun dev
 
 Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu`. Button defaults to primary, rectangle and md. Pass `href` to render an anchor. Menu uses native popovers and supports keyboard selection, disabled items and radio choices.
 
-Edit the shared StyleX sources in `packages/core/components/{button,menu}`. Run `bun styles` to regenerate the class maps and CSS. The registry ships the compiled styles so consumers do not need a StyleX build plugin. The Composer demo uses Button for attachments and Menu for model selection.
+Edit the shared StyleX sources in `packages/core/components/{button,menu,truncate}`. Run `bun styles` to regenerate the class maps and CSS. The registry ships the compiled styles so consumers do not need a StyleX build plugin. The Composer demo uses Button for attachments, Menu for model selection and Truncate for the message queue.
 
 ## Composer
 
