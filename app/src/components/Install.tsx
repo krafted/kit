@@ -58,7 +58,7 @@ export function InstallTabs({ command, children }: { command: string; children: 
         value={method}
         onValueChange={(value) => startTransition(() => choose(value))}
       >
-        <Tabs.List aria-label="Installation method">
+        <Tabs.List className="docs-tab-list" aria-label="Installation method">
           <Tabs.Trigger value="command" aria-selected={method === 'command'}>
             Command
           </Tabs.Trigger>
@@ -76,15 +76,7 @@ export function InstallTabs({ command, children }: { command: string; children: 
     </>
   )
 }
-export function Picker({
-  fw,
-  set,
-  home = false,
-}: {
-  fw: Framework
-  set: (fw: Framework) => void
-  home?: boolean
-}) {
+export function Picker({ fw, set, home }: { fw: Framework; set: (fw: Framework) => void; home?: boolean }) {
   function select(id: string) {
     const next = frameworks.find((f) => f.id === id)
     if (next) startTransition(() => set(next))
@@ -96,7 +88,7 @@ export function Picker({
       variant={home ? 'default' : 'underline'}
       onValueChange={select}
     >
-      <Tabs.List aria-label="Framework">
+      <Tabs.List className={home ? undefined : 'docs-tab-list'} aria-label="Framework">
         {frameworks.map((f) => (
           <Tabs.Item key={f.id}>
             {home && <i aria-hidden style={{ '--icon': `url("${f.icon}")` } as CSSProperties} />}

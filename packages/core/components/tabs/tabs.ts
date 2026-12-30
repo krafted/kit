@@ -136,10 +136,14 @@ function indicator(root: HTMLElement, list: HTMLElement, selected?: Tab) {
   list.toggleAttribute('data-indicator', !!visible)
   if (!visible) return
   const item = itemOf(visible)
-  const position = horizontal(list)
-    ? 'translateX(' + item.offsetLeft + 'px) scaleX(' + item.offsetWidth + ')'
-    : 'translateY(' + item.offsetTop + 'px) scaleY(' + item.offsetHeight + ')'
-  list.style.setProperty('--tabs-indicator', position)
+  measureIndicator(list, item)
+}
+function measureIndicator(list: HTMLElement, item: HTMLElement) {
+  const inline = horizontal(list)
+  const offset = inline ? item.offsetLeft : item.offsetTop
+  const length = inline ? item.offsetWidth : item.offsetHeight
+  list.style.setProperty('--tabs-offset', offset + 'px')
+  list.style.setProperty('--tabs-length', String(length))
 }
 function initialValue(root: HTMLElement, list: HTMLElement) {
   return (

@@ -65,6 +65,7 @@ it('switches installation instructions without losing the active framework', asy
     await userEvent.keyboard('{End}')
     await expect.poll(command).toMatch(/^bunx .*composer-vue.json$/)
     checkControls(host)
+    await checkLine(button('Command'))
     button('Command').focus()
     await userEvent.keyboard('{ArrowRight}')
     await expect
@@ -73,6 +74,7 @@ it('switches installation instructions without losing the active framework', asy
     expect(command()).toBeUndefined()
     expect(host.querySelectorAll('.steps > li')).toHaveLength(1)
     expect(host.querySelector<HTMLElement>('.manual-file .snippet')?.dataset.source).toContain("from 'vue'")
+    await checkLine(button('Manual'))
     checkHeaders(host)
     button('composer.ts').click()
     await expect.poll(() => button('composer.ts').ariaExpanded).toBe('true')
@@ -100,4 +102,14 @@ function checkControls(host: HTMLElement) {
   const shell = host.querySelector('.terminal .file-icon')!.getBoundingClientRect()
   const first = host.querySelector('.terminal [role=tab]')!.getBoundingClientRect()
   expect(first.left - shell.right).toBe(12)
+}
+
+async function checkLine(tab: HTMLButtonElement) {
+  const list = tab.closest<HTMLElement>('[data-tabs-list]')!
+  const line = () => getComputedStyle(list, '::after')
+  expect(getComputedStyle(tab).paddingInlineStart).toBe('0px')
+  expect(getComputedStyle(tab).paddingInlineEnd).toBe('0px')
+  await expect.poll(() => parseFloat(line().width)).toBe(tab.offsetWidth)
+  await expect.poll(() => new DOMMatrix(line().transform).m41).toBe(tab.offsetLeft)
+  expect(line().height).toBe('2px')
 }

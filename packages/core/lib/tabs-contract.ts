@@ -128,19 +128,21 @@ function underlineTest(mount: Mount) {
       expect(badge.textContent).toBe('17')
       expect(getComputedStyle(badge).fontVariantNumeric).toBe('tabular-nums')
       expect(tabs[2].getAttribute('aria-describedby')).toContain(badge.id)
-      const before = list.style.getPropertyValue('--tabs-indicator')
+      const offset = () => list.style.getPropertyValue('--tabs-offset')
+      const before = offset()
       await userEvent.click(badge)
       expect(tabs[2].getAttribute('aria-selected')).toBe('true')
       const item = badge.parentElement!
-      const line = () => list.style.getPropertyValue('--tabs-indicator')
-      expect(line()).not.toBe(before)
+      const length = () => Number(list.style.getPropertyValue('--tabs-length'))
+      expect(offset()).not.toBe(before)
       expect(document.activeElement).toBe(tabs[2])
       expect(list.hasAttribute('data-slide')).toBe(true)
-      expect(line()).toBe('translateX(' + item.offsetLeft + 'px) scaleX(' + item.offsetWidth + ')')
+      expect(offset()).toBe(item.offsetLeft + 'px')
+      expect(length()).toBe(item.offsetWidth)
       const width = item.offsetWidth
       badge.textContent = '100'
       expect(item.offsetWidth).toBeGreaterThan(width)
-      await expect.poll(line).toBe('translateX(' + item.offsetLeft + 'px) scaleX(' + item.offsetWidth + ')')
+      await expect.poll(length).toBe(item.offsetWidth)
       host.firstElementChild!.setAttribute('data-tabs-variant', 'default')
       await expect.poll(() => list.hasAttribute('data-indicator')).toBe(false)
     } finally {

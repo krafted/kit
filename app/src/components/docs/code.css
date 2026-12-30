@@ -70,11 +70,12 @@
 .terminal[data-tabs] {
   gap: 0;
   color-scheme: dark;
-  --tabs-active: #0a0a0a;
+  --muted: #aaa;
 }
-.terminal > [data-tabs-bar] {
+.terminal[data-tabs][data-tabs-variant] > [data-tabs-bar] {
+  border-block-end: none;
   height: 45px;
-  gap: 10px;
+  gap: 12px;
   padding: 0 44px 0 16px;
   color: #aaa;
   font: var(--ui) var(--mono);
@@ -82,12 +83,13 @@
 .terminal > [data-tabs-bar] > svg {
   flex: none;
 }
+.terminal .docs-tab-list[data-tabs-list] {
+  padding-inline: 0 !important;
+  column-gap: clamp(12px, 4vw, 18px) !important;
+}
 .terminal [role='tab'] {
   min-height: 30px;
-  padding-inline: 8px !important;
-}
-.terminal [role='tab'][aria-selected='true'] {
-  box-shadow: 0 0 0 1px #333;
+  padding-inline: 0 !important;
 }
 .terminal .snippet {
   padding-right: 12px;
@@ -99,11 +101,6 @@
 }
 .terminal .snippet [role='status'] {
   top: -58px;
-}
-@media (max-width: 370px) {
-  .terminal [role='tab'] {
-    padding-inline: 4px !important;
-  }
 }
 .docs .snippet diffs-container {
   background: transparent !important;

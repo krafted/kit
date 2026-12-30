@@ -251,7 +251,7 @@
   bottom: 0;
   left: 0;
   transform-origin: top left;
-  transform: var(--tabs-indicator);
+  transform: translateX(var(--tabs-offset)) scaleX(var(--tabs-length));
 }
 [data-tabs-list][data-indicator][data-axis='vertical'] {
   padding-bottom: 2px !important;
@@ -261,6 +261,7 @@
   inset: auto;
   top: 0;
   inset-inline-end: 0;
+  transform: translateY(var(--tabs-offset)) scaleY(var(--tabs-length));
   height: 1px;
   width: 2px;
 }
