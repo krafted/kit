@@ -18,7 +18,11 @@
 }
 .queue {
   margin: 0;
-  padding: 0 10px 3px;
+  /* Both toolbar controls are centered 24px from the box edge. */
+  --queue-icon: 12px;
+  --queue-action: 24px;
+  padding-block: 0 3px;
+  padding-inline: calc(24px - var(--queue-icon) / 2) calc(24px - var(--queue-action) / 2);
   list-style: none;
   max-height: 155px;
   overflow: auto;
@@ -46,13 +50,13 @@
   flex: 1;
 }
 .queue svg {
-  width: 12px;
-  height: 12px;
+  width: var(--queue-icon);
+  height: var(--queue-icon);
   color: #aaa;
   flex-shrink: 0;
 }
 .queue button {
-  min-width: 24px;
+  min-width: var(--queue-action);
   height: 26px;
   justify-content: center;
   border-radius: 7px;
@@ -63,6 +67,16 @@
 .queue button:hover {
   background: #292929;
   color: white;
+}
+.ak-composer[data-variant='compact']:not([data-filled]):has(.queue) {
+  & .ak-bar > .attachment {
+    position: absolute;
+    inset-inline-start: 8px;
+    bottom: 8px;
+  }
+  & .ak-box > textarea {
+    padding-inline-start: 37px;
+  }
 }
 .meter {
   margin-left: auto;
@@ -95,7 +109,9 @@
 @container (max-width:540px) {
   .queue {
     max-height: 230px;
-    padding: 0 10px 4px;
+    --queue-icon: 14px;
+    --queue-action: 36px;
+    padding-bottom: 4px;
   }
   .queue li {
     height: auto;
@@ -113,12 +129,7 @@
     align-self: start;
     margin-top: 3px;
   }
-  .queue svg {
-    width: 14px;
-    height: 14px;
-  }
   .queue button {
-    min-width: 36px;
     height: 34px;
     gap: 6px;
   }

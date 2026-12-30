@@ -87,6 +87,7 @@ function Tools({ say }: { say: (text: string) => void }) {
         variant="ghost"
         size="sm"
         shape="circle"
+        className="attachment"
         aria-label="Choose local attachment"
         onClick={() => files.current?.click()}
       >
