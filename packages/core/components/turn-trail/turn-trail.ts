@@ -265,7 +265,7 @@ function reveal(root: HTMLElement, mark: Mark) {
   const pos = x ? mark.offsetLeft : mark.offsetTop
   const length = x ? mark.offsetWidth : mark.offsetHeight
   const { current, total } = axis(root)
-  const margin = Math.min(16, Math.max(0, (total - length) / 2))
+  const margin = Math.min(fadeLength(total), Math.max(0, (total - length) / 2))
   const next = clamp(current, pos + length + margin - total, pos - margin)
   setOffset(root, next)
 }
@@ -354,11 +354,15 @@ function wheelUnit(root: HTMLElement, mode: number) {
 function canMove(root: HTMLElement, dir: number) {
   return root.hasAttribute(dir < 0 ? 'data-before' : 'data-after')
 }
+// Match the mask on both axes, including short trails.
+function fadeLength(total: number) {
+  return Math.min(32, total / 4)
+}
 function edge(root: HTMLElement, event: PointerEvent) {
   const rect = root.getBoundingClientRect()
   const pos = horizontal(root) ? event.clientX - rect.left : event.clientY - rect.top
   const { total } = axis(root)
-  const zone = Math.min(16, total / 4)
+  const zone = fadeLength(total)
   if (outside(event, rect)) return 0
   return edgeSpeed(root, pos, total, zone)
 }

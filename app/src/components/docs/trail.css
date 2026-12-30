@@ -6,7 +6,7 @@
   display: block;
 }
 .trail-sample {
-  --trail-limit: 144px;
+  --trail-limit: 112px;
   --trail-inset: 4px;
   font:
     var(--ui)/1.55 'Geist Variable',
