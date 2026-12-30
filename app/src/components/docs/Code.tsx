@@ -32,7 +32,7 @@ export function Code({
   )
 }
 function hiddenHeading(filename: string, markup?: string) {
-  return markup || filename === 'install.sh'
+  return markup || ['install.sh', 'quick.sh'].includes(filename)
 }
 function Heading({ filename, markup }: { filename?: string; markup?: string }) {
   if (!filename) return null
@@ -60,7 +60,18 @@ function CopyButton({ value }: { value: string }) {
   )
 }
 
-export function TerminalCommand({ command = '', packages }: { command?: string; packages?: string }) {
+function commandText(manager: (typeof managers)[number], command: string, packages?: string) {
+  return packages ? manager.install + ' ' + packages : command.replace('bunx', manager.runner)
+}
+export function TerminalCommand({
+  command = '',
+  packages,
+  filename = 'install.sh',
+}: {
+  command?: string
+  packages?: string
+  filename?: 'quick.sh' | 'install.sh'
+}) {
   const [manager, set] = usePackageManager()
   return (
     <div className="terminal">
@@ -74,10 +85,7 @@ export function TerminalCommand({ command = '', packages }: { command?: string; 
           ))}
         </SegmentedControl.Root>
       </div>
-      <Code
-        filename="install.sh"
-        value={packages ? manager.install + ' ' + packages : command.replace('bunx', manager.runner)}
-      />
+      <Code filename={filename} value={commandText(manager, command, packages)} />
     </div>
   )
 }

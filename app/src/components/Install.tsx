@@ -1,33 +1,21 @@
-import { SegmentedControl } from '@kit/react/segmented-control'
+import { FrameworkPicker } from './docs/FrameworkPicker'
 import { Tabs } from '@kit/react/tabs'
-import { Terminal, ArrowRight } from 'lucide-react'
 import { useTransition, Suspense, useState, type ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
-import { useFramework, usePackageManager } from '../lib/preferences'
+import { useFramework } from '../lib/preferences'
 import { Manual } from './docs/Manual'
 import { Code, TerminalCommand } from './docs/Code'
 import { installCommand, imports, usage } from '../lib/snippets'
 export function Install() {
-  const [fw, set] = useFramework()
-  const [manager] = usePackageManager()
-  const command = installCommand(fw).replace('bunx', manager.runner)
+  const [fw] = useFramework()
   return (
-    <section className="panel install">
-      <div className="panelhead">
-        <strong>
-          <Terminal size={18} />
-          Quick install
-        </strong>
+    <section className="install" id="installation" aria-labelledby="install-title">
+      <div className="install-heading">
+        <h2 id="install-title">Install all components</h2>
+        <FrameworkPicker />
       </div>
-      <div className="controls">
-        <Picker fw={fw} set={set} />
-        <Code value={command} />
-        <Link to="/docs/composer">
-          View documentation <ArrowRight size={16} />
-        </Link>
-      </div>
+      <TerminalCommand filename="quick.sh" command={installCommand(fw, 'all')} />
     </section>
   )
 }
@@ -91,19 +79,6 @@ export function InstallTabs({ command, children }: { command: string; children: 
     </>
   )
 }
-function Picker({ fw, set }: { fw: Framework; set: (id: string) => void }) {
-  return (
-    <SegmentedControl.Root className="frameworks" aria-label="Framework" value={fw.id} onValueChange={set}>
-      {frameworks.map((f) => (
-        <SegmentedControl.Item key={f.id} value={f.id} aria-checked={fw.id === f.id}>
-          <img src={f.icon} width={15} height={15} alt="" />
-          {f.name}
-        </SegmentedControl.Item>
-      ))}
-    </SegmentedControl.Root>
-  )
-}
-
 function Composition({ fw }: { fw: Framework }) {
   return (
     <>

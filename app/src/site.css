@@ -145,7 +145,6 @@ small {
   justify-content: space-between;
   padding: 0 22px;
   height: 57px;
-  border-bottom: 1px solid var(--line);
 }
 .panelhead a,
 .panelhead strong {
@@ -167,24 +166,6 @@ small {
 }
 .panelhead button:hover svg {
   color: var(--text);
-}
-.install,
-.controls {
-  display: flex;
-  flex-direction: column;
-}
-.controls {
-  flex: 1;
-  padding: 24px;
-  gap: 20px;
-}
-.controls .frameworks {
-  container-type: inline-size;
-  --segment-padding: 5px;
-}
-.frameworks img {
-  object-fit: contain;
-  flex: none;
 }
 .command,
 .snippet {
@@ -226,16 +207,6 @@ code {
   overflow: hidden;
   clip-path: inset(50%);
 }
-.controls a {
-  margin-top: auto;
-  color: var(--text);
-  font-weight: 500;
-  font-size: var(--ui);
-  justify-content: space-between;
-}
-.controls a:hover {
-  text-decoration: underline;
-}
 footer.wrap {
   display: flex;
   justify-content: space-between;
@@ -276,26 +247,10 @@ footer a {
   .hero p {
     font-size: var(--body);
   }
-  .controls {
-    padding: 16px;
-  }
-}
-@container (width < 462px) {
-  .frameworks img {
-    display: none;
-  }
-  .controls .frameworks [role='radio'] {
-    --segment-padding: 2px;
-  }
 }
 @media (max-width: 380px) {
   .topnav {
     gap: 10px;
-  }
-}
-@container (width < 304px) {
-  .controls .frameworks [role='radio'] {
-    --segment-item-size: 12px;
   }
 }
 .snippet {

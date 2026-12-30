@@ -3,6 +3,12 @@
   display: flex;
   flex-direction: column;
 }
+.home .grid > .panel.example,
+.stage {
+  background:
+    radial-gradient(#ffffff11 0.85px, transparent 0.95px) 0 0/13px 13px,
+    #0b0b0c;
+}
 .stage {
   position: relative;
   flex: 1;
@@ -11,9 +17,6 @@
   min-height: 286px;
   container-type: inline-size;
   padding: 36px 28px;
-  background:
-    radial-gradient(#ffffff11 0.85px, transparent 0.95px) 0 0/13px 13px,
-    #0b0b0c;
   grid-template-columns: minmax(0, 1fr);
 }
 .queue {

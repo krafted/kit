@@ -2,15 +2,18 @@
   padding: 0;
   align-items: stretch;
 }
+.home .grid > .panel.glass-card,
+.glass-demo {
+  background:
+    radial-gradient(ellipse 66% 34% at 48% 50%, #628cea55, transparent),
+    repeating-radial-gradient(ellipse 135% 195% at 8% 160%, #717a9600 0 7px, #8491ab44 8px, #12141a 9px),
+    #0b0c10;
+}
 .glass-demo {
   display: grid;
   place-items: center;
   width: 100%;
   min-height: 236px;
-  background:
-    radial-gradient(ellipse 66% 34% at 48% 50%, #628cea55, transparent),
-    repeating-radial-gradient(ellipse 135% 195% at 8% 160%, #717a9600 0 7px, #8491ab44 8px, #12141a 9px),
-    #0b0c10;
 }
 .glass-example button {
   cursor: grab;

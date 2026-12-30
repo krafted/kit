@@ -54,9 +54,18 @@
 .home .grid > .panel {
   grid-column: span 3;
   overflow: clip;
-  background: color-mix(in srgb, var(--bg) 55%, var(--card));
+  background: #0a0a0a;
   display: flex;
   flex-direction: column;
+  color-scheme: dark;
+  --text: #fafafa;
+  --muted: #a1a1a1;
+  color: var(--text);
+}
+.home .grid .stage,
+.home .grid .glass-demo,
+.home .grid > .panel > .primitive-demo {
+  background: transparent;
 }
 .home .panelhead {
   height: 50px;
@@ -71,18 +80,10 @@
 .home .grid > .panel > .primitive-demo {
   flex: 1;
 }
-.home .grid > .example {
-  grid-column: span 7;
-}
-.home .grid > .install {
-  grid-column: span 5;
-}
-.home .grid > :is(.command-card, .buttons-card, .trail-card, .panel:has(.workspace-demo)) {
+.home .grid > :is(.example, .command-card, .buttons-card, .trail-card, .panel:has(.workspace-demo)) {
   grid-column: span 6;
 }
-.home .grid > .command-card {
-  grid-row: span 2;
-}
+
 .grid .command-sample {
   --command-height: 344px;
 }
@@ -187,5 +188,50 @@
   .home .grid .stage {
     height: 380px;
     flex-basis: 380px;
+  }
+}
+
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+.hero .install {
+  width: min(100%, 620px);
+  text-align: left;
+  scroll-margin-top: 90px;
+}
+.install-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.install-heading h2 {
+  font-weight: 540;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.install-heading .framework-picker {
+  margin: 0;
+  width: 132px;
+}
+.install .terminal {
+  margin: 12px 0 0;
+  color-scheme: dark;
+  --muted: #aaa;
+  --text: #fafafa;
+}
+.install .terminal .snippet {
+  position: relative;
+  background: transparent;
+  border: none;
+}
+@media (max-width: 400px) {
+  .install-heading h2 {
+    font-size: 14px;
+  }
+  .install-heading .framework-picker {
+    width: 116px;
   }
 }

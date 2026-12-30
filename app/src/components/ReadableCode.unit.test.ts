@@ -8,7 +8,7 @@ import { installCommand, imports, usage } from '../lib/snippets'
 
 it.each(frameworks)('ships highlighted $name code in declarative shadow DOM', (fw) => {
   const examples = [
-    { name: 'quick.sh', contents: installCommand(fw) },
+    { name: 'quick.sh', contents: installCommand(fw, 'all') },
     { name: fw.filename, contents: fw.example, numbered: true },
     { name: fw.filename, contents: imports(fw) },
     { name: fw.filename, contents: usage(fw) },

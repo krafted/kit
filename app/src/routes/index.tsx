@@ -35,7 +35,6 @@ function Home() {
               Composer <ArrowUpRight size={17} />
             </Link>
           </Demo>
-          <Install />
           <CommandCard />
           <PrimitiveCards />
           <ExtraCards />
@@ -232,6 +231,7 @@ function Hero() {
           <a href="#components">Explore components</a>
         </div>
       </div>
+      <Install />
     </section>
   )
 }

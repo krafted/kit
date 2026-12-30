@@ -4,9 +4,9 @@ import { it, expect } from 'vitest'
 
 type File = { path: string; content: string }
 const registry = JSON.parse(readFileSync('app/public/r/registry.json', 'utf8')) as {
-  items: { name: string; files: File[] }[]
+  items: { name: string; type: string; files: File[] }[]
 }
-const widgets = registry.items.filter((item) => item.name.match(/-(react|solid|lit|vue|svelte|remix)$/))
+const widgets = registry.items.filter((item) => item.type === 'registry:component')
 it.each(widgets)('ships the editable $name files shown in Manual', ({ name, files }) => {
   const component = name.split('-').slice(0, -1).join('-')
   const zip = unzipSync(readFileSync('app/public/r/' + name + '.zip'))
@@ -58,3 +58,16 @@ it.each(['react', 'solid', 'lit', 'vue', 'svelte', 'remix'])(
     expect(zip['tabs/lib/scroll-edges.ts']).toBeDefined()
   },
 )
+
+it.each(['react', 'solid', 'lit', 'vue', 'svelte', 'remix'])('installs every %s component once', (fw) => {
+  const bundle = JSON.parse(readFileSync('app/public/r/all-' + fw + '.json', 'utf8')) as {
+    files: File[]
+    dependencies: string[]
+  }
+  const components = widgets.filter((item) => item.name.endsWith('-' + fw))
+  const files = components.flatMap((item) => item.files)
+  expect(components).toHaveLength(16)
+  expect(bundle.files.map((file) => file.content)).toEqual(files.map((file) => file.content))
+  expect(new Set(bundle.files.map((file) => file.path)).size).toBe(files.length)
+  expect(new Set(bundle.dependencies).size).toBe(bundle.dependencies.length)
+})

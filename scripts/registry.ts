@@ -26,6 +26,7 @@ const items = await Promise.all(
     Object.entries(frameworks).map(([framework, ext]) => makeItem(component, framework, ext)),
   ),
 )
+const bundles = await Promise.all(Object.keys(frameworks).map(makeBundle))
 const utils = await Promise.all(utilities.map(makeUtility))
 await generateSnippets(items, utils)
 await Bun.write(
@@ -34,7 +35,7 @@ await Bun.write(
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'kit',
     homepage,
-    items: [...items, ...utils],
+    items: [...items, ...utils, ...bundles],
   }),
 )
 
@@ -160,4 +161,21 @@ function title(component: string) {
     .split('-')
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join('')
+}
+
+async function makeBundle(framework: string) {
+  const selected = items.filter((item) => item.name.endsWith('-' + framework))
+  const name = 'all-' + framework
+  const bundle = {
+    $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+    name,
+    type: 'registry:block',
+    title: 'All Kit components for ' + framework,
+    dependencies: [...new Set(selected.flatMap((item) => item.dependencies))],
+    files: selected.flatMap((item) =>
+      item.files.map((file) => ({ ...file, path: file.target.replace('@components/', '') })),
+    ),
+  }
+  await Bun.write('app/public/r/' + name + '.json', JSON.stringify(bundle))
+  return bundle
 }

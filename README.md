@@ -2,6 +2,16 @@
 
 Accessible agent UI for React, Vue, Solid, Lit, Svelte and Remix 3. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [SelectionGroup](https://kit.krafted.dev/docs/selection-group) · [Shimmer](https://kit.krafted.dev/docs/shimmer) · [Tabs](https://kit.krafted.dev/docs/tabs) · [Truncate](https://kit.krafted.dev/docs/truncate) · [TurnTrail](https://kit.krafted.dev/docs/turn-trail) · [Composer docs](https://kit.krafted.dev/docs/composer)
 
+## Install all components
+
+Run this command in a project with shadcn configured.
+
+```sh
+bunx shadcn@latest add https://kit.krafted.dev/r/all-react.json
+```
+
+Replace `react` with `vue`, `solid`, `lit`, `svelte` or `remix`. This installs all 16 components for that framework. Utilities are available separately.
+
 ## Develop
 
 Use Bun 1.5 and Node 22.12 or newer. Run `bun fmt`, `bun lint` and `bun check` directly. Bun reads formatting and lint rules from `bunfig.toml` and follows the project references in `tsconfig.json`. The root install uses the project-local prek binary to install Git hooks.

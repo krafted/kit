@@ -58,7 +58,9 @@ function samples(fw: Framework, item: Item) {
     [fw.filename, usage(fw)],
   ]
   if (component === 'composer') {
-    managers.forEach(({ runner }) => entries.push(['quick.sh', command.replace('bunx', runner)]))
+    managers.forEach(({ runner }) => {
+      entries.push(['quick.sh', installCommand(fw, 'all').replace('bunx', runner)])
+    })
   } else {
     entries.length = 0
     for (const value of primitiveExample(component as Primitive, fw)) entries.push([fw.filename, value])
