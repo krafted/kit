@@ -67,18 +67,6 @@ button:hover {
   padding-inline: 34px;
   margin: auto;
 }
-header {
-  border-bottom: 1px solid var(--line);
-}
-.topnav {
-  height: 64px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  color: var(--muted);
-  font-size: var(--ui);
-  font-weight: 500;
-}
 .brand {
   font-size: 16px;
   letter-spacing: -0.9px;
@@ -88,17 +76,6 @@ header {
 nav .active,
 .brand {
   color: var(--text);
-}
-.spacer {
-  flex: 1;
-}
-.theme {
-  border-left: 1px solid var(--line);
-  padding-left: 24px;
-  height: 23px;
-}
-.theme svg {
-  width: 18px;
 }
 h1 {
   font-size: clamp(62px, 7vw, 90px);
@@ -225,32 +202,14 @@ footer a {
   }
 }
 @media (max-width: 700px) {
-  .registry {
-    display: none;
-  }
-  .topnav {
-    gap: 16px;
-    font-size: var(--ui);
-    height: 62px;
-  }
   .brand {
     margin: 0;
     font-size: 16px;
     gap: 5px;
   }
 
-  .theme {
-    padding-left: 0;
-    border: none;
-  }
-
   .hero p {
     font-size: var(--body);
-  }
-}
-@media (max-width: 380px) {
-  .topnav {
-    gap: 10px;
   }
 }
 .snippet {

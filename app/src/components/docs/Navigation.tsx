@@ -115,7 +115,7 @@ function headingLinks(name: string) {
     href: '#' + slug(title),
   }))
 }
-export function MobileContents({ name = 'Composer' }: { name?: string }) {
+export function MobileContents({ name }: { name?: string }) {
   return (
     <>
       <button className="jump" popoverTarget="sections">
@@ -130,13 +130,13 @@ export function MobileContents({ name = 'Composer' }: { name?: string }) {
           <NavigationGroup title="Sections" links={sectionLinks} />
           <NavigationGroup title="Components" links={componentPages.slice(1)} name={name} />
           <NavigationGroup title="Utils" links={utilityPages} name={name} />
-          <NavigationGroup title="On This Page" links={headingLinks(name)} />
+          {name && <NavigationGroup title="On This Page" links={headingLinks(name)} />}
         </div>
       </div>
     </>
   )
 }
-export function DocsHeader({ toggle, light, name }: { toggle: () => void; light: boolean; name: string }) {
+export function SiteHeader({ toggle, light, name }: { toggle: () => void; light: boolean; name?: string }) {
   return (
     <nav className="docbar" aria-label="Main">
       <Link to="/" className="brand" aria-label="Kit home">

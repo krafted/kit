@@ -17,7 +17,7 @@ it('keeps mobile navigation aligned with the article and code inside the reading
   try {
     root.render(
       <>
-        <MobileContents />
+        <MobileContents name="Composer" />
         <main className="docs" style={{ width: 284, display: 'block' }}>
           <article>
             <h1 id="preview">Composer</h1>

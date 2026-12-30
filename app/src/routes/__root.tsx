@@ -1,6 +1,4 @@
-import { DocsSearch } from '../components/docs/DocsSearch'
-import { createRootRoute, HeadContent, Link, Outlet, Scripts, useLocation } from '@tanstack/react-router'
-import { Sun, Moon, ArrowUpRight } from 'lucide-react'
+import { createRootRoute, HeadContent, Outlet, Scripts, useLocation } from '@tanstack/react-router'
 import { useState } from 'react'
 import '../fonts.css'
 import '../site.css'
@@ -8,7 +6,7 @@ import '../components/demo.css'
 import '../components/docs/docs.css'
 import { FileSprite } from '../components/docs/FileIcon'
 import { pages } from '../lib/docs-navigation'
-import { DocsHeader } from '../components/docs/Navigation'
+import { SiteHeader } from '../components/docs/Navigation'
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -57,11 +55,7 @@ function Root() {
       <body>
         <FileSprite />
         <header>
-          {name ? (
-            <DocsHeader name={name} toggle={() => setLight(!light)} light={light} />
-          ) : (
-            <HomeHeader light={light} toggle={() => setLight(!light)} />
-          )}
+          <SiteHeader name={name} toggle={() => setLight(!light)} light={light} />
         </header>
         <Outlet />
         <footer className="wrap">
@@ -75,26 +69,5 @@ function Root() {
         <Scripts />
       </body>
     </html>
-  )
-}
-function HomeHeader({ light, toggle }: { light: boolean; toggle: () => void }) {
-  return (
-    <nav aria-label="Main" className="wrap topnav">
-      <Link to="/" className="brand">
-        <img width="18" height="17" src="/mark.svg" alt="" />
-        Kit
-      </Link>
-      <Link to="/docs/composer">Docs</Link>
-      <a href="#components">Components</a>
-      <div className="spacer" />
-      <DocsSearch />
-
-      <a className="registry" href="/r/registry.json">
-        Registry <ArrowUpRight size={15} />
-      </a>
-      <button className="theme" aria-label={light ? 'Use dark theme' : 'Use light theme'} onClick={toggle}>
-        {light ? <Moon /> : <Sun />}
-      </button>
-    </nav>
   )
 }
