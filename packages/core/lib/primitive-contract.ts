@@ -82,13 +82,14 @@ async function checkAppearance(el: HTMLElement) {
   expect(line.getBoundingClientRect().left - last.getBoundingClientRect().left).toBe(
     parseFloat(getComputedStyle(last).paddingLeft),
   )
-  expect(getComputedStyle(first).backgroundColor).toMatch(/, 0\.\d+\)$/)
+  expect(getComputedStyle(panel, '::before').backgroundColor).toMatch(/, 0\.\d+\)$/)
   await userEvent.hover(last)
   expect(document.activeElement).toBe(last)
   expect(getComputedStyle(last).color).toMatch(/^rgb\((255, 146, 154|163, 17, 48)\)$/)
-  expect(getComputedStyle(last).backgroundColor).toMatch(/^rgba\((255|205), .*0\.[12]\)$/)
+  expect(getComputedStyle(panel, '::before').backgroundColor).toMatch(/^rgba\((255|205), .*0\.[12]\)$/)
   await userEvent.keyboard('{ArrowDown}')
-  expect(getComputedStyle(last).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+  expect(panel.style.getPropertyValue('--kit-row-y')).toBe(first.offsetTop + 'px')
+  expect(panel.dataset.rowHighlight).toBe('default')
 }
 
 function loadingTest(setup: () => ReturnType<typeof fixture>) {

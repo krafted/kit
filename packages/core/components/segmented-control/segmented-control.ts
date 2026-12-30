@@ -16,13 +16,15 @@ function enabled(root: HTMLElement) {
 function target(event: Event) {
   return (event.target as Element).closest<Item>('button[role=radio]:enabled')
 }
-function paint(root: HTMLElement, item?: Item) {
-  if (!item?.offsetWidth) return root.removeAttribute('data-highlight')
+const layers = { segment: 'data-highlight', preview: 'data-preview-segment' }
+function paint(root: HTMLElement, item: Item | null | undefined, layer: keyof typeof layers) {
+  const attr = layers[layer]
+  if (!item?.offsetWidth) return root.removeAttribute(attr)
   const box = item.getBoundingClientRect()
   const x = box.left - root.getBoundingClientRect().left + root.scrollLeft - root.clientLeft
-  root.style.setProperty('--segment-x', x + 'px')
-  root.style.setProperty('--segment-scale', String(box.width / 64))
-  root.setAttribute('data-highlight', '')
+  root.style.setProperty('--' + layer + '-x', x + 'px')
+  root.style.setProperty('--' + layer + '-scale', String(box.width / 64))
+  root.setAttribute(attr, '')
 }
 function direction(root: HTMLElement) {
   return getComputedStyle(root).direction === 'rtl' ? -1 : 1
@@ -48,7 +50,7 @@ function update(root: HTMLElement, value?: string) {
     item.setAttribute('aria-checked', String(selected === item))
     item.tabIndex = item === entry ? 0 : -1
   }
-  paint(root, selected)
+  paint(root, selected, 'segment')
 }
 function observe(root: HTMLElement, refresh: () => void) {
   const resize = new ResizeObserver(refresh)
@@ -71,12 +73,40 @@ function observe(root: HTMLElement, refresh: () => void) {
     observer.disconnect()
   }
 }
+function preview(root: HTMLElement, signal: AbortSignal) {
+  let hovered: Item | null = null
+  function refresh() {
+    const eligible = hovered?.matches(':enabled[aria-checked=false]')
+    paint(root, eligible ? hovered : undefined, 'preview')
+  }
+  function clear() {
+    hovered = null
+    refresh()
+  }
+  root.addEventListener(
+    'pointerover',
+    (event) => {
+      if (event.pointerType === 'touch') return
+      if (event.target === root) return
+      hovered = target(event)
+      refresh()
+    },
+    { signal },
+  )
+  root.addEventListener('pointerleave', clear, { signal })
+  root.addEventListener('pointercancel', clear, { signal })
+  return refresh
+}
 export function connectSegments(root: HTMLElement, change: (value: string) => void) {
   const events = new AbortController()
   const { signal } = events
   let value: string | undefined
   const current = () => root.dataset.value ?? value ?? root.dataset.default
-  const refresh = () => update(root, current())
+  const refreshPreview = preview(root, signal)
+  function refresh() {
+    update(root, current())
+    refreshPreview()
+  }
   function choose(item: Item) {
     if (current() === item.value) return
     if (root.dataset.value === undefined) {
@@ -105,16 +135,6 @@ export function connectSegments(root: HTMLElement, change: (value: string) => vo
     },
     { signal },
   )
-  root.addEventListener(
-    'pointerover',
-    (event) => {
-      if (event.pointerType === 'touch') return
-      const item = target(event)
-      if (item) paint(root, item)
-    },
-    { signal },
-  )
-  root.addEventListener('pointerleave', refresh, { signal })
   const release = observe(root, refresh)
   return () => {
     events.abort()

@@ -42,15 +42,33 @@ async function fixture(mount: Mount, options: Partial<CommandOptions> = {}) {
     },
   }
 }
+function pointerTest(mount: Mount) {
+  it('moves the highlight with the pointer while keeping input focus', async () => {
+    const { root, input, dispose } = await fixture(mount)
+    try {
+      const list = root.querySelector<HTMLElement>('[data-command-list]')!
+      const rows = list.querySelectorAll<HTMLElement>('[data-command-index]')
+      const y = () => list.style.getPropertyValue('--kit-row-y')
+      await userEvent.hover(rows[1])
+      expect(y()).toBe(rows[0].offsetTop + 'px')
+      await userEvent.hover(rows[2])
+      expect(y()).toBe(rows[2].offsetTop + 'px')
+      expect(document.activeElement).toBe(input)
+    } finally {
+      dispose()
+    }
+  })
+}
 export function commandTests(mount: Mount) {
+  pointerTest(mount)
   it('wraps around disabled choices and restores the parent selection', async () => {
     const { root, active, input, onSelect, dispose } = await fixture(mount)
     try {
       expect(active()).toBe('Toggle sidebar')
       expect(root.querySelector('[data-command].kit-glass')).toBeTruthy()
-      expect(getComputedStyle(root.querySelector('[aria-selected=true]')!).backgroundColor).toMatch(
-        /, 0\.\d+\)$/,
-      )
+      expect(
+        getComputedStyle(root.querySelector('[data-command-list]')!, '::before').backgroundColor,
+      ).toMatch(/, 0\.\d+\)$/)
       expect(root.querySelectorAll('[data-command-heading]')).toHaveLength(2)
       expect(root.querySelectorAll('[data-kbd] kbd')).toHaveLength(2)
       await userEvent.keyboard('{ArrowUp}')

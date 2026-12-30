@@ -1,6 +1,7 @@
 import { ArrowLeft, ChevronRight, Search } from 'lucide'
 import { mask } from '../../lib/icon-mask'
 import fuzzysort from 'fuzzysort'
+import { highlightRow } from '../../lib/row-highlight'
 import { scrollEdges } from '../../lib/scroll-edges'
 import { connectGlass, glassClass } from '../glass/glass'
 import { classes } from './command.gen'
@@ -149,7 +150,10 @@ export class CommandModel {
     list.addEventListener('mousedown', (e) => e.preventDefault(), { signal })
     const releaseGlass = connectGlass(root)
     const fade = scrollEdges(list, signal)
-    const resize = new ResizeObserver(fade)
+    const resize = new ResizeObserver(() => {
+      fade()
+      highlightRow(list, list.querySelector<HTMLElement>('[aria-selected=true]') ?? undefined)
+    })
     resize.observe(list)
     let pending = 0
     const sync = () => {
@@ -218,7 +222,10 @@ export class CommandModel {
     this.view = { rows, loading, parent: this.frame.parent, message }
     this.active = selectedIndex(rows, this.frame.selected)
     this.notify()
-    if (this.list) this.list.scrollTop = 0
+    if (this.list) {
+      highlightRow(this.list)
+      this.list.scrollTop = 0
+    }
   }
   private status(rows: Row[], loading: boolean) {
     if (rows.length || loading) return ''
@@ -232,6 +239,7 @@ export class CommandModel {
       node.setAttribute('aria-selected', String(index === this.active))
     })
     const active = rows[this.active]
+    highlightRow(list, active)
     if (!active) return this.input!.removeAttribute('aria-activedescendant')
     this.input!.setAttribute('aria-activedescendant', active.id)
     reveal(list, active)
@@ -248,6 +256,7 @@ export class CommandModel {
     const active = list.querySelector<HTMLElement>('[data-command-index="' + this.active + '"]')!
     list.querySelector('[aria-selected=true]')?.setAttribute('aria-selected', 'false')
     active.setAttribute('aria-selected', 'true')
+    highlightRow(list, active)
     this.input!.setAttribute('aria-activedescendant', active.id)
   }
   private point(event: PointerEvent) {

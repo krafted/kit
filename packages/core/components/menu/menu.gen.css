@@ -20,7 +20,6 @@
 }
 [data-kit-menu] > [data-intent='destructive'] {
   --kit-item-color: var(--kit-danger-color);
-  --kit-item-highlight: var(--kit-danger-highlight);
 }
 [data-kit-menu] > [role^='menuitem']:disabled {
   background-color: transparent;
@@ -67,7 +66,6 @@
 .x1n2onr6:not(#\#):not(#\#){position:relative}
 .x1yc453h:not(#\#):not(#\#){text-align:start}
 .x1t5pwa4:disabled:not(#\#):not(#\#){opacity:.45}
-.xetnfb1:focus:not(#\#):not(#\#){background-color:var(--kit-item-highlight,#303030)}
 .xjm9jq1:not(#\#):not(#\#):not(#\#){height:1px}
 .x1usz39j:not(#\#):not(#\#):not(#\#){max-width:calc(100vw - 16px)}
 .xu0aao5:not(#\#):not(#\#):not(#\#){min-height:36px}

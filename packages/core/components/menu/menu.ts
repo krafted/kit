@@ -1,3 +1,4 @@
+import { trackMenuFocus } from '../../lib/row-highlight'
 import { glassClass, glassPopovers } from '../glass/glass'
 import { classes as base } from './menu.gen'
 import './menu.gen.css'
@@ -9,6 +10,7 @@ export function connectMenu(root: HTMLElement) {
   const events = new AbortController()
   glassPopovers(root, events.signal)
   const { signal } = events
+  trackMenuFocus(panel, signal)
   label(trigger, panel)
   const context = trigger.hasAttribute('data-context-trigger')
   let point: Point | undefined

@@ -93,7 +93,7 @@
   font-size: 13px;
   color: var(--command-muted);
 }
-[data-command-index][aria-selected='true'] {
+[data-command-list]:not([data-row-highlight]) [data-command-index][aria-selected='true'] {
   background: var(--kit-item-highlight);
 }
 [data-command-index][aria-disabled='true'] {
@@ -103,7 +103,7 @@
 [data-command-index][data-danger] {
   color: var(--kit-danger-color);
 }
-[data-command-index][data-danger][aria-selected='true'] {
+[data-command-list]:not([data-row-highlight]) [data-command-index][data-danger][aria-selected='true'] {
   background: var(--kit-danger-highlight);
 }
 [data-command-index] svg {

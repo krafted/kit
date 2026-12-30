@@ -36,6 +36,11 @@ async function fixture(mount: Mount) {
     },
   }
 }
+function focusInput(page: HTMLElement) {
+  const input = page.querySelector('input')!
+  input.focus()
+  expect(getComputedStyle(input).outlineStyle).toBe('none')
+}
 export function questionnaireTests(mount: Mount) {
   it('exposes the visible shortcut and option name together', async () => {
     const { page, dispose } = await fixture(mount)
@@ -74,10 +79,10 @@ export function questionnaireTests(mount: Mount) {
   it('accepts typed numbers and Enter without submitting the surrounding composer', async () => {
     const { page, send, save, dispose } = await fixture(mount)
     try {
-      page().querySelector('input')!.focus()
+      focusInput(page())
       await userEvent.keyboard('123{Enter}')
       expect(page().dataset.qPage).toBe('b')
-      page().querySelector('input')!.focus()
+      focusInput(page())
       await userEvent.keyboard('Other{Enter}')
       expect(save).toHaveBeenCalledWith({ a: { values: [], text: '123' }, b: { values: [], text: 'Other' } })
       expect(send).not.toHaveBeenCalled()

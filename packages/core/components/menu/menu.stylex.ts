@@ -35,10 +35,7 @@ const s = stylex.create({
     fontSize: 'inherit',
     cursor: 'pointer',
     color: 'var(--kit-item-color, #eee)',
-    backgroundColor: {
-      default: 'transparent',
-      ':focus': 'var(--kit-item-highlight, #303030)',
-    },
+    backgroundColor: 'transparent',
     outline: { default: 'none', ':focus-visible': '1px solid #777' },
     outlineOffset: -1,
     opacity: { default: 1, ':disabled': 0.45 },

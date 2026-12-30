@@ -24,7 +24,7 @@ export function SegmentedGuide() {
       <h2 id="composition">Composition</h2>
       <p>
         Give each <code>SegmentedControl.Item</code> a unique value. Add icons alongside the label or use text
-        alone. The highlight follows the pointer and returns to the selected option when the pointer leaves.
+        alone. The selected option stays highlighted while a softer highlight follows the pointer.
       </p>
       <h2 id="api-reference">API Reference</h2>
       <p>

@@ -113,8 +113,15 @@ function shared(component: string) {
   return Promise.all([
     ...['.ts', '.gen.ts', '.gen.css'].map((ext) => read('lib/' + component + ext, dir + component + ext)),
     ...edges(component),
+    ...rowHighlight(component),
     ...iconMask(component),
   ])
+}
+function rowHighlight(component: string) {
+  if (!['command', 'menu'].includes(component)) return []
+  return ['row-highlight.ts', 'row-highlight.css'].map((name) =>
+    read('lib/' + name, 'packages/core/lib/' + name),
+  )
 }
 function iconMask(component: string) {
   return ['command', 'kbd', 'questionnaire'].includes(component)

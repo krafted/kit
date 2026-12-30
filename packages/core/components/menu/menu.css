@@ -19,7 +19,6 @@
 }
 [data-kit-menu] > [data-intent='destructive'] {
   --kit-item-color: var(--kit-danger-color);
-  --kit-item-highlight: var(--kit-danger-highlight);
 }
 [data-kit-menu] > [role^='menuitem']:disabled {
   background-color: transparent;
