@@ -1,5 +1,5 @@
 import { Check, Copy, Terminal, ArrowRight } from 'lucide-react'
-import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react'
+import { lazy, Suspense, useState, type CSSProperties } from 'react'
 import { Link, ClientOnly } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
@@ -53,7 +53,6 @@ function CopyButton({ value }: { value: string }) {
   )
 }
 export function Install({ docs, glowColor }: { docs?: boolean; glowColor?: string }) {
-  const origin = useRegistryOrigin()
   const [fw, set] = useState<Framework>(frameworks[0])
   return (
     <>
@@ -68,7 +67,7 @@ export function Install({ docs, glowColor }: { docs?: boolean; glowColor?: strin
           <Picker fw={fw} set={set} />
           <Code
             filename={docs ? 'install.sh' : undefined}
-            value={`bunx shadcn@latest add ${origin}/r/composer-${fw.id}.json`}
+            value={`bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-${fw.id}.json`}
           />
           <InstallLink docs={docs} name={fw.name} />
         </div>
@@ -88,14 +87,6 @@ function Picker({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
       ))}
     </div>
   )
-}
-
-function useRegistryOrigin() {
-  const [origin, setOrigin] = useState('https://agentkit-eta-one.vercel.app')
-  useEffect(() => {
-    if (location.hostname === 'agentkit.krafted.dev') setOrigin(location.origin)
-  }, [])
-  return origin
 }
 
 function InstallLink({ docs, name }: { docs?: boolean; name: string }) {

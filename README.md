@@ -1,6 +1,6 @@
 # AgentKit
 
-Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://agentkit-eta-one.vercel.app) · [Composer docs](https://agentkit-eta-one.vercel.app/docs/composer)
+Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://agentkit.krafted.dev) · [Composer docs](https://agentkit.krafted.dev/docs/composer)
 
 ## Develop
 
@@ -33,7 +33,7 @@ The core package owns the stylesheet and keyboard handling. The example queue, m
 With a configured components.json, run the following command in a React app.
 
 ```sh
-bunx shadcn@latest add https://agentkit-eta-one.vercel.app/r/composer-react.json
+bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-react.json
 ```
 
 Replace react with vue, solid or lit to select a different implementation. The item copies source, CSS and the keyboard helper into your configured components directory. The registry endpoints are public even though the development repository is private.
