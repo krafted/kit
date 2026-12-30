@@ -1,24 +1,15 @@
 import type { Variant } from './Demo'
 import { Check, Copy, Terminal, ArrowRight } from 'lucide-react'
-import { lazy, Suspense, useState, type CSSProperties } from 'react'
-import { Link, ClientOnly } from '@tanstack/react-router'
+import { useState, type CSSProperties } from 'react'
+import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
-const Highlight = lazy(() => import('./Highlight'))
+import { ReadableCode } from './ReadableCode'
 function Code({ value, filename }: { value: string; filename?: string }) {
-  const fallback = (
-    <pre tabIndex={0}>
-      <code>{value}</code>
-    </pre>
-  )
   return (
     <div className={filename ? 'snippet' : 'command'}>
       {filename ? (
-        <ClientOnly fallback={fallback}>
-          <Suspense fallback={fallback}>
-            <Highlight name={filename} contents={value} />
-          </Suspense>
-        </ClientOnly>
+        <ReadableCode key={value} name={filename} contents={value} />
       ) : (
         <pre tabIndex={0}>
           <code>

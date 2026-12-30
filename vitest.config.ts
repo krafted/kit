@@ -15,10 +15,10 @@ export default defineConfig({
       { test: { name: 'unit', include: ['**/*.unit.test.ts'] } },
       {
         plugins: [vue(), react()],
-        optimizeDeps: { include: ['lit/directives/ref.js'] },
+        optimizeDeps: { include: ['lit/directives/ref.js', '@tanstack/react-router', '@pierre/diffs/react'] },
         test: {
           name: 'components',
-          include: ['packages/{vue,lit,react}/**/*.browser.test.ts*'],
+          include: ['app/src/**/*.browser.test.tsx', 'packages/{vue,lit,react}/**/*.browser.test.ts*'],
           browser: browser(),
         },
       },

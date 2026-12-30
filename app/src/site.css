@@ -423,6 +423,7 @@ aside .active {
   background: #0a0a0a;
   padding: 8px 46px 8px 12px;
   color: #eee;
+  min-height: 56px;
   --diffs-font-family: var(--mono);
   --diffs-font-size: 13px;
   --diffs-line-height: 22px;
@@ -463,4 +464,17 @@ aside .active {
 }
 .swatch button:hover {
   color: var(--green);
+}
+
+.snippet .plain-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px 0;
+  line-height: 22px;
+}
+.syntax[aria-hidden='true'] {
+  position: absolute;
+  inset: 8px 46px auto 12px;
+  visibility: hidden;
+  pointer-events: none;
 }
