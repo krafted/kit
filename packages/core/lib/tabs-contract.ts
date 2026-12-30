@@ -27,6 +27,7 @@ async function fixture(mount: Mount) {
   }
 }
 export function tabsTests(mount: Mount) {
+  removalTest(mount)
   singleTabTest(mount)
   underlineTest(mount)
   navigationTests(mount)
@@ -143,6 +144,27 @@ function underlineTest(mount: Mount) {
       host.firstElementChild!.setAttribute('data-tabs-variant', 'default')
       await expect.poll(() => list.hasAttribute('data-indicator')).toBe(false)
     } finally {
+      dispose()
+    }
+  })
+}
+
+function removalTest(mount: Mount) {
+  it('clears overflow when the last wide underline tab is closed', async () => {
+    const { tabs, list, dispose } = await fixture(mount)
+    const item = tabs[2].parentElement!
+    try {
+      tabs[1].style.display = 'none'
+      tabs[2].click()
+      expect(list.hasAttribute('data-slide')).toBe(true)
+      item.remove()
+      await expect.poll(() => tabs[0].getAttribute('aria-selected')).toBe('true')
+      expect(list.hasAttribute('data-slide')).toBe(false)
+      expect(list.hasAttribute('data-before')).toBe(false)
+      expect(list.hasAttribute('data-after')).toBe(false)
+      expect(list.scrollWidth).toBe(list.clientWidth)
+    } finally {
+      list.append(item)
       dispose()
     }
   })

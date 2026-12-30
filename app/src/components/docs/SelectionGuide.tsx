@@ -1,4 +1,4 @@
-import { PlacementControls } from './PlacementControls'
+import { PlacementControls } from './PreviewControls'
 import type { Side, Align } from '@kit/core/selection-group'
 import { SelectionGroup } from '@kit/react/selection-group'
 import { Button } from '@kit/react/button'

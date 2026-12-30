@@ -6,7 +6,7 @@ import { Tabs } from '@kit/react/tabs'
 import { Button } from '@kit/react/button'
 import { Truncate } from '@kit/react/truncate'
 import { Folder, GitPullRequest, FileText, Plus, X } from 'lucide-react'
-import { Choice } from './PlacementControls'
+import { Choice, PreviewControls } from './PreviewControls'
 import './tabs.css'
 const workspace = [
   { name: 'Files', icon: Folder, rows: ['components', 'lib', 'README.md'] },
@@ -100,7 +100,7 @@ export function TabsPreview() {
           </Tabs.Content>
         ))}
       </Tabs.Root>
-      <div className="placement-controls">
+      <PreviewControls>
         <Choice label="Tabs" options={['few', 'many'] as const} value={count} change={reset} />
         <Choice
           label="Layout"
@@ -110,7 +110,7 @@ export function TabsPreview() {
         />
         <Choice label="Scroll" options={['buttons', 'hover'] as const} value={mode} change={scroll} />
         <Choice label="Style" options={['default', 'underline'] as const} value={variant} change={style} />
-      </div>
+      </PreviewControls>
     </div>
   )
 }

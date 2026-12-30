@@ -1,3 +1,4 @@
+import { PreviewControls, Choice } from './PreviewControls'
 import { useState } from 'react'
 import { Button } from '@kit/react/button'
 import { confirmAction } from '@kit/core/confirm-action'
@@ -61,18 +62,11 @@ function result(count: number) {
   return count ? 'Confirmed ' + count + ' ×' : 'Try it here. Nothing will be deleted.'
 }
 export function ConfirmPreview() {
-  const [holding, choose] = useState(false)
+  const [mode, choose] = useState('double click')
+  const holding = mode === 'hold'
   const [count, set] = useState(0)
   return (
     <>
-      <div className="methods" role="group" aria-label="Confirmation method">
-        <button aria-pressed={!holding} onClick={() => choose(false)}>
-          Double click
-        </button>
-        <button aria-pressed={holding} onClick={() => choose(true)}>
-          Hold
-        </button>
-      </div>
       <div className="primitive-demo confirm-demo">
         <Button
           key={String(holding)}
@@ -85,6 +79,9 @@ export function ConfirmPreview() {
           {holding ? 'Hold to delete' : 'Delete draft'}
         </Button>
         <span role="status">{result(count)}</span>
+        <PreviewControls>
+          <Choice label="Method" options={['double click', 'hold']} value={mode} change={choose} />
+        </PreviewControls>
       </div>
     </>
   )

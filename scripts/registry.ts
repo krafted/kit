@@ -3,7 +3,16 @@ import { companion } from './manual'
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
-const components = ['composer', 'button', 'menu', 'truncate', 'turn-trail', 'selection-group', 'tabs']
+const components = [
+  'composer',
+  'button',
+  'menu',
+  'truncate',
+  'turn-trail',
+  'selection-group',
+  'shimmer',
+  'tabs',
+]
 const items = await Promise.all(
   components.flatMap((component) =>
     Object.entries(frameworks).map(([framework, ext]) => makeItem(component, framework, ext)),

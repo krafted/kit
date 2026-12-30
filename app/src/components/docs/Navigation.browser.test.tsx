@@ -1,3 +1,4 @@
+import { userEvent } from 'vitest/browser'
 import { frameworks } from '../../lib/frameworks'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
@@ -60,10 +61,12 @@ it('switches installation instructions without losing the active framework', asy
       [...host.querySelectorAll('button')].find((el) => el.textContent === text)!
     const command = () => host.querySelector<HTMLElement>('.terminal .snippet')?.dataset.source
     await expect.poll(command).toContain('composer-vue.json')
-    button('bun').click()
+    button('pnpm').focus()
+    await userEvent.keyboard('{End}')
     await expect.poll(command).toMatch(/^bunx .*composer-vue.json$/)
     checkControls(host)
-    button('Manual').click()
+    button('Command').focus()
+    await userEvent.keyboard('{ArrowRight}')
     await expect
       .poll(() => host.querySelector('ol a[download]')?.getAttribute('href'))
       .toBe('/r/composer-vue.zip')
@@ -95,6 +98,6 @@ function checkHeaders(host: HTMLElement) {
 
 function checkControls(host: HTMLElement) {
   const shell = host.querySelector('.terminal .file-icon')!.getBoundingClientRect()
-  const first = host.querySelector('.terminal [role=group] button')!.getBoundingClientRect()
+  const first = host.querySelector('.terminal [role=tab]')!.getBoundingClientRect()
   expect(first.left - shell.right).toBe(12)
 }

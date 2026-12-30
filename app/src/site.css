@@ -226,26 +226,25 @@ small {
   padding: 24px;
   gap: 20px;
 }
-.frameworks {
-  display: flex;
-  gap: 3px;
+.controls .frameworks {
   background: var(--bg);
   border: 1px solid var(--line);
-  padding: 4px;
-  border-radius: 10px;
+  padding: 2px;
+  border-radius: 12px;
+  --tabs-active: var(--soft);
 }
-.frameworks button {
-  flex: 1;
-  font-size: var(--ui);
-  gap: 6px;
-  border-radius: 6px;
-  color: var(--muted);
-  height: 34px;
+.controls .frameworks [data-tabs-strip] {
+  width: 100%;
 }
-.frameworks button:hover,
-.frameworks [aria-pressed='true'] {
-  background: var(--soft);
-  color: var(--text);
+.controls .frameworks [data-tabs-item] {
+  flex: auto;
+  justify-content: center;
+  gap: 5px;
+  padding-inline: 5px;
+}
+.controls .frameworks [role='tab'] {
+  flex: none;
+  padding-inline: 0 !important;
 }
 .frameworks i {
   width: 15px;
@@ -359,10 +358,6 @@ footer a {
   }
   .controls {
     padding: 16px;
-  }
-  .frameworks button {
-    font-size: var(--ui);
-    gap: 4px;
   }
 }
 @media (max-width: 380px) {

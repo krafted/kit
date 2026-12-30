@@ -1,0 +1,22 @@
+.primitive-demo:has(> .shimmer-demo) {
+  padding: 0;
+  align-items: stretch;
+}
+.shimmer-demo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.shimmer-sample {
+  display: grid;
+  place-items: center;
+  min-height: 144px;
+  flex: 1;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.shimmer-truncate {
+  width: min(100%, 290px);
+  font-weight: 500;
+}

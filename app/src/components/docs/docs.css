@@ -215,98 +215,8 @@ body:has(.docs) header {
   justify-content: space-between;
   margin-bottom: 28px;
 }
-.preview-options > button {
-  color: var(--muted);
-  height: 36px;
-  width: 26px;
-}
-.docs .frameworks,
-.methods {
-  display: flex;
-  background: none;
-  border: none;
-  gap: 24px;
-  padding: 0;
-}
-.docs .frameworks i {
-  display: none;
-}
-.docs .frameworks button,
-.methods button {
-  display: flex;
-  flex: none;
-  align-items: center;
-  font:
-    500 var(--body) 'Geist Variable',
-    sans-serif;
-  background: none;
-  border-radius: 0;
-  height: 36px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-}
-.docs :is(.frameworks, .methods) button:is(:hover, [aria-pressed='true']) {
-  color: var(--text);
-}
-.docs :is(.frameworks, .methods) button[aria-pressed='true'] {
-  border-bottom-color: currentColor;
-}
-.preview-options > button {
-  width: 40px;
-  height: 40px;
-  margin-right: -8px;
-  border-radius: 9px;
-}
-.preview-options > button:is(:hover, [aria-expanded='true']) {
-  background: var(--soft);
-  color: var(--text);
-}
-#settings:not([hidden]) {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  margin: -12px 0 16px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  font-size: var(--ui);
-}
-#settings .demo-settings {
-  flex: 1;
-  justify-content: space-between;
-}
-#settings .variant {
-  flex: 1;
-}
-#settings button {
-  min-width: 40px;
-  min-height: 38px;
-  padding: 0 8px;
-  border-radius: 7px;
-}
-#settings .variant button {
-  flex: 1;
-}
-#settings label {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-#settings input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--text);
-  cursor: pointer;
-}
-@media (max-width: 600px) {
-  #settings label {
-    width: 100%;
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-  }
+.install-tabs {
+  gap: 0;
 }
 .docs .example {
   border: 1px solid var(--line);
@@ -379,9 +289,8 @@ body:has(.docs) header {
   }
 }
 @media (max-width: 370px) {
-  .docs .frameworks,
-  .methods {
-    gap: 15px;
+  .preview-options .frameworks [role='tab'] {
+    padding-inline: 6px !important;
   }
   .docbar {
     gap: 10px;

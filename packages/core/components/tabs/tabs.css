@@ -226,7 +226,8 @@
   border-block-end: none;
   border-inline-end: 1px solid light-dark(#0002, #fff2);
 }
-[data-tabs-list][data-indicator] {
+[data-tabs-variant='underline'] > [data-tabs-strip] > [data-tabs-list],
+[data-tabs-variant='underline'] > [data-tabs-bar] > [data-tabs-strip] > [data-tabs-list] {
   padding-bottom: 6px !important;
 }
 [data-tabs-list][data-indicator]

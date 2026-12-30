@@ -67,25 +67,26 @@
   padding: 0;
   margin-top: 12px;
 }
-.terminal > [role='group'] {
+.terminal[data-tabs] {
+  gap: 0;
+  color-scheme: dark;
+  --tabs-active: #0a0a0a;
+}
+.terminal > [data-tabs-bar] {
   height: 45px;
-  padding: 0 16px;
-  font: var(--ui) var(--mono);
-  display: flex;
-  align-items: center;
+  gap: 10px;
+  padding: 0 44px 0 16px;
   color: #aaa;
-}
-.terminal > [role='group'] > svg {
-  margin-right: 12px;
-}
-.terminal > [role='group'] button {
   font: var(--ui) var(--mono);
-  border-radius: 8px;
-  padding: 5px 8px;
 }
-.terminal button[aria-pressed='true'] {
-  color: white;
-  background: #0a0a0a;
+.terminal > [data-tabs-bar] > svg {
+  flex: none;
+}
+.terminal [role='tab'] {
+  min-height: 30px;
+  padding-inline: 8px !important;
+}
+.terminal [role='tab'][aria-selected='true'] {
   box-shadow: 0 0 0 1px #333;
 }
 .terminal .snippet {
@@ -100,11 +101,8 @@
   top: -58px;
 }
 @media (max-width: 370px) {
-  .terminal > [role='group'] button {
-    padding-inline: 5px;
-  }
-  .terminal > [role='group'] {
-    padding-right: 4px;
+  .terminal [role='tab'] {
+    padding-inline: 4px !important;
   }
 }
 .docs .snippet diffs-container {

@@ -1,3 +1,4 @@
+import { ShimmerPreview } from '../components/docs/ShimmerGuide'
 import { TabsPreview } from '../components/docs/TabsGuide'
 import { SelectionPreview } from '../components/docs/SelectionGuide'
 import { TrailPreview } from '../components/docs/TrailGuide'
@@ -30,7 +31,7 @@ function Home() {
       </section>
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>07</small>
+        Components <small>08</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -41,6 +42,7 @@ function Home() {
         <Install />
         <PrimitiveCards />
         <SelectionCard />
+        <ShimmerCard />
         <TabsCard />
         <TrailCard />
       </div>
@@ -145,6 +147,21 @@ function TabsCard() {
       </div>
       <div className="primitive-demo">
         <TabsPreview />
+      </div>
+    </section>
+  )
+}
+
+function ShimmerCard() {
+  return (
+    <section className="panel">
+      <div className="panelhead">
+        <Link to="/docs/shimmer">
+          Shimmer <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <ShimmerPreview />
       </div>
     </section>
   )

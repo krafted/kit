@@ -113,14 +113,19 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
   list.addEventListener('keydown', (e) => keys(e, list, choose), { signal })
   list.addEventListener('wheel', (e) => wheel(list, e), { signal, passive: false })
   list.parentElement!.addEventListener('click', (e) => page(e, list), { signal })
+  list.addEventListener('transitionend', fade, { signal })
+  list.addEventListener('transitioncancel', fade, { signal })
   const cleanup = observe(root, list, refresh, layout)
   return () => {
     cleanup()
     dismiss()
   }
 }
-function canSlide(list: HTMLElement, previous?: Tab, next?: Tab) {
-  return list.hasAttribute('data-indicator') && previous !== next && previous !== undefined
+function canSlide(list: HTMLElement, previous: Tab | undefined, next?: Tab) {
+  return previous !== next && canMoveLine(list, previous)
+}
+function canMoveLine(list: HTMLElement, previous?: Tab) {
+  return list.hasAttribute('data-indicator') && list.contains(previous ?? null)
 }
 // Position the line in the list's scroll coordinates so it travels with the tabs.
 function underline(root: HTMLElement, selected?: Tab) {

@@ -1,4 +1,4 @@
-import { PlacementControls } from './PlacementControls'
+import { PlacementControls } from './PreviewControls'
 import { segmentLength } from '@kit/core/turn-trail'
 import { TurnTrail } from '@kit/react/turn-trail'
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'

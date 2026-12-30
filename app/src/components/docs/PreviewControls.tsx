@@ -1,11 +1,12 @@
+import type { ReactNode } from 'react'
 import { Menu } from '@kit/react/menu'
 import { Check, ChevronDown } from 'lucide-react'
 import type { Side, Align } from '@kit/core/selection-group'
-import './placement.css'
+import './preview-controls.css'
 type Props = { side: Side; align: Align; setSide: (value: Side) => void; setAlign: (value: Align) => void }
 export function PlacementControls({ side, align, setSide, setAlign }: Props) {
   return (
-    <div className="placement-controls">
+    <PreviewControls>
       <Choice
         label="Side"
         options={['left', 'right', 'top', 'bottom'] as const}
@@ -13,7 +14,7 @@ export function PlacementControls({ side, align, setSide, setAlign }: Props) {
         change={setSide}
       />
       <Choice label="Align" options={['start', 'center', 'end'] as const} value={align} change={setAlign} />
-    </div>
+    </PreviewControls>
   )
 }
 type ChoiceProps<T extends string> = {
@@ -25,7 +26,7 @@ type ChoiceProps<T extends string> = {
 export function Choice<T extends string>({ label, options, value, change }: ChoiceProps<T>) {
   return (
     <Menu.Root>
-      <Menu.Trigger variant="outline" size="sm">
+      <Menu.Trigger variant="outline" size="sm" aria-label={label + ' ' + value}>
         <span>{label}</span> {value} <ChevronDown size={13} aria-hidden />
       </Menu.Trigger>
       <Menu.Content side="top" aria-label={label}>
@@ -41,5 +42,13 @@ export function Choice<T extends string>({ label, options, value, change }: Choi
         ))}
       </Menu.Content>
     </Menu.Root>
+  )
+}
+
+export function PreviewControls({ children }: { children: ReactNode }) {
+  return (
+    <div className="preview-controls" role="group" aria-label="Preview settings">
+      <div>{children}</div>
+    </div>
   )
 }

@@ -4,6 +4,7 @@ export const componentPages = [
   { title: 'Composer', href: '/docs/composer' },
   { title: 'Menu', href: '/docs/menu' },
   { title: 'Selection group', href: '/docs/selection-group' },
+  { title: 'Shimmer', href: '/docs/shimmer' },
   { title: 'Tabs', href: '/docs/tabs' },
   { title: 'Truncate', href: '/docs/truncate' },
   { title: 'Turn trail', href: '/docs/turn-trail' },

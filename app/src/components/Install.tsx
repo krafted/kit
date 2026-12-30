@@ -1,3 +1,4 @@
+import { Tabs } from '@kit/react/tabs'
 import { Terminal, ArrowRight } from 'lucide-react'
 import { startTransition, Suspense, useState, type ReactNode, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
@@ -18,7 +19,7 @@ export function Install() {
         </strong>
       </div>
       <div className="controls">
-        <Picker fw={fw} set={set} />
+        <Picker home fw={fw} set={set} />
         <Code value={command} />
         <Link to="/docs/composer">
           View documentation <ArrowRight size={16} />
@@ -47,34 +48,65 @@ export function Installation({ fw, component = 'composer' }: { fw: Framework; co
   )
 }
 export function InstallTabs({ command, children }: { command: string; children: ReactNode }) {
-  const [manual, choose] = useState(false)
+  const [method, choose] = useState('command')
   return (
     <>
       <h2 id="installation">Installation</h2>
-      <div className="methods" role="group" aria-label="Installation method">
-        <button aria-pressed={!manual} onClick={() => choose(false)}>
-          Command
-        </button>
-        <button aria-pressed={manual} onClick={() => startTransition(() => choose(true))}>
-          Manual
-        </button>
-      </div>
-      <Suspense fallback={<TerminalCommand command={command} />}>
-        {manual ? children : <TerminalCommand command={command} />}
-      </Suspense>
+      <Tabs.Root
+        className="install-tabs"
+        variant="underline"
+        value={method}
+        onValueChange={(value) => startTransition(() => choose(value))}
+      >
+        <Tabs.List aria-label="Installation method">
+          <Tabs.Trigger value="command" aria-selected={method === 'command'}>
+            Command
+          </Tabs.Trigger>
+          <Tabs.Trigger value="manual" aria-selected={method === 'manual'}>
+            Manual
+          </Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="command" hidden={method !== 'command'}>
+          {method === 'command' && <TerminalCommand command={command} />}
+        </Tabs.Content>
+        <Tabs.Content value="manual" hidden={method !== 'manual'}>
+          {method === 'manual' && <Suspense fallback={null}>{children}</Suspense>}
+        </Tabs.Content>
+      </Tabs.Root>
     </>
   )
 }
-export function Picker({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
+export function Picker({
+  fw,
+  set,
+  home = false,
+}: {
+  fw: Framework
+  set: (fw: Framework) => void
+  home?: boolean
+}) {
+  function select(id: string) {
+    const next = frameworks.find((f) => f.id === id)
+    if (next) startTransition(() => set(next))
+  }
   return (
-    <div className="frameworks" role="group" aria-label="Framework">
-      {frameworks.map((f) => (
-        <button key={f.id} aria-pressed={f === fw} onClick={() => startTransition(() => set(f))}>
-          <i style={{ '--icon': `url("${f.icon}")` } as CSSProperties} />
-          {f.name}
-        </button>
-      ))}
-    </div>
+    <Tabs.Root
+      className="frameworks"
+      value={fw.id}
+      variant={home ? 'default' : 'underline'}
+      onValueChange={select}
+    >
+      <Tabs.List aria-label="Framework">
+        {frameworks.map((f) => (
+          <Tabs.Item key={f.id}>
+            {home && <i aria-hidden style={{ '--icon': `url("${f.icon}")` } as CSSProperties} />}
+            <Tabs.Trigger value={f.id} aria-selected={fw.id === f.id}>
+              {f.name}
+            </Tabs.Trigger>
+          </Tabs.Item>
+        ))}
+      </Tabs.List>
+    </Tabs.Root>
   )
 }
 

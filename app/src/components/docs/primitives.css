@@ -93,3 +93,10 @@ article > .primitive-demo {
 .menu-example [role='menu'] {
   min-width: 208px;
 }
+article > .primitive-demo.confirm-demo {
+  padding: 28px 0 0;
+  overflow: hidden;
+}
+.confirm-demo .preview-controls {
+  margin-top: auto;
+}

@@ -3,6 +3,7 @@ import { SelectionPreview, SelectionGuide } from './SelectionGuide'
 import { TrailGuide, TrailPreview } from './TrailGuide'
 import { confirmAction } from '@kit/core/confirm-action'
 import { Link } from '@tanstack/react-router'
+import { ShimmerGuide, ShimmerPreview } from './ShimmerGuide'
 import { TruncateGuide, TruncatePreview } from './TruncateGuide'
 import { useState } from 'react'
 import { Button } from '@kit/react/button'
@@ -21,6 +22,7 @@ const previews = {
   'turn-trail': TrailPreview,
   button: ButtonPreview,
   menu: MenuPreview,
+  shimmer: ShimmerPreview,
   truncate: TruncatePreview,
 }
 const guides = {
@@ -29,6 +31,7 @@ const guides = {
   'turn-trail': TrailGuide,
   button: ButtonGuide,
   menu: MenuGuide,
+  shimmer: ShimmerGuide,
   truncate: TruncateGuide,
 }
 const descriptions = {
@@ -36,6 +39,7 @@ const descriptions = {
   'selection-group': 'Show a floating group of actions when someone selects text.',
   'turn-trail':
     'Navigate a conversation by turn. Scroll the chat to follow your position, or select a mark to jump.',
+  shimmer: 'Move a single highlight across text at a constant speed, whatever the length of the label.',
   truncate:
     'Fade overflowing text at the edges of a single line. Hover to scroll continuously or swipe to read at your own pace.',
   button: 'A button or link with four visual variants, five shapes and three sizes.',

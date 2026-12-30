@@ -1,3 +1,4 @@
+import { Tabs } from '@kit/react/tabs'
 import { useFeedback } from '../../lib/useFeedback'
 import { FileIcon } from './FileIcon'
 import { Check, Copy } from 'lucide-react'
@@ -57,20 +58,29 @@ function CopyButton({ value }: { value: string }) {
 }
 
 export function TerminalCommand({ command = '', packages }: { command?: string; packages?: string }) {
-  const [selected, set] = useState(0)
-  const { runner, install } = managers[selected]
-  const value = packages ? install + ' ' + packages : command.replace('bunx', runner)
+  const [selected, set] = useState(managers[0].name)
   return (
-    <div className="terminal">
-      <div role="group" aria-label="Package manager">
+    <Tabs.Root className="terminal" value={selected} onValueChange={set}>
+      <Tabs.Bar>
         <FileIcon name="install.sh" />
-        {managers.map(({ name: key }, index) => (
-          <button key={key} aria-pressed={selected === index} onClick={() => set(index)}>
-            {key}
-          </button>
-        ))}
-      </div>
-      <Code filename="install.sh" value={value} />
-    </div>
+        <Tabs.List aria-label="Package manager">
+          {managers.map(({ name }) => (
+            <Tabs.Trigger key={name} value={name} aria-selected={selected === name}>
+              {name}
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
+      </Tabs.Bar>
+      {managers.map(({ name, install, runner }) => (
+        <Tabs.Content key={name} value={name} hidden={name !== selected}>
+          {name === selected && (
+            <Code
+              filename="install.sh"
+              value={packages ? install + ' ' + packages : command.replace('bunx', runner)}
+            />
+          )}
+        </Tabs.Content>
+      ))}
+    </Tabs.Root>
   )
 }

@@ -40,16 +40,6 @@
     padding: 10px;
     gap: 6px;
   }
-  .workspace-demo .placement-controls {
-    padding: 10px;
-    gap: 6px;
-  }
-  .workspace-demo .placement-controls [aria-haspopup] {
-    width: 100%;
-  }
-  .workspace-demo .placement-controls [aria-haspopup] > span {
-    display: none;
-  }
 }
 .grid .panel:has(.workspace-demo) {
   grid-column: 1/-1;
@@ -70,10 +60,4 @@
 }
 .review-tabs [role='tabpanel'] svg {
   color: #999;
-}
-@container (width < 480px) {
-  .workspace-demo .placement-controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

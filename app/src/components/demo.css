@@ -152,58 +152,6 @@
     margin-left: auto;
   }
 }
-.demo-settings,
-.variant {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.variant {
-  border: 1px solid var(--line);
-  gap: 2px;
-  border-radius: 9px;
-  padding: 2px;
-  background: var(--bg);
-}
-.panelhead .variant button {
-  margin: 0;
-  width: auto;
-  font-size: var(--ui);
-  border-radius: 6px;
-  padding: 0 10px;
-  height: 26px;
-}
-.variant button[aria-pressed='true'] {
-  color: var(--text);
-  background: var(--soft);
-}
-.variant button:hover {
-  color: var(--text);
-}
-@media (max-width: 480px) {
-  .example .panelhead {
-    padding-inline: 12px;
-  }
-  .panelhead .variant button {
-    padding: 0 6px;
-  }
-  .demo-settings {
-    gap: 5px;
-  }
-  .example .panelhead a {
-    gap: 3px;
-    font-size: var(--ui);
-  }
-}
-@media (max-width: 355px) {
-  .example .panelhead a svg {
-    display: none;
-  }
-  .example .panelhead {
-    padding-inline: 8px;
-  }
-}
-
 @media (max-width: 700px) {
   .stage {
     min-height: 392px;

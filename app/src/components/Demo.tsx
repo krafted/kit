@@ -1,3 +1,4 @@
+import { PreviewControls, Choice } from './docs/PreviewControls'
 import { Button } from '@kit/react/button'
 import { Composer } from '@kit/react/composer'
 import { ModelPicker } from './model-picker/ModelPicker'
@@ -17,20 +18,22 @@ export function Demo({ children, onReset, glow, variant, onVariant }: Props) {
   const [local, change] = useState<Variant>('default')
   const selected = variant ?? local
   const d = useDemo()
+  const [active, setLight] = useState(glow ?? true)
+  function select(value: Variant) {
+    if (onVariant) onVariant(value)
+    else change(value)
+  }
+  function reset() {
+    d.reset()
+    change('default')
+    onReset?.()
+    setLight(glow ?? true)
+  }
   return (
     <section className="panel example" aria-label="Interactive Composer">
-      <div className="panelhead">
-        {children}
-        <VariantPicker
-          value={selected}
-          select={onVariant ?? change}
-          reset={() => {
-            d.reset()
-            onReset?.()
-          }}
-        />
-      </div>
-      <Stage d={d} selected={selected} glow={glow} />
+      <div className="panelhead">{children}</div>
+      <Stage d={d} selected={selected} glow={active} />
+      <ComposerControls value={selected} select={select} glow={active} toggle={setLight} reset={reset} />
     </section>
   )
 }
@@ -103,29 +106,34 @@ function demoMode(busy: boolean, stop: () => void) {
     : { placeholder: 'Send a message...', status: 'Idle' }
 }
 
-export function VariantPicker({
-  value,
-  select,
-  reset,
-}: {
+type ControlProps = {
   value: Variant
   select: (v: Variant) => void
+  glow: boolean
+  toggle: (v: boolean) => void
   reset: () => void
-}) {
+}
+export function ComposerControls({ value, select, glow, toggle, reset }: ControlProps) {
   return (
-    <div className="demo-settings">
-      <div className="variant" role="group" aria-label="Composer variant">
-        <button aria-pressed={value === 'default'} onClick={() => select('default')}>
-          Default
-        </button>
-        <button aria-pressed={value === 'compact'} onClick={() => select('compact')}>
-          Compact
-        </button>
-      </div>
-      <button title="Reset example" aria-label="Reset example" onClick={reset}>
-        <RotateCcw size={16} />
-      </button>
-    </div>
+    <PreviewControls>
+      <Choice label="Variant" options={['default', 'compact'] as const} value={value} change={select} />
+      <Choice
+        label="Glow"
+        options={['on', 'off'] as const}
+        value={glow ? 'on' : 'off'}
+        change={(v) => toggle(v === 'on')}
+      />
+      <Button
+        variant="outline"
+        size="sm"
+        shape="square"
+        title="Reset example"
+        aria-label="Reset example"
+        onClick={reset}
+      >
+        <RotateCcw size={14} aria-hidden />
+      </Button>
+    </PreviewControls>
   )
 }
 function placeholder(variant: Variant, message: string) {

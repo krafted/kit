@@ -1,8 +1,17 @@
 import { vueScript, vueTemplate } from './snippets'
 import type { Framework } from './frameworks'
-export const primitives = ['button', 'menu', 'selection-group', 'tabs', 'truncate', 'turn-trail'] as const
+export const primitives = [
+  'button',
+  'menu',
+  'selection-group',
+  'shimmer',
+  'tabs',
+  'truncate',
+  'turn-trail',
+] as const
 export type Primitive = (typeof primitives)[number]
 const symbols = {
+  shimmer: 'Shimmer',
   tabs: 'Tabs',
   'selection-group': 'SelectionGroup',
   'turn-trail': 'TurnTrail',
@@ -13,6 +22,7 @@ const symbols = {
 }
 export const labels = { ...symbols, 'selection-group': 'Selection group', 'turn-trail': 'Turn trail' }
 const examples = {
+  shimmer: '<Shimmer speed={120}>Thinking…</Shimmer>',
   tabs: `<Tabs.Root variant="underline" defaultValue="files">
   <Tabs.List aria-label="Workspace">
     <Tabs.Trigger value="files">Files</Tabs.Trigger>
@@ -62,6 +72,7 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  shimmer: 'Shimmer({ speed: 120 }, "Thinking…")',
   tabs: `Tabs.Root({ variant: "underline", defaultValue: "files" },
   Tabs.List({ label: "Workspace" },
     Tabs.Trigger({ value: "files" }, "Files"),
@@ -106,6 +117,7 @@ export function primitiveExample(name: Primitive, fw: Framework) {
 
 function vueExample(example: string) {
   return example
+    .replace('speed={120}', ':speed="120"')
     .replace(/onClick=\{(\w+)\}/g, '@click="$1"')
     .replace('onTurnSelect={jumpToTurn}', '@turn-select="jumpToTurn"')
     .replace('style={{ position: "relative" }}', 'style="position:relative"')
