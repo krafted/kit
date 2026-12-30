@@ -21,18 +21,31 @@ export function performAction(event: Pick<MouseEvent, 'currentTarget'>, action?:
 function read(toolbar: HTMLElement) {
   const selection = toolbar.ownerDocument.getSelection()
   if (!selection?.rangeCount) return
-  const range = selection.getRangeAt(0)
-  return scoped(toolbar, range)
+  return scoped(toolbar, selection.getRangeAt(0).cloneRange())
 }
 function scoped(toolbar: HTMLElement, range: Range) {
   const root = toolbar.closest('[data-selection-group]')
-  if (!root?.contains(range.commonAncestorContainer)) return
-  return snapshot(toolbar, range)
+  if (!root?.contains(range.startContainer)) return
+  return trimBoundary(root, toolbar, range)
 }
-function snapshot(toolbar: HTMLElement, range: Range) {
-  if (range.intersectsNode(toolbar)) return
+// Triple-click can select through the hidden toolbar up to the next block.
+// Clip only the cloned range, and reject selections containing text beyond it.
+function trimBoundary(root: Element, toolbar: HTMLElement, range: Range) {
+  if (range.intersectsNode(toolbar)) return clipEnd(range, toolbar, true)
+  if (!root.contains(range.endContainer)) return clipEnd(range, root, false)
+  return snapshot(range)
+}
+function clipEnd(range: Range, node: Element, before: boolean) {
+  const tail = range.cloneRange()
+  tail.setStartAfter(node)
+  if (tail.toString().trim()) return
+  if (before) range.setEndBefore(node)
+  else range.setEnd(node, node.childNodes.length)
+  return snapshot(range)
+}
+function snapshot(range: Range) {
   const text = range.toString()
-  if (text.trim()) return { text, range: range.cloneRange() }
+  if (text.trim()) return { text, range }
 }
 type Snapshot = NonNullable<ReturnType<typeof snapshot>>
 

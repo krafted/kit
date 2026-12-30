@@ -31,6 +31,7 @@ export function trailTests(mount: Mount) {
     try {
       const nav = await ready(frame)
       const current = () => nav.querySelector('[aria-current]')?.getAttribute('data-value')
+      await userEvent.hover(chat)
       const [first, second] = nav.querySelectorAll('button')
       expect(second.offsetTop - first.offsetTop).toBe(10)
       expect(getComputedStyle(first, '::before').width).toBe('8px')

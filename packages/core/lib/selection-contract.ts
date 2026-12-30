@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { userEvent, page } from 'vitest/browser'
 type Mount = (host: HTMLElement, action: (text: string) => void) => () => void
 function select(node: Element) {
   const range = document.createRange()
@@ -39,7 +39,9 @@ export function selectionTests(mount: Mount) {
       await expect.poll(open).toBe(true)
       expect(toolbar.dataset.placement).toBe('top')
       expect(controls[0].dataset.slot).toBe('button')
-      expect(getComputedStyle(controls[1]).borderInlineStartWidth).toBe('1px')
+      expect(getComputedStyle(toolbar).padding).toBe('4px')
+      expect(getComputedStyle(controls[0]).borderRadius).toBe('8px')
+      expect(getComputedStyle(controls[1], '::before').width).toBe('1px')
       controls[1].click()
       expect(action).not.toHaveBeenCalled()
       await userEvent.click(controls[0])
@@ -67,6 +69,7 @@ export function selectionTests(mount: Mount) {
     }
   })
   placementTests(mount)
+  rowTests(mount)
 }
 function placementTests(mount: Mount) {
   it('tracks side and align changes and closes on a collapsed selection', async () => {
@@ -81,6 +84,33 @@ function placementTests(mount: Mount) {
       expect(parseFloat(toolbar.style.left)).toBeGreaterThanOrEqual(8)
       window.getSelection()?.collapse(passage, 0)
       await expect.poll(open).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function rowTests(mount: Mount) {
+  it('handles a native triple click without including hidden toolbar text', async () => {
+    const { host, passage, open, action, controls, dispose } = await fixture(mount)
+    try {
+      const outside = host.appendChild(document.createElement('button'))
+      outside.textContent = 'Outside'
+      await page.elementLocator(passage).tripleClick()
+      await expect.poll(open).toBe(true)
+      await userEvent.click(controls[0])
+      expect(action).toHaveBeenCalledExactlyOnceWith('Selected words')
+    } finally {
+      dispose()
+    }
+  })
+  it('rejects a selection extending into text outside the group', async () => {
+    const { host, passage, open, dispose } = await fixture(mount)
+    try {
+      const outside = host.appendChild(document.createTextNode('Outside'))
+      window.getSelection()!.setBaseAndExtent(passage, 0, outside, 3)
+      document.dispatchEvent(new Event('selectionchange'))
+      expect(open()).toBe(false)
     } finally {
       dispose()
     }

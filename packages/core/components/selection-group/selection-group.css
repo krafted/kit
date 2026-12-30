@@ -3,16 +3,21 @@
   align-items: stretch;
 }
 [data-selection-toolbar] > button {
-  /* The shell supplies the outside corners. Override Button's atomic shape rules. */
-  border-radius: 0 !important;
-  min-height: 32px;
+  position: relative;
   outline-offset: -3px !important;
 }
 [data-selection-toolbar] > button:focus-visible {
   outline: 2px solid currentColor !important;
 }
-[data-selection-toolbar] > button + button {
-  border-inline-start: 1px solid light-dark(#eee, #202020) !important;
+[data-selection-toolbar] > button + button::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -5px;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: light-dark(#dedede, #333);
+  pointer-events: none;
 }
 [data-selection-toolbar] > button svg {
   width: 13px;

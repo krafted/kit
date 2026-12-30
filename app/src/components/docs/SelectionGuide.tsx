@@ -66,9 +66,9 @@ export function SelectionGuide() {
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>
-        Try the Select text button, then press <kbd>Alt</kbd> + <kbd>F10</kbd> to focus the toolbar. Move with
-        Left, Right, Home and End. Press Enter or Space to choose an action, or Escape to dismiss. Reduced
-        motion disables the entrance animation.
+        Triple-click a paragraph or use Select text, then press <kbd>Alt</kbd> + <kbd>F10</kbd> to focus the
+        toolbar. Move with Left, Right, Home and End. Press Enter or Space to choose an action, or Escape to
+        dismiss. Reduced motion disables the entrance animation.
       </p>
     </>
   )

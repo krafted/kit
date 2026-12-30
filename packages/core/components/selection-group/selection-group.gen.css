@@ -4,16 +4,21 @@
   align-items: stretch;
 }
 [data-selection-toolbar] > button {
-  /* The shell supplies the outside corners. Override Button's atomic shape rules. */
-  border-radius: 0 !important;
-  min-height: 32px;
+  position: relative;
   outline-offset: -3px !important;
 }
 [data-selection-toolbar] > button:focus-visible {
   outline: 2px solid currentColor !important;
 }
-[data-selection-toolbar] > button + button {
-  border-inline-start: 1px solid light-dark(#eee, #202020) !important;
+[data-selection-toolbar] > button + button::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -5px;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: light-dark(#dedede, #333);
+  pointer-events: none;
 }
 [data-selection-toolbar] > button svg {
   width: 13px;
@@ -47,14 +52,15 @@
 }
 .x1anvkwx{inset:auto}
 .x1ghz6dp{margin:0}
-.x1717udv{padding:0}
-.xsook6w:not(#\#){border-color:light-dark(#e6e6e6,#1d1d1d)}
+.xfawy5m{padding:4px}
+.xi2g0aa:not(#\#){border-color:light-dark(#dedede,#2b2b2b)}
 .x9h44rk:not(#\#){border-radius:13px}
 .x1y0btm7:not(#\#){border-style:solid}
 .xmkeg23:not(#\#){border-width:1px}
 .xr6zc1a:not(#\#):not(#\#){background-color:light-dark(#fff,#111)}
 .xwhlp8j:not(#\#):not(#\#){box-shadow:0 3px 12px #0002}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
+.xlrrn2g:not(#\#):not(#\#){column-gap:9px}
 .xjb2p0i:not(#\#):not(#\#){font-family:inherit}
 .xif65rj:not(#\#):not(#\#){font-size:14px}
 .xixxii4:not(#\#):not(#\#){position:fixed}
