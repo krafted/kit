@@ -1,8 +1,12 @@
-import { defineComponent, h, onMounted, onBeforeUnmount, ref } from 'vue'
-import { classes, connectTruncate } from '@kit/core/truncate'
+import { type PropType, defineComponent, h, onMounted, onBeforeUnmount, ref } from 'vue'
+import { classes, connectTruncate, type TruncateOptions } from '@kit/core/truncate'
 
 export const Truncate = defineComponent({
-  setup(_, { slots }) {
+  props: {
+    variant: String as PropType<TruncateOptions['variant']>,
+    position: String as PropType<TruncateOptions['position']>,
+  },
+  setup(props, { slots }) {
     const root = ref<HTMLElement>()
     let dispose: () => void
     onMounted(() => {
@@ -10,8 +14,15 @@ export const Truncate = defineComponent({
     })
     onBeforeUnmount(() => dispose())
     return () =>
-      h('span', { class: classes.root, ref: root }, [
-        h('span', { class: classes.track }, [h('span', slots.default?.())]),
-      ])
+      h(
+        'span',
+        {
+          class: classes.root,
+          ref: root,
+          'data-truncate-variant': props.variant,
+          'data-truncate-position': props.position,
+        },
+        [h('span', { class: classes.track }, [h('span', slots.default?.())])],
+      )
   },
 })

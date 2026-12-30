@@ -1,7 +1,11 @@
 import { it, expect } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
-type Mount = (host: HTMLElement, text: string) => () => void
+type Mount = (
+  host: HTMLElement,
+  text: string,
+  options?: import('../components/truncate/truncate').TruncateOptions,
+) => () => void
 const sample = 'Review all the release notes before publishing this update.'
 export function truncateTests(mount: Mount) {
   it('fades only overflow and repeats one hidden copy across a measured gap', async () => {
@@ -50,6 +54,45 @@ export function truncateTests(mount: Mount) {
       host.remove()
     }
   })
+  ellipsisTests(mount)
+}
+function ellipsisTests(mount: Mount) {
+  it.each([undefined, 'start', 'middle', 'end'] as const)(
+    'renders static ellipsis at %s and restores full text after resize',
+    async (position) => {
+      const host = document.body.appendChild(document.createElement('div'))
+      host.style.cssText = 'font:16px monospace;width:11ch'
+      const path = 'src/components/truncate.ts'
+      const release = mount(host, path, { variant: 'ellipsis', position })
+      try {
+        const label = () => host.querySelector('[aria-hidden]') as HTMLElement
+        await expect
+          .poll(() => host.firstElementChild?.getAttribute('data-truncate-variant'))
+          .toBe('ellipsis')
+        const root = host.firstElementChild as HTMLElement
+        const track = root.firstElementChild as HTMLElement
+        if (position === 'middle') {
+          await expect.poll(() => label()?.textContent).toMatch(/^src.+….+ts$/)
+          expect(label().getBoundingClientRect().width).toBeLessThanOrEqual(root.clientWidth)
+        } else {
+          expect(getComputedStyle(track).textOverflow).toBe('ellipsis')
+          expect(getComputedStyle(track).direction).toBe(position === 'start' ? 'rtl' : 'ltr')
+          expect(track.scrollWidth).toBeGreaterThan(track.clientWidth)
+        }
+        expect(track.firstElementChild!.textContent).toBe(path)
+        root.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))
+        expect(root.getAnimations({ subtree: true })).toHaveLength(0)
+        expect(root.style.maskImage).toBe('')
+        expect(root.tabIndex).toBe(-1)
+        host.style.width = '50ch'
+        await expect.poll(() => root.textContent).toBe(path)
+        expect(label()).toBeNull()
+      } finally {
+        release()
+        host.remove()
+      }
+    },
+  )
 }
 function checkLoop(track: HTMLElement) {
   const [original, repeat] = track.children

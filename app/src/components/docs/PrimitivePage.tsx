@@ -76,8 +76,7 @@ const descriptions = {
     'Navigate a conversation by turn. Scroll the chat to follow your position, or select a mark to jump.',
   crossfade: 'Fade between text values when a label changes.',
   shimmer: 'Move a single highlight across text at a constant speed, whatever the length of the label.',
-  truncate:
-    'Fade overflowing text at the edges of a single line. Hover to scroll continuously or swipe to read at your own pace.',
+  truncate: 'Keep text on one line with a scrolling fade or a static ellipsis.',
   button: 'A button or link with five visual variants, five shapes and three sizes.',
   menu: 'A keyboard-accessible list of actions or choices anchored to a trigger.',
 }

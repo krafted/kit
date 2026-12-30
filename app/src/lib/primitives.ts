@@ -105,7 +105,8 @@ const examples = {
     </TurnTrail.Segment>
   </TurnTrail.Root>
 </div>`,
-  truncate: '<Truncate>Review the updated release notes before publishing.</Truncate>',
+  truncate:
+    '<Truncate variant="ellipsis" position="middle">~/Code/web/kit/packages/react/components/truncate/truncate.tsx</Truncate>',
   button: '<Button variant="outline" size="md">Send</Button>',
   menu: `<Menu.Root>
   <Menu.Trigger size="sm" variant="outline">Actions</Menu.Trigger>
@@ -176,7 +177,8 @@ const lit = {
     <kit-turn-segment value="notes" label="Turn 2">Write the changelog</kit-turn-segment>
   </kit-turn-trail>
 </div>`,
-  truncate: '<kit-truncate>Review the updated release notes before publishing.</kit-truncate>',
+  truncate:
+    '<kit-truncate variant="ellipsis" position="middle">~/Code/web/kit/packages/react/components/truncate/truncate.tsx</kit-truncate>',
   button: '<kit-button variant="outline" size="md">Send</kit-button>',
   menu: `<kit-menu>
   <kit-menu-trigger size="sm" variant="outline">Actions</kit-menu-trigger>

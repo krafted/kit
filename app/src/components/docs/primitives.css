@@ -48,11 +48,23 @@ article > .primitive-demo {
 .button-sample > .samples {
   min-height: 164px;
 }
+.primitive-demo:has(> .truncate-demo) {
+  padding: 0;
+  align-items: stretch;
+}
+.truncate-demo {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
 .truncate-preview {
+  margin: auto;
+  padding: 24px 0;
   display: flex;
   gap: 10px;
   align-items: center;
-  width: min(100%, 340px);
+  width: min(100% - 48px, 340px);
   min-width: 0;
   font-size: var(--ui);
   line-height: 1.6;

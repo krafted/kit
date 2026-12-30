@@ -4,3 +4,21 @@
   inherits: false;
   initial-value: 0px;
 }
+
+[data-truncate-variant='ellipsis']:not([data-truncate-position='middle']) > span {
+  --kit-truncate-display: block;
+  --kit-truncate-width: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-truncate-variant='ellipsis'][data-truncate-position='start'] > span {
+  direction: rtl;
+  text-align: left;
+}
+[data-truncate-variant='ellipsis'][data-truncate-position='start'] > span > span {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[data-truncate-variant='ellipsis'][data-truncate-position='middle'] {
+  --kit-truncate-overflow: clip;
+}

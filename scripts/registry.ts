@@ -76,6 +76,7 @@ async function makeItem(component: string, framework: string, ext: string) {
 }
 function addDependencies(name: string, dependencies: string[]) {
   if (name === 'button-react') dependencies.push('@radix-ui/react-slot')
+  if (name.startsWith('truncate-')) dependencies.push('@chenglou/pretext@^1.0.0')
   extraDependencies(name, dependencies)
 }
 function extraDependencies(name: string, dependencies: string[]) {

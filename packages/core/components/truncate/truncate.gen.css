@@ -5,9 +5,28 @@
   inherits: false;
   initial-value: 0px;
 }
+
+[data-truncate-variant='ellipsis']:not([data-truncate-position='middle']) > span {
+  --kit-truncate-display: block;
+  --kit-truncate-width: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-truncate-variant='ellipsis'][data-truncate-position='start'] > span {
+  direction: rtl;
+  text-align: left;
+}
+[data-truncate-variant='ellipsis'][data-truncate-position='start'] > span > span {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[data-truncate-variant='ellipsis'][data-truncate-position='middle'] {
+  --kit-truncate-overflow: clip;
+}
 .x6oj90t:focus-visible{outline:2px solid currentColor}
 .x1lliihq:not(#\#){display:block}
-.x78zum5:not(#\#){display:flex}
+.xt7ydgt:not(#\#){display:var(--kit-truncate-display,flex)}
+.x1o0tod:not(#\#){inset-inline-start:0}
 .x2ukppw:not(#\#){inset-inline-start:calc(100% + var(--truncate-gap,2rem))}
 .x2ssjo2:not(#\#){outline-offset:-2px}
 .x47corl:not(#\#){pointer-events:none}
@@ -18,8 +37,9 @@
 .xuxw1ft:not(#\#){white-space:nowrap}
 .x193iq5w:not(#\#):not(#\#){max-width:100%}
 .xeuugli:not(#\#):not(#\#){min-width:0}
-.xw2csxc:not(#\#):not(#\#){overflow-x:auto}
-.x10wlt62:not(#\#):not(#\#){overflow-y:hidden}
+.xbgb8oq:not(#\#):not(#\#){overflow-x:var(--kit-truncate-overflow,auto)}
+.x1ofdvj5:not(#\#):not(#\#){overflow-y:var(--kit-truncate-overflow,hidden)}
 .x7p5m3t:not(#\#):not(#\#){overscroll-behavior-x:contain}
 .x13vifvy:not(#\#):not(#\#){top:0}
 .xezivpi:not(#\#):not(#\#){width:max-content}
+.x10iarm3:not(#\#):not(#\#){width:var(--kit-truncate-width,max-content)}

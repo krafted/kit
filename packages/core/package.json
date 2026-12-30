@@ -26,6 +26,7 @@
     "./command": "./components/command/command.ts"
   },
   "dependencies": {
+    "@chenglou/pretext": "^1",
     "fuzzysort": "3",
     "lucide": "^1.97.0"
   }

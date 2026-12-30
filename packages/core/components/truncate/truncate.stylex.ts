@@ -5,17 +5,25 @@ const s = stylex.create({
     display: 'block',
     minWidth: 0,
     maxWidth: '100%',
-    overflowX: 'auto',
-    overflowY: 'hidden',
+    overflowX: 'var(--kit-truncate-overflow, auto)',
+    overflowY: 'var(--kit-truncate-overflow, hidden)',
     scrollbarWidth: 'none',
     whiteSpace: 'nowrap',
     overscrollBehaviorX: 'contain',
     outline: { ':focus-visible': '2px solid currentColor' },
     outlineOffset: -2,
   },
-  track: {
-    display: 'flex',
+  label: {
+    userSelect: 'none',
+    pointerEvents: 'none',
+    position: 'absolute',
+    insetInlineStart: 0,
+    top: 0,
     width: 'max-content',
+  },
+  track: {
+    display: 'var(--kit-truncate-display, flex)',
+    width: 'var(--kit-truncate-width, max-content)',
     position: 'relative',
   },
   // The repeat must not contribute to the track's intrinsic width.
@@ -30,6 +38,7 @@ const s = stylex.create({
 })
 export const classes = {
   root: stylex.props(s.root).className,
+  label: stylex.props(s.label).className,
   track: stylex.props(s.track).className,
   copy: stylex.props(s.copy).className,
 }

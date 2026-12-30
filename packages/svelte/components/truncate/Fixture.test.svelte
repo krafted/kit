@@ -1,7 +1,8 @@
 <script lang="ts">
   import { Truncate } from './truncate'
 
-  let { text }: { text: string } = $props()
+  import type { TruncateOptions } from '@kit/core/truncate'
+  let { text, ...options }: { text: string } & TruncateOptions = $props()
 </script>
 
-<Truncate>{text}</Truncate>
+<Truncate {...options}>{text}</Truncate>

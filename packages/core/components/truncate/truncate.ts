@@ -69,7 +69,7 @@ function shouldPlay(overflow: boolean, active: boolean, motion: MediaQueryList) 
   return overflow && active && !motion.matches
 }
 
-export function connectTruncate(root: HTMLElement) {
+function marquee(root: HTMLElement) {
   const track = root.firstElementChild as HTMLElement
   const text = track.firstElementChild as HTMLElement
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -141,4 +141,93 @@ function listen(root: HTMLElement, set: (active: boolean) => void, signal: Abort
     { signal },
   )
   root.addEventListener('pointerdown', () => set(false), { signal })
+}
+
+export type TruncateOptions = {
+  variant?: 'fade' | 'ellipsis'
+  position?: 'start' | 'middle' | 'end'
+}
+
+export function connectTruncate(root: HTMLElement) {
+  function connect() {
+    if (root.dataset.truncateVariant !== 'ellipsis') return marquee(root)
+    if (root.dataset.truncatePosition === 'middle') return middle(root)
+    return () => {}
+  }
+  let release = connect()
+  const changes = new MutationObserver(() => {
+    release()
+    release = connect()
+  })
+  changes.observe(root, { attributeFilter: ['data-truncate-variant', 'data-truncate-position'] })
+  return () => {
+    changes.disconnect()
+    release()
+  }
+}
+
+function middle(root: HTMLElement) {
+  const track = root.firstElementChild as HTMLElement
+  const source = track.firstElementChild as HTMLElement
+  const label = document.createElement('span')
+  label.setAttribute('aria-hidden', 'true')
+  label.className = classes.label ?? ''
+  let measure: typeof import('@chenglou/pretext') | undefined
+  let disposed = false
+  function update() {
+    if (!measure) return
+    const width = root.clientWidth
+    if (source.offsetWidth <= width) return restore()
+    render(measure, width)
+  }
+  function render(engine: typeof import('@chenglou/pretext'), width: number) {
+    const text = source.textContent
+    const style = getComputedStyle(source)
+    const font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ')
+    const options = { letterSpacing: parseFloat(style.letterSpacing) || 0 }
+    const { prepare, measureNaturalWidth } = engine
+    label.textContent = fit(
+      text,
+      (candidate) => measureNaturalWidth(prepare(candidate, font, options)) <= width,
+    )
+    source.style.opacity = '0'
+    if (!label.parentNode) track.append(label)
+  }
+  function restore() {
+    source.style.opacity = ''
+    label.remove()
+  }
+  const disconnect = observe(root, source, update)
+  void import('@chenglou/pretext').then((module) => {
+    if (disposed) return
+    measure = module
+    update()
+  })
+  return () => {
+    disposed = true
+    disconnect()
+    restore()
+  }
+}
+
+let segments: Intl.Segmenter | undefined
+function graphemes(text: string) {
+  segments ??= new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+  return Array.from(segments.segment(text), (part) => part.segment)
+}
+
+function fit(text: string, fits: (candidate: string) => boolean) {
+  const chars = graphemes(text)
+  function shorten(count: number) {
+    const left = Math.floor(count / 2)
+    return chars.slice(0, left).join('') + '…' + chars.slice(chars.length - count + left).join('')
+  }
+  let low = 0
+  let high = chars.length - 1
+  while (low < high) {
+    const count = Math.ceil((low + high) / 2)
+    if (fits(shorten(count))) low = count
+    else high = count - 1
+  }
+  return shorten(low)
 }
