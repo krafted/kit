@@ -38,7 +38,7 @@ export function TruncateGuide() {
         icons and actions outside the moving text. The fade shrinks as each end comes into view. Short lines
         stay still.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Choose <code>variant="fade"</code> (default) for scrolling or <code>variant="ellipsis"</code> for a
         static line. Set <code>position</code> to <code>start</code> to keep the filename, <code>middle</code>{' '}

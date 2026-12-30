@@ -91,7 +91,7 @@ export function PrimitivePage({ name }: { name: Primitive }) {
       <article>
         <Title name={labels[name]} />
         <p className="lead">{descriptions[name]}</p>
-        <section className="example" aria-label={'Interactive ' + labels[name]}>
+        <section className="example" aria-label={labels[name] + ' preview'}>
           <div className="primitive-demo">
             <Preview />
           </div>
@@ -218,7 +218,7 @@ function ButtonGuide() {
 function ButtonReference() {
   return (
     <>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         <code>variant</code> defaults to <code>primary</code>. The other options are <code>secondary</code>,{' '}
         <code>outline</code>, <code>ghost</code> and <code>destructive</code>. The outline border matches the
@@ -260,7 +260,7 @@ function MenuGuide() {
         gesture. The trigger uses <Link to="/docs/button">Button</Link> and accepts its <code>variant</code>,{' '}
         <code>size</code> and <code>shape</code> options.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         <code>Menu.Root</code> connects <code>Menu.Trigger</code> to <code>Menu.Content</code>. Set{' '}
         <code>side</code> to <code>top</code> or <code>bottom</code> to prefer an edge instead of the default{' '}
@@ -277,7 +277,7 @@ function MenuGuide() {
       </p>
       <p>
         Use <code>intent="destructive"</code> for destructive actions. The demo also uses{' '}
-        <Link to="/docs/confirm-action">Confirm Action</Link> to require a second click on Delete.
+        <Link to="/docs/confirm-action">Confirm action</Link> to require a second click on Delete.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

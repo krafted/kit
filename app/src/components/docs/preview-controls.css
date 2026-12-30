@@ -22,12 +22,6 @@
 .preview-controls [role='menu'] {
   min-width: 140px;
 }
-.preview-controls button {
-  text-transform: capitalize;
-}
-.preview-controls [aria-label^='Speed'] {
-  text-transform: none;
-}
 @container (width < 540px) {
   .preview-controls > div {
     padding: 10px;

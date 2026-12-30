@@ -32,7 +32,7 @@ export function CrossfadeGuide() {
         blend between labels. Reserve enough width for the longest label to keep nearby controls still. See{' '}
         <Link to="/docs/shimmer">Shimmer</Link> for a rotating example.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Pass plain text as children. The first value appears immediately. Set <code>duration</code> in
         milliseconds to adjust the fade. It defaults to 220. Set it to zero for instant changes.

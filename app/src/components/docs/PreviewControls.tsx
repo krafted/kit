@@ -37,7 +37,7 @@ export function Choice<T extends string>({ label, options, value, change }: Choi
                 <Check size={14} />
               </Menu.Icon>
             )}
-            {option}
+            {option.charAt(0).toUpperCase() + option.slice(1)}
           </Menu.RadioItem>
         ))}
       </Menu.Content>

@@ -20,8 +20,8 @@ export const componentPages = [
 ] as const
 
 export const utilityPages = [
-  { title: 'Action Feedback', href: '/docs/action-feedback' },
-  { title: 'Confirm Action', href: '/docs/confirm-action' },
+  { title: 'Action feedback', href: '/docs/action-feedback' },
+  { title: 'Confirm action', href: '/docs/confirm-action' },
 ] as const
 export const themePage = { title: 'Theme', href: '/docs/theme' } as const
 export const pages = [themePage, ...componentPages, ...utilityPages]
@@ -31,7 +31,7 @@ export function neighbors(name: string) {
   return { previous: pages[index - 1], next: pages[index + 1] }
 }
 
-const sections = ['Preview', 'Installation', 'Usage', 'Composition', 'API Reference', 'Accessibility']
+const sections = ['Preview', 'Installation', 'Usage', 'Composition', 'API reference', 'Accessibility']
 const buttonSections = [...sections.slice(0, 4), 'Variants', 'Shapes', 'Sizes', ...sections.slice(4)]
 const tabSections = [...sections.slice(0, 4), 'Routing', ...sections.slice(4)]
 const pageSections: Record<string, string[]> = {

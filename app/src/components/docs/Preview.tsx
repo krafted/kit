@@ -17,7 +17,7 @@ export function Preview({ fw }: { fw: Framework }) {
     select('default')
   }
   return (
-    <section aria-label="Interactive Composer" className="example">
+    <section aria-label="Composer preview" className="example">
       <Stage d={d} selected={size} glow={glow} />
       <ComposerControls value={size} select={select} glow={glow} toggle={toggleGlow} reset={reset} />
       <Source value={source} name={fw.filename} />
@@ -32,7 +32,7 @@ function Source({ value, name }: { value: string; name: string }) {
         <Code filename={name} value={value} numbered />
       </div>
       <button aria-expanded={open} aria-controls="example-code" onClick={() => toggle(!open)}>
-        {open ? 'Hide Code' : 'View Code'}
+        {open ? 'Hide code' : 'View code'}
       </button>
     </div>
   )

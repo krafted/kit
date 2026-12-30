@@ -119,7 +119,7 @@ function ConfirmGuide() {
         Attach the utility to a button or menu item. Keep your existing click handler. For complex labels,
         wrap the text in a span with <code>data-confirm-label</code>. Icons stay in place.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         <code>confirmAction(button, options)</code> returns a cleanup function. Call it when removing the
         control.
@@ -150,7 +150,7 @@ function FeedbackGuide() {
         <code>data-label</code> span and an icon wrapper for each <code>data-icon</code> state. Start with
         only the idle icon visible.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         <code>actionFeedback(change, options)</code> reports <code>idle</code>, <code>pending</code>,{' '}
         <code>success</code> and <code>error</code>. Pass the operation to <code>run</code> and return its

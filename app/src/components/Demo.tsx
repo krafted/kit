@@ -31,7 +31,7 @@ export function Demo({ children, onReset, glow, size, onSize }: Props) {
     setLight(glow ?? true)
   }
   return (
-    <section className="panel example" aria-label="Interactive Composer">
+    <section className="panel example" aria-label="Composer preview">
       <div className="panelhead">{children}</div>
       <Stage d={d} selected={selected} glow={active} />
       <ComposerControls value={selected} select={select} glow={active} toggle={setLight} reset={reset} />

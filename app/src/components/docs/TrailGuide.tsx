@@ -105,7 +105,7 @@ export function TrailGuide() {
         Put preview content inside <code>TurnTrail.Segment</code>. Use text or non-interactive markup. The
         segment’s label doubles as the preview when empty.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         <code>side</code> defaults to left. Left and right stack marks vertically. Top and bottom run
         horizontally. Set <code>align</code> to start, center (default) or end to anchor the trail along that

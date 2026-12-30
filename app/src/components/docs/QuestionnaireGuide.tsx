@@ -47,7 +47,7 @@ const detail: Question = {
     },
   ],
 }
-const samples = { Steps: [theme, alerts], Single: [theme], Multiple: [alerts, theme], Long: [detail] }
+const samples = { steps: [theme, alerts], single: [theme], multiple: [alerts, theme], long: [detail] }
 function summary(answers: Answers) {
   const names = Object.values(answers)
     .flatMap((a) => [...a.values, a.text])
@@ -55,8 +55,8 @@ function summary(answers: Answers) {
   return names.join(' · ') || 'Skipped'
 }
 function useSurvey() {
-  const [kind, setKind] = useState<keyof typeof samples>('Steps')
-  const [mode, setMode] = useState<'Standalone' | 'Composer'>('Standalone')
+  const [kind, setKind] = useState<keyof typeof samples>('steps')
+  const [mode, setMode] = useState<'standalone' | 'composer'>('standalone')
   const [version, setVersion] = useState(0)
   const [result, setResult] = useState('')
   const d = useDemo([])
@@ -83,7 +83,7 @@ function available(result: string, survey: React.ReactNode) {
   return result ? null : survey
 }
 function SurveyStage({ d, survey, mode, result, reset }: ReturnType<typeof useSurvey>) {
-  if (mode === 'Composer')
+  if (mode === 'composer')
     return <Stage d={d} glow={false} selected="default" addon={available(result, survey)} />
   return (
     <div className="q-stage">
@@ -110,7 +110,7 @@ export function QuestionnairePreview() {
         <Choice
           label="Example"
           value={kind}
-          options={['Steps', 'Single', 'Multiple', 'Long'] as const}
+          options={['steps', 'single', 'multiple', 'long'] as const}
           change={(v) => {
             setKind(v)
             reset()
@@ -119,7 +119,7 @@ export function QuestionnairePreview() {
         <Choice
           label="Layout"
           value={mode}
-          options={['Standalone', 'Composer'] as const}
+          options={['standalone', 'composer'] as const}
           change={(v) => {
             setMode(v)
             reset()
@@ -143,7 +143,7 @@ export function QuestionnaireGuide() {
         <code>Composer.Addon</code> to share the composer’s surface. The freeform field handles Enter without
         sending the chat draft.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Each entry in <code>questions</code> takes <code>id</code>, <code>prompt</code> and{' '}
         <code>options</code>. Add a <code>description</code> for an info tooltip, <code>recommended</code> for

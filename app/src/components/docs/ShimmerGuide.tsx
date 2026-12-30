@@ -62,7 +62,7 @@ export function ShimmerGuide() {
           </Shimmer>
         </div>
       </div>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         <code>speed</code> sets the highlight’s speed in pixels per second. The default is 120. Set it to zero
         for static text. Longer labels take longer to cross. The highlight leaves the text completely before

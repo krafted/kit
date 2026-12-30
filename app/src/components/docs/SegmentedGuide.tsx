@@ -26,7 +26,7 @@ export function SegmentedGuide() {
         Give each <code>SegmentedControl.Item</code> a unique value. Add icons alongside the label or use text
         alone. The selected option stays highlighted while a softer highlight follows the pointer.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Use <code>defaultValue</code> for local state or pass <code>value</code> and{' '}
         <code>onValueChange</code> to control the selection. Vue emits <code>valueChange</code>. Lit emits{' '}

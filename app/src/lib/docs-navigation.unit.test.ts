@@ -20,8 +20,8 @@ it('moves between adjacent component pages and continues into Utils', () => {
   expect(neighbors('Truncate').previous.href).toBe('/docs/tooltip')
   expect(neighbors('Truncate').next.href).toBe('/docs/turn-trail')
   expect(neighbors('Turn trail').next.href).toBe('/docs/action-feedback')
-  expect(neighbors('Action Feedback').next.href).toBe('/docs/confirm-action')
-  expect(neighbors('Confirm Action').next).toBeUndefined()
+  expect(neighbors('Action feedback').next.href).toBe('/docs/confirm-action')
+  expect(neighbors('Confirm action').next).toBeUndefined()
 })
 
 it('includes the shape, size and variant examples only on Button', () => {

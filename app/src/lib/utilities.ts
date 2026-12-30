@@ -1,6 +1,6 @@
 export const utilities = ['confirm-action', 'action-feedback'] as const
 export type Utility = (typeof utilities)[number]
-export const titles = { 'confirm-action': 'Confirm Action', 'action-feedback': 'Action Feedback' }
+export const titles = { 'confirm-action': 'Confirm action', 'action-feedback': 'Action feedback' }
 export const utilityCommand = (name: Utility) =>
   'bunx shadcn@latest add https://kit.krafted.dev/r/' + name + '.json'
 export const samples = {

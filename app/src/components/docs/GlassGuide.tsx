@@ -24,7 +24,7 @@ export function GlassGuide() {
         refraction. Kit uses this surface for menus, tooltips, Command, Composer.Box, selection actions and
         hover cards.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Style the surface with your own class. Use <code>--glass-tint</code> to set the background color and{' '}
         <code>--glass-blur</code> to soften detail behind the content. Menu and Command use translucent

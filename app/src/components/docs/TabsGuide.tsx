@@ -60,7 +60,7 @@ function WorkspaceTab({ entry, close }: { entry: Entry; close: () => void }) {
       <entry.icon aria-hidden />
       <Tabs.Trigger value={entry.name}>{entry.name}</Tabs.Trigger>
       {entry !== workspace[0] && (
-        <Tabs.Close aria-label={'Close ' + entry.name} onClick={close}>
+        <Tabs.Close aria-label={'Close “' + entry.name + '”'} onClick={close}>
           <X aria-hidden />
         </Tabs.Close>
       )}
@@ -207,7 +207,7 @@ export function TabsGuide() {
         vertical list and moves instantly when reduced motion is enabled.
       </p>
       <Routing />
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Set <code>defaultValue</code> on the root for initial selection, or control it with <code>value</code>{' '}
         and <code>onValueChange</code> (<code>@value-change</code> in Vue and Lit, with the value in{' '}

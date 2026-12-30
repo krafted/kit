@@ -120,11 +120,11 @@ export function CommandGuide() {
     <>
       <h2 id="composition">Composition</h2>
       <p>
-        Open Search projects to try a submenu, or type <code>dsys</code> to search across groups. The demo
+        Open “Search projects” to try a submenu, or type <code>dsys</code> to search across groups. The demo
         simulates a workspace request. The list and search input share one glass surface. Selecting a result
         only reports its name.
       </p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Give each entry a unique <code>id</code> and a <code>label</code>. Use <code>group</code> on adjacent
         items for a heading. Set <code>children</code> to open a submenu. Search flattens nested options,
@@ -175,7 +175,7 @@ export function BadgeGuide() {
     <>
       <h2 id="composition">Composition</h2>
       <p>Place a badge after a label to show a count or status. Numeric labels use tabular figures.</p>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Choose <code>default</code>, <code>outline</code> or <code>accent</code> with the <code>variant</code>{' '}
         prop. Set <code>--badge-accent</code> to customize the accent fill.

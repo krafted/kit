@@ -71,8 +71,8 @@ export function Contents({ name = 'Composer' }: { name?: string }) {
     return () => window.removeEventListener('scroll', update)
   }, [sections])
   return (
-    <nav aria-label="On This Page" className="contents">
-      <strong>On This Page</strong>
+    <nav aria-label="On this page" className="contents">
+      <strong>On this page</strong>
       {sections.slice(1).map((title) => (
         <a href={'#' + slug(title)} key={title} aria-current={title === active ? 'location' : undefined}>
           {title}
@@ -144,7 +144,7 @@ export function MobileContents({ name }: { name?: string }) {
           <NavigationGroup title="Sections" links={sectionLinks} />
           <NavigationGroup title="Components" links={componentPages.slice(1)} name={name} />
           <NavigationGroup title="Utils" links={utilityPages} name={name} />
-          {name && <NavigationGroup title="On This Page" links={headingLinks(name)} />}
+          {name && <NavigationGroup title="On this page" links={headingLinks(name)} />}
         </div>
       </div>
     </>
@@ -184,7 +184,7 @@ export function SiteHeader({ toggle, light, name }: { toggle: () => void; light:
 }
 export function Title({ name = 'Composer' }: { name?: string }) {
   const { state, run } = useFeedback()
-  const status = { idle: 'Copy Page', pending: 'Copying…', success: 'Copied', error: 'Copy failed' }[state]
+  const status = { idle: 'Copy page', pending: 'Copying…', success: 'Copied', error: 'Copy failed' }[state]
   const copy = () => run(() => navigator.clipboard.writeText(pageText()))
   return (
     <div className="page-title">

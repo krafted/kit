@@ -1,7 +1,7 @@
 export function Reference() {
   return (
     <>
-      <h2 id="api-reference">API Reference</h2>
+      <h2 id="api-reference">API reference</h2>
       <p>
         Set these props on <code>Composer.Root</code>. In Lit, set <code>working</code> and listen for{' '}
         <code>stop</code> on <code>kit-composer</code>.
