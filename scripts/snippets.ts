@@ -5,7 +5,7 @@ import { fileIcons } from './file-icons'
 import { primitiveExample, type Primitive } from '../app/src/lib/primitives'
 import { preloadFile } from '@pierre/diffs/ssr'
 import { frameworks, type Framework } from '../app/src/lib/frameworks'
-import { options, managers, imports, usage, installCommand } from '../app/src/lib/snippets'
+import { snippetFile, options, managers, imports, usage, installCommand } from '../app/src/lib/snippets'
 
 type Item = { name: string; dependencies: string[]; files: { path: string; content: string }[] }
 
@@ -15,7 +15,7 @@ export async function generateSnippets(items: Item[], utils: Item[]) {
   let styles = ''
   async function render(name: string, contents: string, numbered?: boolean) {
     const { prerenderedHTML: html } = await preloadFile({
-      file: { name, contents },
+      file: snippetFile(name, contents),
       options: options(numbered, name === 'quick.sh'),
     })
     const start = html.indexOf('<pre ')

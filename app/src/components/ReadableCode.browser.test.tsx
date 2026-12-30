@@ -89,3 +89,32 @@ it('keeps the number gutter clear and fades only the hidden edges of scrollable 
     host.remove()
   }
 })
+
+it('highlights Lit template tags and attributes inside TypeScript even after wrapping', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  const lit = frameworks.find((f) => f.id === 'lit')!
+  const tokens = () =>
+    Array.from(
+      host
+        .querySelector('diffs-container')!
+        .shadowRoot?.querySelectorAll<HTMLElement>('[data-content] span[style]') ?? [],
+    )
+  function color(text: string) {
+    return tokens()
+      .find((t) => t.textContent.trim() === text)
+      ?.style.getPropertyValue('--diffs-token-dark')
+  }
+  try {
+    for (const wrap of [false, true]) {
+      root.render(<ReadableCode name={lit.filename} contents={lit.example} numbered wrap={wrap} />)
+      await expect.poll(() => color('kit-composer-box')).toBeTruthy()
+      expect(color('size')).toBeTruthy()
+      expect(color('"default"')).toBeTruthy()
+      expect(new Set([color('kit-composer-box'), color('size'), color('"default"')]).size).toBe(3)
+    }
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})

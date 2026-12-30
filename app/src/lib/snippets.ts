@@ -56,3 +56,9 @@ export function vueScript(source: string) {
 export function vueTemplate(source: string) {
   return ['<template>', ...source.split('\n').map((line) => '  ' + line), '</template>'].join('\n')
 }
+
+// Lit templates contain HTML, CSS and TypeScript expressions inside a tagged string.
+export function snippetFile(name: string, contents: string) {
+  const tagged = name.endsWith('.ts') && /\b(?:html|css)`/.test(contents)
+  return { name, contents, lang: tagged ? ('ts-tags' as const) : undefined }
+}
