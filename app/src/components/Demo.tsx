@@ -1,4 +1,4 @@
-import { Composer } from '@agentkit/react/composer'
+import { Composer } from '@kit/react/composer'
 import { ModelPicker } from './model-picker/ModelPicker'
 import { Plus, RotateCcw } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'

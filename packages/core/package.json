@@ -1,5 +1,5 @@
 {
-  "name": "@agentkit/core",
+  "name": "@kit/core",
   "type": "module",
   "private": true,
   "exports": {

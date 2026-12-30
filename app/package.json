@@ -1,9 +1,9 @@
 {
-  "name": "@agentkit/app",
+  "name": "@kit/app",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@agentkit/react": "workspace:*",
+    "@kit/react": "workspace:*",
     "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/geist-mono": "^6.0.1",
     "@pierre/diffs": "^1.7.3",

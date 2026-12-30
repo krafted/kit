@@ -1,5 +1,5 @@
 {
-  "name": "@agentkit/lit",
+  "name": "@kit/lit",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,6 +9,6 @@
     "lit": "^3"
   },
   "dependencies": {
-    "@agentkit/core": "workspace:*"
+    "@kit/core": "workspace:*"
   }
 }

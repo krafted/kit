@@ -1,5 +1,5 @@
 {
-  "name": "@agentkit/vue",
+  "name": "@kit/vue",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,6 +9,6 @@
     "vue": "^3.5"
   },
   "dependencies": {
-    "@agentkit/core": "workspace:*"
+    "@kit/core": "workspace:*"
   }
 }

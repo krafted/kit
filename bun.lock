@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "agentkit",
+      "name": "kit",
       "devDependencies": {
         "@j178/prek": "^0.6.2",
         "@types/bun": "^1.5.0",
@@ -24,11 +24,11 @@
       },
     },
     "app": {
-      "name": "@agentkit/app",
+      "name": "@kit/app",
       "dependencies": {
-        "@agentkit/react": "workspace:*",
         "@fontsource-variable/geist": "^6.0.1",
         "@fontsource-variable/geist-mono": "^6.0.1",
+        "@kit/react": "workspace:*",
         "@pierre/diffs": "^1.7.3",
         "@radix-ui/react-dropdown-menu": "^2.3.3",
         "@tanstack/react-router": "^1.172.1",
@@ -40,39 +40,39 @@
       },
     },
     "packages/core": {
-      "name": "@agentkit/core",
+      "name": "@kit/core",
     },
     "packages/lit": {
-      "name": "@agentkit/lit",
+      "name": "@kit/lit",
       "dependencies": {
-        "@agentkit/core": "workspace:*",
+        "@kit/core": "workspace:*",
       },
       "peerDependencies": {
         "lit": "^3",
       },
     },
     "packages/react": {
-      "name": "@agentkit/react",
+      "name": "@kit/react",
       "dependencies": {
-        "@agentkit/core": "workspace:*",
+        "@kit/core": "workspace:*",
       },
       "peerDependencies": {
         "react": "^19",
       },
     },
     "packages/solid": {
-      "name": "@agentkit/solid",
+      "name": "@kit/solid",
       "dependencies": {
-        "@agentkit/core": "workspace:*",
+        "@kit/core": "workspace:*",
       },
       "peerDependencies": {
         "solid-js": "^1.9",
       },
     },
     "packages/vue": {
-      "name": "@agentkit/vue",
+      "name": "@kit/vue",
       "dependencies": {
-        "@agentkit/core": "workspace:*",
+        "@kit/core": "workspace:*",
       },
       "peerDependencies": {
         "vue": "^3.5",
@@ -80,18 +80,6 @@
     },
   },
   "packages": {
-    "@agentkit/app": ["@agentkit/app@workspace:app"],
-
-    "@agentkit/core": ["@agentkit/core@workspace:packages/core"],
-
-    "@agentkit/lit": ["@agentkit/lit@workspace:packages/lit"],
-
-    "@agentkit/react": ["@agentkit/react@workspace:packages/react"],
-
-    "@agentkit/solid": ["@agentkit/solid@workspace:packages/solid"],
-
-    "@agentkit/vue": ["@agentkit/vue@workspace:packages/vue"],
-
     "@babel/code-frame": ["@babel/code-frame@7.29.20", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.20", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA=="],
 
     "@babel/compat-data": ["@babel/compat-data@7.29.17", "", {}, "sha512-pC/HCNB1loXYCLB9S7FDieWKJiXH8LJTUGFvVAm+7hWUKBjL07EcvVITNH9KlXdS/TTSbChZHZCYx/yag6LbRw=="],
@@ -173,6 +161,18 @@
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.6.0", "", {}, "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="],
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
+
+    "@kit/app": ["@kit/app@workspace:app"],
+
+    "@kit/core": ["@kit/core@workspace:packages/core"],
+
+    "@kit/lit": ["@kit/lit@workspace:packages/lit"],
+
+    "@kit/react": ["@kit/react@workspace:packages/react"],
+
+    "@kit/solid": ["@kit/solid@workspace:packages/solid"],
+
+    "@kit/vue": ["@kit/vue@workspace:packages/vue"],
 
     "@lit-labs/ssr-dom-shim": ["@lit-labs/ssr-dom-shim@1.6.0", "", {}, "sha512-VHb0ALPMTlgKjM6yIxxoQNnpKyUKLD04VzeQdsiXkMqkvYlAHxq9glGLmgbb889/1GsohSOAjvQYoiBppXFqrQ=="],
 

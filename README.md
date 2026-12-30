@@ -1,6 +1,6 @@
-# AgentKit
+# Kit
 
-Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://agentkit.krafted.dev) · [Composer docs](https://agentkit.krafted.dev/docs/composer)
+Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://kit.krafted.dev) · [Composer docs](https://kit.krafted.dev/docs/composer)
 
 ## Develop
 
@@ -21,7 +21,7 @@ bun dev
 | `bun registry`  | Generate shadcn items in app/public/r                               |
 | `bun run build` | Generate registry and prerender TanStack Start into app/dist/client |
 
-Each framework exports its own Composer from `@agentkit/<framework>/composer` within the workspace.
+Each framework exports its own Composer from `@kit/<framework>/composer` within the workspace.
 Compose `Composer.Root` with an optional `Composer.Addon`, then `Composer.Box` containing `Composer.Input` and `Composer.Toolbar`. Place `Composer.Action` after your toolbar controls. This replaces the original flat component and its input prop. Vue now uses a named export from composer.ts. Lit uses template functions under the same Composer namespace.
 
 Set `variant="compact"` on Root for a 48px pill that grows with typed or wrapped lines. Lit accepts `variant: 'compact'` in the Root options. The field scrolls after eight lines. Align the form to the bottom of its container to keep the action anchored. Addon transitions and field resizing respect reduced motion.
@@ -35,7 +35,7 @@ The core package owns the stylesheet, layout measurements and keyboard handling.
 With a configured components.json, run the following command in a React app.
 
 ```sh
-bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-react.json
+bunx shadcn@latest add https://kit.krafted.dev/r/composer-react.json
 ```
 
 Replace react with vue, solid or lit to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory. The registry endpoints are public even though the development repository is private.

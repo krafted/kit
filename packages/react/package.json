@@ -1,5 +1,5 @@
 {
-  "name": "@agentkit/react",
+  "name": "@kit/react",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,6 +9,6 @@
     "react": "^19"
   },
   "dependencies": {
-    "@agentkit/core": "workspace:*"
+    "@kit/core": "workspace:*"
   }
 }

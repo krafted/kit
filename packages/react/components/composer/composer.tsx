@@ -1,8 +1,8 @@
 'use client'
 import { createContext, use, useLayoutEffect, useRef, type ComponentProps } from 'react'
-import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
-import { observeLayout, measureField } from '@agentkit/core/layout'
-import '@agentkit/core/composer.css'
+import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
+import { observeLayout, measureField } from '@kit/core/layout'
+import '@kit/core/composer.css'
 
 const Turn = createContext<(() => void) | undefined>(undefined)
 export type ComposerProps = ComponentProps<'form'> & {

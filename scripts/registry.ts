@@ -1,11 +1,11 @@
-const homepage = 'https://agentkit.krafted.dev'
+const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
 const items = await Promise.all(Object.entries(frameworks).map(makeItem))
 await Bun.write(
   'app/public/r/registry.json',
   JSON.stringify({
     $schema: 'https://ui.shadcn.com/schema/registry.json',
-    name: 'agentkit',
+    name: 'kit',
     homepage,
     items,
   }),
@@ -19,9 +19,9 @@ async function makeItem([framework, ext]: string[]) {
     file(
       component,
       source
-        .replace('@agentkit/core/layout', './lib/layout')
-        .replace('@agentkit/core/keyboard', './lib/keyboard')
-        .replace('@agentkit/core/composer.css', './composer.css'),
+        .replace('@kit/core/layout', './lib/layout')
+        .replace('@kit/core/keyboard', './lib/keyboard')
+        .replace('@kit/core/composer.css', './composer.css'),
     ),
     file('lib/orbit.ts', await Bun.file('packages/core/lib/orbit.ts').text()),
     file('lib/layout.ts', await Bun.file('packages/core/lib/layout.ts').text()),

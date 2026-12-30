@@ -11,9 +11,9 @@ import {
   type InjectionKey,
   type PropType,
 } from 'vue'
-import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
-import { observeLayout, measureField } from '@agentkit/core/layout'
-import '@agentkit/core/composer.css'
+import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
+import { observeLayout, measureField } from '@kit/core/layout'
+import '@kit/core/composer.css'
 
 const Turn: InjectionKey<() => (() => void) | undefined> = Symbol('turn')
 const Root = defineComponent({

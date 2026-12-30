@@ -1,4 +1,4 @@
-# AgentKit
+# Kit
 
 Read [vercel-react-best-practices](.agents/skills/vercel-react-best-practices/SKILL.md) and
 [vercel-composition-patterns](.agents/skills/vercel-composition-patterns/SKILL.md) before editing components.

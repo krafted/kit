@@ -12,7 +12,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'AgentKit — Components for AI agents' },
+      { title: 'Kit — Components for AI agents' },
     ],
     links: [{ rel: 'icon', href: '/mark.svg' }],
   }),
@@ -36,7 +36,7 @@ function Root() {
         </header>
         <Outlet />
         <footer className="wrap">
-          <span>AgentKit</span>
+          <span>Kit</span>
           <span>
             Built by <a href="https://krafted.dev">Krafted</a>
           </span>
@@ -51,7 +51,7 @@ function HomeHeader({ light, toggle }: { light: boolean; toggle: () => void }) {
     <nav aria-label="Main" className="wrap topnav">
       <Link to="/" className="brand">
         <img width="28" height="28" src="/mark.svg" alt="" />
-        AgentKit
+        Kit
       </Link>
       <Link to="/" activeOptions={{ exact: true }}>
         Components

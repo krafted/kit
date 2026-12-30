@@ -12,11 +12,11 @@ export function Preview({ fw, set }: { fw: Framework; set: (fw: Framework) => vo
   const [settings, show] = useState(false)
   const d = useDemo(sample)
   const [variant, select] = useState<Variant>('default')
-  const [color, tint] = useState('#d4d4d4')
-  const source = fw.example.replace('#d4d4d4', color).replace('default', variant)
+  const [color, tint] = useState('#629fff')
+  const source = fw.example.replace('#629fff', color).replace('default', variant)
   function reset() {
     d.reset()
-    tint('#d4d4d4')
+    tint('#629fff')
     select('default')
   }
   return (

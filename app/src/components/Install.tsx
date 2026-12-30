@@ -1,15 +1,20 @@
 import { Terminal, ArrowRight } from 'lucide-react'
 import { useState, type CSSProperties } from 'react'
-import { Link } from '@tanstack/react-router'
+import { Link, useHydrated } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
 import { Manual } from './docs/Manual'
 import { Code, TerminalCommand } from './docs/Code'
-function command(fw: Framework) {
-  return `bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-${fw.id}.json`
+function useCommand(fw: Framework) {
+  const canonical = 'https://kit.krafted.dev'
+  // Keep copied install commands usable on the original domain during DNS migration.
+  const legacy = 'https://agentkit.krafted.dev'
+  const origin = useHydrated() && location.origin === legacy ? legacy : canonical
+  return `bunx shadcn@latest add ${origin}/r/composer-${fw.id}.json`
 }
 export function Install() {
   const [fw, set] = useState<Framework>(frameworks[0])
+  const command = useCommand(fw)
   return (
     <section className="panel install">
       <div className="panelhead">
@@ -20,7 +25,7 @@ export function Install() {
       </div>
       <div className="controls">
         <Picker fw={fw} set={set} />
-        <Code value={command(fw)} />
+        <Code value={command} />
         <Link to="/docs/composer">
           View documentation <ArrowRight size={16} />
         </Link>
@@ -30,6 +35,7 @@ export function Install() {
 }
 
 export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
+  const command = useCommand(fw)
   const [manual, choose] = useState(false)
   const imports = fw.example
     .split('\n')
@@ -46,7 +52,7 @@ export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
           Manual
         </button>
       </div>
-      {manual ? <Manual key={fw.id} fw={fw} /> : <TerminalCommand command={command(fw)} />}
+      {manual ? <Manual key={fw.id} fw={fw} /> : <TerminalCommand command={command} />}
       <h2 id="usage">Usage</h2>
       <Code filename={fw.filename} value={imports} />
       <Code filename={fw.filename} value={usage(fw)} />

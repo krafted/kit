@@ -41,7 +41,7 @@ function PropsTable() {
             <code>string</code>
           </td>
           <td>
-            <code>#d4d4d4</code>
+            <code>#629fff</code>
           </td>
         </tr>
         <tr>

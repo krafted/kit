@@ -1,9 +1,9 @@
 import { ref } from 'lit/directives/ref.js'
 import { html, nothing } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
-import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
-import { observeLayout } from '@agentkit/core/layout'
-import '@agentkit/core/composer.css'
+import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
+import { observeLayout } from '@kit/core/layout'
+import '@kit/core/composer.css'
 
 import { styleMap } from 'lit/directives/style-map.js'
 export interface ComposerProps {

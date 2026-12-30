@@ -11,7 +11,7 @@ function Home() {
           <span />
           UI COMPONENT LIBRARY
         </div>
-        <h1>AgentKit</h1>
+        <h1>Kit</h1>
         <p>
           Accessible components for AI agents.
           <br />

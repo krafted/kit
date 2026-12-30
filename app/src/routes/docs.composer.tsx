@@ -7,7 +7,7 @@ import { Preview } from '../components/docs/Preview'
 import { frameworks } from '../lib/frameworks'
 export const Route = createFileRoute('/docs/composer')({
   component: Docs,
-  head: () => ({ meta: [{ title: 'Composer — AgentKit' }] }),
+  head: () => ({ meta: [{ title: 'Composer — Kit' }] }),
 })
 function Docs() {
   const [fw, set] = useState(frameworks[0])

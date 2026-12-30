@@ -1,7 +1,7 @@
 import { createEffect, onMount, onCleanup, createContext, useContext, splitProps, type JSX } from 'solid-js'
-import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
-import { observeLayout, measureField } from '@agentkit/core/layout'
-import '@agentkit/core/composer.css'
+import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
+import { observeLayout, measureField } from '@kit/core/layout'
+import '@kit/core/composer.css'
 
 const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
 export type ComposerProps = JSX.FormHTMLAttributes<HTMLFormElement> & {
@@ -11,7 +11,7 @@ export type ComposerProps = JSX.FormHTMLAttributes<HTMLFormElement> & {
 }
 type Layer = JSX.HTMLAttributes<HTMLDivElement>
 function theme(color: string | undefined, style: ComposerProps['style']) {
-  if (typeof style === 'string') return '--ak-glow:' + (color ?? '#d4d4d4') + ';' + style
+  if (typeof style === 'string') return '--ak-glow:' + (color ?? '#629fff') + ';' + style
   return { '--ak-glow': color, ...style }
 }
 function Root(props: ComposerProps) {
