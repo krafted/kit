@@ -1,6 +1,6 @@
 import { createEffect, onMount, onCleanup, createContext, useContext, splitProps, type JSX } from 'solid-js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
-import { boxClass, observeLayout, measureField } from '@kit/core/layout'
+import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
@@ -56,6 +56,7 @@ type Field = Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, 'onKeyDown'> 
   onKeyDown?: (event: KeyboardEvent) => void
 }
 function Input(props: Field) {
+  const turn = useContext(Turn)
   const [p, field] = splitProps(props, ['onKeyDown', 'ref'])
   let input!: HTMLTextAreaElement
   createEffect(() => {
@@ -66,7 +67,7 @@ function Input(props: Field) {
     <textarea
       aria-label="Message"
       name="message"
-      placeholder="Send a message..."
+      placeholder={composerPrompt(!!turn())}
       {...field}
       ref={(el) => {
         input = el

@@ -283,3 +283,22 @@
     --ak-motion: 0s;
   }
 }
+
+.ak-box textarea:has(+ .ak-prompt)::placeholder {
+  opacity: 0;
+}
+.ak-prompt {
+  position: absolute;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  color: var(--muted-foreground);
+}
+.ak-prompt > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: inherit;
+}

@@ -1,7 +1,7 @@
 'use client'
 import { createContext, use, useLayoutEffect, useRef, type ComponentProps } from 'react'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
-import { boxClass, observeLayout, measureField } from '@kit/core/layout'
+import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 const Turn = createContext<(() => void) | undefined>(undefined)
@@ -49,7 +49,7 @@ function Input({ onKeyDown, ...props }: ComponentProps<'textarea'>) {
     <textarea
       aria-label="Message"
       name="message"
-      placeholder="Send a message..."
+      placeholder={composerPrompt(!!use(Turn))}
       {...props}
       onKeyDown={(event) => {
         onKeyDown?.(event)

@@ -66,6 +66,11 @@ function Details() {
         toolbar for up to eight lines before scrolling. Clear the text to collapse it. In both sizes, a fade
         at the top or bottom indicates more text in that direction.
       </p>
+      <h3>Placeholder</h3>
+      <p>
+        The empty field crossfades to “Queue a follow-up message…” during a turn. Set <code>placeholder</code>{' '}
+        on <code>Composer.Input</code> to supply your own text.
+      </p>
       <h3>Active glow</h3>
       <p>
         Set <code>glow</code> to false to disable the effect. It uses the theme’s <code>--accent</code> color,

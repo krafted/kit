@@ -119,6 +119,9 @@ async function checkPill(root: HTMLElement) {
 }
 
 async function checkKeyboard(root: HTMLElement, onSubmit: ReturnType<typeof vi.fn>) {
+  await expect
+    .poll(() => root.querySelector('textarea')?.placeholder)
+    .toBe('Ask me anything. @ for context, / for commands, $ for skills.')
   const input = page.getByRole('textbox', { name: 'Prompt' })
   await input.fill('hello')
   expect(root.querySelector('.ak-halo')!.getAnimations({ subtree: true })).toHaveLength(0)
@@ -170,6 +173,7 @@ async function checkFades(root: HTMLElement) {
 }
 
 async function exerciseQueue(root: HTMLElement) {
+  await expect.poll(() => root.querySelector('textarea')?.placeholder).toBe('Queue a follow-up message…')
   await expect.element(page.getByText('Queued')).toBeVisible()
   expect(root.querySelector('.ak-box.kit-glass')).toBeTruthy()
   expect(root.querySelector('.ak-composer.kit-glass,.ak-addon.kit-glass')).toBeNull()

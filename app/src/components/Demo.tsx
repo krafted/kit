@@ -63,12 +63,7 @@ export function Stage({
       >
         <Composer.Addon>{addon === undefined ? <Queue {...d.queue} /> : addon}</Composer.Addon>
         <Composer.Box>
-          <Composer.Input
-            ref={d.field}
-            value={d.draft}
-            onChange={(e) => d.write(e.target.value)}
-            placeholder={placeholder(selected, mode.placeholder)}
-          />
+          <Composer.Input ref={d.field} value={d.draft} onChange={(e) => d.write(e.target.value)} />
           <Composer.Toolbar>
             <Tools say={d.say} attach={d.attach} />
             <span className="meter" role="img" aria-label={mode.status} />
@@ -117,9 +112,7 @@ function Tools({ say, attach }: { attach: (files: File[]) => void; say: (text: s
   )
 }
 function demoMode(busy: boolean, stop: () => void) {
-  return busy
-    ? { placeholder: 'Queue a follow-up message...', stop, status: 'Generating' }
-    : { placeholder: 'Send a message...', status: 'Idle' }
+  return busy ? { stop, status: 'Generating' } : { status: 'Idle' }
 }
 
 type ControlProps = {
@@ -146,7 +139,4 @@ export function ComposerControls({ value, select, glow, toggle, reset }: Control
       </Hint>
     </PreviewControls>
   )
-}
-function placeholder(size: Size, message: string) {
-  return size === 'compact' ? 'Message...' : message
 }

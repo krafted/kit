@@ -1,6 +1,6 @@
 import { ref, on, type Handle, type Props } from 'remix/component'
 import { submitOnEnter, actionAttributes } from '@kit/core/keyboard'
-import { boxClass, observeLayout } from '@kit/core/layout'
+import { composerPrompt, boxClass, observeLayout } from '@kit/core/layout'
 import '@kit/core/composer.css'
 export type ComposerProps = Props<'form'> & {
   onStop?: () => void
@@ -46,11 +46,12 @@ function Toolbar(h: Handle<Props<'div'>>) {
   return () => <div {...h.props} class={['ak-bar', h.props.class].join(' ')} />
 }
 function Input(h: Handle<Props<'textarea'>>) {
+  const turn = h.context.get(Root)
   return () => (
     <textarea
       name="message"
       aria-label="Message"
-      placeholder="Send a message..."
+      placeholder={composerPrompt(!!turn().onStop)}
       {...h.props}
       mix={[h.props.mix, on('keydown', (e) => submitOnEnter(e))]}
     />

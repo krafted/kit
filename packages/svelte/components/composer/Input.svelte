@@ -1,7 +1,9 @@
 <script lang="ts">
-  import { measureField } from '@kit/core/layout'
+  import { composerPrompt, measureField } from '@kit/core/layout'
   import { submitOnEnter } from '@kit/core/keyboard'
   import type { HTMLTextareaAttributes } from 'svelte/elements'
+  import { getTurn } from './turn'
+  const turn = getTurn()
   let { onkeydown, value = $bindable(), ...rest }: HTMLTextareaAttributes = $props()
   function trackValue(field: HTMLTextAreaElement) {
     $effect(() => {
@@ -14,7 +16,7 @@
 <textarea
   aria-label="Message"
   name="message"
-  placeholder="Send a message..."
+  placeholder={composerPrompt(!!turn())}
   {...rest}
   bind:value
   {@attach trackValue}

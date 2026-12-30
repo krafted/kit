@@ -2,7 +2,7 @@ import { KitElement, LightElement, define } from '../../lib/element'
 import { html, nothing } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
-import { boxClass, observeLayout } from '@kit/core/layout'
+import { composerPrompt, boxClass, observeLayout } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 export class KitComposer extends LightElement {
@@ -24,9 +24,9 @@ export class KitComposer extends LightElement {
     this.project(this.lastElementChild!)
   }
   protected updated() {
-    this.querySelectorAll<KitComposerAction>('kit-composer-action').forEach(
-      (action) => (action.working = !!this.working),
-    )
+    this.querySelectorAll<KitComposerAction | KitComposerInput>(
+      'kit-composer-action, kit-composer-input',
+    ).forEach((action) => (action.working = !!this.working))
   }
   protected connect() {
     return observeLayout(this.querySelector('form')!)
@@ -57,12 +57,17 @@ export class KitComposerToolbar extends KitElement {
   }
 }
 export class KitComposerInput extends LightElement {
-  static properties = { disabled: { type: Boolean }, name: {}, placeholder: {} }
+  static properties = { working: { type: Boolean }, disabled: { type: Boolean }, name: {}, placeholder: {} }
   declare disabled?: boolean
+  declare working?: boolean
   declare name?: string
   declare placeholder?: string
   protected firstUpdated() {
     this.transparent()
+  }
+  connectedCallback() {
+    super.connectedCallback()
+    this.working = this.closest<KitComposer>('kit-composer')?.working
   }
   focus(options?: FocusOptions) {
     this.querySelector('textarea')?.focus(options)
@@ -75,7 +80,7 @@ export class KitComposerInput extends LightElement {
       aria-label=${this.fieldLabel}
       name=${this.name ?? 'message'}
       aria-describedby=${ifDefined(this.descriptionId)}
-      placeholder=${this.placeholder ?? 'Send a message…'}
+      placeholder=${this.placeholder ?? composerPrompt(!!this.working)}
       ?disabled=${this.disabled}
       @keydown=${submitOnEnter}
     ></textarea>`

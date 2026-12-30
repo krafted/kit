@@ -12,7 +12,7 @@ import {
   type PropType,
 } from 'vue'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
-import { boxClass, observeLayout, measureField } from '@kit/core/layout'
+import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 const Turn: InjectionKey<() => (() => void) | undefined> = Symbol('turn')
@@ -72,12 +72,17 @@ const Box = defineComponent({
 const Input = defineComponent({
   inheritAttrs: false,
   setup(_, { attrs }) {
+    const turn = inject(Turn, () => undefined)
     return () =>
       h(
         'textarea',
-        mergeProps({ 'aria-label': 'Message', name: 'message', placeholder: 'Send a message...' }, attrs, {
-          onKeydown: submitOnEnter,
-        }),
+        mergeProps(
+          { 'aria-label': 'Message', name: 'message', placeholder: composerPrompt(!!turn()) },
+          attrs,
+          {
+            onKeydown: submitOnEnter,
+          },
+        ),
       )
   },
 })

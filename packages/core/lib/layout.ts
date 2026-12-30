@@ -114,8 +114,10 @@ function observeEdges(form: HTMLElement) {
     if (field) updateEdges(field)
   }
   const resize = new ResizeObserver(update)
+  let clearPrompt = () => {}
   function disconnect() {
     resize.disconnect()
+    clearPrompt()
     field?.removeEventListener('scroll', update)
     field = null
   }
@@ -125,8 +127,71 @@ function observeEdges(form: HTMLElement) {
     disconnect()
     field = next
     if (!field) return
+    clearPrompt = observePrompt(field)
     resize.observe(field)
     field.addEventListener('scroll', update, { passive: true })
   }
   return { watch, disconnect }
+}
+
+export function composerPrompt(working: boolean) {
+  return working
+    ? 'Queue a follow-up message…'
+    : 'Ask me anything. @ for context, / for commands, $ for skills.'
+}
+
+function canFade(field: HTMLTextAreaElement) {
+  return (
+    field.matches(':placeholder-shown') &&
+    !matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches
+  )
+}
+
+function observePrompt(field: HTMLTextAreaElement) {
+  let clear = () => {}
+  const reset = () => clear()
+  const changes = new MutationObserver(([change]) => {
+    if (change.oldValue === field.placeholder) return
+    reset()
+    if (canFade(field)) clear = fadePrompt(field, change.oldValue)
+  })
+  changes.observe(field, { attributeFilter: ['placeholder'], attributeOldValue: true })
+  field.addEventListener('input', reset)
+  return () => {
+    changes.disconnect()
+    field.removeEventListener('input', reset)
+    reset()
+  }
+}
+
+// Animate only the text. The native control keeps its caret, selection and accessible placeholder.
+function fadePrompt(field: HTMLTextAreaElement, previous: string | null) {
+  const layer = document.createElement('span')
+  layer.className = 'ak-prompt'
+  layer.setAttribute('aria-hidden', 'true')
+  const style = getComputedStyle(field)
+  Object.assign(layer.style, {
+    left: field.offsetLeft + 'px',
+    top: field.offsetTop + 'px',
+    width: field.offsetWidth + 'px',
+    height: field.offsetHeight + 'px',
+    padding: style.padding,
+    whiteSpace: style.whiteSpace,
+    textOverflow: style.textOverflow,
+  })
+  const from = document.createElement('span')
+  const to = document.createElement('span')
+  from.textContent = previous
+  to.textContent = field.placeholder
+  layer.append(from, to)
+  field.after(layer)
+  const outgoing = from.animate({ opacity: [1, 0] }, { duration: 220, fill: 'forwards' })
+  const incoming = to.animate({ opacity: [0, 1] }, 220)
+  function clear() {
+    layer.remove()
+    outgoing.cancel()
+    incoming.cancel()
+  }
+  incoming.onfinish = clear
+  return clear
 }
