@@ -75,3 +75,11 @@
   overflow: hidden;
   mask-image: linear-gradient(black 45%, transparent);
 }
+
+.steps .source-download {
+  padding: 8px 12px;
+  background: var(--soft);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+}

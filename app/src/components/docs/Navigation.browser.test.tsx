@@ -62,10 +62,13 @@ it('switches installation instructions without losing the active framework', asy
     await expect.poll(command).toContain('composer-vue.json')
     button('bun').click()
     await expect.poll(command).toMatch(/^bunx .*composer-vue.json$/)
+    checkControls(host)
     button('Manual').click()
-    await expect.poll(() => host.querySelector('ol a')?.getAttribute('href')).toBe('/r/composer-vue.json')
-    expect(command()).toBe('pnpm add vue')
-    expect(host.querySelectorAll('.steps > li')).toHaveLength(4)
+    await expect
+      .poll(() => host.querySelector('ol a[download]')?.getAttribute('href'))
+      .toBe('/r/composer-vue.zip')
+    expect(command()).toBeUndefined()
+    expect(host.querySelectorAll('.steps > li')).toHaveLength(1)
     expect(host.querySelector<HTMLElement>('.manual-file .snippet')?.dataset.source).toContain("from 'vue'")
     checkHeaders(host)
     button('composer.ts').click()
@@ -78,10 +81,7 @@ it('switches installation instructions without losing the active framework', asy
 
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
-  expect(files).toHaveLength(8)
-  const shell = host.querySelector('.terminal .file-icon')!.getBoundingClientRect()
-  const first = host.querySelector('.terminal [role=group] button')!.getBoundingClientRect()
-  expect(first.left - shell.right).toBe(12)
+  expect(files).toHaveLength(7)
   for (const file of files) {
     const icon = file.querySelector('use')!
     expect(icon.parentElement!.getAttribute('data-icon-token')).toBeTruthy()
@@ -91,4 +91,10 @@ function checkHeaders(host: HTMLElement) {
     const token = code.querySelector('[data-content] span')!
     expect(Math.abs(start.getBoundingClientRect().x - token.getBoundingClientRect().x)).toBeLessThan(1)
   }
+}
+
+function checkControls(host: HTMLElement) {
+  const shell = host.querySelector('.terminal .file-icon')!.getBoundingClientRect()
+  const first = host.querySelector('.terminal [role=group] button')!.getBoundingClientRect()
+  expect(first.left - shell.right).toBe(12)
 }

@@ -1,5 +1,5 @@
 import { lazy, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Download } from 'lucide-react'
 import { primitives } from '../../lib/primitives'
 import { frameworks, type Framework } from '../../lib/frameworks'
 import { FileIcon } from './FileIcon'
@@ -18,7 +18,7 @@ const manuals = new Map(
           component + '-' + fw.id,
           lazy(async () => {
             const key = component + '-' + fw.id
-            const url = '/r/' + key + '.json'
+            const url = '/r/' + key + '.zip'
             try {
               const { default: item } = await import(`../../../generated/${key}.json`)
               return { default: () => <Steps component={component} fw={fw} item={item} url={url} /> }
@@ -26,7 +26,11 @@ const manuals = new Map(
               return {
                 default: () => (
                   <p role="status">
-                    Could not load the source files. Open the <a href={url}>{fw.name} registry item</a>.
+                    Could not load the source files.{' '}
+                    <a href={url} download>
+                      Download the {fw.name} source
+                    </a>
+                    .
                   </p>
                 ),
               }
@@ -43,30 +47,28 @@ export function Manual({ fw, component }: { fw: Framework; component: string }) 
 function Steps({ fw, url, item, component }: { fw: Framework; url: string; item: Item; component: string }) {
   return (
     <ol className="steps">
+      {item.dependencies.length > 0 && (
+        <li>
+          Set up StyleX.
+          <p>
+            Install any missing packages, then follow the{' '}
+            <a href="https://stylexjs.com/docs/learn/installation/">StyleX setup for your bundler</a> once per
+            project.
+          </p>
+          <TerminalCommand packages={item.dependencies.join(' ')} />
+        </li>
+      )}
       <li>
-        Install dependencies.
-        <p>Run this from your project root. Omit any packages already installed in your {fw.name} app.</p>
-        <TerminalCommand packages={item.dependencies.join(' ')} />
-      </li>
-      <li>
-        Create <code>components/{component}</code>.<p>Save the following files in this folder.</p>
-        <Files files={item.files.filter((file) => !file.path.startsWith('lib/'))} />
-      </li>
-      <li>
-        Add the shared helpers.
+        Add the component.
         <p>
-          Create <code>lib</code> inside the component folder. Copy all three files below, keeping their
-          names. The styles are ready to use.
+          Unzip the <code>{component}</code> folder into <code>components/</code> or copy the files below.
+          Keep the folder structure.
         </p>
-        <Files files={item.files.filter((file) => file.path.startsWith('lib/'))} />
-      </li>
-      <li>
-        Check the import path.
-        <p>
-          The example below assumes <code>@</code> points to your source directory. Adjust it to match your
-          project. Keep the relative imports inside the component unchanged.
-        </p>
-        <a href={url}>View the {fw.name} registry item</a>
+        <a className="source-download" href={url} download>
+          <Download size={15} aria-hidden="true" />
+          Download {fw.name} source
+        </a>
+        <Files files={item.files} />
       </li>
     </ol>
   )

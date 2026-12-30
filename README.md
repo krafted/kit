@@ -27,6 +27,8 @@ Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu
 
 Edit the shared StyleX sources in `packages/core/components/{button,menu,truncate}`. Run `bun styles` to regenerate the class maps and CSS. The registry ships the compiled styles so consumers do not need a StyleX build plugin. The Composer demo uses Button for attachments, Menu for model selection and Truncate for the message queue.
 
+Manual installation provides editable source for each framework at `/r/<component>-<framework>.zip`. Extract the folder into `components/`. Configure [StyleX](https://stylexjs.com/docs/learn/installation/) once for Button, Menu and Truncate. Composer uses plain CSS. The registry command includes compiled styles for projects without StyleX.
+
 ## Composer
 
 Each framework exports its own Composer from `@kit/<framework>/composer` within the workspace.

@@ -1,3 +1,4 @@
+import { manualSource } from './manual'
 import { fileIcons } from './file-icons'
 import { primitiveExample, type Primitive } from '../app/src/lib/primitives'
 import { preloadFile } from '@pierre/diffs/ssr'
@@ -21,7 +22,8 @@ export async function generateSnippets(items: Item[]) {
     if (!html.startsWith(styles)) throw new Error('Inconsistent Pierre styles for ' + name)
     return html.slice(start)
   }
-  for (const item of items) {
+  for (const registry of items) {
+    const item = await manualSource(registry)
     const fw = frameworks.find((f) => item.name.endsWith('-' + f.id))!
     for (const [name, value, numbered] of samples(fw, item)) {
       blocks[name + '\n' + value] = await render(name, value, numbered)
@@ -59,7 +61,7 @@ function samples(fw: Framework, item: Item) {
 function addCommands(entries: [string, string, boolean?][], command: string, item: Item) {
   for (const { runner, install } of managers) {
     entries.push(['install.sh', command.replace('bunx', runner)])
-    entries.push(['install.sh', install + ' ' + item.dependencies.join(' ')])
+    if (item.dependencies.length) entries.push(['install.sh', install + ' ' + item.dependencies.join(' ')])
   }
   return entries
 }
