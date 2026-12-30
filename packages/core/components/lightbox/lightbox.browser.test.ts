@@ -8,7 +8,8 @@ function gallery() {
     encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900"/>')
   for (const name of ['Lake', 'Road', 'Flower']) {
     const button = document.createElement('button')
-    button.dataset.lightboxTrigger = src
+    button.dataset.lightboxTrigger =
+      name === 'Flower' ? new URL('../../../../app/public/gallery/flower.mp4', import.meta.url).href : src
     button.ariaLabel = name
     button.textContent = name
     root.append(button)
@@ -34,6 +35,7 @@ it('wraps through mixed media, selects a thumbnail and restores focus', async ()
     expect(dialog.open).toBe(true)
     expect(dialog.querySelectorAll('.lb-strip button')).toHaveLength(3)
     await userEvent.keyboard('{ArrowLeft}')
+    await expect.poll(() => dialog.querySelector('video')?.readyState).toBeGreaterThan(0)
     expect(dialog.querySelector('.lb-stage video')?.hasAttribute('controls')).toBe(true)
     dialog.querySelectorAll<HTMLButtonElement>('.lb-strip button')[1].click()
     expect(dialog.querySelector('img')?.alt).toBe('Road')
