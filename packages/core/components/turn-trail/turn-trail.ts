@@ -202,12 +202,13 @@ function magnitude({ mark, turn }: Row) {
   const size = Number(mark.dataset.size)
   return size > 0 && Number.isFinite(size) ? size : turn.offsetHeight
 }
+export function segmentLength(size: number, max: number) {
+  return clamp((16 * size) / max, 7, 16) + 'px'
+}
 function scale(rows: Row[]) {
   const sizes = rows.map(magnitude)
   const max = sizes.reduce((a, b) => Math.max(a, b), 1)
-  rows.forEach(({ mark }, i) =>
-    mark.style.setProperty('--length', clamp((16 * sizes[i]) / max, 7, 16) + 'px'),
-  )
+  rows.forEach(({ mark }, i) => mark.style.setProperty('--length', segmentLength(sizes[i], max)))
 }
 // Search the ordered chat without walking every turn on each scroll.
 function visible(rows: Row[], chat: HTMLElement, down: boolean) {

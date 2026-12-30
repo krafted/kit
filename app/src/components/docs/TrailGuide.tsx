@@ -1,7 +1,8 @@
 import { Menu } from '@kit/react/menu'
 import { Check, ChevronDown } from 'lucide-react'
+import { segmentLength } from '@kit/core/turn-trail'
 import { TurnTrail } from '@kit/react/turn-trail'
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import './trail.css'
 
 const turns = [
@@ -44,7 +45,13 @@ const turns = [
     'I added examples for React, Vue, Solid and Lit. Each one shows how to match a mark to its turn, add a preview and jump to a message without scrolling the whole page.',
   ],
   ['Ready to ship?', 'Yes. Select the first mark to review from the start.'],
-].map(([prompt, reply], index) => ({ prompt, reply, id: String(index + 1) }))
+].map(([prompt, reply], index) => ({
+  prompt,
+  reply,
+  size: prompt.length + reply.length,
+  id: String(index + 1),
+}))
+const largest = Math.max(...turns.map((t) => t.size))
 export function TrailPreview() {
   const id = useId()
   const chat = useRef<HTMLDivElement>(null)
@@ -69,7 +76,8 @@ export function TrailPreview() {
             <TurnTrail.Segment
               key={t.id}
               value={t.id}
-              size={t.prompt.length + t.reply.length}
+              size={t.size}
+              style={{ '--length': segmentLength(t.size, largest) } as CSSProperties}
               label={'Turn ' + t.id + ': ' + t.prompt}
             >
               <strong className="trail-meta">Turn {t.id}</strong>
