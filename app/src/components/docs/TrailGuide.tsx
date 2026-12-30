@@ -1,5 +1,4 @@
-import { Menu } from '@kit/react/menu'
-import { Check, ChevronDown } from 'lucide-react'
+import { PlacementControls } from './PlacementControls'
 import { segmentLength } from '@kit/core/turn-trail'
 import { TurnTrail } from '@kit/react/turn-trail'
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
@@ -86,15 +85,7 @@ export function TrailPreview() {
           ))}
         </TurnTrail.Root>
       </div>
-      <div className="trail-controls">
-        <Choice
-          label="Side"
-          options={['left', 'right', 'top', 'bottom'] as const}
-          value={side}
-          change={setSide}
-        />
-        <Choice label="Align" options={['start', 'center', 'end'] as const} value={align} change={setAlign} />
-      </div>
+      <PlacementControls side={side} align={align} setSide={setSide} setAlign={setAlign} />
     </div>
   )
 }
@@ -168,33 +159,5 @@ function Conversation({ id, chat }: { id: string; chat: React.RefObject<HTMLDivE
         </div>
       ))}
     </div>
-  )
-}
-
-type ChoiceProps<T extends string> = {
-  label: string
-  options: readonly T[]
-  value: T
-  change: (v: T) => void
-}
-function Choice<T extends string>({ label, options, value, change }: ChoiceProps<T>) {
-  return (
-    <Menu.Root>
-      <Menu.Trigger variant="outline" size="sm">
-        <span>{label}</span> {value} <ChevronDown size={13} aria-hidden />
-      </Menu.Trigger>
-      <Menu.Content side="top" aria-label={label}>
-        {options.map((option) => (
-          <Menu.RadioItem key={option} checked={option === value} onClick={() => change(option)}>
-            {option === value && (
-              <Menu.Icon>
-                <Check size={14} />
-              </Menu.Icon>
-            )}
-            {option}
-          </Menu.RadioItem>
-        ))}
-      </Menu.Content>
-    </Menu.Root>
   )
 }

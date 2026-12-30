@@ -1,7 +1,8 @@
 import type { Framework } from './frameworks'
-export const primitives = ['button', 'menu', 'truncate', 'turn-trail'] as const
+export const primitives = ['button', 'menu', 'selection-group', 'truncate', 'turn-trail'] as const
 export type Primitive = (typeof primitives)[number]
 export const labels = {
+  'selection-group': 'SelectionGroup',
   'turn-trail': 'TurnTrail',
   button: 'Button',
   menu: 'Menu',
@@ -9,6 +10,17 @@ export const labels = {
   truncate: 'Truncate',
 }
 const examples = {
+  'selection-group': `<SelectionGroup.Root>
+  <p>Select a passage to add it to your conversation.</p>
+  <SelectionGroup.Toolbar side="top" align="center">
+    <SelectionGroup.Action onAction={addToChat}>
+      Add to chat
+    </SelectionGroup.Action>
+    <SelectionGroup.Action onAction={addToSideChat}>
+      Add to side chat
+    </SelectionGroup.Action>
+  </SelectionGroup.Toolbar>
+</SelectionGroup.Root>`,
   'turn-trail': `<div style={{ position: "relative" }}>
   <div id="chat" style={{ overflow: "auto", height: "320px" }}>
     <div data-turn-id="intro">Plan the release</div>
@@ -35,6 +47,13 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  'selection-group': `SelectionGroup.Root(
+  "Select a passage to add it to your conversation.",
+  SelectionGroup.Toolbar({ side: "top", align: "center" },
+    SelectionGroup.Action({ onAction: addToChat }, "Add to chat"),
+    SelectionGroup.Action({ onAction: addToSideChat }, "Add to side chat"),
+  ),
+)`,
   'turn-trail': `TurnTrail.Root(
   { viewportId: "chat", side: "left", align: "center",
     onTurnSelect: jumpToTurn },
@@ -60,6 +79,7 @@ export function primitiveExample(name: Primitive, fw: Framework) {
 
 function vueExample(example: string) {
   return example
+    .replace(/onAction=\{(\w+)\}/g, '@action="$1"')
     .replace('onClick={copy}', '@click="copy"')
     .replace('onTurnSelect={jumpToTurn}', '@turn-select="jumpToTurn"')
     .replace('style={{ position: "relative" }}', 'style="position:relative"')
@@ -68,6 +88,19 @@ function vueExample(example: string) {
 
 function usageHeader(name: Primitive) {
   const header = `import { ${labels[name]} } from "@/components/${name}/${name}"`
+  if (name === 'selection-group')
+    return (
+      header +
+      `
+
+function addToChat(text: string) {
+  console.log("Chat", text)
+}
+
+function addToSideChat(text: string) {
+  console.log("Side chat", text)
+}`
+    )
   if (name !== 'turn-trail') return header
   return (
     header +

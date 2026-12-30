@@ -1,0 +1,30 @@
+.selection-preview {
+  width: 100%;
+  text-align: center;
+  padding-top: 60px;
+}
+.docs article .selection-preview p,
+.selection-preview p {
+  margin: 0 auto 64px;
+  font:
+    var(--ui)/1.55 'Geist Variable',
+    sans-serif;
+  user-select: text;
+  color: #ddd;
+}
+.selection-preview [role='status'] {
+  display: block;
+  min-height: 24px;
+  font-size: var(--ui);
+  padding-inline: 14px;
+  margin: 8px 0 10px;
+  color: #aaa;
+  overflow-wrap: anywhere;
+}
+
+.primitive-demo:has(.selection-preview) {
+  padding: 0;
+}
+.selection-preview [data-selection-group] {
+  padding-inline: 16px;
+}

@@ -1,0 +1,45 @@
+import { Menu } from '@kit/react/menu'
+import { Check, ChevronDown } from 'lucide-react'
+import type { Side, Align } from '@kit/core/selection-group'
+import './placement.css'
+type Props = { side: Side; align: Align; setSide: (value: Side) => void; setAlign: (value: Align) => void }
+export function PlacementControls({ side, align, setSide, setAlign }: Props) {
+  return (
+    <div className="placement-controls">
+      <Choice
+        label="Side"
+        options={['left', 'right', 'top', 'bottom'] as const}
+        value={side}
+        change={setSide}
+      />
+      <Choice label="Align" options={['start', 'center', 'end'] as const} value={align} change={setAlign} />
+    </div>
+  )
+}
+type ChoiceProps<T extends string> = {
+  label: string
+  options: readonly T[]
+  value: T
+  change: (v: T) => void
+}
+function Choice<T extends string>({ label, options, value, change }: ChoiceProps<T>) {
+  return (
+    <Menu.Root>
+      <Menu.Trigger variant="outline" size="sm">
+        <span>{label}</span> {value} <ChevronDown size={13} aria-hidden />
+      </Menu.Trigger>
+      <Menu.Content side="top" aria-label={label}>
+        {options.map((option) => (
+          <Menu.RadioItem key={option} checked={option === value} onClick={() => change(option)}>
+            {option === value && (
+              <Menu.Icon>
+                <Check size={14} />
+              </Menu.Icon>
+            )}
+            {option}
+          </Menu.RadioItem>
+        ))}
+      </Menu.Content>
+    </Menu.Root>
+  )
+}

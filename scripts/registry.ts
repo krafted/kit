@@ -2,7 +2,7 @@ import { utilities, titles, type Utility } from '../app/src/lib/utilities'
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
-const components = ['composer', 'button', 'menu', 'truncate', 'turn-trail']
+const components = ['composer', 'button', 'menu', 'truncate', 'turn-trail', 'selection-group']
 const items = await Promise.all(
   components.flatMap((component) =>
     Object.entries(frameworks).map(([framework, ext]) => makeItem(component, framework, ext)),
@@ -81,9 +81,12 @@ async function makeUtility(name: Utility) {
 }
 
 function related(component: string, framework: string) {
-  return component === 'menu' ? [homepage + '/r/button-' + framework + '.json'] : []
+  return ['menu', 'selection-group'].includes(component)
+    ? [homepage + '/r/button-' + framework + '.json']
+    : []
 }
 
 function title(component: string) {
+  if (component === 'selection-group') return 'SelectionGroup'
   return component === 'turn-trail' ? 'TurnTrail' : component[0].toUpperCase() + component.slice(1)
 }

@@ -1,3 +1,4 @@
+import { SelectionPreview } from '../components/docs/SelectionGuide'
 import { TrailPreview } from '../components/docs/TrailGuide'
 import { TruncatePreview } from '../components/docs/TruncateGuide'
 import { utilityPages } from '../lib/docs-navigation'
@@ -28,7 +29,7 @@ function Home() {
       </section>
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>05</small>
+        Components <small>06</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -38,6 +39,7 @@ function Home() {
         </Demo>
         <Install />
         <PrimitiveCards />
+        <SelectionCard />
         <TrailCard />
       </div>
       <h2 id="utils" className="section">
@@ -111,6 +113,21 @@ function TrailCard() {
       </div>
       <div className="primitive-demo">
         <TrailPreview />
+      </div>
+    </section>
+  )
+}
+
+function SelectionCard() {
+  return (
+    <section className="panel">
+      <div className="panelhead">
+        <Link to="/docs/selection-group">
+          SelectionGroup <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <SelectionPreview />
       </div>
     </section>
   )

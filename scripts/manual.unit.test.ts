@@ -23,15 +23,15 @@ it.each(widgets)('ships the editable $name files shown in Manual', ({ name, file
   expect(files.some((file) => file.path.endsWith('.gen.css'))).toBe(true)
 })
 
-it('resolves the same Button dependency for registry and manual menus', () => {
+it.each(['menu', 'selection-group'])('includes Button in registry and manual %s installs', (component) => {
   for (const fw of ['react', 'solid', 'lit', 'vue']) {
-    const item = JSON.parse(readFileSync('app/public/r/menu-' + fw + '.json', 'utf8'))
+    const item = JSON.parse(readFileSync('app/public/r/' + component + '-' + fw + '.json', 'utf8'))
     expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/button-' + fw + '.json')
-    const zip = unzipSync(readFileSync('app/public/r/menu-' + fw + '.zip'))
+    const zip = unzipSync(readFileSync('app/public/r/' + component + '-' + fw + '.zip'))
     expect(zip['button/lib/button.stylex.ts']).toBeDefined()
   }
 })
 
 function sourcePrefix(component: string) {
-  return component === 'menu' ? '' : component + '/'
+  return ['menu', 'selection-group'].includes(component) ? '' : component + '/'
 }

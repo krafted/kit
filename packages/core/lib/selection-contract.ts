@@ -1,0 +1,88 @@
+import { expect, it, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
+type Mount = (host: HTMLElement, action: (text: string) => void) => () => void
+function select(node: Element) {
+  const range = document.createRange()
+  range.selectNodeContents(node)
+  const selection = window.getSelection()!
+  selection.removeAllRanges()
+  selection.addRange(range)
+  document.dispatchEvent(new Event('selectionchange'))
+}
+async function fixture(mount: Mount) {
+  const host = document.body.appendChild(document.createElement('div'))
+  host.style.cssText = 'padding:100px 0;text-align:center;color-scheme:dark'
+  const action = vi.fn()
+  const release = mount(host, action)
+  await expect.poll(() => host.querySelector('p')).toBeTruthy()
+  const toolbar = host.querySelector<HTMLElement>('[role=toolbar]')!
+  const passage = host.querySelector('p')!
+  const controls = toolbar.querySelectorAll('button')
+  const open = () => toolbar.matches(':popover-open')
+  function dispose() {
+    window.getSelection()?.removeAllRanges()
+    release()
+    host.remove()
+  }
+  return { host, action, toolbar, passage, controls, open, dispose }
+}
+export function selectionTests(mount: Mount) {
+  it('scopes selections and preserves the selected text for a Button action', async () => {
+    const { host, action, toolbar, passage, controls, open, dispose } = await fixture(mount)
+    try {
+      expect(open()).toBe(false)
+      const outside = host.appendChild(document.createElement('span'))
+      outside.textContent = 'Outside'
+      select(outside)
+      expect(open()).toBe(false)
+      select(passage)
+      await expect.poll(open).toBe(true)
+      expect(toolbar.dataset.placement).toBe('top')
+      expect(controls[0].dataset.slot).toBe('button')
+      expect(getComputedStyle(controls[1]).borderInlineStartWidth).toBe('1px')
+      controls[1].click()
+      expect(action).not.toHaveBeenCalled()
+      await userEvent.click(controls[0])
+      expect(action).toHaveBeenCalledExactlyOnceWith('Selected words')
+      expect(open()).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+  it('uses arrow keys, skips disabled buttons and dismisses on Escape', async () => {
+    const { controls, passage, open, dispose } = await fixture(mount)
+    try {
+      select(passage)
+      await expect.poll(open).toBe(true)
+      await userEvent.keyboard('{Alt>}{F10}{/Alt}')
+      expect(document.activeElement).toBe(controls[0])
+      await userEvent.keyboard('{ArrowRight}')
+      expect(document.activeElement).toBe(controls[2])
+      await userEvent.keyboard('{Home}')
+      expect(document.activeElement).toBe(controls[0])
+      await userEvent.keyboard('{Escape}')
+      expect(open()).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+  placementTests(mount)
+}
+function placementTests(mount: Mount) {
+  it('tracks side and align changes and closes on a collapsed selection', async () => {
+    const { toolbar, passage, open, dispose } = await fixture(mount)
+    try {
+      select(passage)
+      await expect.poll(open).toBe(true)
+      toolbar.dataset.side = 'bottom'
+      toolbar.dataset.align = 'start'
+      await expect.poll(() => toolbar.dataset.placement).toBe('bottom')
+      expect(parseFloat(toolbar.style.top)).toBeCloseTo(passage.getBoundingClientRect().bottom + 10, 0)
+      expect(parseFloat(toolbar.style.left)).toBeGreaterThanOrEqual(8)
+      window.getSelection()?.collapse(passage, 0)
+      await expect.poll(open).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+}

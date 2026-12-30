@@ -88,20 +88,3 @@
   font-weight: 500;
   margin-bottom: 4px;
 }
-.trail-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px;
-  justify-content: center;
-  border-top: 1px solid #242424;
-}
-.trail-controls button {
-  text-transform: capitalize;
-}
-.trail-controls [aria-haspopup] > span {
-  color: #aaa;
-}
-.trail-controls [role='menu'] {
-  min-width: 140px;
-}

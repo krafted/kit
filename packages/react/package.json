@@ -6,6 +6,7 @@
     "./composer": "./components/composer/composer.tsx",
     "./button": "./components/button/button.tsx",
     "./menu": "./components/menu/menu.tsx",
+    "./selection-group": "./components/selection-group/selection-group.tsx",
     "./turn-trail": "./components/turn-trail/turn-trail.tsx",
     "./truncate": "./components/truncate/truncate.tsx"
   },

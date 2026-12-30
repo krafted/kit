@@ -62,8 +62,8 @@ function Steps({ fw, url, item, component }: { fw: Framework; url: string; item:
         Add the component.
         <p>
           Unzip into <code>components/</code> or copy the files below, keeping the folder structure.{' '}
-          {component === 'menu' ? (
-            'Menu uses Button. Skip the button folder if you already have it.'
+          {['menu', 'selection-group'].includes(component) ? (
+            'This component uses Button. Skip the button folder if you already have it.'
           ) : (
             <>
               Keep the files inside <code>{component}/</code>.

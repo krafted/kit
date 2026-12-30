@@ -7,9 +7,11 @@ export async function manualSource(item: Item, items: Item[]) {
   const component = item.name.split('-').slice(0, -1).join('-')
   const manual =
     component === 'composer' ? { files: item.files, dependencies: [] } : await primitive(item, component)
-  const source = component === 'menu' ? await withButton(item, items, manual) : manual
+  const source = ['menu', 'selection-group'].includes(component)
+    ? await withButton(component, item, items, manual)
+    : manual
   const entries = source.files.map((file) => [
-    component === 'menu' ? file.path : component + '/' + file.path,
+    ['menu', 'selection-group'].includes(component) ? file.path : component + '/' + file.path,
     strToU8(file.content),
   ])
   await Bun.write('app/public/r/' + item.name + '.zip', zipSync(Object.fromEntries(entries)))
@@ -34,12 +36,17 @@ async function primitive(item: Item, component: string) {
   return { files, dependencies: ['@stylexjs/stylex', ...item.dependencies.slice(1)] }
 }
 
-async function withButton(item: Item, items: Item[], menu: { files: Source[]; dependencies: string[] }) {
-  const dependency = items.find((other) => other.name === item.name.replace('menu-', 'button-'))!
+async function withButton(
+  component: string,
+  item: Item,
+  items: Item[],
+  source: { files: Source[]; dependencies: string[] },
+) {
+  const dependency = items.find((other) => other.name === item.name.replace(component + '-', 'button-'))!
   const button = await primitive(dependency, 'button')
   return {
-    files: [...folder('menu', menu.files), ...folder('button', button.files)],
-    dependencies: Array.from(new Set([...menu.dependencies, ...button.dependencies])),
+    files: [...folder(component, source.files), ...folder('button', button.files)],
+    dependencies: Array.from(new Set([...source.dependencies, ...button.dependencies])),
   }
 }
 function folder(name: string, files: Source[]) {

@@ -1,3 +1,4 @@
+import { SelectionPreview, SelectionGuide } from './SelectionGuide'
 import { TrailGuide, TrailPreview } from './TrailGuide'
 import { confirmAction } from '@kit/core/confirm-action'
 import { Link } from '@tanstack/react-router'
@@ -14,13 +15,21 @@ import { Title, Library, Pagination, Contents } from './Navigation'
 import './primitives.css'
 
 const previews = {
+  'selection-group': SelectionPreview,
   'turn-trail': TrailPreview,
   button: ButtonPreview,
   menu: MenuPreview,
   truncate: TruncatePreview,
 }
-const guides = { 'turn-trail': TrailGuide, button: ButtonGuide, menu: MenuGuide, truncate: TruncateGuide }
+const guides = {
+  'selection-group': SelectionGuide,
+  'turn-trail': TrailGuide,
+  button: ButtonGuide,
+  menu: MenuGuide,
+  truncate: TruncateGuide,
+}
 const descriptions = {
+  'selection-group': 'Show a floating group of actions when someone selects text.',
   'turn-trail':
     'Navigate a conversation by turn. Scroll the chat to follow your position, or select a mark to jump.',
   truncate:

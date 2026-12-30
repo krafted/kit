@@ -15,6 +15,7 @@ import { Route as DocsButtonRouteImport } from './routes/docs.button'
 import { Route as DocsComposerRouteImport } from './routes/docs.composer'
 import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
+import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsTruncateRouteImport } from './routes/docs.truncate'
 import { Route as DocsTurnTrailRouteImport } from './routes/docs.turn-trail'
 
@@ -48,6 +49,11 @@ const DocsMenuRoute = DocsMenuRouteImport.update({
   path: '/docs/menu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsSelectionGroupRoute = DocsSelectionGroupRouteImport.update({
+  id: '/docs/selection-group',
+  path: '/docs/selection-group',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsTruncateRoute = DocsTruncateRouteImport.update({
   id: '/docs/truncate',
   path: '/docs/truncate',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/docs/composer': typeof DocsComposerRoute
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/docs/composer'
     | '/docs/confirm-action'
     | '/docs/menu'
+    | '/docs/selection-group'
     | '/docs/truncate'
     | '/docs/turn-trail'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/docs/composer'
     | '/docs/confirm-action'
     | '/docs/menu'
+    | '/docs/selection-group'
     | '/docs/truncate'
     | '/docs/turn-trail'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/docs/composer'
     | '/docs/confirm-action'
     | '/docs/menu'
+    | '/docs/selection-group'
     | '/docs/truncate'
     | '/docs/turn-trail'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   DocsComposerRoute: typeof DocsComposerRoute
   DocsConfirmActionRoute: typeof DocsConfirmActionRoute
   DocsMenuRoute: typeof DocsMenuRoute
+  DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsTruncateRoute: typeof DocsTruncateRoute
   DocsTurnTrailRoute: typeof DocsTurnTrailRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/selection-group': {
+      id: '/docs/selection-group'
+      path: '/docs/selection-group'
+      fullPath: '/docs/selection-group'
+      preLoaderRoute: typeof DocsSelectionGroupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/truncate': {
       id: '/docs/truncate'
       path: '/docs/truncate'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsComposerRoute: DocsComposerRoute,
   DocsConfirmActionRoute: DocsConfirmActionRoute,
   DocsMenuRoute: DocsMenuRoute,
+  DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsTruncateRoute: DocsTruncateRoute,
   DocsTurnTrailRoute: DocsTurnTrailRoute,
 }

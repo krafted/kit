@@ -1,0 +1,75 @@
+import { PlacementControls } from './PlacementControls'
+import type { Side, Align } from '@kit/core/selection-group'
+import { SelectionGroup } from '@kit/react/selection-group'
+import { Button } from '@kit/react/button'
+import { MessageSquareText, MessageSquareShare, TextSelect } from 'lucide-react'
+import { useRef, useState } from 'react'
+import './selection.css'
+
+export function SelectionPreview() {
+  const [side, setSide] = useState<Side>('top')
+  const [align, setAlign] = useState<Align>('center')
+  const passage = useRef<HTMLSpanElement>(null)
+  const [result, setResult] = useState('')
+  function select() {
+    const range = document.createRange()
+    range.selectNodeContents(passage.current!)
+    const selection = window.getSelection()!
+    selection.removeAllRanges()
+    selection.addRange(range)
+  }
+  return (
+    <div className="selection-preview">
+      <SelectionGroup.Root>
+        <p>
+          Select <span ref={passage}>a few words</span> to add them to a conversation.
+        </p>
+        <SelectionGroup.Toolbar side={side} align={align}>
+          <SelectionGroup.Action onAction={(text) => setResult('Chat · ' + text)}>
+            <MessageSquareText aria-hidden /> Add to chat
+          </SelectionGroup.Action>
+          <SelectionGroup.Action onAction={(text) => setResult('Side chat · ' + text)}>
+            <MessageSquareShare aria-hidden /> Add to side chat
+          </SelectionGroup.Action>
+        </SelectionGroup.Toolbar>
+      </SelectionGroup.Root>
+      <Button size="sm" variant="outline" onClick={select}>
+        <TextSelect size={14} aria-hidden /> Select text
+      </Button>
+      <span role="status">{result}</span>
+      <PlacementControls side={side} align={align} setSide={setSide} setAlign={setAlign} />
+    </div>
+  )
+}
+export function SelectionGuide() {
+  return (
+    <>
+      <h2 id="composition">Composition</h2>
+      <p>
+        Wrap selectable text and one <code>SelectionGroup.Toolbar</code> in <code>SelectionGroup.Root</code>.
+        Each <code>SelectionGroup.Action</code> uses Kit Button. Add an icon alongside its label or supply an
+        accessible name for an icon-only action.
+      </p>
+      <h2 id="api-reference">API Reference</h2>
+      <p>
+        Set <code>side</code> to top (default), bottom, left or right. Set <code>align</code> to start, center
+        (default) or end. The toolbar opens toward the available space when the preferred side is too close to
+        the viewport edge.
+      </p>
+      <p>
+        Each action receives the selected string through <code>onAction</code> or Vue’s <code>@action</code>.
+        The demo shows the destination and excerpt locally. It does not send messages.
+      </p>
+      <p>
+        Only nonempty text selections inside the root open the toolbar. Use regular document text. Native
+        input and textarea selections are outside its scope.
+      </p>
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        Try the Select text button, then press <kbd>Alt</kbd> + <kbd>F10</kbd> to focus the toolbar. Move with
+        Left, Right, Home and End. Press Enter or Space to choose an action, or Escape to dismiss. Reduced
+        motion disables the entrance animation.
+      </p>
+    </>
+  )
+}

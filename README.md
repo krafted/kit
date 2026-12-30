@@ -1,6 +1,6 @@
 # Kit
 
-Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [Truncate](https://kit.krafted.dev/docs/truncate) · [TurnTrail](https://kit.krafted.dev/docs/turn-trail) · [Composer docs](https://kit.krafted.dev/docs/composer)
+Accessible agent UI for React, Vue, Solid and Lit. [Showcase](https://kit.krafted.dev) · [Button](https://kit.krafted.dev/docs/button) · [Menu](https://kit.krafted.dev/docs/menu) · [SelectionGroup](https://kit.krafted.dev/docs/selection-group) · [Truncate](https://kit.krafted.dev/docs/truncate) · [TurnTrail](https://kit.krafted.dev/docs/turn-trail) · [Composer docs](https://kit.krafted.dev/docs/composer)
 
 ## Develop
 
@@ -27,11 +27,13 @@ Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu
 
 [Confirm Action](https://kit.krafted.dev/docs/confirm-action) gates an existing click handler behind a second click within 3 seconds or an 800 ms hold. [Action Feedback](https://kit.krafted.dev/docs/action-feedback) updates text and icons together as an operation starts, succeeds or fails. Both utilities work across frameworks and have configurable timings. Install them individually from `/r/confirm-action.json` and `/r/action-feedback.json` on kit.krafted.dev.
 
+SelectionGroup opens a floating toolbar for text selected inside its Root. Place Toolbar alongside the selectable text and pass an `onAction` handler to each Action to receive the selected text. Use `side` and `align` on Toolbar to position it. Alt+F10 focuses the actions, arrow keys move between them and Escape dismisses the toolbar. The install includes Button.
+
 TurnTrail pairs each Segment’s value with a chat element’s `data-turn-id`. Place Root alongside the chat in a positioned wrapper, set `viewportId` to the scrollable chat’s ID and handle `onTurnSelect` to jump. Pass `side` and `align` to choose the edge and position. The neutral highlights use `--trail-active` independently of Composer’s accent.
 
-Edit the shared StyleX sources in `packages/core/components/{button,menu,truncate,turn-trail}`. Run `bun styles` to regenerate the class maps and CSS. The registry ships the compiled styles so consumers do not need a StyleX build plugin. The Composer demo uses Button for attachments, Menu for model selection and Truncate for the message queue.
+Edit the shared StyleX sources in `packages/core/components/{button,menu,selection-group,truncate,turn-trail}`. Run `bun styles` to regenerate the class maps and CSS. The registry ships the compiled styles so consumers do not need a StyleX build plugin. The Composer demo uses Button for attachments, Menu for model selection and Truncate for the message queue.
 
-Manual installation provides editable source for each framework at `/r/<component>-<framework>.zip`. Extract the folder into `components/`. Configure [StyleX](https://stylexjs.com/docs/learn/installation/) once for Button, Menu, TurnTrail and Truncate. Composer uses plain CSS. The registry command includes compiled styles for projects without StyleX.
+Manual installation provides editable source for each framework at `/r/<component>-<framework>.zip`. Extract the folder into `components/`. Configure [StyleX](https://stylexjs.com/docs/learn/installation/) once for Button, Menu, SelectionGroup, TurnTrail and Truncate. Composer uses plain CSS. The registry command includes compiled styles for projects without StyleX.
 
 ## Composer
 
@@ -52,7 +54,7 @@ With a configured components.json, run the following command in a React app.
 bunx shadcn@latest add https://kit.krafted.dev/r/composer-react.json
 ```
 
-Replace `composer` with `button`, `menu`, `truncate` or `turn-trail` to install a primitive. Replace react with vue, solid or lit to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory. The registry endpoints are public even though the development repository is private.
+Replace `composer` with `button`, `menu`, `selection-group`, `truncate` or `turn-trail` to install a primitive. Replace react with vue, solid or lit to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory. The registry endpoints are public even though the development repository is private.
 
 ## Contributing
 

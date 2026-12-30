@@ -1,0 +1,46 @@
+[data-selection-toolbar]:popover-open {
+  display: flex;
+  align-items: stretch;
+}
+[data-selection-toolbar] > button {
+  /* The shell supplies the outside corners. Override Button's atomic shape rules. */
+  border-radius: 0 !important;
+  min-height: 32px;
+  outline-offset: -3px !important;
+}
+[data-selection-toolbar] > button:focus-visible {
+  outline: 2px solid currentColor !important;
+}
+[data-selection-toolbar] > button + button {
+  border-inline-start: 1px solid light-dark(#eee, #202020) !important;
+}
+[data-selection-toolbar] > button svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.5;
+  flex: none;
+}
+@media (pointer: coarse) {
+  [data-selection-toolbar] > button {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-selection-toolbar] {
+    transition:
+      opacity 110ms,
+      scale 130ms ease-out,
+      display 130ms allow-discrete,
+      overlay 130ms allow-discrete;
+    opacity: 0;
+    scale: 0.94;
+  }
+  [data-selection-toolbar]:popover-open {
+    opacity: 1;
+    scale: 1;
+    @starting-style {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+}

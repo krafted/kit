@@ -60,9 +60,6 @@ article > .primitive-demo {
   flex: none;
   color: #aaa;
 }
-.grid .truncate-card {
-  grid-column: 1/-1;
-}
 .confirm-demo,
 .feedback-demo {
   gap: 16px;
