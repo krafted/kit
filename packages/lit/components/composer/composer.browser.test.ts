@@ -1,19 +1,19 @@
 import { composerTests } from '../../../core/lib/contract'
-import { render, nothing } from 'lit'
-import { Composer } from './composer'
-composerTests((el, { addon, disabled, size, glow, onSubmit, onStop }) => {
+import './composer'
+import { html, render, nothing } from 'lit'
+composerTests((host, { addon, disabled, size, glow, onSubmit, onStop }) => {
   render(
-    Composer.Root(
-      { size, glow, onSubmit },
-      Composer.Addon(addon),
-      Composer.Box(
-        Composer.Input({ label: 'Prompt' }),
-        Composer.Toolbar(Composer.Action({ onStop, disabled })),
-      ),
-    ),
-    el,
+    html`<kit-composer .size=${size} .glow=${glow} ?working=${!!onStop} @submit=${onSubmit} @stop=${onStop}>
+      <kit-composer-addon>${addon}</kit-composer-addon>
+      <kit-composer-box>
+        <kit-composer-input label="Prompt"></kit-composer-input>
+        <kit-composer-toolbar
+          ><kit-composer-action ?disabled=${disabled}></kit-composer-action
+        ></kit-composer-toolbar> </kit-composer-box
+    ></kit-composer>`,
+    host,
   )
   return () => {
-    render(nothing, el)
+    render(nothing, host)
   }
 })

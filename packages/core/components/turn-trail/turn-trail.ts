@@ -27,7 +27,12 @@ export function placement({ side = 'left', align = 'center' }: Pick<TrailOptions
 }
 type Mark = HTMLButtonElement
 type Row = { mark: Mark; turn: HTMLElement }
-const marks = (root: HTMLElement) => Array.from(root.querySelectorAll<Mark>(':scope > button[data-value]'))
+const marks = (root: HTMLElement) =>
+  Array.from(
+    root.querySelectorAll<Mark>(
+      ':scope > button[data-value], :scope > kit-turn-segment > button[data-value]',
+    ),
+  )
 export function connectTrail(root: HTMLElement, select: (value: string) => void) {
   const events = new AbortController()
   glassPopovers(root, events.signal)
@@ -54,13 +59,13 @@ export function connectTrail(root: HTMLElement, select: (value: string) => void)
     preview()
   }
 }
-// Lit sets refs before attributes and siblings have finished mounting.
+// Bind after the viewport and its siblings finish mounting.
 function bindChat(root: HTMLElement, signal: AbortSignal, fade: () => void) {
   let release = () => {}
   function bind() {
     if (signal.aborted) return
     release()
-    const chat = root.ownerDocument.getElementById(root.dataset.viewport!)
+    const chat = (root.getRootNode() as Document | ShadowRoot).getElementById(root.dataset.viewport!)
     if (chat) release = track(root, chat, signal, fade)
   }
   const changes = new MutationObserver(bind)

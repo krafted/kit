@@ -1,29 +1,49 @@
 import { html } from 'lit'
-import { ref } from 'lit/directives/ref.js'
-import { ifDefined } from 'lit/directives/if-defined.js'
+import { KitElement, LightElement, define } from '../../lib/element'
 import { classes, connectTooltip, type TooltipOptions } from '@kit/core/tooltip'
-type Props = { className?: string; id?: string; label?: string }
-function Root(...children: unknown[]) {
-  let release: (() => void) | undefined
-  function mount(node?: Element) {
-    release?.()
-    if (node) release = connectTooltip(node as HTMLElement)
+export class KitTooltip extends KitElement {
+  protected firstUpdated() {
+    this.classes(classes.root)
   }
-  return html`<span class=${classes.root} ${ref(mount)}>${children}</span>`
+  protected connect() {
+    return connectTooltip(this)
+  }
 }
-function Content(p: Props & TooltipOptions, ...children: unknown[]) {
-  return html`<span
-    class=${classes.content + ' ' + (p.className ?? '')}
-    data-kit-tip
-    role="tooltip"
-    popover="manual"
-    id=${ifDefined(p.id)}
-    aria-label=${ifDefined(p.label)}
-    data-side=${ifDefined(p.side)}
-    data-align=${ifDefined(p.align)}
-    data-side-offset=${ifDefined(p.sideOffset)}
-    data-align-offset=${ifDefined(p.alignOffset)}
-    ><span data-tip-label>${children}</span></span
-  >`
+export class KitTooltipContent extends LightElement {
+  static properties = {
+    side: {},
+    align: {},
+    sideOffset: { attribute: 'side-offset', type: Number },
+    alignOffset: { attribute: 'align-offset', type: Number },
+  }
+  declare side: TooltipOptions['side']
+  declare align: TooltipOptions['align']
+  declare sideOffset?: number
+  declare alignOffset?: number
+  protected render() {
+    return html`<span data-tip-label></span>`
+  }
+  protected firstUpdated() {
+    this.classes(classes.content)
+    this.attrs({ 'data-kit-tip': '', role: 'tooltip', popover: 'manual' })
+    this.project(this.lastElementChild!)
+  }
+  protected updated() {
+    this.attrs({
+      'data-side': this.side,
+      'data-align': this.align,
+      'data-side-offset': this.sideOffset,
+      'data-align-offset': this.alignOffset,
+    })
+    if (this.label) this.ariaLabel = this.label
+  }
 }
-export const Tooltip = { Root, Content }
+define('kit-tooltip', KitTooltip)
+define('kit-tooltip-content', KitTooltipContent)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'kit-tooltip': KitTooltip
+    'kit-tooltip-content': KitTooltipContent
+  }
+}

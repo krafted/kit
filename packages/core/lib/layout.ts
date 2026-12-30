@@ -99,7 +99,9 @@ function contentHeight(field: HTMLTextAreaElement) {
 }
 
 function messageField(form: HTMLElement) {
-  return form.querySelector<HTMLTextAreaElement>(':scope > .ak-box > textarea:not([inert])')
+  return form.querySelector<HTMLTextAreaElement>(
+    ':scope > .ak-box > textarea:not([inert]), :scope > .ak-box > kit-composer-input > textarea:not([inert])',
+  )
 }
 function updateEdges(field: HTMLTextAreaElement) {
   const remaining = field.scrollHeight - field.clientHeight - field.scrollTop

@@ -3,14 +3,15 @@
   display: flex;
   align-items: stretch;
 }
-[data-selection-toolbar] > button {
+[data-selection-toolbar] button {
   position: relative;
   outline-offset: -3px !important;
 }
-[data-selection-toolbar] > button:focus-visible {
+[data-selection-toolbar] button:focus-visible {
   outline: 2px solid currentColor !important;
 }
-[data-selection-toolbar] > button + button::before {
+[data-selection-toolbar] > button + button::before,
+[data-selection-toolbar] > kit-selection-action + kit-selection-action button::before {
   content: '';
   position: absolute;
   inset-inline-start: -5px;
@@ -20,14 +21,14 @@
   background: light-dark(#dedede, #333);
   pointer-events: none;
 }
-[data-selection-toolbar] > button svg {
+[data-selection-toolbar] button svg {
   width: 13px;
   height: 13px;
   opacity: 0.5;
   flex: none;
 }
 @media (pointer: coarse) {
-  [data-selection-toolbar] > button {
+  [data-selection-toolbar] button {
     min-height: 40px;
   }
 }

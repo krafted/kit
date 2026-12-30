@@ -1,17 +1,16 @@
 import { selectionTests } from '../../../core/lib/selection-contract'
-import { SelectionGroup as Group } from './selection-group'
-import { render, html, nothing } from 'lit'
+import './selection-group'
+import { html, render, nothing } from 'lit'
 selectionTests((host, onClick) => {
   render(
-    Group.Root(
-      html`<p>Selected words</p>`,
-      Group.Toolbar(
-        {},
-        Group.Action({ onClick }, 'Add'),
-        Group.Action({ onClick, disabled: true }, 'Disabled'),
-        Group.Action({ onClick }, 'Share'),
-      ),
-    ),
+    html`<kit-selection-group @selection-action=${(e: CustomEvent) => onClick(e.detail)}>
+      <p>Selected words</p>
+      <kit-selection-toolbar>
+        <kit-selection-action>Add</kit-selection-action>
+        <kit-selection-action disabled>Disabled</kit-selection-action>
+        <kit-selection-action>Share</kit-selection-action>
+      </kit-selection-toolbar></kit-selection-group
+    >`,
     host,
   )
   return () => {

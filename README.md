@@ -63,11 +63,11 @@ Manual installation provides editable source for each framework at `/r/<componen
 ## Composer
 
 Each framework exports its own Composer from `@kit/<framework>/composer` within the workspace.
-Compose `Composer.Root` with an optional `Composer.Addon`, then `Composer.Box` containing `Composer.Input` and `Composer.Toolbar`. Place `Composer.Action` after your toolbar controls. This replaces the original flat component and its input prop. Vue now uses a named export from composer.ts. Lit uses template functions under the same Composer namespace.
+Compose `Composer.Root` with an optional `Composer.Addon`, then `Composer.Box` containing `Composer.Input` and `Composer.Toolbar`. Place `Composer.Action` after your toolbar controls. This replaces the original flat component and its input prop. Vue now uses a named export from composer.ts. Lit registers custom elements on import. See [the Lit guide](packages/lit/README.md).
 
-Set `size="compact"` on Root for a 48px pill that grows with typed or wrapped lines. Lit accepts `size: 'compact'` in the Root options. The field scrolls after eight lines. Align the form to the bottom of its container to keep the action anchored. Addon transitions and field resizing respect reduced motion.
+Set `size="compact"` on Root for a 48px pill that grows with typed or wrapped lines. Lit accepts the same attribute on `<kit-composer>`. The field scrolls after eight lines. Align the form to the bottom of its container to keep the action anchored. Addon transitions and field resizing respect reduced motion.
 
-During a turn, supply `onStop` on Root (Action for Lit) and set the theme’s `--accent` color. Pass `glow={false}` on Root to disable the effect. The four-second border loop respects reduced motion. Clear the callback when the agent finishes.
+During a turn, supply `onStop` on Root (in Lit set `working` and listen for `stop`) and set the theme’s `--accent` color. Pass `glow={false}` on Root to disable the effect. The four-second border loop respects reduced motion. Clear the callback when the agent finishes.
 
 The core package owns the stylesheet, layout measurements and keyboard handling. The example queue, model selection and local file picker in the React showcase are demo controls. Connect your own agent through form submission and the stop callback.
 

@@ -57,8 +57,9 @@ export function SelectionGuide() {
         the viewport edge.
       </p>
       <p>
-        Each action receives the selected string through <code>onClick</code> or Vue’s <code>@click</code>.
-        The demo shows the destination and excerpt locally. It does not send messages.
+        Each action receives the selected string through <code>onClick</code> or Vue’s <code>@click</code>. In
+        Lit, listen for <code>selection-action</code> and read the text from <code>event.detail</code>. The
+        demo shows the destination and excerpt locally. It does not send messages.
       </p>
       <p>
         Only nonempty text selections inside the root open the toolbar. Use regular document text. Native

@@ -1,40 +1,55 @@
 import { html } from 'lit'
-import { ref } from 'lit/directives/ref.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
-import { classes, connectSegments, type SegmentOptions } from '@kit/core/segmented-control'
-type Options = { label?: string; descriptionId?: string; className?: string }
-function Root(p: SegmentOptions & Options, ...children: unknown[]) {
-  let release: (() => void) | undefined
-  function mount(node?: Element) {
-    release?.()
-    if (node) release = connectSegments(node as HTMLElement, (v) => p.onValueChange?.(v))
+import { KitElement, LightElement, define } from '../../lib/element'
+import { classes, connectSegments } from '@kit/core/segmented-control'
+export class KitSegmentedControl extends KitElement {
+  static properties = { value: {}, defaultValue: { attribute: 'default-value' } }
+  declare value?: string
+  declare defaultValue?: string
+  protected firstUpdated() {
+    this.classes(classes.root)
+    this.attrs({ role: 'radiogroup', 'data-segments': '' })
   }
-  return html`<div
-    role="radiogroup"
-    data-segments
-    aria-label=${ifDefined(p.label)}
-    aria-describedby=${ifDefined(p.descriptionId)}
-    data-default=${ifDefined(p.defaultValue)}
-    data-value=${ifDefined(p.value)}
-    class=${classes.root + ' ' + (p.className ?? '')}
-    ${ref(mount)}
-  >
-    ${children}
-  </div>`
+  protected updated() {
+    this.attrs({
+      'aria-label': this.label,
+      'aria-describedby': this.descriptionId,
+      'data-default': this.defaultValue,
+      'data-value': this.value,
+    })
+  }
+  protected connect() {
+    return connectSegments(this, (v) => this.emit('value-change', v))
+  }
 }
-function Item(p: Options & { value: string; disabled?: boolean }, ...children: unknown[]) {
-  return html`<button
-    type="button"
-    role="radio"
-    aria-checked="false"
-    tabindex="-1"
-    aria-label=${ifDefined(p.label)}
-    aria-describedby=${ifDefined(p.descriptionId)}
-    value=${p.value}
-    ?disabled=${p.disabled}
-    class=${classes.item + ' ' + (p.className ?? '')}
-  >
-    ${children}
-  </button>`
+export class KitSegment extends LightElement {
+  static properties = { value: {}, disabled: { type: Boolean } }
+  declare value: string
+  declare disabled?: boolean
+  protected firstUpdated() {
+    this.transparent()
+    this.project(this.lastElementChild!)
+  }
+  protected render() {
+    return html`<button
+      type="button"
+      role="radio"
+      aria-checked="false"
+      tabindex="-1"
+      aria-label=${ifDefined(this.label)}
+      aria-describedby=${ifDefined(this.descriptionId)}
+      value=${this.value}
+      ?disabled=${this.disabled}
+      class=${classes.item}
+    ></button>`
+  }
 }
-export const SegmentedControl = { Root, Item }
+define('kit-segmented-control', KitSegmentedControl)
+define('kit-segment', KitSegment)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'kit-segmented-control': KitSegmentedControl
+    'kit-segment': KitSegment
+  }
+}

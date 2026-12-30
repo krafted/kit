@@ -29,7 +29,8 @@ export function SegmentedGuide() {
       <h2 id="api-reference">API Reference</h2>
       <p>
         Use <code>defaultValue</code> for local state or pass <code>value</code> and{' '}
-        <code>onValueChange</code> to control the selection. Vue emits <code>valueChange</code>. Set{' '}
+        <code>onValueChange</code> to control the selection. Vue emits <code>valueChange</code>. Lit emits{' '}
+        <code>value-change</code> with the selected value in <code>event.detail</code>. Set{' '}
         <code>disabled</code> on unavailable items.
       </p>
       <p>

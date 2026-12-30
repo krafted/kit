@@ -34,8 +34,7 @@ export function usage(fw: Framework) {
   return markup(fw)
 }
 function markup(fw: Framework) {
-  if (fw.id === 'lit')
-    return 'Composer.Root({ onSubmit },\n  Composer.Box(\n    Composer.Input({ label: "Prompt" }),\n    Composer.Toolbar(Composer.Action({}))\n  )\n)'
+  if (fw.id === 'lit') return fw.example.slice(fw.example.indexOf('class ChatComposer'))
   return composerMarkup(fw)
 }
 function composerMarkup(fw: Framework) {

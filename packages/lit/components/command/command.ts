@@ -1,7 +1,7 @@
 import { html, nothing } from 'lit'
-import { ref } from 'lit/directives/ref.js'
+import { LightElement, define } from '../../lib/element'
 import { ifDefined } from 'lit/directives/if-defined.js'
-import { AsyncDirective, directive } from 'lit/async-directive.js'
+
 import {
   CommandModel,
   classes,
@@ -15,34 +15,59 @@ import {
   type CommandItem,
   type Row,
 } from '@kit/core/command'
-import { Kbd } from '../kbd/kbd'
-import { Badge } from '../badge/badge'
+import '../kbd/kbd'
+import '../badge/badge'
 export type { CommandOptions, CommandItem, CommandSearch } from '@kit/core/command'
-type Props = CommandOptions & { className?: string; renderIcon?: (item: CommandItem) => unknown }
-class Palette extends AsyncDirective {
-  private model!: CommandModel
-  private options!: Props
-  private release?: () => void
-  private attach = (root?: Element) => {
-    this.release?.()
-    if (root) this.release = this.model.connect(root as HTMLElement, () => this.refresh())
+export class KitCommand extends LightElement {
+  static properties = {
+    items: { attribute: false },
+    search: { attribute: false },
+    renderIcon: { attribute: false },
+    placeholder: {},
+    emptyText: { attribute: 'empty-text' },
+    errorText: { attribute: 'error-text' },
+    backLabel: { attribute: 'back-label' },
   }
-  private refresh() {
-    queueMicrotask(() => {
-      if (this.isConnected) this.setValue(this.template())
-    })
+  declare items: CommandOptions['items']
+  declare search: CommandOptions['search']
+  declare renderIcon?: (item: CommandItem) => unknown
+  declare placeholder?: string
+  declare emptyText?: string
+  declare errorText?: string
+  declare backLabel?: string
+  private model?: CommandModel
+  constructor() {
+    super()
+    this.items = []
   }
-  render(options: Props) {
-    this.options = options
-    this.model ??= new CommandModel(options)
-    this.model.configure(options)
-    return this.template()
+  protected connect() {
+    return this.model!.connect(this, () => this.requestUpdate())
   }
-  private template() {
-    const props = this.options
-    const view = this.model.view
+  protected firstUpdated() {
+    this.classes(commandClass())
+    this.style.display ||= 'block'
+    this.setAttribute('data-command', '')
+  }
+  private getModel(props: CommandOptions) {
+    return (this.model ??= new CommandModel(props))
+  }
+  protected render() {
+    const props: CommandOptions = {
+      items: this.items,
+      search: this.search,
+      label: this.label,
+      placeholder: this.placeholder,
+      emptyText: this.emptyText,
+      errorText: this.errorText,
+      backLabel: this.backLabel,
+      onSelect: (item) => this.emit('command-select', item),
+      onDismiss: () => this.emit('dismiss'),
+    }
+    const model = this.getModel(props)
+    model.configure(props)
+    const view = model.view
     const input = fieldProps(props, view)
-    return html`<div ${ref(this.attach)} data-command class=${commandClass(props.className)}>
+    return html`
       <div data-command-bar>
         ${view.parent ? html`<button type="button" data-command-back aria-label=${backLabel(props)}></button>` : nothing}
         <input
@@ -63,13 +88,13 @@ class Palette extends AsyncDirective {
         aria-label=${commandLabel(props)}
         aria-busy=${view.loading}
       >
-        ${view.rows.map((row, i) => option(row, i, props.renderIcon?.(row.item)))}
+        ${view.rows.map((row, i) => option(row, i, this.renderIcon?.(row.item)))}
       </div>
       <div role="status">${view.message}</div>
-    </div>`
+    `
   }
 }
-export const Command = directive(Palette)
+define('kit-command', KitCommand)
 function option({ heading, item, parts }: Row, index: number, icon: unknown) {
   const attrs = rowProps(item, index)
   return html`${heading ? html`<div data-command-heading role="presentation">${heading}</div>` : nothing}
@@ -90,9 +115,15 @@ function highlight(part: { text: string; match: boolean }) {
   return part.match ? html`<mark>${part.text}</mark>` : part.text
 }
 function metadata(item: CommandItem) {
-  return html`${item.badge != null ? Badge({ variant: badgeVariant(item) }, item.badge) : nothing}
+  return html`${item.badge != null ? html`<kit-badge variant=${badgeVariant(item)}>${item.badge}</kit-badge>` : nothing}
   ${item.detail ? html`<span data-command-detail>${item.detail}</span>` : nothing} ${keys(item)}`
 }
 function keys(item: CommandItem) {
-  if (item.shortcut) return Kbd({ keys: item.shortcut })
+  if (item.shortcut) return html`<kit-kbd .keys=${item.shortcut}></kit-kbd>`
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'kit-command': KitCommand
+  }
 }

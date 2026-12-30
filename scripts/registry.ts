@@ -47,9 +47,13 @@ async function makeItem(component: string, framework: string, ext: string) {
   const files = [
     {
       path: filename,
-      content: source.replaceAll('@kit/core/', './lib/').replace('./lib/composer.css', './composer.css'),
+      content: source
+        .replace('../../lib/element', './lib/element')
+        .replaceAll('@kit/core/', './lib/')
+        .replace('./lib/composer.css', './composer.css'),
     },
     ...(await shared(component)),
+    ...(framework === 'lit' ? [await read('lib/element.ts', 'packages/lit/lib/element.ts')] : []),
     ...(framework === 'svelte' ? await svelteParts(component) : []),
   ]
   const dependencies = [runtime(framework)]

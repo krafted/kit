@@ -100,7 +100,7 @@
 }
 .ak-composer:not([data-glow='false'])[data-working='true'] > .ak-box > .ak-halo,
 .ak-composer:not([data-glow='false']):not([data-working])
-  > .ak-box:has(> .ak-bar > .ak-action[type='button'])
+  > .ak-box:has(> .ak-bar .ak-action[type='button'])
   > .ak-halo {
   display: block;
 }
@@ -139,7 +139,7 @@
     visibility: hidden;
   }
 }
-.ak-box > textarea {
+:is(.ak-box, kit-composer-input) > textarea {
   display: block;
   background: transparent;
   border: none;
@@ -155,14 +155,14 @@
   resize: none;
 }
 @media (forced-colors: none) {
-  .ak-box > textarea {
+  :is(.ak-box, kit-composer-input) > textarea {
     scrollbar-width: none;
   }
-  .ak-box > textarea::-webkit-scrollbar {
+  :is(.ak-box, kit-composer-input) > textarea::-webkit-scrollbar {
     display: none;
   }
 }
-.ak-box > textarea:is([data-before], [data-after]) {
+:is(.ak-box, kit-composer-input) > textarea:is([data-before], [data-after]) {
   --ak-fade: min(0.85lh,25%);
   mask-image: linear-gradient(
     to bottom,
@@ -172,18 +172,18 @@
     transparent
   );
 }
-.ak-box > textarea[data-before] {
+:is(.ak-box, kit-composer-input) > textarea[data-before] {
   --ak-top: var(--ak-fade);
 }
-.ak-box > textarea[data-after] {
+:is(.ak-box, kit-composer-input) > textarea[data-after] {
   --ak-bottom: var(--ak-fade);
 }
 @media (forced-colors: active) {
-  .ak-box > textarea:is([data-before], [data-after]) {
+  :is(.ak-box, kit-composer-input) > textarea:is([data-before], [data-after]) {
     mask-image: none;
   }
 }
-.ak-box > textarea::placeholder {
+:is(.ak-box, kit-composer-input) > textarea::placeholder {
   color: light-dark(#686868, #888);
   opacity: 1;
 }
@@ -194,7 +194,7 @@
   border: none;
   cursor: pointer;
 }
-.ak-box > textarea:focus-visible {
+:is(.ak-box, kit-composer-input) > textarea:focus-visible {
   outline: none;
 }
 .ak-composer :is(button, select):focus-visible {
@@ -213,7 +213,7 @@
   gap: 8px;
   min-height: 30px;
 }
-.ak-bar > .ak-action {
+:is(.ak-bar, kit-composer-action) > .ak-action {
   margin-inline-start: auto;
   width: 30px;
   height: 30px;
@@ -242,7 +242,7 @@
   }
 }
 @media (forced-colors: active) {
-  .ak-bar > .ak-action {
+  :is(.ak-bar, kit-composer-action) > .ak-action {
     border: 1px solid ButtonText;
   }
 }

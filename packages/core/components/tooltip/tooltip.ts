@@ -417,13 +417,18 @@ function bind(trigger: HTMLElement, tip: HTMLElement) {
     controller.abort()
   }
 }
+function triggerFor(tip: HTMLElement) {
+  const host = tip.previousElementSibling
+  if (host?.matches('kit-button,kit-menu-trigger')) return host.firstElementChild
+  return host
+}
 export function connectTooltip(root: HTMLElement) {
   let release = () => {}
   function sync() {
     release()
     const tip = root.querySelector<HTMLElement>(':scope > [data-kit-tip]')
     if (!tip) return
-    const trigger = tip.previousElementSibling
+    const trigger = triggerFor(tip)
     if (trigger instanceof HTMLElement) release = bind(trigger, tip)
   }
   const observer = new MutationObserver(sync)

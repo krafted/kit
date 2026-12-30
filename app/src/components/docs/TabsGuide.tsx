@@ -210,8 +210,8 @@ export function TabsGuide() {
       <h2 id="api-reference">API Reference</h2>
       <p>
         Set <code>defaultValue</code> on the root for initial selection, or control it with <code>value</code>{' '}
-        and <code>onValueChange</code> (Vue’s <code>@value-change</code>). The first enabled tab is the
-        default.
+        and <code>onValueChange</code> (<code>@value-change</code> in Vue and Lit, with the value in{' '}
+        <code>event.detail</code> in Lit). The first enabled tab is the default.
       </p>
       <p>
         Set <code>orientation</code> to horizontal or vertical. Switch <code>scrollMode</code> from buttons to

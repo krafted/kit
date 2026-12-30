@@ -116,59 +116,75 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
-  'segmented-control': `SegmentedControl.Root({ label: "View", defaultValue: "list" },
-  SegmentedControl.Item({ value: "list" }, "List"),
-  SegmentedControl.Item({ value: "grid" }, "Grid"),
-)`,
-  tooltip:
-    'Tooltip.Root(html`<button type="button">Save</button>`, Tooltip.Content({ side: "top" }, "Save changes"))',
-  'context-menu': `ContextMenu.Root(
-  ContextMenu.Trigger({}, "Right-click here"),
-  ContextMenu.Content({},
-    ContextMenu.Item({ onClick: duplicate }, "Duplicate")
-  )
-)`,
-  glass: 'Glass({}, "Preview")',
-  questionnaire: 'Questionnaire({ questions, onSubmit: save })',
-  kbd: 'Kbd({keys:["Command", "K"]})',
-  badge: 'Badge({ variant: "accent" }, "Current")',
-  command: 'Command({ items, onSelect: select })',
-  crossfade: 'Crossfade({ role: "status" }, status)',
-  shimmer: 'Shimmer({ speed: 120 }, "Thinking…")',
-  tabs: `Tabs.Root({ variant: "underline", defaultValue: "files" },
-  Tabs.List({ label: "Workspace" },
-    Tabs.Trigger({ value: "files" }, "Files"),
-    Tabs.Item(
-      Tabs.Trigger({ value: "pulls" }, "Pull requests"),
-      Tabs.Badge(2),
-      Tabs.Preview("Two open pull requests"),
-    ),
-  ),
-  Tabs.Content({ value: "files" }, "Project files"),
-  Tabs.Content({ value: "pulls" }, "Open pull requests"),
-)`,
-  'selection-group': `SelectionGroup.Root(
-  "Select a passage to add it to your conversation.",
-  SelectionGroup.Toolbar({ side: "top", align: "center" },
-    SelectionGroup.Action({ onClick: addToChat }, "Add to chat"),
-    SelectionGroup.Action({ onClick: addToSideChat }, "Add to side chat"),
-  ),
-)`,
-  'turn-trail': `TurnTrail.Root(
-  { viewportId: "chat", side: "left", align: "center",
-    onTurnSelect: jumpToTurn },
-  TurnTrail.Segment({ value: "intro", label: "Turn 1" }, "Plan the release"),
-  TurnTrail.Segment({ value: "notes", label: "Turn 2" }, "Write the changelog"),
-)`,
-  truncate: 'Truncate({}, "Review the updated release notes before publishing.")',
-  button: 'Button({ variant: "outline", size: "md" }, "Send")',
-  menu: `Menu.Root(
-  Menu.Trigger({ size: "sm", variant: "outline" }, "Actions"),
-  Menu.Content({},
-    Menu.Item({ onClick: copy }, "Copy"),
-    Menu.Item({ intent: "destructive" }, "Delete"),
-  ),
-)`,
+  'segmented-control': `<kit-segmented-control label="View" default-value="list"
+  @value-change=\${(e: CustomEvent<string>) => console.log(e.detail)}>
+  <kit-segment value="list">List</kit-segment>
+  <kit-segment value="grid">Grid</kit-segment>
+</kit-segmented-control>`,
+  tooltip: `<kit-tooltip>
+  <button type="button">Save</button>
+  <kit-tooltip-content side="top">Save changes</kit-tooltip-content>
+</kit-tooltip>`,
+  'context-menu': `<kit-context-menu>
+  <kit-context-menu-trigger>Right-click here</kit-context-menu-trigger>
+  <kit-menu-content>
+    <kit-menu-item @click=\${duplicate}>Duplicate</kit-menu-item>
+  </kit-menu-content>
+</kit-context-menu>`,
+  glass: '<kit-glass>Preview</kit-glass>',
+  questionnaire: `<kit-questionnaire .questions=\${questions}
+  @answers-submit=\${(e: CustomEvent<Answers>) => save(e.detail)}>
+</kit-questionnaire>`,
+  kbd: `<kit-kbd .keys=\${["Command", "K"]}></kit-kbd>`,
+  badge: '<kit-badge variant="accent">Current</kit-badge>',
+  command: `<kit-command .items=\${items}
+  @command-select=\${(e: CustomEvent<CommandItem>) => select(e.detail)}>
+</kit-command>`,
+  crossfade: '<kit-crossfade role="status">${status}</kit-crossfade>',
+  shimmer: '<kit-shimmer speed="120">Thinking…</kit-shimmer>',
+  tabs: `<kit-tabs variant="underline" default-value="files">
+  <kit-tabs-list label="Workspace">
+    <kit-tabs-trigger value="files">Files</kit-tabs-trigger>
+    <kit-tabs-item>
+      <kit-tabs-trigger value="pulls">Pull requests</kit-tabs-trigger>
+      <kit-tabs-badge>2</kit-tabs-badge>
+      <kit-tabs-preview>Two open pull requests</kit-tabs-preview>
+    </kit-tabs-item>
+  </kit-tabs-list>
+  <kit-tabs-content value="files">Project files</kit-tabs-content>
+  <kit-tabs-content value="pulls">Open pull requests</kit-tabs-content>
+</kit-tabs>`,
+  'selection-group': `<kit-selection-group>
+  <p>Select a passage to add it to your conversation.</p>
+  <kit-selection-toolbar side="top" align="center">
+    <kit-selection-action @selection-action=\${(e: CustomEvent<string>) => addToChat(e.detail)}>
+      Add to chat
+    </kit-selection-action>
+    <kit-selection-action @selection-action=\${(e: CustomEvent<string>) => addToSideChat(e.detail)}>
+      Add to side chat
+    </kit-selection-action>
+  </kit-selection-toolbar>
+</kit-selection-group>`,
+  'turn-trail': `<div style="position: relative">
+  <div id="chat" style="overflow: auto; height: 320px">
+    <div data-turn-id="intro">Plan the release</div>
+    <div data-turn-id="notes">Write the changelog</div>
+  </div>
+  <kit-turn-trail viewport-id="chat" side="left" align="center"
+    @turn-select=\${(e: CustomEvent<string>) => jumpToTurn(e.detail)}>
+    <kit-turn-segment value="intro" label="Turn 1">Plan the release</kit-turn-segment>
+    <kit-turn-segment value="notes" label="Turn 2">Write the changelog</kit-turn-segment>
+  </kit-turn-trail>
+</div>`,
+  truncate: '<kit-truncate>Review the updated release notes before publishing.</kit-truncate>',
+  button: '<kit-button variant="outline" size="md">Send</kit-button>',
+  menu: `<kit-menu>
+  <kit-menu-trigger size="sm" variant="outline">Actions</kit-menu-trigger>
+  <kit-menu-content>
+    <kit-menu-item @click=\${copy}>Copy</kit-menu-item>
+    <kit-menu-item intent="destructive">Delete</kit-menu-item>
+  </kit-menu-content>
+</kit-menu>`,
 }
 const commandHeader = `import { Command, type CommandItem } from "@/components/command/command"
 
@@ -218,12 +234,17 @@ function primitiveHeader(name: Primitive) {
 export function primitiveExample(name: Primitive, fw: Framework) {
   const header = primitiveHeader(name)
   if (fw.id === 'svelte') return svelteExample(name, header)
-  if (fw.id === 'lit') return [litHeader(name, header), lit[name]]
+  if (fw.id === 'lit') return [litHeader(name, header), 'export const example = html`\n' + lit[name] + '\n`']
   return templateExample(fw, header, examples[name])
 }
 
 function litHeader(name: Primitive, header: string) {
-  return name === 'tooltip' ? 'import { html } from "lit"\n' + header : header
+  const path = `"@/components/${name}/${name}"`
+  const setup = header.replace(/^[^\n]*/, '')
+  const lines = ['import { html } from "lit"', 'import ' + path]
+  if (name === 'command') lines.push('import type { CommandItem } from ' + path)
+  if (name === 'menu') lines.push('\nfunction copy() { return navigator.clipboard.writeText("Hello") }')
+  return lines.join('\n') + setup
 }
 function templateExample(fw: Framework, header: string, example: string) {
   if (fw.id === 'vue') return [vueScript(header), vueTemplate(vueExample(example))]

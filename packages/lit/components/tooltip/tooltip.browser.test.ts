@@ -1,12 +1,12 @@
 import { tooltipTests } from '../../../core/lib/tooltip-contract'
-import { Tooltip } from './tooltip'
-import { render, html, nothing } from 'lit'
+import './tooltip'
+import { html, render, nothing } from 'lit'
 tooltipTests((host) => {
   render(
-    Tooltip.Root(
-      html`<button aria-describedby="note">Save</button>`,
-      Tooltip.Content({}, html`Save <strong>changes</strong>`),
-    ),
+    html`<kit-tooltip
+      ><button aria-describedby="note">Save</button
+      ><kit-tooltip-content>Save <strong>changes</strong></kit-tooltip-content></kit-tooltip
+    >`,
     host,
   )
   return () => {

@@ -3,8 +3,8 @@ export function Reference() {
     <>
       <h2 id="api-reference">API Reference</h2>
       <p>
-        Set these props on <code>Composer.Root</code>. In Lit, pass <code>onStop</code> to{' '}
-        <code>Composer.Action</code> instead.
+        Set these props on <code>Composer.Root</code>. In Lit, set <code>working</code> and listen for{' '}
+        <code>stop</code> on <code>kit-composer</code>.
       </p>
       <PropsTable />
       <Details />
@@ -75,7 +75,7 @@ function Details() {
       <h2 id="accessibility">Accessibility</h2>
       <p>
         Use <code>aria-label</code> for the field and toolbar buttons, and <code>aria-describedby</code> for
-        help text. In Lit, use <code>label</code> and <code>descriptionId</code>. Announce queue changes in a
+        help text. In Lit, use <code>label</code> and <code>description-id</code>. Announce queue changes in a
         status region.
       </p>
       <ul>

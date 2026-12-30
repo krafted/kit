@@ -23,7 +23,7 @@ function fixture(mount: Mount) {
 }
 async function ready(frame: HTMLElement) {
   await expect.poll(() => frame.querySelector('[aria-current]')?.getAttribute('data-value')).toBe('0')
-  return frame.querySelector<HTMLElement>('nav')!
+  return frame.querySelector<HTMLElement>('nav, [role=navigation]')!
 }
 export function trailTests(mount: Mount) {
   it('scales marks and follows the leading visible turn in each direction', async () => {
@@ -60,7 +60,7 @@ export function trailTests(mount: Mount) {
     const { frame, chat, dispose } = fixture(mount)
     try {
       chat.scrollTop = chat.scrollHeight
-      const nav = () => frame.querySelector<HTMLElement>('nav')!
+      const nav = () => frame.querySelector<HTMLElement>('nav, [role=navigation]')!
       await expect.poll(() => nav()?.querySelector('[aria-current]')?.getAttribute('data-value')).toBe('19')
       expect(nav().scrollTop).toBe(nav().scrollHeight - nav().clientHeight)
       const last = nav().querySelectorAll('button')[19]

@@ -8,7 +8,9 @@ export type SegmentOptions = {
 }
 type Item = HTMLButtonElement
 function buttons(root: HTMLElement) {
-  return [...root.querySelectorAll<Item>(':scope > button[role=radio]')]
+  return [
+    ...root.querySelectorAll<Item>(':scope > button[role=radio], :scope > kit-segment > button[role=radio]'),
+  ]
 }
 function enabled(root: HTMLElement) {
   return buttons(root).filter((item) => !item.disabled)

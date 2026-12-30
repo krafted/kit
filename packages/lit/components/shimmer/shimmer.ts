@@ -1,29 +1,27 @@
 import { html } from 'lit'
-import { ref } from 'lit/directives/ref.js'
-import { ifDefined } from 'lit/directives/if-defined.js'
-import { classes, connectShimmer, type ShimmerOptions } from '@kit/core/shimmer'
-
-type Options = ShimmerOptions & {
-  className?: string
-  dir?: 'rtl' | 'ltr' | 'auto'
-  descriptionId?: string
-  label?: string
-  role?: string
-}
-export function Shimmer(props: Options, ...children: unknown[]) {
-  let release: (() => void) | undefined
-  function mount(node?: Element) {
-    release?.()
-    if (node) release = connectShimmer(node as HTMLElement)
+import { LightElement, define } from '../../lib/element'
+import { classes, connectShimmer } from '@kit/core/shimmer'
+export class KitShimmer extends LightElement {
+  static properties = { speed: { type: Number } }
+  declare speed?: number
+  protected render() {
+    return html`<span data-shimmer-band><span data-shimmer-text></span></span>`
   }
-  return html`<span
-    ${ref(mount)}
-    class=${classes.root + ' ' + (props.className ?? '')}
-    data-shimmer-speed=${ifDefined(props.speed)}
-    dir=${ifDefined(props.dir)}
-    aria-label=${ifDefined(props.label)}
-    aria-describedby=${ifDefined(props.descriptionId)}
-    role=${ifDefined(props.role)}
-    ><span data-shimmer-band><span data-shimmer-text>${children}</span></span></span
-  >`
+  protected firstUpdated() {
+    this.classes(classes.root)
+    this.project(this.lastElementChild!.firstElementChild!)
+  }
+  protected updated() {
+    this.attrs({ 'data-shimmer-speed': this.speed })
+  }
+  protected connect() {
+    return connectShimmer(this)
+  }
+}
+define('kit-shimmer', KitShimmer)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'kit-shimmer': KitShimmer
+  }
 }

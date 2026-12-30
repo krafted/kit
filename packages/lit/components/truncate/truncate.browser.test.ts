@@ -1,8 +1,8 @@
 import { truncateTests } from '../../../core/lib/truncate-contract'
-import { Truncate } from './truncate'
-import { render, nothing } from 'lit'
+import './truncate'
+import { html, render, nothing } from 'lit'
 truncateTests((host, text) => {
-  render(Truncate({}, text), host)
+  render(html`<kit-truncate>${text}</kit-truncate>`, host)
   return () => {
     render(nothing, host)
   }

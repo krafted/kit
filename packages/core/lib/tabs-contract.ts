@@ -45,7 +45,7 @@ function navigationTests(mount: Mount) {
       expect(tabs[0].tabIndex).toBe(0)
       expect(tabs[0].getAttribute('aria-controls')).toBe(panels[0].id)
       expect(panels[0].getAttribute('aria-labelledby')).toBe(tabs[0].id)
-      expect(tabs[2].querySelector('span > span > span')).toBeTruthy()
+      expect(tabs[2].querySelector(':is(span,kit-truncate) > span > span')).toBeTruthy()
       expect(list.hasAttribute('data-after')).toBe(true)
       checkScrollButton(list)
       tabs[0].focus()

@@ -34,15 +34,29 @@ export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
 export function Installation({ fw, component = 'composer' }: { fw: Framework; component?: string }) {
   return (
     <>
+      <FrameworkNote fw={fw} />
+      <InstallTabs command={installCommand(fw, component)}>
+        <Manual component={component} fw={fw} />
+      </InstallTabs>
+    </>
+  )
+}
+function FrameworkNote({ fw }: { fw: Framework }) {
+  return (
+    <>
+      {fw.id === 'lit' && (
+        <p>
+          Import the module once to register its custom elements. Use the tags directly in HTML or return an{' '}
+          <code>html</code> template from a Lit component. Kit imports shared CSS at document scope. Use{' '}
+          <code>createRenderRoot() {'{ return this }'}</code> in the parent to render in light DOM.
+        </p>
+      )}
       {fw.id === 'remix' && (
         <p>
           Use Remix 3 with <code>jsxImportSource</code> set to <code>remix/component</code>. On
           server-rendered pages, wrap the interactive example in a <code>clientEntry</code> boundary.
         </p>
       )}
-      <InstallTabs command={installCommand(fw, component)}>
-        <Manual component={component} fw={fw} />
-      </InstallTabs>
     </>
   )
 }
@@ -80,6 +94,22 @@ export function InstallTabs({ command, children }: { command: string; children: 
   )
 }
 function Composition({ fw }: { fw: Framework }) {
+  if (fw.id === 'lit')
+    return (
+      <>
+        <h2 id="composition">Composition</h2>
+        <p>
+          Place <code>&lt;chat-composer&gt;</code> on the page after importing the example. Add{' '}
+          <code>kit-composer-addon</code> before <code>kit-composer-box</code> for a queue. Place tools before{' '}
+          <code>kit-composer-action</code> in <code>kit-composer-toolbar</code>.
+        </p>
+        <p>
+          Listen for the native <code>submit</code> event on <code>kit-composer</code>. Set{' '}
+          <code>working</code> during a turn and listen for <code>stop</code>. Supply a child icon to replace
+          the default action glyph.
+        </p>
+      </>
+    )
   return (
     <>
       <h2 id="composition">Composition</h2>
@@ -94,11 +124,8 @@ function Composition({ fw }: { fw: Framework }) {
         <code>type="button"</code> on tools to prevent accidental submissions.
       </p>
       <p>
-        Pass <code>onStop</code> to <code>{fw.id === 'lit' ? 'Composer.Action' : 'Composer.Root'}</code>{' '}
-        during a turn. Clear it when the turn ends to restore the send button.{' '}
-        {fw.id === 'lit'
-          ? 'Pass a template as the second argument to replace the icon. Include composer.css in shadow styles when using a shadow root.'
-          : 'Pass children to Composer.Action to replace the icon.'}
+        Pass <code>onStop</code> to <code>Composer.Root</code> during a turn. Clear it when the turn ends to
+        restore the send button. Pass children to Composer.Action to replace the icon.
       </p>
     </>
   )

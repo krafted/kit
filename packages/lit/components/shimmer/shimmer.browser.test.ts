@@ -1,9 +1,12 @@
-import { Shimmer } from './shimmer'
 import { shimmerTests } from '../../../core/lib/shimmer-contract'
-import { Truncate } from '../truncate/truncate'
-import { render, nothing } from 'lit'
+import './shimmer'
+import { html, render, nothing } from 'lit'
+import '../truncate/truncate'
 shimmerTests((host, text, truncate) => {
-  render(Shimmer({}, truncate ? Truncate({}, text) : text), host)
+  render(
+    html`<kit-shimmer>${truncate ? html`<kit-truncate>${text}</kit-truncate>` : text}</kit-shimmer>`,
+    host,
+  )
   return () => {
     render(nothing, host)
   }

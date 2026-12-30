@@ -41,27 +41,39 @@ function send(event: SubmitEvent) {
     </Composer.Box>
   </Composer.Root>
 </template>`
-const litExample = `import { render } from "lit"
-import { Composer } from "@/components/composer/composer"
+const litExample = `import { html, LitElement } from "lit"
+import "@/components/composer/composer"
 
-function chat(onStop?: () => void) {
-  return Composer.Root({
-    size: "default",
-    glow: true,
-    onSubmit(event) {
-      event.preventDefault()
-      const form = event.currentTarget as HTMLFormElement
-      console.log(new FormData(form).get("message"))
-    }
-  },
-    Composer.Box(
-      Composer.Input({ label: "Prompt" }),
-      Composer.Toolbar(Composer.Action({ onStop }))
-    )
-  )
+class ChatComposer extends LitElement {
+  static properties = { working: { state: true } }
+  declare working: boolean
+
+  createRenderRoot() { return this }
+
+  send(event: SubmitEvent) {
+    event.preventDefault()
+    const data = new FormData(event.target as HTMLFormElement)
+    console.log(data.get("message"))
+    this.working = true
+  }
+
+  render() {
+    return html\`
+      <kit-composer size="default" .glow=\${true}
+        ?working=\${this.working} @submit=\${this.send}
+        @stop=\${() => this.working = false}>
+        <kit-composer-box>
+          <kit-composer-input label="Prompt"></kit-composer-input>
+          <kit-composer-toolbar>
+            <kit-composer-action></kit-composer-action>
+          </kit-composer-toolbar>
+        </kit-composer-box>
+      </kit-composer>
+    \`
+  }
 }
 
-render(chat(), document.body)`
+customElements.define("chat-composer", ChatComposer)`
 const svelteExample = `<script lang="ts">
 import { Composer } from "@/components/composer/composer"
 

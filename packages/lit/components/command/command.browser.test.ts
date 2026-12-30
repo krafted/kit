@@ -1,8 +1,16 @@
 import { commandTests } from '../../../core/lib/command-contract'
-import { Command } from './command'
-import { render, nothing } from 'lit'
+import './command'
+import { html, render, nothing } from 'lit'
 commandTests((host, options) => {
-  render(Command(options), host)
+  render(
+    html`<kit-command
+      .items=${options.items}
+      .search=${options.search}
+      @command-select=${(e: CustomEvent) => options.onSelect?.(e.detail)}
+      @dismiss=${options.onDismiss}
+    ></kit-command>`,
+    host,
+  )
   return () => {
     render(nothing, host)
   }

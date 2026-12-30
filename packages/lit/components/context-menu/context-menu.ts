@@ -1,15 +1,20 @@
-import { Menu } from '../menu/menu'
-import { html } from 'lit'
-import { ifDefined } from 'lit/directives/if-defined.js'
-function Trigger(p: { label?: string; className?: string }, ...children: unknown[]) {
-  return html`<span
-    tabindex="0"
-    role="button"
-    class=${ifDefined(p.className)}
-    aria-label=${ifDefined(p.label)}
-    aria-haspopup="menu"
-    data-context-trigger
-    >${children}</span
-  >`
+import { KitMenu } from '../menu/menu'
+import { KitElement, define } from '../../lib/element'
+export class KitContextMenu extends KitMenu {}
+export class KitContextMenuTrigger extends KitElement {
+  protected firstUpdated() {
+    this.attrs({ tabindex: 0, role: 'button', 'aria-haspopup': 'menu', 'data-context-trigger': '' })
+  }
+  protected updated() {
+    if (this.label) this.ariaLabel = this.label
+  }
 }
-export const ContextMenu = { ...Menu, Trigger }
+define('kit-context-menu', KitContextMenu)
+define('kit-context-menu-trigger', KitContextMenuTrigger)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'kit-context-menu': KitContextMenu
+    'kit-context-menu-trigger': KitContextMenuTrigger
+  }
+}

@@ -158,7 +158,9 @@ export function QuestionnaireGuide() {
         <code>onSubmit</code> receives answers keyed by question ID, with selected <code>values</code> and
         freeform <code>text</code>. Skip clears the current response. Unanswered questions are omitted. Use{' '}
         <code>onDismiss</code> for the close button and <code>onPageChange</code> for the zero-based page
-        index.
+        index. Lit emits <code>answers-submit</code> and <code>page-change</code> with the answers or index in{' '}
+        <code>event.detail</code>. Set <code>dismissible</code> to show the close button and listen for{' '}
+        <code>dismiss</code>.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

@@ -52,22 +52,22 @@
   height: 16px;
   pointer-events: none;
 }
-[data-tabs-item]:has(> svg) > [role='tab'] {
+[data-tabs-item]:has(> svg) [role='tab'] {
   padding-inline-start: 33px !important;
 }
-[data-tabs-item] > [role='tab'] {
+[data-tabs-item] [role='tab'] {
   flex: 1;
 }
-[data-tabs-list] :is([data-tabs-item]:has(> [role='tab']:disabled), [role='tab']:disabled) {
+[data-tabs-list] :is([data-tabs-item]:has([role='tab']:disabled), [role='tab']:disabled) {
   cursor: default;
 }
-[data-tabs-list] > :is([role='tab']:disabled, [data-tabs-item]:has(> [role='tab']:disabled)) {
+[data-tabs-list] > :is([role='tab']:disabled, [data-tabs-item]:has([role='tab']:disabled)) {
   opacity: 0.45;
 }
 [data-tabs-list] > :is([data-tabs-item], [role='tab']):hover {
   background: light-dark(#f1f1f1, #1d1d1d);
 }
-[data-tabs-list] > :is([data-tabs-item]:has(> [aria-selected='true']), [role='tab'][aria-selected='true']) {
+[data-tabs-list] > :is([data-tabs-item]:has([aria-selected='true']), [role='tab'][aria-selected='true']) {
   background: var(--tabs-selection, var(--tabs-active, light-dark(#e8e8e8, #2b2b2b)));
   color: light-dark(#111, #fff);
 }
@@ -248,7 +248,7 @@
   & [data-tabs-item] > svg {
     inset-inline-start: 0;
   }
-  & [data-tabs-item]:has(> svg) > [role='tab'] {
+  & [data-tabs-item]:has(> svg) [role='tab'] {
     padding-inline-start: 23px !important;
   }
   & [data-tabs-badge] {
@@ -283,14 +283,14 @@
   }
 }
 [data-tabs-list][data-indicator][data-axis='vertical']
-  > :is([role='tab'], [data-tabs-item]):is(:hover, :focus-visible, :has(> [role='tab']:focus-visible)) {
+  > :is([role='tab'], [data-tabs-item]):is(:hover, :focus-visible, :has([role='tab']:focus-visible)) {
   background: light-dark(#f1f1f1, #232323);
 }
-[data-tabs-list][data-indicator] > [data-tabs-item]:has(> [role='tab']:focus-visible) {
+[data-tabs-list][data-indicator] > [data-tabs-item]:has([role='tab']:focus-visible) {
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
-[data-tabs-list][data-indicator] > [data-tabs-item] > [role='tab']:focus-visible {
+[data-tabs-list][data-indicator] > [data-tabs-item] [role='tab']:focus-visible {
   outline: none !important;
 }
 [data-tabs-list][data-indicator]::after {

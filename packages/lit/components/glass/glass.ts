@@ -1,11 +1,18 @@
+import { KitElement, define } from '../../lib/element'
 import { glassClass, connectGlass } from '@kit/core/glass'
-import { html } from 'lit'
-import { ref } from 'lit/directives/ref.js'
-export function Glass(p: { className?: string }, ...children: unknown[]) {
-  let release: (() => void) | undefined
-  function attach(el?: Element) {
-    release?.()
-    if (el) release = connectGlass(el as HTMLElement)
+export class KitGlass extends KitElement {
+  protected firstUpdated() {
+    this.style.display ||= 'block'
+    this.classes(glassClass)
   }
-  return html`<div class=${[glassClass, p.className].join(' ')} ${ref(attach)}>${children}</div>`
+  protected connect() {
+    return connectGlass(this)
+  }
+}
+define('kit-glass', KitGlass)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'kit-glass': KitGlass
+  }
 }

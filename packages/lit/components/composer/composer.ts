@@ -1,96 +1,142 @@
-import { ref } from 'lit/directives/ref.js'
+import { KitElement, LightElement, define } from '../../lib/element'
 import { html, nothing } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { boxClass, observeLayout } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
-export interface ComposerProps {
-  label?: string
-  glow?: boolean
-  size?: 'default' | 'compact'
-  onSubmit: (event: SubmitEvent) => void
-}
-export interface InputOptions {
-  label?: string
-  descriptionId?: string
-  placeholder?: string
-  disabled?: boolean
-  name?: string
-  onInput?: (event: Event) => void
-  onKeyDown?: (event: KeyboardEvent) => void
-}
-interface ActionOptions {
-  label?: string
-  disabled?: boolean
-  descriptionId?: string
-  onStop?: () => void
-}
-function Root({ label, glow, size, onSubmit }: ComposerProps, ...children: unknown[]) {
-  let dispose: (() => void) | undefined
-  function connect(node?: Element) {
-    dispose?.()
-    if (node) dispose = observeLayout(node)
+export class KitComposer extends LightElement {
+  static properties = { size: {}, glow: { type: Boolean }, working: { type: Boolean } }
+  declare size?: 'default' | 'compact'
+  declare glow?: boolean
+  declare working?: boolean
+  protected render() {
+    return html`<form
+      class="ak-composer"
+      data-size=${ifDefined(this.size)}
+      data-glow=${ifDefined(this.glow)}
+      data-working=${ifDefined(this.working)}
+      aria-label=${this.label ?? 'Composer'}
+    ></form>`
   }
-  return html`<form
-    ${ref(connect)}
-    class="ak-composer"
-    data-size=${ifDefined(size)}
-    data-glow=${ifDefined(glow)}
-    aria-label=${label ?? 'Composer'}
-    @submit=${onSubmit}
-  >
-    ${children}
-  </form>`
+  protected firstUpdated() {
+    this.transparent()
+    this.project(this.lastElementChild!)
+  }
+  protected updated() {
+    this.querySelectorAll<KitComposerAction>('kit-composer-action').forEach(
+      (action) => (action.working = !!this.working),
+    )
+  }
+  protected connect() {
+    return observeLayout(this.querySelector('form')!)
+  }
 }
-function Addon(...children: unknown[]) {
-  return html`<div class="ak-addon">${children}</div>`
+export class KitComposerAddon extends KitElement {
+  protected firstUpdated() {
+    this.classes('ak-addon')
+  }
 }
-function Box(...children: unknown[]) {
-  return html`<div class=${boxClass}>
-    <span aria-hidden="true" class="ak-halo"
-      ><span><span class="ak-flare"></span></span></span
-    >${children}
-  </div>`
+export class KitComposerBox extends KitElement {
+  // The halo inherits the box radius. A slot would reset it to the slot's own radius.
+  protected createRenderRoot() {
+    return this
+  }
+  protected render() {
+    return html`<span class="ak-halo" aria-hidden="true"
+      ><span><span class="ak-flare"></span></span
+    ></span>`
+  }
+  protected firstUpdated() {
+    this.classes(boxClass)
+  }
 }
-function Toolbar(...children: unknown[]) {
-  return html`<div class="ak-bar">${children}</div>`
+export class KitComposerToolbar extends KitElement {
+  protected firstUpdated() {
+    this.classes('ak-bar')
+  }
 }
-function Input(options: InputOptions = {}) {
-  const input = { label: 'Message', placeholder: 'Send a message...', onInput: nothing, ...options }
-  return html`<textarea
-    aria-label=${input.label}
-    name=${input.name ?? 'message'}
-    aria-describedby=${ifDefined(input.descriptionId)}
-    placeholder=${input.placeholder}
-    ?disabled=${input.disabled}
-    @input=${input.onInput}
-    @keydown=${(event: KeyboardEvent) => {
-      input.onKeyDown?.(event)
-      submitOnEnter(event)
-    }}
-  ></textarea>`
+export class KitComposerInput extends LightElement {
+  static properties = { disabled: { type: Boolean }, name: {}, placeholder: {} }
+  declare disabled?: boolean
+  declare name?: string
+  declare placeholder?: string
+  protected firstUpdated() {
+    this.transparent()
+  }
+  focus(options?: FocusOptions) {
+    this.querySelector('textarea')?.focus(options)
+  }
+  private get fieldLabel() {
+    return this.label ?? 'Message'
+  }
+  protected render() {
+    return html`<textarea
+      aria-label=${this.fieldLabel}
+      name=${this.name ?? 'message'}
+      aria-describedby=${ifDefined(this.descriptionId)}
+      placeholder=${this.placeholder ?? 'Send a message…'}
+      ?disabled=${this.disabled}
+      @keydown=${submitOnEnter}
+    ></textarea>`
+  }
 }
-
-function actionLabel(options: ActionOptions) {
-  return options.label ?? actionAttributes(!!options.onStop)['aria-label']
+export class KitComposerAction extends LightElement {
+  static properties = { disabled: { type: Boolean }, working: { type: Boolean } }
+  declare disabled?: boolean
+  declare working?: boolean
+  private custom = false
+  connectedCallback() {
+    super.connectedCallback()
+    this.working = this.closest<KitComposer>('kit-composer')?.working
+  }
+  protected willUpdate() {
+    super.willUpdate()
+    if (!this.hasUpdated) this.custom = !!this.firstElementChild
+  }
+  protected firstUpdated() {
+    this.transparent()
+    this.project(this.lastElementChild!)
+  }
+  private activate(event: MouseEvent) {
+    if (!this.working) return
+    // A synchronous stop listener can switch this button to submit before click's default action.
+    event.preventDefault()
+    this.emit('stop')
+  }
+  protected render() {
+    const attrs = actionAttributes(!!this.working)
+    return html`<button
+      class="ak-action"
+      aria-label=${this.label ?? attrs['aria-label']}
+      aria-describedby=${ifDefined(this.descriptionId)}
+      ?disabled=${this.disabled}
+      @click=${this.activate}
+      type=${attrs.type}
+    >
+      ${this.custom ? nothing : glyph(!!this.working)}
+    </button>`
+  }
 }
-function Action(options: ActionOptions = {}, icon?: unknown) {
-  const attrs = actionAttributes(!!options.onStop)
-  return html`<button
-    class="ak-action"
-    aria-label=${actionLabel(options)}
-    aria-describedby=${ifDefined(options.descriptionId)}
-    ?disabled=${options.disabled}
-    @click=${options.onStop}
-    type=${attrs.type}
-  >
-    ${icon ?? glyph(!!options.onStop)}
-  </button>`
-}
-export const Composer = { Root, Addon, Box, Input, Toolbar, Action }
+define('kit-composer', KitComposer)
+define('kit-composer-addon', KitComposerAddon)
+define('kit-composer-box', KitComposerBox)
+define('kit-composer-toolbar', KitComposerToolbar)
+define('kit-composer-input', KitComposerInput)
+define('kit-composer-action', KitComposerAction)
 function glyph(stop: boolean) {
   return html`<svg aria-hidden="true" viewBox="0 0 16 16">
     ${stop ? html`<rect x="2.5" y="2.5" width="11" height="11" rx="1.4" fill="currentColor" />` : html`<path d="M8 14V2m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />`}
   </svg>`
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'kit-composer': KitComposer
+    'kit-composer-addon': KitComposerAddon
+    'kit-composer-box': KitComposerBox
+    'kit-composer-toolbar': KitComposerToolbar
+    'kit-composer-input': KitComposerInput
+    'kit-composer-action': KitComposerAction
+  }
 }

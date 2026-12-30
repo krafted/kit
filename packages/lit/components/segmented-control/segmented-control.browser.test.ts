@@ -1,14 +1,17 @@
 import { segmentTests } from '../../../core/lib/segmented-control-contract'
-import { SegmentedControl as Control } from './segmented-control'
-import { render, nothing } from 'lit'
+import './segmented-control'
+import { html, render, nothing } from 'lit'
 segmentTests((host, change) => {
   render(
-    Control.Root(
-      { label: 'View', defaultValue: 'a', onValueChange: change },
-      Control.Item({ value: 'a' }, 'List'),
-      Control.Item({ value: 'b', disabled: true }, 'Table'),
-      Control.Item({ value: 'c' }, 'Board'),
-    ),
+    html`<kit-segmented-control
+      label="View"
+      default-value="a"
+      @value-change=${(e: CustomEvent) => change(e.detail)}
+    >
+      <kit-segment value="a">List</kit-segment>
+      <kit-segment value="b" disabled>Table</kit-segment>
+      <kit-segment value="c">Board</kit-segment>
+    </kit-segmented-control>`,
     host,
   )
   return () => {

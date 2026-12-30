@@ -48,13 +48,13 @@
 [data-turn-trail]:is([data-side='top'], [data-side='bottom']) {
   width: fit-content;
 }
-[data-turn-trail] > button {
+[data-turn-trail] button {
   height: var(--pitch);
   width: 44px;
   justify-content: flex-start;
   padding-inline: 8px;
 }
-[data-turn-trail] > button::before {
+[data-turn-trail] button::before {
   content: '';
   display: block;
   background: currentColor;
@@ -62,20 +62,20 @@
   width: var(--length, 12px);
   height: 1.5px;
 }
-[data-turn-trail]:is([data-side='top'], [data-side='bottom']) > button {
+[data-turn-trail]:is([data-side='top'], [data-side='bottom']) button {
   flex-direction: column;
   height: 44px;
   width: var(--pitch);
   padding: 8px 0;
 }
-[data-turn-trail]:is([data-side='top'], [data-side='bottom']) > button::before {
+[data-turn-trail]:is([data-side='top'], [data-side='bottom']) button::before {
   height: var(--length, 12px);
   width: 1.5px;
 }
-[data-turn-trail]:is([data-side='right'], [data-side='bottom']) > button {
+[data-turn-trail]:is([data-side='right'], [data-side='bottom']) button {
   justify-content: flex-end;
 }
-[data-turn-trail] > button[aria-current] {
+[data-turn-trail] button[aria-current] {
   --current-ink: var(--trail-active, #b8b8b8);
 }
 @media (pointer: coarse) {
@@ -84,10 +84,10 @@
   }
 }
 @media (forced-colors: active) {
-  [data-turn-trail] > button::before {
+  [data-turn-trail] button::before {
     background: ButtonText;
   }
-  [data-turn-trail] > button[aria-current]::before {
+  [data-turn-trail] button[aria-current]::before {
     background: Highlight;
     outline: 2px solid Highlight;
   }

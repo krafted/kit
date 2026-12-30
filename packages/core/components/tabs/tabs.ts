@@ -14,11 +14,12 @@ export type TabsOptions = {
 export type ListOptions = { previousLabel?: string; nextLabel?: string }
 type Tab = HTMLButtonElement
 type Change = (value: string) => void
-const getTab = (item: Element) => item.querySelector<Tab>(':scope > [role=tab]')
+const getTab = (item: Element) =>
+  item.querySelector<Tab>(':scope > [role=tab], :scope > kit-tabs-trigger > [role=tab]')
 const itemOf = (tab: Tab) => tab.closest<HTMLElement>('[data-tabs-item]') ?? tab
 const enabled = (tab: Tab) => !tab.matches(':disabled,[aria-disabled=true]')
 const triggers = (list: HTMLElement) =>
-  Array.from(list.querySelectorAll<Tab>(':scope > [role=tab],:scope > [data-tabs-item] > [role=tab]'))
+  Array.from(list.querySelectorAll<Tab>(':scope > [role=tab], :scope > [data-tabs-item] [role=tab]'))
 let serial = 0
 function identify(el: HTMLElement) {
   if (!el.id) el.id = 'kit-tab-' + ++serial

@@ -47,7 +47,12 @@ export function connectShimmer(root: HTMLElement) {
       animation.currentTime = (distance * 1000) / speed
     })
   }
-  const size = new ResizeObserver(update)
+  // WebKit can resize the line when the mask starts. Write outside the resize delivery cycle.
+  let frame = 0
+  const size = new ResizeObserver(() => {
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(update)
+  })
   size.observe(root)
   const attrs = new MutationObserver(update)
   attrs.observe(root, { attributes: true, attributeFilter: ['data-shimmer-speed', 'dir'] })
@@ -55,6 +60,7 @@ export function connectShimmer(root: HTMLElement) {
   return () => {
     attrs.disconnect()
     size.disconnect()
+    cancelAnimationFrame(frame)
     reduced.removeEventListener('change', update)
     stop()
   }

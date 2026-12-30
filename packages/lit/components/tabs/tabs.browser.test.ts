@@ -1,24 +1,22 @@
 import { tabsTests } from '../../../core/lib/tabs-contract'
-import { Tabs } from './tabs'
-import { render, nothing } from 'lit'
+import './tabs'
+import { html, render, nothing } from 'lit'
 tabsTests((host, onValueChange, onClick) => {
   render(
-    Tabs.Root(
-      { variant: 'underline', onValueChange },
-      Tabs.List(
-        { label: 'Workspace' },
-        Tabs.Trigger({ value: 'files' }, 'Files'),
-        Tabs.Trigger({ value: 'archive', disabled: true }, 'Archive'),
-        Tabs.Item(
-          Tabs.Trigger({ value: 'notes' }, 'Notes and an extremely long title'),
-          Tabs.Badge(17),
-          Tabs.Close({ onClick }),
-          Tabs.Preview('Preview'),
-        ),
-      ),
-      Tabs.Content({ value: 'files' }, 'Files'),
-      Tabs.Content({ value: 'notes' }, 'Notes'),
-    ),
+    html`<kit-tabs variant="underline" @value-change=${(e: CustomEvent) => onValueChange(e.detail)}>
+      <kit-tabs-list label="Workspace">
+        <kit-tabs-trigger value="files">Files</kit-tabs-trigger>
+        <kit-tabs-trigger value="archive" disabled>Archive</kit-tabs-trigger>
+        <kit-tabs-item>
+          <kit-tabs-trigger value="notes">Notes and an extremely long title</kit-tabs-trigger>
+          <kit-tabs-badge>17</kit-tabs-badge>
+          <kit-tabs-close @click=${onClick}></kit-tabs-close>
+          <kit-tabs-preview>Preview</kit-tabs-preview>
+        </kit-tabs-item></kit-tabs-list
+      >
+      <kit-tabs-content value="files">Files</kit-tabs-content>
+      <kit-tabs-content value="notes">Notes</kit-tabs-content>
+    </kit-tabs>`,
     host,
   )
   return () => {

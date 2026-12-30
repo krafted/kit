@@ -112,8 +112,9 @@ export function TrailGuide() {
         edge.
       </p>
       <p>
-        Use <code>onTurnSelect(value)</code> to scroll your chat. The highlighted turn follows the bottom edge
-        when moving down and the top edge when moving up.
+        Use <code>onTurnSelect(value)</code> to scroll your chat. Lit emits <code>turn-select</code> with the
+        turn ID in <code>event.detail</code>. The highlighted turn follows the bottom edge when moving down
+        and the top edge when moving up.
       </p>
       <p>
         By default, marks scale with rendered turn height. The demo sets <code>size</code> to the combined

@@ -1,5 +1,6 @@
-import { html, nothing } from 'lit'
-import { ref } from 'lit/directives/ref.js'
+import { html, nothing, type PropertyValues } from 'lit'
+import { keyed } from 'lit/directives/keyed.js'
+import { LightElement, define } from '../../lib/element'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import {
   classes,
@@ -11,19 +12,52 @@ import {
   type Icon,
   type Choice,
 } from '@kit/core/questionnaire'
-import { Button } from '../button/button'
-import { Tooltip } from '../tooltip/tooltip'
+import '../button/button'
+import '../tooltip/tooltip'
 export type { Question, Choice, Answers, QuestionnaireOptions } from '@kit/core/questionnaire'
-export function Questionnaire(p: Props & { className?: string }) {
-  let release: (() => void) | undefined
-  function mount(el?: Element) {
-    release?.()
-    if (el) release = connectQuestionnaire(el as HTMLElement, () => p)
+export class KitQuestionnaire extends LightElement {
+  static properties = {
+    questions: { attribute: false },
+    icons: { attribute: false },
+    dismissible: { type: Boolean },
   }
-  return html`<div ${ref(mount)} data-questionnaire class=${[classes.root, p.className].join(' ')}>
-    ${p.questions.map((_, i) => page(p, i))}
-  </div>`
+  declare questions: Props['questions']
+  declare icons: Props['icons']
+  declare dismissible?: boolean
+  constructor() {
+    super()
+    this.questions = []
+  }
+  private options(): Props {
+    return {
+      questions: this.questions,
+      icons: this.icons,
+      label: this.label,
+      onDismiss: this.dismissible ? () => this.emit('dismiss') : undefined,
+      onPageChange: (index) => this.emit('page-change', index),
+      onSubmit: (answers) => this.emit('answers-submit', answers),
+    }
+  }
+  protected firstUpdated() {
+    this.style.display ||= 'block'
+    this.classes(classes.root)
+    this.setAttribute('data-questionnaire', '')
+  }
+  protected connect() {
+    return connectQuestionnaire(this, () => this.options())
+  }
+  protected updated(changes: PropertyValues) {
+    if (changes.has('questions')) this.reconnect()
+  }
+  protected render() {
+    const props = this.options()
+    return keyed(
+      props.questions,
+      props.questions.map((_, i) => page(props, i)),
+    )
+  }
 }
+define('kit-questionnaire', KitQuestionnaire)
 function glyph(p: Props, key: Icon) {
   return html`<i data-q-icon aria-hidden="true" style=${'--q-mask:' + icon(p, key)}></i>`
 }
@@ -70,9 +104,9 @@ function footer(p: Props, v: Page) {
   return html`<div data-q-footer>
     ${v.q.freeform !== false ? html`<label data-q-write>${glyph(p, 'write')}<input aria-label=${v.placeholder} placeholder=${v.placeholder} /></label>` : nothing}
     <div data-q-actions>
-      <span data-act="skip">${Button({ size: 'sm', shape: 'pill', variant: 'outline' }, 'Skip')}</span>
+      <span data-act="skip"><kit-button size="sm" shape="pill" variant="outline">Skip</kit-button></span>
       <span data-act="accept" data-q-accept
-        >${Button({ size: 'sm', shape: 'pill', variant: 'primary' }, v.action)}</span
+        ><kit-button size="sm" shape="pill" variant="primary">${v.action}</kit-button></span
       >
     </div>
   </div>`
@@ -91,8 +125,14 @@ function option(p: Props, o: Choice, j: number) {
       ${j + 1}
     </button>
     <span data-q-label
-      >${o.label}${o.description ? Tooltip.Root(html`<button type="button" data-q-info aria-label=${'About ' + o.label}>${glyph(p, 'info')}</button>`, Tooltip.Content({}, o.description)) : nothing}</span
+      >${o.label}${o.description ? html`<kit-tooltip><button type="button" data-q-info aria-label=${'About ' + o.label}>${glyph(p, 'info')}</button><kit-tooltip-content>${o.description}</kit-tooltip-content></kit-tooltip>` : nothing}</span
     >
     ${o.recommended ? html`<span data-q-badge>Recommended</span>` : nothing}
   </div>`
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'kit-questionnaire': KitQuestionnaire
+  }
 }

@@ -3,25 +3,25 @@
   --kit-menu-inset: 12px;
 }
 /* Direct SVGs and custom icon slots share one column, even as selection changes. */
-[data-kit-menu]:has(> [role^='menuitem'] > :is(svg, [data-menu-icon])) {
+[data-kit-menu]:has([role^='menuitem'] > :is(svg, [data-menu-icon])) {
   --kit-item-start: 36px;
 }
-[data-kit-menu] > [role^='menuitem'] > :is(svg, [data-menu-icon]) {
+[data-kit-menu] [role^='menuitem'] > :is(svg, [data-menu-icon]) {
   position: absolute;
   inset-inline-start: var(--kit-menu-inset);
   display: grid;
   place-items: center;
   pointer-events: none;
 }
-[data-kit-menu] > [role^='menuitem'] > :is(svg, [data-menu-icon]),
+[data-kit-menu] [role^='menuitem'] > :is(svg, [data-menu-icon]),
 [data-kit-menu] [data-menu-icon] > :is(svg, img) {
   width: 14px;
   height: 14px;
 }
-[data-kit-menu] > [data-intent='destructive'] {
+[data-kit-menu] [data-intent='destructive'] {
   --kit-item-color: var(--kit-danger-color);
 }
-[data-kit-menu] > [role^='menuitem']:disabled {
+[data-kit-menu] [role^='menuitem']:disabled {
   background-color: transparent;
   cursor: default;
 }
