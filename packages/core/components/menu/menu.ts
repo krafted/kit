@@ -93,16 +93,12 @@ function contextTrigger(
     secondary = false
   }
   document.addEventListener('pointerdown', reset, { capture: true, signal })
-  dragSelect(
-    trigger,
-    panel,
-    (event) => {
-      secondary = true
-      open({ x: event.clientX, y: event.clientY })
-    },
-    signal,
-    true,
-  )
+  function show(event: PointerEvent) {
+    secondary = true
+    open({ x: event.clientX, y: event.clientY })
+  }
+  dragSelect(trigger, panel, show, signal, true)
+  longPress(trigger, panel, show, signal)
   trigger.addEventListener(
     'keydown',
     (e) => {
@@ -297,4 +293,64 @@ function swallowClick(trigger: HTMLElement, signal: AbortSignal, state: { draggi
 
 function focusItem(item?: HTMLElement) {
   item?.focus({ preventScroll: true })
+}
+
+function longPress(
+  trigger: HTMLElement,
+  panel: HTMLElement,
+  open: (e: PointerEvent) => void,
+  signal: AbortSignal,
+) {
+  let start: PointerEvent | undefined
+  const state = { held: false, dragged: false }
+  let timer = 0
+  function reset() {
+    clearTimeout(timer)
+    start = undefined
+    state.held = state.dragged = false
+  }
+  function begin(event: PointerEvent) {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return
+    start = event
+    timer = window.setTimeout(() => {
+      state.held = true
+      if (!panel.matches(':popover-open')) open(event)
+    }, 500)
+  }
+  function move(event: PointerEvent) {
+    if (!start || event.pointerId !== start.pointerId) return
+    track(event, start)
+  }
+  function track(event: PointerEvent, first: PointerEvent) {
+    if (Math.hypot(event.clientX - first.clientX, event.clientY - first.clientY) < 10) return
+    if (!state.held) return reset()
+    state.dragged = true
+    focusItem(hit(panel, event))
+  }
+  function end(event: PointerEvent) {
+    if (state.held && start) finish(event, start)
+    clearTimeout(timer)
+    start = undefined
+  }
+  function finish(event: PointerEvent, first: PointerEvent) {
+    restore(panel, open, first, true)
+    if (state.dragged) hit(panel, event)?.click()
+  }
+  document.addEventListener('pointerdown', reset, { capture: true, signal })
+  trigger.addEventListener('pointerdown', begin, { signal })
+  trigger.addEventListener('pointermove', move, { signal })
+  trigger.addEventListener('pointerup', end, { signal })
+  trigger.addEventListener('pointercancel', reset, { signal })
+  window.addEventListener('blur', reset, { signal })
+  signal.addEventListener('abort', reset)
+  suppressTouch(trigger, () => state.held, signal)
+}
+
+function suppressTouch(trigger: HTMLElement, held: () => boolean, signal: AbortSignal) {
+  // Let the page scroll normally until the hold has opened the menu.
+  function prevent(event: TouchEvent) {
+    if (held() && event.cancelable) event.preventDefault()
+  }
+  trigger.addEventListener('touchmove', prevent, { passive: false, signal })
+  trigger.addEventListener('touchend', prevent, { passive: false, signal })
 }

@@ -62,7 +62,7 @@ const guides = {
   truncate: TruncateGuide,
 }
 const descriptions = {
-  'context-menu': 'Open actions at the pointer with a right-click or drag directly to an item.',
+  'context-menu': 'Right-click or long-press to open actions at the pointer.',
   glass: 'Layer content over a translucent surface that refracts the background.',
   questionnaire: 'Collect answers one question at a time with choices, shortcuts and freeform responses.',
   'segmented-control': 'Choose one of several related options in a compact horizontal group.',

@@ -2,7 +2,7 @@ import { ContextMenu } from '@kit/react/context-menu'
 import { Copy, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 export function ContextPreview() {
-  const [value, set] = useState('Right-click for actions')
+  const [value, set] = useState('Right-click or long-press')
   return (
     <ContextMenu.Root>
       <ContextMenu.Trigger className="context-target" aria-label={'Projects · ' + value}>
@@ -42,8 +42,8 @@ export function ContextGuide() {
       <h2 id="composition">Composition</h2>
       <p>
         Wrap the target in <code>ContextMenu.Trigger</code> and place <code>ContextMenu.Content</code> next to
-        it inside the root. Right-click to open, or hold the secondary button and drag to a command. Releasing
-        over an enabled item activates it.
+        it inside the root. Right-click or press and hold for half a second. Lift to keep the menu open, or
+        drag to a command. Releasing over an enabled item activates it.
       </p>
       <h2 id="api-reference">API Reference</h2>
       <p>

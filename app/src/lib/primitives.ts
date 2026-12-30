@@ -47,7 +47,7 @@ export const labels = {
 }
 const examples = {
   'context-menu': `<ContextMenu.Root>
-  <ContextMenu.Trigger>Right-click here</ContextMenu.Trigger>
+  <ContextMenu.Trigger>Right-click or long-press here</ContextMenu.Trigger>
   <ContextMenu.Content>
     <ContextMenu.Item onClick={duplicate}>Duplicate</ContextMenu.Item>
   </ContextMenu.Content>
@@ -127,7 +127,7 @@ const lit = {
   <kit-tooltip-content side="top">Save changes</kit-tooltip-content>
 </kit-tooltip>`,
   'context-menu': `<kit-context-menu>
-  <kit-context-menu-trigger>Right-click here</kit-context-menu-trigger>
+  <kit-context-menu-trigger>Right-click or long-press here</kit-context-menu-trigger>
   <kit-menu-content>
     <kit-menu-item @click=\${duplicate}>Duplicate</kit-menu-item>
   </kit-menu-content>

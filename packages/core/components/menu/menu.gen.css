@@ -29,6 +29,14 @@
   touch-action: none;
   user-select: none;
 }
+
+@media (any-pointer: coarse) {
+  [data-context-trigger] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
 .x1anvkwx{inset:auto}
 .x1ghz6dp{margin:0}
 .x14odnwx{padding:5px}
