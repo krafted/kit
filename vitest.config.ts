@@ -15,6 +15,7 @@ export default defineConfig({
       { test: { name: 'unit', include: ['**/*.unit.test.ts'] } },
       {
         plugins: [vue(), react()],
+        optimizeDeps: { include: ['lit/directives/ref.js'] },
         test: {
           name: 'components',
           include: ['packages/{vue,lit,react}/**/*.browser.test.ts*'],

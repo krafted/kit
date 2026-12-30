@@ -4,6 +4,7 @@
   "private": true,
   "exports": {
     "./composer.css": "./components/composer/composer.css",
+    "./layout": "./lib/layout.ts",
     "./keyboard": "./lib/keyboard.ts"
   }
 }

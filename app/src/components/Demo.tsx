@@ -1,22 +1,26 @@
 import { Composer } from '@agentkit/react/composer'
-import { ChevronDown, Plus, RotateCcw, Bot, ArrowUpRight } from 'lucide-react'
+import { ModelPicker } from './model-picker/ModelPicker'
+import { Plus, RotateCcw, ArrowUpRight } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useDemo } from '../lib/useDemo'
 import { Queue } from './Queue'
-export function Demo({ docs, glowColor }: { docs?: boolean; glowColor?: string }) {
+export type Variant = 'default' | 'compact'
+type Props = { docs?: boolean; glowColor?: string; variant?: Variant; onVariant?: (variant: Variant) => void }
+export function Demo({ docs, glowColor, variant, onVariant }: Props) {
+  const [local, change] = useState<Variant>('default')
+  const selected = variant ?? local
   const d = useDemo()
   const mode = demoMode(d.busy, d.stop)
   return (
     <section className="panel example" aria-label="Interactive Composer">
       <div className="panelhead">
         <DemoTitle docs={docs} />
-        <button title="Reset example" aria-label="Reset example" onClick={d.reset}>
-          <RotateCcw size={16} />
-        </button>
+        <VariantPicker value={selected} select={onVariant ?? change} reset={d.reset} />
       </div>
       <div className="stage">
         <Composer.Root
+          variant={selected}
           glowColor={glowColor}
           onStop={mode.stop}
           onSubmit={(e) => {
@@ -24,13 +28,15 @@ export function Demo({ docs, glowColor }: { docs?: boolean; glowColor?: string }
             d.send()
           }}
         >
-          <Composer.Addon>{d.queue.entries.length ? <Queue {...d.queue} /> : null}</Composer.Addon>
+          <Composer.Addon>
+            <Queue {...d.queue} />
+          </Composer.Addon>
           <Composer.Box>
             <Composer.Input
               ref={d.field}
               value={d.draft}
               onChange={(e) => d.write(e.target.value)}
-              placeholder={mode.placeholder}
+              placeholder={placeholder(selected, mode.placeholder)}
             />
             <Composer.Toolbar>
               <Tools say={d.say} />
@@ -54,15 +60,7 @@ function Tools({ say }: { say: (text: string) => void }) {
       <button type="button" aria-label="Choose local attachment" onClick={() => files.current?.click()}>
         <Plus size={16} />
       </button>
-      <label className="model">
-        <Bot size={15} />
-        <select aria-label="Model" defaultValue="5.6 Sol High">
-          <option>5.6 Sol High</option>
-          <option>5.6 Sol Fast</option>
-          <option>5.5 Mini</option>
-        </select>
-        <ChevronDown size={12} />
-      </label>
+      <ModelPicker />
     </>
   )
 }
@@ -80,4 +78,33 @@ function DemoTitle({ docs }: { docs?: boolean }) {
       Composer <ArrowUpRight size={17} />
     </Link>
   )
+}
+
+function VariantPicker({
+  value,
+  select,
+  reset,
+}: {
+  value: Variant
+  select: (v: Variant) => void
+  reset: () => void
+}) {
+  return (
+    <div className="demo-settings">
+      <div className="variant" role="group" aria-label="Composer variant">
+        <button aria-pressed={value === 'default'} onClick={() => select('default')}>
+          Default
+        </button>
+        <button aria-pressed={value === 'compact'} onClick={() => select('compact')}>
+          Compact
+        </button>
+      </div>
+      <button title="Reset example" aria-label="Reset example" onClick={reset}>
+        <RotateCcw size={16} />
+      </button>
+    </div>
+  )
+}
+function placeholder(variant: Variant, message: string) {
+  return variant === 'compact' ? 'Message...' : message
 }

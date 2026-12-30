@@ -1,12 +1,15 @@
+import { ref } from 'lit/directives/ref.js'
 import { html, nothing } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
+import { observeLayout } from '@agentkit/core/layout'
 import '@agentkit/core/composer.css'
 
 import { styleMap } from 'lit/directives/style-map.js'
 export interface ComposerProps {
   label?: string
   glowColor?: string
+  variant?: 'default' | 'compact'
   onSubmit: (event: SubmitEvent) => void
 }
 export interface InputOptions {
@@ -24,9 +27,16 @@ interface ActionOptions {
   descriptionId?: string
   onStop?: () => void
 }
-function Root({ label, glowColor, onSubmit }: ComposerProps, ...children: unknown[]) {
+function Root({ label, glowColor, variant, onSubmit }: ComposerProps, ...children: unknown[]) {
+  let dispose: (() => void) | undefined
+  function connect(node?: Element) {
+    dispose?.()
+    if (node) dispose = observeLayout(node)
+  }
   return html`<form
+    ${ref(connect)}
     class="ak-composer"
+    data-variant=${ifDefined(variant)}
     style=${styleMap({ '--ak-glow': glowColor })}
     aria-label=${label ?? 'Composer'}
     @submit=${onSubmit}

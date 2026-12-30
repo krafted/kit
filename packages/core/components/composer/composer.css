@@ -14,16 +14,68 @@
 .ak-composer {
   box-sizing: border-box;
 }
-.ak-composer:has(> .ak-addon:not(:empty)) {
-  padding: 4px 3px 3px;
-  border: 1px solid #292929;
+
+.ak-composer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--ak-addon-size, auto) auto;
   border-radius: calc(var(--ak-radius) + 4px);
-  background: #181818;
+  --ak-motion: 240ms cubic-bezier(0.22, 0.75, 0.22, 1);
+  transition:
+    grid-template-rows var(--ak-motion),
+    padding var(--ak-motion);
 }
+.ak-composer::before {
+  z-index: -1;
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid #292929;
+  background: #181818;
+  pointer-events: none;
+  transform-origin: bottom center;
+  transform: scaleY(0.75);
+  opacity: 0;
+  transition:
+    transform var(--ak-motion),
+    opacity var(--ak-motion);
+}
+.ak-addon {
+  position: relative;
+  grid-row: 1;
+  align-self: end;
+  transform-origin: bottom center;
+  transition:
+    transform var(--ak-motion),
+    opacity var(--ak-motion);
+}
+.ak-composer:is([data-addon='open'], :not([data-addon]):has(> .ak-addon:not(:empty))) {
+  padding: 5px 4px 4px;
+}
+.ak-composer:is([data-addon='open'], :not([data-addon]):has(> .ak-addon:not(:empty)))::before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+.ak-composer[data-addon='closed'] > .ak-addon,
 .ak-addon:empty {
-  display: none;
+  transform: scaleY(0);
+  opacity: 0;
+}
+@starting-style {
+  .ak-addon:not(:empty) {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  .ak-composer:is([data-addon='open'], :not([data-addon]):has(> .ak-addon:not(:empty)))::before {
+    transform: scaleY(0);
+    opacity: 0;
+  }
 }
 .ak-box {
+  grid-row: 2;
   background: #0f0f0f;
   border: 1px solid #292929;
   border-radius: var(--ak-radius);
@@ -32,8 +84,9 @@
   isolation: isolate;
 }
 
-.ak-box:focus-within {
-  border-color: #526484;
+.ak-box:focus-within,
+.ak-box:has(> .ak-bar [aria-expanded='true']) {
+  border-color: #626262;
 }
 .ak-halo {
   display: none;
@@ -149,11 +202,18 @@
   border: none;
   cursor: pointer;
 }
-.ak-composer :is(button, select):focus-visible,
 .ak-box > textarea:focus-visible {
-  outline: 2px solid #83b4ff;
+  outline: none;
+}
+.ak-composer :is(button, select):focus-visible {
+  outline: 1px solid #999;
   outline-offset: 2px;
-  border-radius: 12px;
+}
+@media (forced-colors: active) {
+  .ak-box:focus-within,
+  .ak-composer :is(button, select):focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 .ak-bar {
   display: flex;
@@ -192,5 +252,42 @@
 @media (forced-colors: active) {
   .ak-bar > .ak-action {
     border: 1px solid ButtonText;
+  }
+}
+
+/* Compact keeps the same textarea and toolbar mounted throughout the transition. */
+.ak-composer[data-variant='compact'] > .ak-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.ak-composer[data-variant='compact'] textarea {
+  grid-column: 1/-1;
+  grid-row: 1;
+  min-width: 0;
+  height: min(var(--ak-field-size, 30px), calc(8lh + 6px));
+  min-height: 30px;
+  padding-block: 4px 2px;
+  transition: height var(--ak-motion);
+}
+.ak-composer[data-variant='compact'] .ak-bar {
+  grid-column: 1/-1;
+  grid-row: 2;
+  margin-top: 4px;
+  transition: margin-top var(--ak-motion);
+}
+.ak-composer[data-variant='compact']:not([data-filled]) textarea {
+  grid-column: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ak-composer[data-variant='compact']:not([data-filled]) .ak-bar {
+  grid-column: 2;
+  margin-top: -30px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-composer {
+    --ak-motion: 0s;
   }
 }

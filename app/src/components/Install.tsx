@@ -1,3 +1,4 @@
+import type { Variant } from './Demo'
 import { Check, Copy, Terminal, ArrowRight } from 'lucide-react'
 import { lazy, Suspense, useState, type CSSProperties } from 'react'
 import { Link, ClientOnly } from '@tanstack/react-router'
@@ -52,7 +53,8 @@ function CopyButton({ value }: { value: string }) {
     </>
   )
 }
-export function Install({ docs, glowColor }: { docs?: boolean; glowColor?: string }) {
+type Settings = { glowColor?: string; variant?: Variant }
+export function Install({ docs, glowColor, variant }: Settings & { docs?: boolean }) {
   const [fw, set] = useState<Framework>(frameworks[0])
   return (
     <>
@@ -72,7 +74,7 @@ export function Install({ docs, glowColor }: { docs?: boolean; glowColor?: strin
           <InstallLink docs={docs} name={fw.name} />
         </div>
       </section>
-      {docs && <Usage fw={fw} glowColor={glowColor} />}
+      {docs && <Usage fw={fw} glowColor={glowColor} variant={variant} />}
     </>
   )
 }
@@ -93,7 +95,7 @@ function InstallLink({ docs, name }: { docs?: boolean; name: string }) {
   return docs ? (
     <p>
       Run in a {name} project with a configured components.json. The registry copies the component, styles and
-      keyboard helper into your components folder.
+      keyboard and layout helpers into your components folder.
     </p>
   ) : (
     <Link to="/docs/composer">
@@ -101,15 +103,16 @@ function InstallLink({ docs, name }: { docs?: boolean; name: string }) {
     </Link>
   )
 }
-function Usage({ fw, glowColor = '#629fff' }: { fw: Framework; glowColor?: string }) {
+function Usage({ fw, glowColor, variant }: Settings & { fw: Framework }) {
   return (
     <>
       <h2>Usage in {fw.name}</h2>
-      <Code filename={fw.filename} value={fw.example.replace('#629fff', glowColor)} />
+      <Code filename={fw.filename} value={example(fw, glowColor, variant)} />
       <h2>Composition</h2>
       <p>
         Put <code>Composer.Addon</code> before <code>Composer.Box</code> for a queue. Place tools before{' '}
-        <code>Composer.Action</code> in the toolbar. An empty addon leaves the outer shell hidden.
+        <code>Composer.Action</code> in the toolbar. The shell scales up from the bottom when content appears
+        and collapses when the slot clears.
       </p>
       <p>
         {fw.id === 'lit'
@@ -122,4 +125,8 @@ function Usage({ fw, glowColor = '#629fff' }: { fw: Framework; glowColor?: strin
       </p>
     </>
   )
+}
+
+function example(fw: Framework, glowColor = '#629fff', variant = 'default') {
+  return fw.example.replace('#629fff', glowColor).replace('default', variant)
 }

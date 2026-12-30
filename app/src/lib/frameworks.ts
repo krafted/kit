@@ -7,6 +7,7 @@ const jsx = `import { Composer } from "@/components/composer/composer"
 export function Chat(props: { onStop?: () => void }) {
   return (
     <Composer.Root
+      variant="default"
       glowColor="#629fff"
       onStop={props.onStop}
       onSubmit={event => {
@@ -34,7 +35,7 @@ function send(event: SubmitEvent) {
 </script>
 
 <template>
-  <Composer.Root glow-color="#629fff" :on-stop="onStop" @submit.prevent="send">
+  <Composer.Root variant="default" glow-color="#629fff" :on-stop="onStop" @submit.prevent="send">
     <Composer.Box>
       <Composer.Input aria-label="Prompt" />
       <Composer.Toolbar>
@@ -48,6 +49,7 @@ import { Composer } from "@/components/composer/composer"
 
 function chat(onStop?: () => void) {
   return Composer.Root({
+    variant: "default",
     glowColor: "#629fff",
     onSubmit(event) {
       event.preventDefault()

@@ -1,11 +1,28 @@
-import { defineComponent, provide, inject, h, mergeProps, type InjectionKey, type PropType } from 'vue'
+import {
+  onUpdated,
+  onMounted,
+  onUnmounted,
+  ref,
+  defineComponent,
+  provide,
+  inject,
+  h,
+  mergeProps,
+  type InjectionKey,
+  type PropType,
+} from 'vue'
 import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
+import { observeLayout, measureField } from '@agentkit/core/layout'
 import '@agentkit/core/composer.css'
 
 const Turn: InjectionKey<() => (() => void) | undefined> = Symbol('turn')
 const Root = defineComponent({
   inheritAttrs: false,
-  props: { onStop: Function as PropType<() => void>, glowColor: String },
+  props: {
+    variant: String as PropType<'default' | 'compact'>,
+    onStop: Function as PropType<() => void>,
+    glowColor: String,
+  },
   setup(props, { attrs, slots }) {
     provide(Turn, () => props.onStop)
     return () =>
@@ -16,6 +33,7 @@ const Root = defineComponent({
             'aria-label': 'Composer',
             class: 'ak-composer',
             style: { '--ak-glow': props.glowColor },
+            'data-variant': props.variant,
             'data-working': !!props.onStop,
           },
           attrs,
@@ -33,9 +51,16 @@ function layer(name: string) {
 }
 const Box = defineComponent({
   setup(_, { slots }) {
+    const halo = ref<HTMLSpanElement>()
+    let dispose: (() => void) | undefined
+    onMounted(() => {
+      dispose = observeLayout(halo.value!)
+    })
+    onUpdated(() => measureField(halo.value!.closest('form')!))
+    onUnmounted(() => dispose?.())
     return () =>
       h('div', { class: 'ak-box' }, [
-        h('span', { 'aria-hidden': 'true', class: 'ak-halo' }, h('span')),
+        h('span', { 'aria-hidden': 'true', ref: halo, class: 'ak-halo' }, h('span')),
         slots.default?.(),
       ])
   },

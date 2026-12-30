@@ -1,11 +1,13 @@
-import { createContext, useContext, splitProps, type JSX } from 'solid-js'
+import { createEffect, onMount, onCleanup, createContext, useContext, splitProps, type JSX } from 'solid-js'
 import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
+import { observeLayout, measureField } from '@agentkit/core/layout'
 import '@agentkit/core/composer.css'
 
 const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
 export type ComposerProps = JSX.FormHTMLAttributes<HTMLFormElement> & {
   onStop?: () => void
   glowColor?: string
+  variant?: 'default' | 'compact'
 }
 type Layer = JSX.HTMLAttributes<HTMLDivElement>
 function theme(color: string | undefined, style: ComposerProps['style']) {
@@ -13,12 +15,13 @@ function theme(color: string | undefined, style: ComposerProps['style']) {
   return { '--ak-glow': color, ...style }
 }
 function Root(props: ComposerProps) {
-  const [p, form] = splitProps(props, ['onStop', 'glowColor', 'class', 'children', 'style'])
+  const [p, form] = splitProps(props, ['variant', 'onStop', 'glowColor', 'class', 'children', 'style'])
   return (
     <Turn.Provider value={() => p.onStop}>
       <form
         aria-label="Composer"
         {...form}
+        data-variant={p.variant}
         data-working={!!p.onStop}
         class={'ak-composer ' + (p.class ?? '')}
         style={theme(p.glowColor, p.style)}
@@ -32,10 +35,12 @@ function Addon(props: Layer) {
   return <div {...props} class={'ak-addon ' + (props.class ?? '')} />
 }
 function Box(props: Layer) {
+  let halo!: HTMLSpanElement
+  onMount(() => onCleanup(observeLayout(halo)))
   const [p, div] = splitProps(props, ['children', 'class'])
   return (
     <div {...div} class={'ak-box ' + (p.class ?? '')}>
-      <span aria-hidden="true" class="ak-halo">
+      <span ref={halo} aria-hidden="true" class="ak-halo">
         <span />
       </span>
       {p.children}
@@ -46,13 +51,22 @@ type Field = Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, 'onKeyDown'> 
   onKeyDown?: (event: KeyboardEvent) => void
 }
 function Input(props: Field) {
-  const [p, field] = splitProps(props, ['onKeyDown'])
+  const [p, field] = splitProps(props, ['onKeyDown', 'ref'])
+  let input!: HTMLTextAreaElement
+  createEffect(() => {
+    void props.value
+    if (input.form) measureField(input.form)
+  })
   return (
     <textarea
       aria-label="Message"
       name="message"
       placeholder="Send a message..."
       {...field}
+      ref={(el) => {
+        input = el
+        if (typeof p.ref === 'function') p.ref(el)
+      }}
       onKeyDown={(event) => {
         p.onKeyDown?.(event)
         submitOnEnter(event)

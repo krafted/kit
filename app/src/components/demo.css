@@ -7,7 +7,9 @@
   position: relative;
   flex: 1;
   display: grid;
-  align-items: center;
+  align-items: end;
+  min-height: 286px;
+  container-type: inline-size;
   padding: 36px 28px;
   background:
     radial-gradient(#ffffff11 0.85px, transparent 0.95px) 0 0/13px 13px,
@@ -23,8 +25,7 @@
 }
 .queue li,
 .queue button,
-.ak-bar button,
-.model {
+.ak-bar button {
   display: flex;
   align-items: center;
 }
@@ -52,7 +53,7 @@
   flex-shrink: 0;
 }
 .queue button,
-.ak-bar button:not(.ak-action) {
+.ak-bar button:not(.ak-action, .model) {
   min-width: 24px;
   height: 26px;
   justify-content: center;
@@ -62,28 +63,9 @@
   padding: 0 5px;
 }
 .queue button:hover,
-.ak-bar button:not(.ak-action):hover,
-.model:hover {
+.ak-bar button:not(.ak-action, .model):hover {
   background: #292929;
   color: white;
-}
-.model {
-  gap: 5px;
-  position: relative;
-}
-.model select {
-  appearance: none;
-  padding: 0 16px 0 0;
-  min-height: 26px;
-  field-sizing: content;
-}
-.model svg {
-  color: #999;
-}
-.model svg:last-child {
-  position: absolute;
-  right: 0;
-  pointer-events: none;
 }
 .meter {
   margin-left: auto;
@@ -108,13 +90,129 @@
   .stage {
     padding: 34px 16px;
   }
+
+  .ak-bar {
+    gap: 4px;
+  }
+}
+@container (max-width:540px) {
   .queue {
-    padding-inline: 6px;
+    max-height: 230px;
+    padding: 0 10px 4px;
   }
   .queue li {
-    gap: 2px;
+    height: auto;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto auto;
+    gap: 4px;
+    padding: 10px 0 5px;
+    font-size: 13px;
   }
+  .queue span {
+    grid-column: 2/-1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #d2d2d2;
+    line-height: 1.5;
+  }
+  .queue li > svg {
+    align-self: start;
+    margin-top: 3px;
+  }
+  .queue svg {
+    width: 14px;
+    height: 14px;
+  }
+  .queue button {
+    min-width: 36px;
+    height: 34px;
+    gap: 6px;
+  }
+  .queue button:first-of-type {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .ak-composer[data-variant='compact']:not([data-filled]) .meter {
+    display: none;
+  }
+}
+@container (max-width:360px) {
   .ak-bar {
     gap: 3px;
+  }
+  .meter {
+    display: none;
+  }
+  .ak-bar > .meter + .ak-action {
+    margin-left: auto;
+  }
+}
+.demo-settings,
+.variant {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.variant {
+  border: 1px solid var(--line);
+  gap: 2px;
+  border-radius: 9px;
+  padding: 2px;
+  background: var(--bg);
+}
+.panelhead .variant button {
+  margin: 0;
+  width: auto;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 0 10px;
+  height: 26px;
+}
+.variant button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--soft);
+}
+.variant button:hover {
+  color: var(--text);
+}
+@media (max-width: 480px) {
+  .example .panelhead {
+    padding-inline: 12px;
+  }
+  .panelhead .variant button {
+    padding: 0 6px;
+  }
+  .demo-settings {
+    gap: 5px;
+  }
+  .example .panelhead a {
+    gap: 3px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 355px) {
+  .example .panelhead a svg {
+    display: none;
+  }
+  .example .panelhead {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .stage {
+    min-height: 392px;
+  }
+}
+
+/* Let the shell close while the outgoing, inert row scales down with it. */
+.queue[inert] {
+  position: absolute;
+  inset: auto 0 0;
+  animation: queue-exit var(--ak-motion) both;
+}
+@keyframes queue-exit {
+  to {
+    opacity: 0;
   }
 }

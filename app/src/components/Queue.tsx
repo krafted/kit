@@ -1,3 +1,4 @@
+import { useState, useLayoutEffect } from 'react'
 import { CornerDownRight, ListTodo, Pencil, Trash2 } from 'lucide-react'
 export type Entry = { id: number; text: string }
 type Props = {
@@ -7,9 +8,17 @@ type Props = {
   steer: (item: Entry) => void
 }
 export function Queue({ entries, edit, steer, remove }: Props) {
+  const [last, remember] = useState(entries)
+  useLayoutEffect(() => {
+    if (entries.length) remember(entries)
+  }, [entries])
+
+  const leaving = entries.length === 0
+  const visible = leaving ? last : entries
+  if (!visible.length) return null
   return (
-    <ol aria-label="Queued messages" className="queue">
-      {entries.map((item, index) => (
+    <ol aria-label="Queued messages" className="queue" inert={leaving} onAnimationEnd={() => remember([])}>
+      {visible.map((item, index) => (
         <li key={item.id}>
           <ListTodo />
           <span title={item.text}>{item.text}</span>

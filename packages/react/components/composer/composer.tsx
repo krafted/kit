@@ -1,17 +1,23 @@
 'use client'
-import { createContext, use, type ComponentProps } from 'react'
+import { createContext, use, useLayoutEffect, useRef, type ComponentProps } from 'react'
 import { actionAttributes, submitOnEnter } from '@agentkit/core/keyboard'
+import { observeLayout, measureField } from '@agentkit/core/layout'
 import '@agentkit/core/composer.css'
 
 const Turn = createContext<(() => void) | undefined>(undefined)
-export type ComposerProps = ComponentProps<'form'> & { onStop?: () => void; glowColor?: string }
-function Root({ onStop, glowColor, style, className = '', ...form }: ComposerProps) {
+export type ComposerProps = ComponentProps<'form'> & {
+  onStop?: () => void
+  glowColor?: string
+  variant?: 'default' | 'compact'
+}
+function Root({ onStop, glowColor, variant, style, className = '', ...form }: ComposerProps) {
   const theme = { '--ak-glow': glowColor, ...style }
   return (
     <Turn value={onStop}>
       <form
         aria-label="Composer"
         {...form}
+        data-variant={variant}
         data-working={!!onStop}
         className={'ak-composer ' + className}
         style={theme}
@@ -23,9 +29,14 @@ function Addon({ className = '', ...props }: ComponentProps<'div'>) {
   return <div {...props} className={'ak-addon ' + className} />
 }
 function Box({ className = '', children, ...props }: ComponentProps<'div'>) {
+  const halo = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => observeLayout(halo.current!), [])
+  useLayoutEffect(() => {
+    measureField(halo.current!.closest('form')!)
+  })
   return (
     <div {...props} className={'ak-box ' + className}>
-      <span aria-hidden="true" className="ak-halo">
+      <span ref={halo} aria-hidden="true" className="ak-halo">
         <span />
       </span>
       {children}

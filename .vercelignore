@@ -9,3 +9,4 @@ app/dist
 app/public/r
 .github
 .env*
+.vitest-attachments
