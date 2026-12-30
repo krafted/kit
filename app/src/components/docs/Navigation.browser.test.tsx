@@ -78,13 +78,13 @@ it('switches installation instructions without losing the active framework', asy
     await expect
       .poll(() => host.querySelector('ol a[download]')?.getAttribute('href'))
       .toBe('/r/composer-vue.zip')
-    expect(command()).toBeUndefined()
-    expect(host.querySelectorAll('.steps > li')).toHaveLength(1)
+    expect(command()).toBe('bun add @stylexjs/stylex')
+    expect(host.querySelectorAll('.steps > li')).toHaveLength(2)
     expect(host.querySelector<HTMLElement>('.manual-file .snippet')?.dataset.source).toContain("from 'vue'")
     await checkLine(button('Manual'))
     checkHeaders(host)
-    button('composer.ts').click()
-    await expect.poll(() => button('composer.ts').ariaExpanded).toBe('true')
+    button('composer/composer.ts').click()
+    await expect.poll(() => button('composer/composer.ts').ariaExpanded).toBe('true')
     await returnToCommand(button('Command'))
     await expect.poll(command).toMatch(/^bunx .*composer-vue.json$/)
   } finally {
@@ -107,7 +107,7 @@ function PreferredInstructions() {
 
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
-  expect(files).toHaveLength(7)
+  expect(files).toHaveLength(12)
   for (const file of files) {
     const icon = file.querySelector('use')!
     expect(icon.parentElement!.getAttribute('data-icon-token')).toBeTruthy()

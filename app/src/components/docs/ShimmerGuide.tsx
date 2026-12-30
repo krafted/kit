@@ -1,3 +1,4 @@
+import { useShimmerWord } from '../../lib/use-shimmer-word'
 import { Hint } from '../Hint'
 import { PreviewControls, Choice } from './PreviewControls'
 import { useState } from 'react'
@@ -11,11 +12,14 @@ import './shimmer.css'
 export function ShimmerPreview() {
   const [speed, setSpeed] = useState('120 px/s')
   const [paused, toggle] = useState(false)
+  const word = useShimmerWord(paused)
   const label = paused ? 'Play shimmer' : 'Pause shimmer'
   return (
     <div className="shimmer-demo">
       <div className="shimmer-sample">
-        <Shimmer speed={paused ? 0 : parseFloat(speed)}>Thinking…</Shimmer>
+        <Shimmer key={word} speed={paused ? 0 : parseFloat(speed)}>
+          {word}
+        </Shimmer>
       </div>
       <PreviewControls>
         <Choice

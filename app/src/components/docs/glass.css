@@ -12,11 +12,24 @@
     repeating-radial-gradient(ellipse 135% 195% at 8% 160%, #717a9600 0 7px, #8491ab44 8px, #12141a 9px),
     #0b0c10;
 }
-.glass-example {
+.glass-example button {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  color: #fff;
+  font: inherit;
+  background: none;
+  border: none;
+  border-radius: inherit;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 14px 25px;
+}
+.glass-example button:active {
+  cursor: grabbing;
+}
+.glass-example {
   border-radius: 28px;
   font-weight: 500;
   font-size: var(--ui);

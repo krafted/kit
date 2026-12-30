@@ -1,5 +1,5 @@
 [data-command] {
-  --command-muted: light-dark(#636363, #999);
+  --command-muted: light-dark(#494949, #c2c2c2);
   container-type: inline-size;
   overflow: clip;
 }
@@ -61,7 +61,7 @@
   font-size: 20px;
 }
 [data-command-back]:hover {
-  background: light-dark(#eee, #242424);
+  background: var(--kit-item-highlight);
 }
 [data-command-spinner] {
   width: 15px;
@@ -93,17 +93,17 @@
   color: var(--command-muted);
 }
 [data-command-index][aria-selected='true'] {
-  background: light-dark(#f2f2f2, #1b1b1b);
+  background: var(--kit-item-highlight);
 }
 [data-command-index][aria-disabled='true'] {
   opacity: 0.48;
   cursor: default;
 }
 [data-command-index][data-danger] {
-  color: light-dark(#bc193a, #ff627c);
+  color: var(--kit-danger-color);
 }
 [data-command-index][data-danger][aria-selected='true'] {
-  background: light-dark(#fff0f2, #431821);
+  background: var(--kit-danger-highlight);
 }
 [data-command-index] svg {
   width: 16px;

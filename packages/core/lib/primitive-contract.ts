@@ -77,10 +77,11 @@ async function checkAppearance(el: HTMLElement) {
   expect(getComputedStyle(second).paddingLeft).toBe('36px')
   icon.remove()
   expect(getComputedStyle(last).paddingLeft).toBe('10px')
+  expect(getComputedStyle(first).backgroundColor).toMatch(/, 0\.\d+\)$/)
   await userEvent.hover(last)
   expect(document.activeElement).toBe(last)
-  expect(getComputedStyle(last).color).toBe('rgb(255, 133, 133)')
-  expect(getComputedStyle(last).backgroundColor).toBe('rgb(80, 30, 36)')
+  expect(getComputedStyle(last).color).toMatch(/^rgb\((255, 146, 154|163, 17, 48)\)$/)
+  expect(getComputedStyle(last).backgroundColor).toMatch(/^rgba\((255|205), .*0\.[12]\)$/)
   await userEvent.keyboard('{ArrowDown}')
   expect(getComputedStyle(last).backgroundColor).toBe('rgba(0, 0, 0, 0)')
 }

@@ -86,15 +86,13 @@
 .grid .command-sample {
   --command-height: 344px;
 }
-.home .grid > .q-card {
-  grid-column: span 8;
+.home .grid > :is(.q-card, .truncate-card) {
+  grid-column: span 6;
 }
 .home .grid > :is(.badge-card, .kbd-card, .segmented-control-card) {
   grid-column: span 4;
 }
-.home .grid > .truncate-card {
-  grid-column: span 4;
-}
+
 .section {
   scroll-margin-top: 24px;
 }

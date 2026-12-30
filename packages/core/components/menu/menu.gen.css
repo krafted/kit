@@ -13,8 +13,8 @@
   pointer-events: none;
 }
 [data-kit-menu] > [data-intent='destructive'] {
-  --kit-item-color: #ff8585;
-  --kit-item-highlight: #501e24;
+  --kit-item-color: var(--kit-danger-color);
+  --kit-item-highlight: var(--kit-danger-highlight);
 }
 [data-kit-menu] > [role^='menuitem']:disabled {
   background-color: transparent;
@@ -39,7 +39,7 @@
 .xt970qd:not(#\#){padding-block:0}
 .xaeyx3t:focus-visible:not(#\#){outline:1px solid #777}
 .x6s0dn4:not(#\#):not(#\#){align-items:center}
-.x1gmyw4i:not(#\#):not(#\#){background-color:#424242}
+.x9m3u77:not(#\#):not(#\#){background-color:light-dark(#0002,#fff2)}
 .xjbqb8w:not(#\#):not(#\#){background-color:transparent}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
 .xpf620p:not(#\#):not(#\#){color:light-dark(#181818,#eee)}

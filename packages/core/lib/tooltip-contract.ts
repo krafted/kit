@@ -33,6 +33,7 @@ function touch(target: HTMLElement, type: string) {
   expect(event.defaultPrevented).toBe(false)
 }
 export function tooltipTests(mount: Mount) {
+  popupTests(mount)
   it('describes the original button, centers content and dismisses without moving focus', async () => {
     const { host, button, tip, opened, dispose } = await fixture(mount)
     try {
@@ -153,6 +154,45 @@ function motionTests(mount: Mount) {
       await expect.poll(() => host.querySelector('[data-outgoing]')).toBeNull()
     } finally {
       release()
+      dispose()
+    }
+  })
+}
+
+function popupTests(mount: Mount) {
+  it('defers to an expanded popup until a fresh hover', async () => {
+    const { button, opened, dispose } = await fixture(mount)
+    try {
+      hover(button)
+      expect(opened()).toBe(true)
+      button.setAttribute('aria-expanded', 'true')
+      await expect.poll(opened).toBe(false)
+      hover(button)
+      expect(opened()).toBe(false)
+      button.setAttribute('aria-expanded', 'false')
+      button.focus()
+      await new Promise(requestAnimationFrame)
+      expect(opened()).toBe(false)
+      button.dispatchEvent(new PointerEvent('pointerleave'))
+      hover(button)
+      expect(opened()).toBe(true)
+    } finally {
+      dispose()
+    }
+  })
+  it('hands off to native popover targets without aria-expanded', async () => {
+    const { host, button, opened, dispose } = await fixture(mount)
+    const panel = host.appendChild(document.createElement('div'))
+    panel.popover = 'auto'
+    button.popoverTargetElement = panel
+    try {
+      hover(button)
+      expect(opened()).toBe(true)
+      panel.showPopover()
+      expect(opened()).toBe(false)
+      hover(button)
+      expect(opened()).toBe(false)
+    } finally {
       dispose()
     }
   })

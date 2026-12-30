@@ -34,6 +34,7 @@ it.each(['menu', 'selection-group'])('includes Button in registry and manual %s 
 
 function sourcePrefix(component: string) {
   return [
+    'composer',
     'menu',
     'context-menu',
     'questionnaire',

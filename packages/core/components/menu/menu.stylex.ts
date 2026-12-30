@@ -43,7 +43,13 @@ const s = stylex.create({
     outlineOffset: -1,
     opacity: { default: 1, ':disabled': 0.45 },
   },
-  separator: { display: 'block', height: 1, marginBlock: 5, marginInline: -5, backgroundColor: '#424242' },
+  separator: {
+    display: 'block',
+    height: 1,
+    marginBlock: 5,
+    marginInline: -5,
+    backgroundColor: 'light-dark(#0002,#fff2)',
+  },
 })
 export const classes = {
   root: stylex.props(s.root).className,

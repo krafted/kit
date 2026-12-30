@@ -111,7 +111,7 @@ function Composition({ fw }: { fw: Framework }) {
       <h3>Message queue</h3>
       <p>
         Place <code>Composer.Addon</code> before <code>Composer.Box</code>. The outer shell expands from the
-        bottom when messages appear and collapses when the queue is empty.
+        bottom when messages appear and collapses when the queue is empty. Only the input box uses Glass.
       </p>
       <h3>Toolbar and actions</h3>
       <p>

@@ -121,7 +121,8 @@ export function CommandGuide() {
       <h2 id="composition">Composition</h2>
       <p>
         Open Search projects to try a submenu, or type <code>dsys</code> to search across groups. The demo
-        simulates a workspace request. Selecting a result only reports its name.
+        simulates a workspace request. The list and search input share one glass surface. Selecting a result
+        only reports its name.
       </p>
       <h2 id="api-reference">API Reference</h2>
       <p>

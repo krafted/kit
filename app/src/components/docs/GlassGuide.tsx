@@ -1,12 +1,15 @@
+import { dragGlass } from '../../lib/glass-drag'
 import { Glass } from '@kit/react/glass'
 import { Layers } from 'lucide-react'
 import './glass.css'
 export function GlassPreview() {
   return (
-    <div className="glass-demo">
+    <div className="glass-demo" ref={dragGlass}>
       <Glass className="glass-example">
-        <Layers size={16} aria-hidden />
-        Glass
+        <button type="button" aria-label="Glass. Drag or use arrow keys to move. Press Enter to center.">
+          <Layers size={16} aria-hidden />
+          Glass
+        </button>
       </Glass>
     </div>
   )
@@ -16,15 +19,16 @@ export function GlassGuide() {
     <>
       <h2 id="composition">Composition</h2>
       <p>
-        Wrap content in Glass and set the padding and corner radius on the surface. Place a textured
-        background behind it to see the refraction. Kit uses this surface for menus, tooltips, selection
-        actions and hover cards.
+        Drag the example or use the arrow keys to move it. Press Enter to center it. Wrap content in Glass and
+        set the padding and corner radius on the surface. Place a textured background behind it to see the
+        refraction. Kit uses this surface for menus, tooltips, Command, Composer.Box, selection actions and
+        hover cards.
       </p>
       <h2 id="api-reference">API Reference</h2>
       <p>
         Style the surface with your own class. Use <code>--glass-tint</code> to set the background color and{' '}
-        <code>--glass-blur</code> to soften detail behind the content. Menu highlights stay opaque so the
-        labels remain easy to read.
+        <code>--glass-blur</code> to soften detail behind the content. Menu and Command use translucent
+        highlights. Text and icons keep their full opacity.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

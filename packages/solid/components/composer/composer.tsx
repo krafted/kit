@@ -1,6 +1,6 @@
 import { createEffect, onMount, onCleanup, createContext, useContext, splitProps, type JSX } from 'solid-js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
-import { observeLayout, measureField } from '@kit/core/layout'
+import { boxClass, observeLayout, measureField } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
@@ -36,7 +36,7 @@ function Box(props: Layer) {
   onMount(() => onCleanup(observeLayout(halo)))
   const [p, div] = splitProps(props, ['children', 'class'])
   return (
-    <div {...div} class={'ak-box ' + (p.class ?? '')}>
+    <div {...div} class={boxClass + ' ' + (p.class ?? '')}>
       <span
         ref={(element) => {
           halo = element

@@ -1,6 +1,6 @@
 import { ref, on, type Handle, type Props } from 'remix/component'
 import { submitOnEnter, actionAttributes } from '@kit/core/keyboard'
-import { observeLayout } from '@kit/core/layout'
+import { boxClass, observeLayout } from '@kit/core/layout'
 import '@kit/core/composer.css'
 export type ComposerProps = Props<'form'> & {
   onStop?: () => void
@@ -25,7 +25,7 @@ function Root(h: Handle<ComposerProps, () => ComposerProps>) {
 }
 function Box(h: Handle<Props<'div'>>) {
   return () => (
-    <div {...h.props} class={['ak-box', h.props.class].join(' ')}>
+    <div {...h.props} class={[boxClass, h.props.class].join(' ')}>
       <span
         aria-hidden="true"
         class="ak-halo"

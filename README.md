@@ -46,7 +46,7 @@ TurnTrail pairs each Segment’s value with a chat element’s `data-turn-id`. P
 
 Edit the shared StyleX sources in `packages/core/components/{button,menu,selection-group,shimmer,tabs,truncate,turn-trail}`. Run `bun styles` to regenerate the class maps and CSS. The registry ships the compiled styles so consumers do not need a StyleX build plugin. The Composer demo uses Button for attachments, Menu for model selection and Truncate for the message queue.
 
-Manual installation provides editable source for each framework at `/r/<component>-<framework>.zip`. Extract the folder into `components/`. Configure [StyleX](https://stylexjs.com/docs/learn/installation/) once for Button, Menu, SelectionGroup, Shimmer, Tabs, TurnTrail and Truncate. Composer uses plain CSS. The registry command includes compiled styles for projects without StyleX.
+Manual installation provides editable source for each framework at `/r/<component>-<framework>.zip`. Extract the folders into `components/` and configure [StyleX](https://stylexjs.com/docs/learn/installation/) once. Composer uses plain CSS for layout and shares the Glass surface with Command and Menu. The registry command includes compiled styles for projects without StyleX.
 
 ## Composer
 
@@ -67,7 +67,7 @@ With a configured components.json, run the following command in a React app.
 bunx shadcn@latest add https://kit.krafted.dev/r/composer-react.json
 ```
 
-Replace `composer` with `button`, `menu`, `selection-group`, `shimmer`, `tabs`, `truncate` or `turn-trail` to install a primitive. Replace react with vue, solid or lit to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory. The registry endpoints are public even though the development repository is private.
+Replace `composer` with `button`, `menu`, `selection-group`, `shimmer`, `tabs`, `truncate` or `turn-trail` to install a primitive. Replace react with vue, solid, lit, svelte or remix to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory. The registry endpoints are public even though the development repository is private.
 
 ## Contributing
 

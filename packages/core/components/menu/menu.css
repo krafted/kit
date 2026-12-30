@@ -12,8 +12,8 @@
   pointer-events: none;
 }
 [data-kit-menu] > [data-intent='destructive'] {
-  --kit-item-color: #ff8585;
-  --kit-item-highlight: #501e24;
+  --kit-item-color: var(--kit-danger-color);
+  --kit-item-highlight: var(--kit-danger-highlight);
 }
 [data-kit-menu] > [role^='menuitem']:disabled {
   background-color: transparent;

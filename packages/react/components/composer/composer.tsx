@@ -1,7 +1,7 @@
 'use client'
 import { createContext, use, useLayoutEffect, useRef, type ComponentProps } from 'react'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
-import { observeLayout, measureField } from '@kit/core/layout'
+import { boxClass, observeLayout, measureField } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 const Turn = createContext<(() => void) | undefined>(undefined)
@@ -34,7 +34,7 @@ function Box({ className = '', children, ...props }: ComponentProps<'div'>) {
     measureField(halo.current!.closest('form')!)
   })
   return (
-    <div {...props} className={'ak-box ' + className}>
+    <div {...props} className={boxClass + ' ' + className}>
       <span ref={halo} aria-hidden="true" className="ak-halo">
         <span>
           <span className="ak-flare" />

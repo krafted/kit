@@ -1,14 +1,32 @@
 import { observeOrbit } from './orbit'
+import { connectGlass, glassClass } from '../components/glass/glass'
+export const boxClass = 'ak-box ' + glassClass
+
+function observeBox(form: HTMLElement) {
+  let box: HTMLElement | null = null
+  let release = () => {}
+  function watch() {
+    const next = form.querySelector<HTMLElement>(':scope > .ak-box')
+    if (next === box) return
+    release()
+    box = next
+    release = box ? connectGlass(box) : () => {}
+  }
+  return { watch, disconnect: () => release() }
+}
+
 // Observe the private halo node so consumer refs on the form and field stay untouched.
 export function observeLayout(anchor: Element) {
   const form = anchor.closest('form')!
   const orbit = observeOrbit(form)
+  const box = observeBox(form)
   const edges = observeEdges(form)
   const resize = new ResizeObserver(refresh)
   let addon: HTMLElement | null = null
   let width = 0
   function refresh() {
     orbit.sync()
+    box.watch()
     edges.watch()
     const next = form.querySelector<HTMLElement>(':scope > .ak-addon')
     if (next !== addon) {
@@ -34,6 +52,7 @@ export function observeLayout(anchor: Element) {
   refresh()
   return () => {
     orbit.disconnect()
+    box.disconnect()
     edges.disconnect()
     changes.disconnect()
     resize.disconnect()

@@ -167,6 +167,8 @@ async function checkFades(root: HTMLElement) {
 
 async function exerciseQueue(root: HTMLElement) {
   await expect.element(page.getByText('Queued')).toBeVisible()
+  expect(root.querySelector('.ak-box.kit-glass')).toBeTruthy()
+  expect(root.querySelector('.ak-composer.kit-glass,.ak-addon.kit-glass')).toBeNull()
   await checkGlow(root)
   expect(getComputedStyle(root.querySelector('form')!).borderRadius).toBe('28px')
   await page.getByRole('textbox', { name: 'Prompt' }).fill('follow-up')

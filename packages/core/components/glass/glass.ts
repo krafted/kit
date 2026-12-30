@@ -66,7 +66,7 @@ export function glass(tip: HTMLElement) {
   let idle = 0,
     size = ''
   let layer: SVGElement | undefined
-  // Build refraction only for a resting tooltip, outside the input and animation path.
+  // Build refraction only for a resting surface, outside the input and animation path.
   function reset() {
     if (idle) cancelIdleCallback(idle)
     size = ''

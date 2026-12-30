@@ -139,7 +139,7 @@ function listen(trigger: HTMLElement, c: Control, signal: AbortSignal) {
     { signal },
   )
   trigger.addEventListener('blur', c.close, { signal })
-  if (trigger.matches('[aria-haspopup],a')) trigger.addEventListener('pointerdown', c.close, { signal })
+  if (trigger.matches('a')) trigger.addEventListener('pointerdown', c.close, { signal })
   triggers.set(trigger, c)
   stop ??= watchTouch()
   signal.addEventListener('abort', () => {
@@ -179,10 +179,17 @@ function inside(r: DOMRect, e: PointerEvent) {
     y = e.clientY - r.y
   return Math.min(x, y, r.width - x, r.height - y) >= 0
 }
-function whileOpen(trigger: HTMLElement, tip: HTMLElement, layout: () => void, close: () => void) {
+function whileOpen(
+  trigger: HTMLElement,
+  tip: HTMLElement,
+  layout: () => void,
+  close: () => void,
+  hold: () => void,
+) {
   const controller = new AbortController()
   const { signal } = controller
   hoverBridge(trigger, tip, close, signal)
+  popover(trigger)?.addEventListener('beforetoggle', hold, { signal })
   const resize = new ResizeObserver(layout)
   resize.observe(trigger)
   resize.observe(tip.querySelector('[data-tip-label]')!)
@@ -318,22 +325,76 @@ function motion(tip: HTMLElement, trigger: HTMLElement) {
   }
   return { enter, layout, reset }
 }
+function popover(trigger: HTMLElement) {
+  if (trigger instanceof HTMLButtonElement || trigger instanceof HTMLInputElement)
+    return trigger.popoverTargetElement
+  return null
+}
+function expanded(trigger: HTMLElement) {
+  return trigger.matches('[aria-expanded="true"]') || popover(trigger)?.matches(':popover-open')
+}
+// Restoring focus after closing a popup is part of the same interaction.
+function popupGuard(trigger: HTMLElement, dismiss: () => void, signal: AbortSignal) {
+  let held = false
+  function hold() {
+    held = true
+    dismiss()
+  }
+  function release() {
+    if (!expanded(trigger)) held = false
+  }
+  const observer = new MutationObserver(() => {
+    if (expanded(trigger)) hold()
+  })
+  observer.observe(trigger, { attributes: true, attributeFilter: ['aria-expanded'] })
+  signal.addEventListener('abort', () => observer.disconnect())
+  trigger.addEventListener('blur', release, { signal })
+  trigger.addEventListener('pointerleave', release, { signal })
+  // The pointer can leave while the menu is open and return after an outside click.
+  trigger.addEventListener(
+    'pointerover',
+    (e) => {
+      if (e.relatedTarget instanceof Node && !trigger.contains(e.relatedTarget)) release()
+    },
+    { signal },
+  )
+  trigger.addEventListener(
+    'pointerdown',
+    () => {
+      if (trigger.hasAttribute('aria-haspopup') || popover(trigger)) hold()
+    },
+    { signal },
+  )
+  return { hold, blocked: () => held || expanded(trigger) }
+}
+function previousTip() {
+  return current?.transfer()
+}
 function bind(trigger: HTMLElement, tip: HTMLElement) {
   const controller = new AbortController()
   const transition = motion(tip, trigger)
   const restore = describe(trigger, tip)
+  const guard = popupGuard(
+    trigger,
+    () => {
+      delete tip.dataset.follow
+      close()
+    },
+    controller.signal,
+  )
   let point: Point | undefined
   let cleanup = () => {}
   function layout() {
     if (current === control) transition.layout(point)
   }
   function open(next?: Point) {
+    if (guard.blocked()) return
     point = next
     if (current === control) return layout()
-    const from = current?.transfer()
+    const from = previousTip()
     current = control
     transition.enter(from, point)
-    cleanup = whileOpen(trigger, tip, layout, close)
+    cleanup = whileOpen(trigger, tip, layout, close, guard.hold)
   }
   function transfer() {
     const visible = snapshot(tip)

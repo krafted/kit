@@ -2,7 +2,7 @@ import { ref } from 'lit/directives/ref.js'
 import { html, nothing } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
-import { observeLayout } from '@kit/core/layout'
+import { boxClass, observeLayout } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 export interface ComposerProps {
@@ -47,7 +47,7 @@ function Addon(...children: unknown[]) {
   return html`<div class="ak-addon">${children}</div>`
 }
 function Box(...children: unknown[]) {
-  return html`<div class="ak-box">
+  return html`<div class=${boxClass}>
     <span aria-hidden="true" class="ak-halo"
       ><span><span class="ak-flare"></span></span></span
     >${children}

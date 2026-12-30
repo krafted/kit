@@ -67,7 +67,9 @@ export function TooltipGuide() {
       <h2 id="accessibility">Accessibility</h2>
       <p>
         Give the trigger its own accessible name. The tooltip adds a description and closes on Escape or blur.
-        Keep its content noninteractive and provide essential information outside the tooltip too.
+        Opening a menu or native popover dismisses its trigger’s tooltip. Set <code>aria-expanded</code> on
+        custom triggers. Keep its content noninteractive and provide essential information outside the tooltip
+        too.
       </p>
     </>
   )

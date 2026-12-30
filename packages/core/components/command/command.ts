@@ -2,6 +2,7 @@ import { ArrowLeft, ChevronRight, Search } from 'lucide'
 import { mask } from '../../lib/icon-mask'
 import fuzzysort from 'fuzzysort'
 import { scrollEdges } from '../../lib/scroll-edges'
+import { connectGlass, glassClass } from '../glass/glass'
 import { classes } from './command.gen'
 import './command.gen.css'
 export { classes }
@@ -146,6 +147,7 @@ export class CommandModel {
     root.addEventListener('click', (e) => this.click(e), { signal })
     list.addEventListener('pointermove', (e) => this.point(e), { signal })
     list.addEventListener('mousedown', (e) => e.preventDefault(), { signal })
+    const releaseGlass = connectGlass(root)
     const fade = scrollEdges(list, signal)
     const resize = new ResizeObserver(fade)
     resize.observe(list)
@@ -169,6 +171,7 @@ export class CommandModel {
     return () => {
       cancelAnimationFrame(pending)
       events.abort()
+      releaseGlass()
       resize.disconnect()
       observer.disconnect()
       this.request?.abort()
@@ -364,7 +367,7 @@ export function commandLabel(options: CommandOptions) {
   return options.label ?? 'Commands'
 }
 export function commandClass(extra = '') {
-  return classes.root + ' ' + extra
+  return [classes.root, glassClass, 'kit-glass-panel', extra].join(' ')
 }
 export function backLabel(options: CommandOptions) {
   return options.backLabel ?? 'Back'

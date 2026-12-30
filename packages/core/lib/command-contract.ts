@@ -47,6 +47,10 @@ export function commandTests(mount: Mount) {
     const { root, active, input, onSelect, dispose } = await fixture(mount)
     try {
       expect(active()).toBe('Toggle sidebar')
+      expect(root.querySelector('[data-command].kit-glass')).toBeTruthy()
+      expect(getComputedStyle(root.querySelector('[aria-selected=true]')!).backgroundColor).toMatch(
+        /, 0\.\d+\)$/,
+      )
       expect(root.querySelectorAll('[data-command-heading]')).toHaveLength(2)
       expect(root.querySelectorAll('[data-kbd] kbd')).toHaveLength(2)
       await userEvent.keyboard('{ArrowUp}')
