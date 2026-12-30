@@ -63,7 +63,7 @@ Manual installation provides editable source for each framework at `/r/<componen
 ## Composer
 
 Each framework exports its own Composer from `@kit/<framework>/composer` within the workspace.
-Compose `Composer.Root` with an optional `Composer.Addon`, then `Composer.Box` containing `Composer.Input` and `Composer.Toolbar`. Place `Composer.Action` after your toolbar controls. This replaces the original flat component and its input prop. Vue now uses a named export from composer.ts. Lit registers custom elements on import. See [the Lit guide](packages/lit/README.md).
+Compose `Composer.Root` with an optional `Composer.Addon`, then `Composer.Box` containing `Composer.Input` and `Composer.Toolbar`. Place `Composer.Action` after your toolbar controls. Vue uses a named export from `composer.ts`. Lit registers custom elements on import. See [the Lit guide](packages/lit/README.md).
 
 Set `size="compact"` on Root for a 48px pill that grows with typed or wrapped lines. Lit accepts the same attribute on `<kit-composer>`. The field scrolls after eight lines. Align the form to the bottom of its container to keep the action anchored. Addon transitions and field resizing respect reduced motion.
 

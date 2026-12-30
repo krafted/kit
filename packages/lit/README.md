@@ -51,9 +51,9 @@ Structural elements expose native slots. Controls that require native form owner
 
 Use `label` and `description-id` for accessible names and descriptions on wrapped controls. Pass booleans with `?disabled=${locked}` and objects with property bindings such as `.items=${commands}`. For the Composer glow, use `.glow=${false}` to override the default. Set `working` on the composer to switch the action to Stop.
 
-## Migrating from template helpers
+## Events
 
-Replace named helper imports with side-effect imports. Replace calls such as `Button({ variant: 'outline' }, 'Send')` with `<kit-button variant="outline">Send</kit-button>`. Nest child elements directly. Events bubble and custom events expose their payload in `event.detail`.
+Events bubble and custom events expose their payload in `event.detail`.
 
 | Element                                         | Events                                                                        |
 | ----------------------------------------------- | ----------------------------------------------------------------------------- |
