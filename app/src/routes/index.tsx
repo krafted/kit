@@ -1,3 +1,4 @@
+import { QueuePreview } from '../components/docs/QueueGuide'
 import { ContextPreview } from '../components/docs/ContextGuide'
 import { ShowControls } from '../components/docs/PreviewControls'
 import { SegmentedPreview } from '../components/docs/SegmentedGuide'
@@ -27,7 +28,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>17</small>
+        Components <small>18</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -198,6 +199,16 @@ function ExtraCards() {
         </div>
         <div className="primitive-demo">
           <QuestionnairePreview />
+        </div>
+      </section>
+      <section className="panel q-card">
+        <div className="panelhead">
+          <Link to="/docs/queue">
+            Queue <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="primitive-demo">
+          <QueuePreview />
         </div>
       </section>
       <section className="panel glass-card">

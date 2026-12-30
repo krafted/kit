@@ -1,15 +1,18 @@
+import { Queue as List } from '@kit/react/queue'
+import { useEffect } from 'react'
 import { Hint } from './Hint'
 import { Truncate } from '@kit/react/truncate'
 import { useState, useLayoutEffect } from 'react'
-import { CornerDownRight, ListTodo, Pencil, Trash2 } from 'lucide-react'
-export type Entry = { id: number; text: string }
+import { CornerDownRight, Pencil, Trash2 } from 'lucide-react'
+export type Entry = { id: number; text: string; files?: File[] }
 type Props = {
   entries: Entry[]
+  reorder: (from: number, to: number) => void
   remove: (id: number) => void
   edit: (item: Entry) => void
   steer: (item: Entry) => void
 }
-export function Queue({ entries, edit, steer, remove }: Props) {
+export function Queue({ entries, edit, steer, remove, reorder }: Props) {
   const [last, remember] = useState(entries)
   useLayoutEffect(() => {
     if (entries.length) remember(entries)
@@ -19,34 +22,62 @@ export function Queue({ entries, edit, steer, remove }: Props) {
   const visible = leaving ? last : entries
   if (!visible.length) return null
   return (
-    <ol aria-label="Queued messages" className="queue" inert={leaving} onAnimationEnd={() => remember([])}>
+    <List.Root onReorder={reorder} className="queue" inert={leaving} onAnimationEnd={() => remember([])}>
       {visible.map((item, index) => (
-        <li key={item.id}>
-          <ListTodo />
+        <List.Item key={item.id} label={'Move message ' + (index + 1)}>
           <Truncate>{item.text}</Truncate>
-          <Hint label="Use immediately">
-            <button
-              type="button"
-              className="steer"
-              aria-label={`Steer with message ${index + 1}`}
-              onClick={() => steer(item)}
-            >
-              <CornerDownRight />
-              Steer
-            </button>
-          </Hint>
-          <Hint label="Edit message">
-            <button type="button" aria-label={`Edit message ${index + 1}`} onClick={() => edit(item)}>
-              <Pencil />
-            </button>
-          </Hint>
-          <Hint label="Delete message">
-            <button type="button" aria-label={`Delete message ${index + 1}`} onClick={() => remove(item.id)}>
-              <Trash2 />
-            </button>
-          </Hint>
-        </li>
+          <Files files={item.files} />
+          <div className="queue-actions">
+            <Hint label="Use immediately">
+              <button
+                type="button"
+                className="steer"
+                aria-label={`Steer with message ${index + 1}`}
+                onClick={() => steer(item)}
+              >
+                <CornerDownRight />
+                Steer
+              </button>
+            </Hint>
+            <Hint label="Edit message">
+              <button type="button" aria-label={`Edit message ${index + 1}`} onClick={() => edit(item)}>
+                <Pencil />
+              </button>
+            </Hint>
+            <Hint label="Delete message">
+              <button
+                type="button"
+                aria-label={`Delete message ${index + 1}`}
+                onClick={() => remove(item.id)}
+              >
+                <Trash2 />
+              </button>
+            </Hint>
+          </div>
+        </List.Item>
       ))}
-    </ol>
+    </List.Root>
+  )
+}
+
+function LocalFile({ file }: { file: File }) {
+  const [src, set] = useState<string>()
+  useEffect(() => {
+    if (!file.type.startsWith('image/')) return
+    const url = URL.createObjectURL(file)
+    set(url)
+    return () => URL.revokeObjectURL(url)
+  }, [file])
+  return <List.Attachment name={file.name} src={src} />
+}
+
+function Files({ files }: { files?: File[] }) {
+  if (!files?.length) return null
+  return (
+    <span className="queue-files">
+      {files.map((file, i) => (
+        <LocalFile key={i} file={file} />
+      ))}
+    </span>
   )
 }

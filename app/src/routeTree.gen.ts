@@ -22,6 +22,7 @@ import { Route as DocsGlassRouteImport } from './routes/docs.glass'
 import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
 import { Route as DocsQuestionnaireRouteImport } from './routes/docs.questionnaire'
+import { Route as DocsQueueRouteImport } from './routes/docs.queue'
 import { Route as DocsSegmentedControlRouteImport } from './routes/docs.segmented-control'
 import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
@@ -96,6 +97,11 @@ const DocsQuestionnaireRoute = DocsQuestionnaireRouteImport.update({
   path: '/docs/questionnaire',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsQueueRoute = DocsQueueRouteImport.update({
+  id: '/docs/queue',
+  path: '/docs/queue',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsSegmentedControlRoute = DocsSegmentedControlRouteImport.update({
   id: '/docs/segmented-control',
   path: '/docs/segmented-control',
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
+  '/docs/queue': typeof DocsQueueRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
+  '/docs/queue': typeof DocsQueueRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
+  '/docs/queue': typeof DocsQueueRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/docs/kbd'
     | '/docs/menu'
     | '/docs/questionnaire'
+    | '/docs/queue'
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/docs/kbd'
     | '/docs/menu'
     | '/docs/questionnaire'
+    | '/docs/queue'
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/docs/kbd'
     | '/docs/menu'
     | '/docs/questionnaire'
+    | '/docs/queue'
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
@@ -293,6 +305,7 @@ export interface RootRouteChildren {
   DocsKbdRoute: typeof DocsKbdRoute
   DocsMenuRoute: typeof DocsMenuRoute
   DocsQuestionnaireRoute: typeof DocsQuestionnaireRoute
+  DocsQueueRoute: typeof DocsQueueRoute
   DocsSegmentedControlRoute: typeof DocsSegmentedControlRoute
   DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsShimmerRoute: typeof DocsShimmerRoute
@@ -396,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsQuestionnaireRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/queue': {
+      id: '/docs/queue'
+      path: '/docs/queue'
+      fullPath: '/docs/queue'
+      preLoaderRoute: typeof DocsQueueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/segmented-control': {
       id: '/docs/segmented-control'
       path: '/docs/segmented-control'
@@ -469,6 +489,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsKbdRoute: DocsKbdRoute,
   DocsMenuRoute: DocsMenuRoute,
   DocsQuestionnaireRoute: DocsQuestionnaireRoute,
+  DocsQueueRoute: DocsQueueRoute,
   DocsSegmentedControlRoute: DocsSegmentedControlRoute,
   DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsShimmerRoute: DocsShimmerRoute,

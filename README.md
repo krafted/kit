@@ -10,7 +10,7 @@ Run this command in a project with shadcn configured.
 bunx shadcn@latest add https://kit.krafted.dev/r/all-react.json
 ```
 
-Replace `react` with `vue`, `solid`, `lit`, `svelte` or `remix`. This installs all 17 components for that framework. Utilities are available separately.
+Replace `react` with `vue`, `solid`, `lit`, `svelte` or `remix`. This installs all 18 components for that framework. Utilities are available separately.
 
 ## Theme
 

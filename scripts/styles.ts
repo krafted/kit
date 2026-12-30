@@ -6,6 +6,7 @@ for (const component of [
   'kbd',
   'glass',
   'questionnaire',
+  'queue',
   'tooltip',
   'segmented-control',
   'command',

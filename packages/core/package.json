@@ -20,6 +20,7 @@
     "./badge": "./components/badge/badge.ts",
     "./kbd": "./components/kbd/kbd.ts",
     "./questionnaire": "./components/questionnaire/questionnaire.ts",
+    "./queue": "./components/queue/queue.ts",
     "./glass": "./components/glass/glass.ts",
     "./tooltip": "./components/tooltip/tooltip.ts",
     "./segmented-control": "./components/segmented-control/segmented-control.ts",
@@ -27,6 +28,7 @@
     "./command": "./components/command/command.ts"
   },
   "dependencies": {
+    "@pierre/trees": "1.5.0",
     "@chenglou/pretext": "^1",
     "fuzzysort": "3",
     "lucide": "^1.97.0"

@@ -25,6 +25,7 @@ const components = [
   'kbd',
   'glass',
   'questionnaire',
+  'queue',
   'tooltip',
   'segmented-control',
   'command',
@@ -93,10 +94,14 @@ async function makeItem(component: string, framework: string, ext: string) {
 function addDependencies(name: string, dependencies: string[]) {
   if (name === 'button-react') dependencies.push('@radix-ui/react-slot')
   if (name.startsWith('truncate-')) dependencies.push('@chenglou/pretext@^1.0.0')
+  queueDependency(name, dependencies)
   extraDependencies(name, dependencies)
 }
+function queueDependency(name: string, dependencies: string[]) {
+  if (name.startsWith('queue-')) dependencies.push('@pierre/trees@1.5.0')
+}
 function extraDependencies(name: string, dependencies: string[]) {
-  if (/^(kbd|command|questionnaire)-/.test(name)) dependencies.push('lucide@^1.97.0')
+  if (/^(kbd|command|questionnaire|queue)-/.test(name)) dependencies.push('lucide@^1.97.0')
   if (name.startsWith('command-')) dependencies.push('fuzzysort@^3.1.0')
 }
 function runtime(framework: string) {
@@ -146,7 +151,7 @@ function rowHighlight(component: string) {
   )
 }
 function iconMask(component: string) {
-  return ['command', 'kbd', 'questionnaire'].includes(component)
+  return ['command', 'kbd', 'questionnaire', 'queue'].includes(component)
     ? [read('lib/icon-mask.ts', 'packages/core/lib/icon-mask.ts')]
     : []
 }

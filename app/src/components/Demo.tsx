@@ -70,7 +70,7 @@ export function Stage({
             placeholder={placeholder(selected, mode.placeholder)}
           />
           <Composer.Toolbar>
-            <Tools say={d.say} />
+            <Tools say={d.say} attach={d.attach} />
             <span className="meter" role="img" aria-label={mode.status} />
             <Composer.Action />
           </Composer.Toolbar>
@@ -82,11 +82,22 @@ export function Stage({
     </div>
   )
 }
-function Tools({ say }: { say: (text: string) => void }) {
+function Tools({ say, attach }: { attach: (files: File[]) => void; say: (text: string) => void }) {
   const files = useRef<HTMLInputElement>(null)
   return (
     <>
-      <input hidden ref={files} type="file" onChange={(e) => say(e.target.value.split('\\').pop() ?? '')} />
+      <input
+        hidden
+        ref={files}
+        type="file"
+        multiple
+        onChange={(e) => {
+          const selected = Array.from(e.target.files ?? [])
+          attach(selected)
+          say(selected.map((f) => f.name).join(', '))
+          e.target.value = ''
+        }}
+      />
       <span className="composer-tools">
         <Hint label="Choose local attachment">
           <Button

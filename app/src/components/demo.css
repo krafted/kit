@@ -19,48 +19,32 @@
   padding: 36px 28px;
   grid-template-columns: minmax(0, 1fr);
 }
-.queue {
-  margin: 0;
-  /* Both toolbar controls are centered 24px from the box edge. */
-  --queue-icon: 12px;
-  --glass-blur: 3px;
-  --queue-action: 24px;
-  padding-block: 0 3px;
-  padding-inline: calc(24px - var(--queue-icon) / 2) calc(24px - var(--queue-action) / 2);
-  list-style: none;
+.queue[data-queue] {
   max-height: 155px;
-  overflow: auto;
+  padding-bottom: 3px;
 }
-.queue li,
-.queue button,
-.ak-bar button {
+.ak-bar button,
+.queue-actions,
+.queue-actions button,
+.queue-files {
   display: flex;
   align-items: center;
 }
-.queue li {
-  height: 38px;
-  gap: 6px;
-  color: var(--muted-foreground);
-}
-.queue li + li {
-  border-top: 1px solid var(--line);
-}
-.notice {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.queue li > span {
+.queue [data-queue-item] > span:not(.queue-files) {
   flex: 1;
+  min-width: 0;
 }
-.queue svg {
-  width: var(--queue-icon);
-  height: var(--queue-icon);
-  color: var(--muted-foreground);
-  flex-shrink: 0;
+.queue-files {
+  gap: 3px;
+  max-width: 30%;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-.queue button {
-  min-width: var(--queue-action);
+.queue-actions {
+  gap: 6px;
+}
+.queue-actions button {
+  min-width: 24px;
   height: 26px;
   justify-content: center;
   border-radius: 7px;
@@ -68,9 +52,19 @@
   gap: 3px;
   padding: 0 5px;
 }
-.queue button:hover {
+.queue-actions svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.queue-actions button:hover {
   background: var(--soft);
   color: var(--text);
+}
+.notice {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .composer-tools {
   display: inline-flex;
@@ -133,35 +127,32 @@
   }
 }
 @container (max-width:540px) {
-  .queue {
+  .queue[data-queue] {
     max-height: 230px;
-    --queue-icon: 14px;
-    --queue-action: 36px;
-    padding-bottom: 4px;
   }
-  .queue li {
-    height: auto;
+  .queue [data-queue-item] {
     display: grid;
-    grid-template-columns: 18px minmax(0, 1fr) auto auto;
-    gap: 4px;
-    padding: 10px 0 5px;
+    grid-template-columns: 24px minmax(0, 1fr);
+    row-gap: 2px;
+    padding-block: 4px;
+    padding-inline-end: 6px;
   }
-  .queue li > span {
-    grid-column: 2/-1;
-    color: var(--text);
-    line-height: 1.5;
+  .queue .queue-files {
+    grid-column: 2;
+    max-width: 100%;
   }
-  .queue li > svg {
-    align-self: start;
-    margin-top: 3px;
-  }
-  .queue button {
-    height: 34px;
-    gap: 6px;
-  }
-  .queue button.steer {
+  .queue-actions {
     grid-column: 2;
     justify-self: end;
+  }
+  .queue-actions button {
+    height: 34px;
+    min-width: 36px;
+    gap: 6px;
+  }
+  .queue-actions svg {
+    width: 14px;
+    height: 14px;
   }
   .ak-composer[data-size='compact']:not([data-filled]) .meter {
     display: none;

@@ -1,3 +1,4 @@
+import { queueExamples } from './queue-examples'
 import { vueScript, vueTemplate } from './snippets'
 import type { Framework } from './frameworks'
 export const primitives = [
@@ -6,6 +7,7 @@ export const primitives = [
   'glass',
   'context-menu',
   'questionnaire',
+  'queue',
   'tooltip',
   'segmented-control',
   'command',
@@ -25,6 +27,7 @@ const symbols = {
   glass: 'Glass',
   'context-menu': 'ContextMenu',
   questionnaire: 'Questionnaire',
+  queue: 'Queue',
   kbd: 'Kbd',
   badge: 'Badge',
   command: 'Command',
@@ -234,6 +237,10 @@ function primitiveHeader(name: Primitive) {
   )
 }
 export function primitiveExample(name: Primitive, fw: Framework) {
+  if (name === 'queue') return queueExamples[fw.id as keyof typeof queueExamples]
+  return standardExample(name, fw)
+}
+function standardExample(name: Exclude<Primitive, 'queue'>, fw: Framework) {
   const header = primitiveHeader(name)
   if (fw.id === 'svelte') return svelteExample(name, header)
   if (fw.id === 'lit') return [litHeader(name, header), 'export const example = html`\n' + lit[name] + '\n`']
@@ -273,7 +280,7 @@ ${body}
   return [header, example]
 }
 
-function svelteExample(name: Primitive, header: string) {
+function svelteExample(name: Exclude<Primitive, 'queue'>, header: string) {
   let body = examples[name]
     .replace('onClick={duplicate}', 'onclick={duplicate}')
     .replace('style={{ position: "relative" }}', 'style="position:relative"')
@@ -286,6 +293,7 @@ function svelteExample(name: Primitive, header: string) {
 }
 function vueExample(example: string) {
   return example
+    .replace('onReorder={reorder}', '@reorder="reorder"')
     .replace('questions={questions} onSubmit={save}', ':questions="questions" :on-submit="save"')
     .replace('items={items} onSelect={select}', ':items="items" @select="select"')
     .replace('keys={["Command", "K"]}', `:keys="['Command', 'K']"`)

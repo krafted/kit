@@ -15,6 +15,7 @@
     "./badge": "./components/badge/badge.tsx",
     "./kbd": "./components/kbd/kbd.tsx",
     "./questionnaire": "./components/questionnaire/questionnaire.tsx",
+    "./queue": "./components/queue/queue.tsx",
     "./glass": "./components/glass/glass.tsx",
     "./tooltip": "./components/tooltip/tooltip.tsx",
     "./segmented-control": "./components/segmented-control/segmented-control.tsx",

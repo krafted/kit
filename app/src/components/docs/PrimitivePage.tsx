@@ -1,3 +1,4 @@
+import { QueueGuide, QueuePreview } from './QueueGuide'
 import { SegmentedPreview, SegmentedGuide } from './SegmentedGuide'
 import { KbdPreview, KbdGuide } from './KbdGuide'
 import { TooltipPreview, TooltipGuide } from './TooltipGuide'
@@ -31,6 +32,7 @@ const previews = {
   'segmented-control': SegmentedPreview,
   kbd: KbdPreview,
   tooltip: TooltipPreview,
+  queue: QueuePreview,
   questionnaire: QuestionnairePreview,
   glass: GlassPreview,
   badge: BadgePreview,
@@ -49,6 +51,7 @@ const guides = {
   'segmented-control': SegmentedGuide,
   kbd: KbdGuide,
   tooltip: TooltipGuide,
+  queue: QueueGuide,
   questionnaire: QuestionnaireGuide,
   glass: GlassGuide,
   badge: BadgeGuide,
@@ -64,6 +67,7 @@ const guides = {
 const descriptions = {
   'context-menu': 'Right-click or long-press to open actions at the pointer.',
   glass: 'Layer content over a translucent surface that refracts the background.',
+  queue: 'Reorder pending messages and preview attached files and images.',
   questionnaire: 'Collect answers one question at a time with choices, shortcuts and freeform responses.',
   'segmented-control': 'Choose one of several related options in a compact horizontal group.',
   command: 'Find and run actions with keyboard navigation, fuzzy search and nested menus.',

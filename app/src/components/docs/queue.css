@@ -1,0 +1,17 @@
+.queue-preview[data-queue] {
+  max-width: 480px;
+  border-radius: 17px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding-block: 4px;
+}
+.queue-preview [data-queue-item] {
+  min-height: 46px;
+}
+.queue-preview [data-queue-item] > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.queue-preview img {
+  display: block;
+}
