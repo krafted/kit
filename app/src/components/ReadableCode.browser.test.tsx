@@ -62,3 +62,30 @@ it('changes token and gutter colors together without remounting the code block',
     host.remove()
   }
 })
+
+it('keeps the number gutter clear and fades only the hidden edges of scrollable code', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  host.className = 'snippet'
+  host.style.width = '260px'
+  const root = createRoot(host)
+  try {
+    root.render(<ReadableCode name="Chat.tsx" contents={frameworks[0].example} numbered />)
+    const code = () => host.querySelector('diffs-container')?.shadowRoot?.querySelector('code')
+    await expect.poll(() => code()?.style.maskImage).toContain('linear-gradient')
+    const scroll = code()!
+    const number = scroll.querySelector('[data-column-number]')!
+    expect(getComputedStyle(number).borderRightWidth).toBe('0px')
+    const start = scroll.style.maskImage
+    scroll.scrollLeft = 60
+    await expect.poll(() => scroll.style.maskImage).not.toBe(start)
+    const middle = scroll.style.maskImage
+    scroll.scrollLeft = scroll.scrollWidth
+    await expect.poll(() => scroll.style.maskImage).not.toBe(middle)
+    expect(scroll.style.maskImage).toContain('linear-gradient')
+    host.style.width = '1500px'
+    await expect.poll(() => scroll.style.maskImage).toBe('')
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})

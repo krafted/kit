@@ -4,8 +4,6 @@
 .source {
   --diffs-font-size: var(--ui);
   --diffs-min-number-column-width: 3ch;
-  --gutter-divider: 1px;
-  --diffs-gap-style: var(--gutter-divider) solid var(--line);
   --kit-code-top: 2px;
   --diffs-line-height: 26px;
   --diffs-bg: var(--code-bg);
@@ -21,7 +19,7 @@
   padding: 6px 12px;
   min-height: 54px;
 }
-.docs .snippet button {
+.docs .snippet .code-actions {
   top: 12px;
   right: 7px;
 }
@@ -45,7 +43,7 @@
   overflow: hidden;
   mask-image: linear-gradient(#000b, transparent);
 }
-.source[data-open='false'] .snippet button {
+.source[data-open='false'] .snippet .code-actions {
   display: none;
 }
 .source > button {
@@ -75,7 +73,7 @@
   align-items: center;
   height: 46px;
   gap: 12px;
-  padding: 0 44px 0 16px;
+  padding: 0 76px 0 16px;
   font-family: var(--mono);
   --segment-height: 26px;
   --segment-padding: 8px;
@@ -87,19 +85,17 @@
     --segment-font-size: 12px;
   }
 }
-@container (width < 270px) {
+@container (width < 320px) {
   .terminal-bar {
-    padding-inline: 8px 40px;
-    gap: 6px;
     --segment-padding: 2px;
   }
 }
 .terminal .snippet {
-  padding-right: 12px;
+  padding-inline: 12px;
   min-height: 0;
   padding-block: 0 6px;
 }
-.terminal .snippet button {
+.terminal .snippet .code-actions {
   top: -38px;
 }
 .docs .snippet diffs-container {
@@ -140,10 +136,10 @@
   font: var(--ui) var(--mono);
   height: 46px;
   gap: 12px;
-  padding: 0 16px;
+  padding: 0 76px 0 16px;
   margin: -6px -12px 0;
 }
-.docs .snippet:has(.snippet-heading) button {
+.docs .snippet:has(.snippet-heading) .code-actions {
   top: 8px;
 }
 .source[data-open='false'] .snippet {
@@ -154,13 +150,4 @@
 }
 .source .snippet:has(.snippet-heading) {
   padding-inline: 12px;
-}
-.source .snippet-heading,
-.docs article > .snippet[data-numbered] .snippet-heading {
-  padding-left: 12px;
-  gap: calc(2ch + var(--gutter-divider));
-}
-.source .file-icon,
-.docs article > .snippet[data-numbered] .file-icon {
-  margin-left: calc(5ch - 16px);
 }

@@ -1,9 +1,10 @@
+import { Button } from '@kit/react/button'
 import { Hint } from '../Hint'
 import { SegmentedControl } from '@kit/react/segmented-control'
 import { useFeedback } from '../../lib/useFeedback'
 import { FileIcon } from './FileIcon'
-import { Check, Copy } from 'lucide-react'
-import { usePackageManager } from '../../lib/preferences'
+import { Check, Copy, WrapText } from 'lucide-react'
+import { useCodeWrap, usePackageManager } from '../../lib/preferences'
 import { managers } from '../../lib/snippets'
 import { ReadableCode } from '../ReadableCode'
 export function Code({
@@ -17,18 +18,39 @@ export function Code({
   numbered?: boolean
   markup?: string
 }) {
+  const [wrap, toggle] = useCodeWrap(filename)
   return (
     <div data-numbered={numbered} data-source={value} className={filename ? 'snippet' : 'command'}>
       <Heading filename={filename} markup={markup} />
       <ReadableCode
+        wrap={wrap}
         key={value}
         name={filename ?? 'quick.sh'}
         contents={value}
         numbered={numbered}
         markup={markup}
       />
-      <CopyButton value={value} />
+      <div className="code-actions">
+        <WrapButton wrap={wrap} toggle={toggle} />
+        <CopyButton value={value} />
+      </div>
     </div>
+  )
+}
+function WrapButton({ wrap, toggle }: { wrap: boolean; toggle: () => void }) {
+  return (
+    <Hint label={wrap ? 'Disable line wrapping' : 'Wrap lines'}>
+      <Button
+        size="sm"
+        shape="square"
+        variant="ghost"
+        aria-label="Wrap lines"
+        aria-pressed={wrap}
+        onClick={toggle}
+      >
+        <WrapText aria-hidden />
+      </Button>
+    </Hint>
   )
 }
 function hiddenHeading(filename: string, markup?: string) {
@@ -51,9 +73,9 @@ function CopyButton({ value }: { value: string }) {
   return (
     <>
       <Hint label={status}>
-        <button onClick={copy} aria-label={status}>
+        <Button size="sm" shape="square" variant="ghost" onClick={copy} aria-label={status}>
           {status === 'Copied' ? <Check /> : <Copy />}
-        </button>
+        </Button>
       </Hint>
       <span role="status">{status !== 'Copy code' && status}</span>
     </>

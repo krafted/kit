@@ -1,4 +1,4 @@
-import { lazy, useState } from 'react'
+import { Fragment, lazy, useState } from 'react'
 import { ChevronDown, Download } from 'lucide-react'
 import { primitives } from '../../lib/primitives'
 import { frameworks, type Framework } from '../../lib/frameworks'
@@ -83,7 +83,14 @@ function File({ file }: { file: Source }) {
     <div className="manual-file" data-expanded={open}>
       <button aria-expanded={open} aria-controls={file.path} onClick={() => set(!open)}>
         <FileIcon name={file.path} />
-        <span>{file.path}</span>
+        <span>
+          {file.path.split(/(?<=\/)/).map((part, index) => (
+            <Fragment key={index}>
+              {part}
+              <wbr />
+            </Fragment>
+          ))}
+        </span>
         <ChevronDown size={16} />
       </button>
       <div id={file.path}>

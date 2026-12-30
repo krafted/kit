@@ -39,18 +39,14 @@
 }
 .manual-file > button {
   width: 100%;
-  padding: 0 48px 0 12px;
+  padding: 6px 78px 6px 16px;
   display: grid;
-  grid-template-columns: calc(6ch + var(--gutter-divider)) minmax(0, 1fr) 16px;
-  gap: 1ch;
+  grid-template-columns: 16px minmax(0, 1fr) 16px;
+  gap: 12px;
   text-align: left;
-  height: 46px;
+  min-height: 46px;
   justify-content: space-between;
   font: var(--ui) var(--mono);
-}
-.manual-file > button .file-icon {
-  justify-self: end;
-  margin-right: 1ch;
 }
 .manual-file > button span {
   overflow-wrap: anywhere;
@@ -60,12 +56,13 @@
   transform: rotate(180deg);
 }
 .docs .manual-file .snippet {
+  position: static;
   margin: 0;
   padding: 0 12px 6px;
   border-radius: 0 0 14px 14px;
 }
-.docs .manual-file .snippet button {
-  top: -39px;
+.docs .manual-file .snippet .code-actions {
+  top: 8px;
 }
 .manual-file[data-expanded='false'] diffs-container {
   max-height: 144px;

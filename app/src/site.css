@@ -163,23 +163,29 @@ code {
 }
 .command {
   background: var(--code-bg);
-  padding: 8px 40px 8px 12px;
+  padding: 8px 76px 8px 12px;
   --diffs-font-family: var(--mono);
   --diffs-font-size: var(--ui);
   --diffs-line-height: 26px;
 }
-:is(.snippet, .command) button {
+.code-actions {
+  display: flex;
+  gap: 1px;
   position: absolute;
   right: 9px;
   top: 12px;
+}
+.code-actions button {
   color: var(--muted);
-  width: 30px;
-  height: 30px;
+}
+.code-actions button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--soft);
 }
 :is(.snippet, .command) svg {
   width: 16px;
 }
-:is(.snippet, .command) > [role='status'] {
+.code-actions [role='status'] {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -216,7 +222,7 @@ footer a {
 }
 .snippet {
   background: var(--code-bg);
-  padding: 8px 46px 8px 12px;
+  padding: 8px 76px 8px 12px;
   color: var(--text);
   min-height: 56px;
   --diffs-font-family: var(--mono);
@@ -230,6 +236,7 @@ footer a {
   color: var(--text);
 }
 diffs-container {
+  --diffs-gap-style: none;
   color-scheme: inherit;
 }
 :is(.snippet, .command) diffs-container {

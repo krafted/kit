@@ -45,3 +45,10 @@ function createPreference<T>(key: string, choices: readonly T[], id: (choice: T)
 
 export const useFramework = createPreference('kit.framework', frameworks, (fw) => fw.id)
 export const usePackageManager = createPreference('kit.packageManager', managers, (manager) => manager.name)
+
+const useOverflow = createPreference('kit.codeOverflow', ['default', 'wrap', 'scroll'] as const, (v) => v)
+export function useCodeWrap(filename?: string) {
+  const [mode, save] = useOverflow()
+  const wrap = mode === 'default' ? filename === 'quick.sh' : mode === 'wrap'
+  return [wrap, () => save(wrap ? 'scroll' : 'wrap')] as const
+}
