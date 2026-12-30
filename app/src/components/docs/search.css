@@ -24,7 +24,7 @@
   box-shadow: 0 24px 100px #0004;
 }
 .docs-search::backdrop {
-  background: #0006;
+  background: var(--overlay);
   backdrop-filter: blur(4px);
 }
 html:has(.docs-search[open]) {

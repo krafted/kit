@@ -107,7 +107,7 @@ function PreferredInstructions() {
 
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
-  expect(files).toHaveLength(12)
+  expect(files).toHaveLength(13)
   for (const file of files) {
     const icon = file.querySelector('use')!
     expect(icon.parentElement!.getAttribute('data-icon-token')).toBeTruthy()

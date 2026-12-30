@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { glassClass, glass } from '../glass/glass'
 import { classes as base } from './tooltip.gen'
 import './tooltip.gen.css'

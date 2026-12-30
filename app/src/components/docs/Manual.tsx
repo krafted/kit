@@ -61,8 +61,9 @@ function Steps({ fw, url, item, component }: { fw: Framework; url: string; item:
       <li>
         Add the component.
         <p>
-          Unzip into <code>components/</code> or copy the files below, keeping the folder structure.{' '}
-          {folders(component, item.files)}
+          Unzip into <code>components/</code> or copy the files below, keeping the folder structure. Keep{' '}
+          <code>theme.css</code> next to <code>{component}/</code>. Reuse your existing theme when adding more
+          components.
         </p>
         <a className="source-download" href={url} download>
           <Download size={15} aria-hidden="true" />
@@ -97,21 +98,5 @@ function File({ file }: { file: Source }) {
         <Code filename={file.path} value={file.content} markup={file.markup} numbered />
       </div>
     </div>
-  )
-}
-
-function folders(component: string, files: Source[]) {
-  const names = [...new Set(files.map((file) => file.path.split('/')[0]))]
-  if (!files[0].path.startsWith(component + '/'))
-    return (
-      <>
-        Keep the files inside <code>{component}/</code>.
-      </>
-    )
-  return (
-    <>
-      Keep these folders side by side in <code>components/</code> — {names.join(', ')}. Skip dependencies
-      already installed.
-    </>
   )
 }

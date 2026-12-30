@@ -18,7 +18,7 @@
 }
 #sections strong {
   display: block;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-weight: 500;
 }
 #sections a:hover,
@@ -127,7 +127,7 @@
 .framework-picker [aria-haspopup] svg,
 .framework-picker .chosen {
   margin-inline-start: auto;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 #sections .framework-picker {
   display: none;

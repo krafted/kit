@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { glassClass, glassPopovers } from '../glass/glass'
 import { classes as base } from './selection-group.gen'
 import './selection-group.gen.css'

@@ -4,17 +4,17 @@ import { it, expect } from 'vitest'
 
 type File = { path: string; content: string }
 const registry = JSON.parse(readFileSync('app/public/r/registry.json', 'utf8')) as {
-  items: { name: string; type: string; files: File[] }[]
+  items: { name: string; type: string; files: File[]; registryDependencies?: string[] }[]
 }
 const widgets = registry.items.filter((item) => item.type === 'registry:component')
 it.each(widgets)('ships the editable $name files shown in Manual', ({ name, files }) => {
   const component = name.split('-').slice(0, -1).join('-')
   const zip = unzipSync(readFileSync('app/public/r/' + name + '.zip'))
   const manual = JSON.parse(readFileSync('app/generated/' + name + '.json', 'utf8')) as { files: File[] }
-  const prefix = sourcePrefix(component)
-  expect(Object.keys(zip)).toEqual(manual.files.map((file) => prefix + file.path))
+  expect(strFromU8(zip['theme.css'])).toBe(readFileSync('packages/core/theme.css', 'utf8'))
+  expect(Object.keys(zip)).toEqual(manual.files.map((file) => file.path))
   for (const file of manual.files) {
-    const source = strFromU8(zip[prefix + file.path])
+    const source = strFromU8(zip[file.path])
     expect(source).toBe(file.content)
     expect(source).not.toMatch(/\.gen\.|@kit\//)
   }
@@ -32,22 +32,6 @@ it.each(['menu', 'selection-group'])('includes Button in registry and manual %s 
   }
 })
 
-function sourcePrefix(component: string) {
-  return [
-    'composer',
-    'menu',
-    'context-menu',
-    'questionnaire',
-    'tooltip',
-    'turn-trail',
-    'selection-group',
-    'tabs',
-    'truncate',
-    'command',
-  ].includes(component)
-    ? ''
-    : component + '/'
-}
 it.each(['react', 'solid', 'lit', 'vue', 'svelte', 'remix'])(
   'includes Truncate and scroll helpers in Tabs for %s',
   (fw) => {
@@ -73,4 +57,15 @@ it.each(['react', 'solid', 'lit', 'vue', 'svelte', 'remix'])('installs every %s 
   expect(bundle.files.map((file) => file.content)).toEqual(files.map((file) => file.content))
   expect(new Set(bundle.files.map((file) => file.path)).size).toBe(files.length)
   expect(new Set(bundle.dependencies).size).toBe(bundle.dependencies.length)
+})
+
+it('installs the same theme file for standalone components and bundles', () => {
+  const theme = JSON.parse(readFileSync('app/public/r/theme.json', 'utf8'))
+  expect(theme.files[0].target).toBe('@components/theme.css')
+  expect(theme.files[0].content).toBe(readFileSync('packages/core/theme.css', 'utf8'))
+  for (const item of registry.items.filter((entry) =>
+    ['registry:component', 'registry:block'].includes(entry.type),
+  )) {
+    expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/theme.json')
+  }
 })

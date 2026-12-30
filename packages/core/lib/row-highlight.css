@@ -15,7 +15,7 @@
   transform: translate3d(0, var(--kit-row-y), 0);
 }
 [data-command-list][data-row-highlight]::before {
-  border-radius: calc(var(--command-radius, 24px) - 6px);
+  border-radius: calc(var(--command-radius, var(--radius-xl)) - 6px);
 }
 [data-row-highlight='destructive']::before {
   background: var(--kit-danger-highlight);

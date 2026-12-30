@@ -1,11 +1,11 @@
 /* Generated from command.stylex.ts by bun styles */
 [data-command] {
-  --command-muted: light-dark(#494949, #c2c2c2);
+  --command-muted: var(--subtle-foreground);
   container-type: inline-size;
   overflow: clip;
 }
 [data-command]:focus-within {
-  border-color: light-dark(#bbb, #414141);
+  border-color: var(--focus-border);
 }
 [data-command-bar] {
   display: flex;
@@ -20,9 +20,9 @@
   padding: 0;
   min-width: 0;
   flex: 1;
-  color: light-dark(#171717, #eee);
+  color: var(--secondary-foreground);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--text-md);
   background: transparent;
   border: 0;
   outline: none;
@@ -97,7 +97,7 @@
   background: var(--kit-item-highlight);
 }
 [data-command-index][aria-disabled='true'] {
-  opacity: 0.48;
+  opacity: var(--disabled);
   cursor: default;
 }
 [data-command-index][data-danger] {
@@ -135,7 +135,7 @@
   text-underline-offset: 3px;
 }
 [data-command-detail] {
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--command-muted);
   max-width: 30%;
   white-space: nowrap;
@@ -170,8 +170,8 @@
   transform: scaleX(-1);
 }
 .x9r1u3d{border-color:transparent}
-.x1daqem3{border-radius:calc(var(--command-radius,24px) - 6px)}
-.xqc8fq9{border-radius:var(--command-radius,24px)}
+.x1jrw2wb{border-radius:calc(var(--command-radius,var(--radius-xl)) - 6px)}
+.x1jmr4u0{border-radius:var(--command-radius,var(--radius-xl))}
 .x1y0btm7{border-style:solid}
 .xmkeg23{border-width:1px}
 .x883omv{gap:10px}
@@ -179,11 +179,11 @@
 .xqin4a2{padding-inline:14px}
 .x6s0dn4:not(#\#){align-items:center}
 .x9f619:not(#\#){box-sizing:border-box}
-.x98f61v:not(#\#){color:light-dark(#222,#ededed)}
+.x154ywzv:not(#\#){color:var(--secondary-foreground)}
 .x1ypdohk:not(#\#){cursor:pointer}
 .x78zum5:not(#\#){display:flex}
-.xjb2p0i:not(#\#){font-family:inherit}
-.xif65rj:not(#\#){font-size:14px}
+.xhtk421:not(#\#){font-family:var(--font-sans)}
+.x1fxxpgq:not(#\#){font-size:var(--text-sm)}
 .x37zpob:not(#\#){line-height:1.4}
 .x1rohswg:not(#\#){scrollbar-width:none}
 .x1oxamwp:not(#\#):not(#\#){max-height:var(--command-height,370px)}

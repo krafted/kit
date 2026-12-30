@@ -1,3 +1,4 @@
+import '../../theme.css'
 import {
   horizontal,
   clamp,

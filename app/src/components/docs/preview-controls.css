@@ -17,7 +17,7 @@
   font-variant-numeric: tabular-nums;
 }
 .preview-controls [aria-haspopup] > span {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .preview-controls [role='menu'] {
   min-width: 140px;

@@ -24,7 +24,7 @@
 }
 .steps p {
   margin: 8px 0 16px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   line-height: 1.6;
 }
 .steps a {

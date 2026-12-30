@@ -75,7 +75,7 @@
   justify-content: flex-end;
 }
 [data-turn-trail] button[aria-current] {
-  --current-ink: var(--trail-active, #b8b8b8);
+  --current-ink: var(--trail-active);
 }
 @media (pointer: coarse) {
   [data-turn-trail] {

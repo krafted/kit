@@ -26,6 +26,7 @@ import { Route as DocsSegmentedControlRouteImport } from './routes/docs.segmente
 import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
 import { Route as DocsTabsRouteImport } from './routes/docs.tabs'
+import { Route as DocsThemeRouteImport } from './routes/docs.theme'
 import { Route as DocsTooltipRouteImport } from './routes/docs.tooltip'
 import { Route as DocsTruncateRouteImport } from './routes/docs.truncate'
 import { Route as DocsTurnTrailRouteImport } from './routes/docs.turn-trail'
@@ -115,6 +116,11 @@ const DocsTabsRoute = DocsTabsRouteImport.update({
   path: '/docs/tabs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsThemeRoute = DocsThemeRouteImport.update({
+  id: '/docs/theme',
+  path: '/docs/theme',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsTooltipRoute = DocsTooltipRouteImport.update({
   id: '/docs/tooltip',
   path: '/docs/tooltip',
@@ -149,6 +155,7 @@ export interface FileRoutesByFullPath {
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/tabs': typeof DocsTabsRoute
+  '/docs/theme': typeof DocsThemeRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -171,6 +178,7 @@ export interface FileRoutesByTo {
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/tabs': typeof DocsTabsRoute
+  '/docs/theme': typeof DocsThemeRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -194,6 +202,7 @@ export interface FileRoutesById {
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/tabs': typeof DocsTabsRoute
+  '/docs/theme': typeof DocsThemeRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -218,6 +227,7 @@ export interface FileRouteTypes {
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/tabs'
+    | '/docs/theme'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/tabs'
+    | '/docs/theme'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/tabs'
+    | '/docs/theme'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -285,6 +297,7 @@ export interface RootRouteChildren {
   DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsShimmerRoute: typeof DocsShimmerRoute
   DocsTabsRoute: typeof DocsTabsRoute
+  DocsThemeRoute: typeof DocsThemeRoute
   DocsTooltipRoute: typeof DocsTooltipRoute
   DocsTruncateRoute: typeof DocsTruncateRoute
   DocsTurnTrailRoute: typeof DocsTurnTrailRoute
@@ -411,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsTabsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/theme': {
+      id: '/docs/theme'
+      path: '/docs/theme'
+      fullPath: '/docs/theme'
+      preLoaderRoute: typeof DocsThemeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/tooltip': {
       id: '/docs/tooltip'
       path: '/docs/tooltip'
@@ -453,6 +473,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsShimmerRoute: DocsShimmerRoute,
   DocsTabsRoute: DocsTabsRoute,
+  DocsThemeRoute: DocsThemeRoute,
   DocsTooltipRoute: DocsTooltipRoute,
   DocsTruncateRoute: DocsTruncateRoute,
   DocsTurnTrailRoute: DocsTurnTrailRoute,

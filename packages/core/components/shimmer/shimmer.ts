@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { classes } from './shimmer.gen'
 import './shimmer.gen.css'
 export { classes }

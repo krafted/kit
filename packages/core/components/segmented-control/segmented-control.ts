@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { classes } from './segmented-control.gen'
 import './segmented-control.gen.css'
 export { classes }

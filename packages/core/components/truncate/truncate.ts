@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { textTooltip } from '../tooltip/tooltip'
 import { classes } from './truncate.gen'
 import './truncate.gen.css'

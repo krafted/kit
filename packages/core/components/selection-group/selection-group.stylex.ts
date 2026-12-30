@@ -10,14 +10,14 @@ const s = stylex.create({
     width: 'max-content',
     maxWidth: 'calc(100vw - 16px)',
     boxSizing: 'border-box',
-    borderRadius: 13,
+    borderRadius: 'calc(var(--radius-lg) + 1px)',
     borderWidth: 0,
     borderStyle: 'solid',
     userSelect: 'none',
     overflowX: 'auto',
     scrollbarWidth: 'none',
-    fontFamily: 'inherit',
-    fontSize: 14,
+    fontFamily: 'var(--font-sans)',
+    fontSize: 'var(--text-sm)',
   },
 })
 export const classes = { toolbar: stylex.props(s.toolbar).className }

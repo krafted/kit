@@ -23,12 +23,9 @@ export async function manualSource(item: Item, items: Item[]) {
   const manual = ['composer', 'context-menu'].includes(component)
     ? { files: item.files, dependencies: [] }
     : await primitive(item, component)
-  const dep = companion(component)
-  const source = dep.length ? await withDependency(component, dep, item, items, manual) : manual
-  const entries = source.files.map((file) => [
-    dep.length ? file.path : component + '/' + file.path,
-    strToU8(file.content),
-  ])
+  const source = await withDependency(component, companion(component), item, items, manual)
+  source.files.push({ path: 'theme.css', content: await Bun.file('packages/core/theme.css').text() })
+  const entries = source.files.map((file) => [file.path, strToU8(file.content)])
   await Bun.write('app/public/r/' + item.name + '.zip', zipSync(Object.fromEntries(entries)))
   return { name: item.name, ...source }
 }

@@ -18,7 +18,7 @@
   top: 25%;
   height: 50%;
   width: 1px;
-  background: light-dark(#dedede, #333);
+  background: var(--divider);
   pointer-events: none;
 }
 [data-selection-toolbar] button svg {
@@ -36,9 +36,9 @@
   [data-selection-toolbar] {
     transition:
       opacity 110ms,
-      scale 130ms ease-out,
-      display 130ms allow-discrete,
-      overlay 130ms allow-discrete;
+      scale var(--duration-fast) var(--ease),
+      display var(--duration-fast) allow-discrete,
+      overlay var(--duration-fast) allow-discrete;
     opacity: 0;
     scale: 0.94;
   }
@@ -54,13 +54,13 @@
 .x1anvkwx{inset:auto}
 .x1ghz6dp{margin:0}
 .xfawy5m{padding:4px}
-.x9h44rk:not(#\#){border-radius:13px}
+.x1xdc2u9:not(#\#){border-radius:calc(var(--radius-lg) + 1px)}
 .x1y0btm7:not(#\#){border-style:solid}
 .xc342km:not(#\#){border-width:0}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
 .xlrrn2g:not(#\#):not(#\#){column-gap:9px}
-.xjb2p0i:not(#\#):not(#\#){font-family:inherit}
-.xif65rj:not(#\#):not(#\#){font-size:14px}
+.xhtk421:not(#\#):not(#\#){font-family:var(--font-sans)}
+.x1fxxpgq:not(#\#):not(#\#){font-size:var(--text-sm)}
 .xixxii4:not(#\#):not(#\#){position:fixed}
 .x1rohswg:not(#\#):not(#\#){scrollbar-width:none}
 .x87ps6o:not(#\#):not(#\#){user-select:none}

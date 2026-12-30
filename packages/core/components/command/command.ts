@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { ArrowLeft, ChevronRight, Search } from 'lucide'
 import { mask } from '../../lib/icon-mask'
 import fuzzysort from 'fuzzysort'

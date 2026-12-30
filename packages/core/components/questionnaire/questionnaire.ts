@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { ChevronLeft, ChevronRight, X, MessageCircleQuestionMark, Pencil, Info, type IconNode } from 'lucide'
 import { highlightRow } from '../../lib/row-highlight'
 import { mask } from '../../lib/icon-mask'

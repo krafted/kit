@@ -1,10 +1,10 @@
 [data-command] {
-  --command-muted: light-dark(#494949, #c2c2c2);
+  --command-muted: var(--subtle-foreground);
   container-type: inline-size;
   overflow: clip;
 }
 [data-command]:focus-within {
-  border-color: light-dark(#bbb, #414141);
+  border-color: var(--focus-border);
 }
 [data-command-bar] {
   display: flex;
@@ -19,9 +19,9 @@
   padding: 0;
   min-width: 0;
   flex: 1;
-  color: light-dark(#171717, #eee);
+  color: var(--secondary-foreground);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--text-md);
   background: transparent;
   border: 0;
   outline: none;
@@ -96,7 +96,7 @@
   background: var(--kit-item-highlight);
 }
 [data-command-index][aria-disabled='true'] {
-  opacity: 0.48;
+  opacity: var(--disabled);
   cursor: default;
 }
 [data-command-index][data-danger] {
@@ -134,7 +134,7 @@
   text-underline-offset: 3px;
 }
 [data-command-detail] {
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--command-muted);
   max-width: 30%;
   white-space: nowrap;

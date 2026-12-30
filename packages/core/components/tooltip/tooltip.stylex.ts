@@ -16,14 +16,14 @@ const s = stylex.create({
     justifyContent: 'center',
     gap: 6,
     textAlign: 'center',
-    fontFamily: 'inherit',
+    fontFamily: 'var(--font-sans)',
     fontWeight: 500,
-    fontSize: 'var(--tooltip-font-size,14px)',
+    fontSize: 'var(--tooltip-font-size,var(--text-sm))',
     lineHeight: '20px',
     overflowWrap: 'anywhere',
     pointerEvents: 'none',
     userSelect: 'none',
-    color: 'light-dark(#21201c,#eeeeec)',
+    color: 'var(--secondary-foreground)',
   },
 })
 export const classes = { root: stylex.props(s.root).className, content: stylex.props(s.content).className }

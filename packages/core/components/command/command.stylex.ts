@@ -4,14 +4,14 @@ const s = stylex.create({
     boxSizing: 'border-box',
     width: '100%',
     minWidth: 0,
-    color: 'light-dark(#222,#ededed)',
-    fontFamily: 'inherit',
-    fontSize: 14,
+    color: 'var(--secondary-foreground)',
+    fontFamily: 'var(--font-sans)',
+    fontSize: 'var(--text-sm)',
     lineHeight: 1.4,
     borderWidth: 1,
     borderStyle: 'solid',
     borderColor: 'transparent',
-    borderRadius: 'var(--command-radius, 24px)',
+    borderRadius: 'var(--command-radius, var(--radius-xl))',
     paddingTop: 5,
   },
   list: {
@@ -28,7 +28,7 @@ const s = stylex.create({
     paddingInline: 14,
     boxSizing: 'border-box',
     cursor: 'pointer',
-    borderRadius: 'calc(var(--command-radius, 24px) - 6px)',
+    borderRadius: 'calc(var(--command-radius, var(--radius-xl)) - 6px)',
   },
 })
 export const classes = {

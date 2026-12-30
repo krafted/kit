@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { classes } from './glass.gen'
 import './glass.gen.css'
 export const glassClass = classes.surface + ' kit-glass'

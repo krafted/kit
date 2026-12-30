@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { trackMenuFocus } from '../../lib/row-highlight'
 import { glassClass, glassPopovers } from '../glass/glass'
 import { classes as base } from './menu.gen'

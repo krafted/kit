@@ -2,6 +2,22 @@ import { utilities, titles, type Utility } from '../app/src/lib/utilities'
 import { companion } from './manual'
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
+const themeUrl = homepage + '/r/theme.json'
+const theme = {
+  $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+  name: 'theme',
+  title: 'Kit theme',
+  type: 'registry:file',
+  files: [
+    {
+      path: 'theme.css',
+      type: 'registry:file',
+      target: '@components/theme.css',
+      content: await Bun.file('packages/core/theme.css').text(),
+    },
+  ],
+}
+await Bun.write('app/public/r/theme.json', JSON.stringify(theme))
 const frameworks = { react: 'tsx', remix: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts', svelte: 'ts' }
 const components = [
   'composer',
@@ -36,7 +52,7 @@ await Bun.write(
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'kit',
     homepage,
-    items: [...items, ...utils, ...bundles],
+    items: [theme, ...items, ...utils, ...bundles],
   }),
 )
 
@@ -144,6 +160,7 @@ async function read(path: string, source: string) {
   return {
     path,
     content: (await Bun.file(source).text())
+      .replace("@import '../../theme.css'", "@import '../theme.css'")
       .replaceAll('../../lib/', './')
       .replaceAll("'../components/glass/glass'", "'../../glass/lib/glass'")
       .replaceAll("'../tooltip/tooltip'", "'../../tooltip/lib/tooltip'")
@@ -167,7 +184,7 @@ async function makeUtility(name: Utility) {
 
 function related(component: string, framework: string) {
   const dep = companion(component)
-  return dep.map((name) => homepage + '/r/' + name + '-' + framework + '.json')
+  return [themeUrl, ...dep.map((name) => homepage + '/r/' + name + '-' + framework + '.json')]
 }
 
 function title(component: string) {
@@ -184,6 +201,7 @@ async function makeBundle(framework: string) {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name,
     type: 'registry:block',
+    registryDependencies: [themeUrl],
     title: 'All Kit components for ' + framework,
     dependencies: [...new Set(selected.flatMap((item) => item.dependencies))],
     files: selected.flatMap((item) =>

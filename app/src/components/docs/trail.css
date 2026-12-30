@@ -37,16 +37,12 @@
   flex: none;
 }
 /* Match the final scroll offset and selection until the trail measures the chat. */
-.trail-frame [data-turn-trail] {
-  --trail-active: light-dark(#505050, #b8b8b8);
-  --trail-muted: light-dark(#bcbcbc, #444);
-}
 .trail-frame [data-turn-trail]:not(:has(> [aria-current])) {
   justify-content: flex-end;
   --start: var(--edge);
 }
 .trail-frame [data-turn-trail]:not(:has(> [aria-current])) > button:last-child {
-  --current-ink: var(--trail-active, #b8b8b8);
+  --current-ink: var(--trail-active);
 }
 .trail-chat:focus-visible {
   outline-offset: -2px;
@@ -91,7 +87,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .trail-meta {
   display: block;

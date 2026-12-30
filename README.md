@@ -12,6 +12,12 @@ bunx shadcn@latest add https://kit.krafted.dev/r/all-react.json
 
 Replace `react` with `vue`, `solid`, `lit`, `svelte` or `remix`. This installs all 17 components for that framework. Utilities are available separately.
 
+## Theme
+
+All six frameworks share [theme.css](packages/core/theme.css). Each registry install includes the same file at `components/theme.css`. Manual downloads include it alongside the component folders. Reuse the existing file when adding components.
+
+To install the defaults on their own, run `bunx shadcn@latest add https://kit.krafted.dev/r/theme.json` and import the installed stylesheet once. Set `color-scheme: light dark` on the root to follow the system. Unlayered overrides on the root or a container take precedence over the `kit.theme` layer. See the [theme reference](https://kit.krafted.dev/docs/theme) for examples.
+
 ## Develop
 
 Use Bun 1.5 and Node 22.12 or newer. Run `bun fmt`, `bun lint` and `bun check` directly. Bun reads formatting and lint rules from `bunfig.toml` and follows the project references in `tsconfig.json`. The root install uses the project-local prek binary to install Git hooks.

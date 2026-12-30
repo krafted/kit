@@ -21,8 +21,8 @@
 .x3nfvp2:not(#\#){display:inline-flex}
 .xwz0xwf:not(#\#){display:inline-grid}
 .x2lah0s:not(#\#){flex-shrink:0}
-.xjb2p0i:not(#\#){font-family:inherit}
-.xj124cq:not(#\#){font-size:var(--kbd-size,12px)}
+.xhtk421:not(#\#){font-family:var(--font-sans)}
+.x3xst01:not(#\#){font-size:var(--kbd-size,var(--text-xs))}
 .xh88oxj:not(#\#){font-weight:550}
 .xo5v014:not(#\#){line-height:1}
 .xxymvpz:not(#\#){vertical-align:middle}

@@ -28,7 +28,7 @@ article > .primitive-demo {
   top: calc(100% + 16px);
   left: 50%;
   transform: translateX(-50%);
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .grid .primitive-demo {
   border-radius: 0 0 16px 16px;
@@ -71,7 +71,7 @@ article > .primitive-demo {
 }
 .truncate-preview svg {
   flex: none;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .confirm-demo,
 .feedback-demo {
@@ -90,7 +90,7 @@ article > .primitive-demo {
 }
 .confirm-demo [role='status'] {
   font-size: var(--ui);
-  color: var(--muted);
+  color: var(--muted-foreground);
   text-align: center;
 }
 .feedback-demo button {
@@ -147,7 +147,7 @@ article > .primitive-demo.confirm-demo {
 }
 .context-target [role='status'] {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .project-folder {
   position: relative;
@@ -185,13 +185,13 @@ article > .primitive-demo.confirm-demo {
   }
 }
 .publish-state svg {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .publish-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--muted);
+  background: var(--muted-foreground);
   box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 10%, transparent);
   margin: 0 3px;
 }

@@ -1,3 +1,4 @@
+import { themeCommand, themeOverrides } from '../app/src/lib/theme-examples'
 import { routingExample } from '../app/src/lib/tabs-routing'
 import { samples as examples, type Utility, utilityCommand } from '../app/src/lib/utilities'
 import { manualSource } from './manual'
@@ -42,6 +43,7 @@ export async function generateSnippets(items: Item[], utils: Item[]) {
     )
   }
   blocks['ReviewTabs.tsx\n' + routingExample] = await render('ReviewTabs.tsx', routingExample)
+  await renderTheme(blocks, render)
   await renderUtilities(utils, blocks, render)
   await Bun.write('app/generated/snippets.json', JSON.stringify({ styles, blocks, icons: fileIcons() }))
 }
@@ -92,5 +94,18 @@ async function renderUtilities(
     blocks['example.ts\n' + examples[name]] = await render('example.ts', examples[name])
     for (const [, value] of addCommands([], utilityCommand(name), util))
       blocks['install.sh\n' + value] = await render('install.sh', value)
+  }
+}
+
+async function renderTheme(
+  blocks: Record<string, string>,
+  render: (name: string, contents: string, numbered?: boolean) => Promise<string>,
+) {
+  const theme = await Bun.file('packages/core/theme.css').text()
+  blocks['theme.css\n' + theme] = await render('theme.css', theme, true)
+  blocks['app.css\n' + themeOverrides] = await render('app.css', themeOverrides)
+  for (const { runner } of managers) {
+    const command = themeCommand.replace('bunx', runner)
+    blocks['install.sh\n' + command] = await render('install.sh', command)
   }
 }

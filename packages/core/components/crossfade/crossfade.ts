@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { classes } from './crossfade.gen'
 import './crossfade.gen.css'
 export { classes }

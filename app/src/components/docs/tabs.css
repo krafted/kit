@@ -21,7 +21,7 @@
   --row-inset: 12px;
   --row-icon: 16px;
   --row-gap: 9px;
-  background: color-mix(in srgb, var(--soft) 24%, transparent);
+  background: var(--selected);
   align-self: start;
   width: 100%;
   flex: none;
@@ -39,7 +39,7 @@
   min-width: 0;
 }
 .workspace-row svg {
-  color: var(--muted);
+  color: var(--muted-foreground);
   width: var(--row-icon);
   flex: none;
 }
@@ -72,7 +72,7 @@
   padding: 6px 12px;
 }
 .review-tabs [role='tabpanel'] svg {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .workspace-demo [data-tabs][data-orientation='vertical'] > [role='tabpanel'] {
   flex: 1;
@@ -83,7 +83,7 @@
   fill: currentColor;
 }
 .workspace-row .lucide-git-pull-request {
-  color: light-dark(#168043, #59cc89);
+  color: var(--success);
 }
 .workspace-row .lucide-git-merge {
   color: light-dark(#7640bd, #bd99ff);
@@ -91,7 +91,7 @@
 .row-detail {
   flex: none;
   margin-left: auto;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }

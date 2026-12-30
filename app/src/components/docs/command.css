@@ -17,7 +17,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
-  color: var(--muted);
+  color: var(--muted-foreground);
   left: 50%;
   transform: translateX(-50%);
 }

@@ -1,0 +1,85 @@
+/* Kit defaults. Unlayered project styles take precedence. */
+@layer kit.theme {
+  :where(:root) {
+    /* Surfaces */
+    --background: light-dark(#ffffff, #0a0a0a);
+    --foreground: light-dark(#0a0a0a, #fafafa);
+    --card: light-dark(#ffffff, #171717);
+    --popover: light-dark(#fdfdfc, #191918);
+    --overlay: #0006;
+    --code-bg: light-dark(#f6f7f8, #171717);
+    --muted: light-dark(#eeeeee, #262626);
+    --muted-foreground: light-dark(#666666, #a1a1a1);
+    --border: light-dark(#e5e5e5, #262626);
+    --divider: light-dark(#0000001c, #ffffff1c);
+
+    /* Interaction */
+    --control-fill: light-dark(#0001, #ffffff12);
+    --control-border: light-dark(#ccc, #484848);
+    --control-highlight: light-dark(#fff, #303030);
+    --subtle-foreground: light-dark(#494949, #c2c2c2);
+    --hover: light-dark(#f1f1f1, #1d1d1d);
+    --active: light-dark(#d4d4d4, #454545);
+    --selected: color-mix(in srgb, var(--muted) 24%, transparent);
+    --disabled: 0.5;
+    --ring: light-dark(#777777, #999999);
+    --field-border: light-dark(#dedede, transparent);
+    --focus-border: light-dark(#aaaaaa, #626262);
+
+    /* Actions and status */
+    --primary: light-dark(#181818, #ffffff);
+    --primary-foreground: light-dark(#ffffff, #111111);
+    --primary-hover: light-dark(#333333, #e5e5e5);
+    --secondary: light-dark(#e5e5e5, #303030);
+    --secondary-foreground: light-dark(#171717, #ededed);
+    --accent: #629fff;
+    --accent-foreground: #102136;
+    --destructive: #c42736;
+    --destructive-hover: #a81e2c;
+    --destructive-foreground: #ffffff;
+    --danger-text: light-dark(#a31130, #ff929a);
+    --danger-highlight: light-dark(rgb(205 16 50 / 10%), rgb(255 48 72 / 20%));
+    --success: light-dark(#168043, #59cc89);
+    --warning: light-dark(#925500, #ffc268);
+
+    /* Glass */
+    --glass-tint: light-dark(#fafaf9a6, #191918a6);
+    --glass-blur: 6px;
+    --glass-panel-tint: light-dark(#fdfdfdd9, #151515cc);
+    --glass-panel-blur: 12px;
+    --glass-field-tint: light-dark(#ffffffdb, #101010c4);
+    --glass-highlight: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 12%));
+
+    --glass-shadow:
+      inset 0 0 0 1px light-dark(#ffffff8c, #ffffff1a),
+      inset 1.5px 1.5px 1px -0.5px light-dark(#fffffff2, #ffffff47),
+      inset -1px -1px 1px -0.5px light-dark(#fff9, #ffffff1f),
+      inset 0 0 12px light-dark(#ffffff59, #ffffff0d), 0 6px 18px -6px light-dark(#21201c38, #000b),
+      0 1px 2px light-dark(#21201c14, #0006);
+
+    /* Turn trail */
+    --trail-active: light-dark(#505050, #b8b8b8);
+    --trail-muted: light-dark(#bcbcbc, #444444);
+    --trail-hover: #888888;
+
+    /* Geometry */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 24px;
+
+    /* Typography */
+    --font-sans: 'Geist Variable', system-ui, sans-serif;
+    --font-mono: 'Geist Mono Variable', monospace;
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-md: 16px;
+    --text-lg: 18px;
+
+    /* Motion */
+    --duration-fast: 130ms;
+    --duration-normal: 160ms;
+    --duration-slow: 240ms;
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}

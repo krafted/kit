@@ -31,6 +31,7 @@ export function Library() {
           Components
         </Link>
         <a href="#installation">Installation</a>
+        <Link to="/docs/theme">Theme</Link>
         <a href="/r/registry.json">
           Registry <ArrowUpRight size={14} />
         </a>

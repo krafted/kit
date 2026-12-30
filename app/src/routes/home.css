@@ -17,7 +17,7 @@
 .intro p {
   font-size: clamp(16px, 1.28vw, 19px);
   max-width: 46ch;
-  color: var(--muted);
+  color: var(--muted-foreground);
   line-height: 1.55;
   letter-spacing: -0.015em;
   margin: 22px auto 0;

@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { axis, edge, fadeLength, horizontal, scrollEdges, setOffset, wheel } from '../../lib/scroll-edges'
 import { glassClass, glassPopovers } from '../glass/glass'
 import { classes as base } from './tabs.gen'

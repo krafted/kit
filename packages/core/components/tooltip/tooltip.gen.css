@@ -36,9 +36,9 @@
   [data-kit-tip][data-follow]:not(:popover-open) {
     transition:
       opacity 110ms,
-      scale 130ms ease-out,
-      display 130ms allow-discrete,
-      overlay 130ms allow-discrete;
+      scale var(--duration-fast) var(--ease),
+      display var(--duration-fast) allow-discrete,
+      overlay var(--duration-fast) allow-discrete;
   }
 }
 .xf9remh{inset:0 auto auto 0}
@@ -50,10 +50,10 @@
 .xaope02:not(#\#){padding-inline:12px}
 .x6s0dn4:not(#\#):not(#\#){align-items:center}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
-.xpqzbnd:not(#\#):not(#\#){color:light-dark(#21201c,#eeeeec)}
+.x154ywzv:not(#\#):not(#\#){color:var(--secondary-foreground)}
 .xjp7ctv:not(#\#):not(#\#){display:contents}
-.xjb2p0i:not(#\#):not(#\#){font-family:inherit}
-.xx5u9r5:not(#\#):not(#\#){font-size:var(--tooltip-font-size,14px)}
+.xhtk421:not(#\#):not(#\#){font-family:var(--font-sans)}
+.x178at3a:not(#\#):not(#\#){font-size:var(--tooltip-font-size,var(--text-sm))}
 .xk50ysn:not(#\#):not(#\#){font-weight:500}
 .xl56j7k:not(#\#):not(#\#){justify-content:center}
 .x1fc57z9:not(#\#):not(#\#){line-height:20px}

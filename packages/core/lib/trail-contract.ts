@@ -36,8 +36,7 @@ export function trailTests(mount: Mount) {
       expect(second.offsetTop - first.offsetTop).toBe(10)
       expect(getComputedStyle(first, '::before').width).toBe('8px')
       expect(getComputedStyle(second, '::before').width).toBe('16px')
-      expect(getComputedStyle(first, '::before').backgroundColor).toBe('rgb(184, 184, 184)')
-      expect(getComputedStyle(second, '::before').backgroundColor).toBe('rgb(68, 68, 68)')
+      checkTrailColors(nav, first, second)
       expect(getComputedStyle(first, '::before').boxShadow).toBe('none')
       expect(nav.hasAttribute('data-after')).toBe(true)
       chat.scrollTop = 150
@@ -115,4 +114,13 @@ function interactionTests(mount: Mount) {
       dispose()
     }
   })
+}
+
+function checkTrailColors(nav: HTMLElement, first: HTMLElement, second: HTMLElement) {
+  nav.style.colorScheme = 'light'
+  expect(getComputedStyle(first, '::before').backgroundColor).toBe('rgb(80, 80, 80)')
+  expect(getComputedStyle(second, '::before').backgroundColor).toBe('rgb(188, 188, 188)')
+  nav.style.colorScheme = 'dark'
+  expect(getComputedStyle(first, '::before').backgroundColor).toBe('rgb(184, 184, 184)')
+  expect(getComputedStyle(second, '::before').backgroundColor).toBe('rgb(68, 68, 68)')
 }

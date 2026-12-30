@@ -3,6 +3,7 @@
   "type": "module",
   "private": true,
   "exports": {
+    "./theme.css": "./theme.css",
     "./composer.css": "./components/composer/composer.css",
     "./layout": "./lib/layout.ts",
     "./keyboard": "./lib/keyboard.ts",

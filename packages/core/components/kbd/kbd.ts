@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { mask } from '../../lib/icon-mask'
 import {
   Command,

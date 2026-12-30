@@ -1,3 +1,4 @@
+import '../../theme.css'
 import { classes } from './button.gen'
 import './button.gen.css'
 export type ButtonOptions = {

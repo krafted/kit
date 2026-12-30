@@ -3,7 +3,7 @@ import { Command, type CommandItem } from '@kit/react/command'
 import { Kbd } from '@kit/react/kbd'
 import { Search, FileText, Hash } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { componentPages, utilityPages, headings, slug } from '../../lib/docs-navigation'
+import { themePage, componentPages, utilityPages, headings, slug } from '../../lib/docs-navigation'
 import { Hint } from '../Hint'
 import './search.css'
 
@@ -16,6 +16,7 @@ function destinations(name?: string) {
     ...group('Pages', [
       { title: 'Introduction', href: '/' },
       componentPages[0],
+      themePage,
       { title: 'Registry', href: '/r/registry.json' },
     ]),
     ...group('Components', componentPages.slice(1)),

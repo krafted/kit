@@ -23,7 +23,8 @@ export const utilityPages = [
   { title: 'Action Feedback', href: '/docs/action-feedback' },
   { title: 'Confirm Action', href: '/docs/confirm-action' },
 ] as const
-export const pages = [...componentPages, ...utilityPages]
+export const themePage = { title: 'Theme', href: '/docs/theme' } as const
+export const pages = [themePage, ...componentPages, ...utilityPages]
 
 export function neighbors(name: string) {
   const index = pages.findIndex((page) => page.title === name)
@@ -33,15 +34,24 @@ export function neighbors(name: string) {
 const sections = ['Preview', 'Installation', 'Usage', 'Composition', 'API Reference', 'Accessibility']
 const buttonSections = [...sections.slice(0, 4), 'Variants', 'Shapes', 'Sizes', ...sections.slice(4)]
 const tabSections = [...sections.slice(0, 4), 'Routing', ...sections.slice(4)]
+const pageSections: Record<string, string[]> = {
+  Tabs: tabSections,
+  Button: buttonSections,
+  Theme: ['Preview', 'Installation', 'Customization', 'Reference'],
+}
 export function headings(name: string) {
-  if (name === 'Tabs') return tabSections
-  return name === 'Button' ? buttonSections : sections
+  return pageSections[name] ?? sections
 }
 export const slug = (title: string) => title.toLowerCase().replaceAll(' ', '-')
 
-export const mainLinks = [{ title: 'Home', href: '/' }, { title: 'Docs', href: '/docs/composer' }, pages[0]]
+export const mainLinks = [
+  { title: 'Home', href: '/' },
+  { title: 'Docs', href: '/docs/composer' },
+  componentPages[0],
+]
 export const sectionLinks = [
   { title: 'Introduction', href: '/' },
   { title: 'Installation', href: '#installation' },
+  themePage,
   { title: 'Registry', href: '/r/registry.json' },
 ]

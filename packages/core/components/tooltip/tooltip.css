@@ -35,8 +35,8 @@
   [data-kit-tip][data-follow]:not(:popover-open) {
     transition:
       opacity 110ms,
-      scale 130ms ease-out,
-      display 130ms allow-discrete,
-      overlay 130ms allow-discrete;
+      scale var(--duration-fast) var(--ease),
+      display var(--duration-fast) allow-discrete,
+      overlay var(--duration-fast) allow-discrete;
   }
 }
