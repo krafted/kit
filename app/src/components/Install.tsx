@@ -1,11 +1,11 @@
 import { Check, Copy, Terminal, ArrowRight } from 'lucide-react'
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 export function Code({ value, command }: { value: string; command?: boolean }) {
   return (
     <div className={command ? 'command' : 'snippet'}>
-      <pre>
+      <pre tabIndex={0}>
         <code>
           {command ? (
             <>
@@ -45,6 +45,7 @@ function CopyButton({ value }: { value: string }) {
   )
 }
 export function Install({ docs }: { docs?: boolean }) {
+  const origin = useRegistryOrigin()
   const [fw, set] = useState<Framework>(frameworks[0])
   return (
     <>
@@ -57,10 +58,7 @@ export function Install({ docs }: { docs?: boolean }) {
         </div>
         <div className="controls">
           <Picker fw={fw} set={set} />
-          <Code
-            command
-            value={`bunx shadcn@latest add https://agentkit.krafted.dev/r/composer-${fw.id}.json`}
-          />
+          <Code command value={`bunx shadcn@latest add ${origin}/r/composer-${fw.id}.json`} />
           {docs ? (
             <p>
               Run in a {fw.name} project with a configured components.json. The registry copies the component,
@@ -108,4 +106,12 @@ function Picker({ fw, set }: { fw: Framework; set: (fw: Framework) => void }) {
       ))}
     </div>
   )
+}
+
+function useRegistryOrigin() {
+  const [origin, setOrigin] = useState('https://agentkit-eta-one.vercel.app')
+  useEffect(() => {
+    if (location.hostname === 'agentkit.krafted.dev') setOrigin(location.origin)
+  }, [])
+  return origin
 }

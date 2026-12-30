@@ -1,0 +1,11 @@
+.tools
+skills
+.agents
+.claude
+.codex
+.cursor
+**/__screenshots__
+app/dist
+app/public/r
+.github
+.env*
