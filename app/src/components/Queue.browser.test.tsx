@@ -24,9 +24,13 @@ it.each([320, 720])('aligns both queue edges with the toolbar at %ipx', async (w
       expect(line.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
       const text = rows[1].querySelector('span')!.getBoundingClientRect()
       expect(parseFloat(line.left)).toBeCloseTo(text.left - rows[1].getBoundingClientRect().left)
-      expect(line.right).toBe('0px')
-      const edge = host.querySelector('.ak-composer')!.getBoundingClientRect().right
-      expect(rows[1].getBoundingClientRect().right).toBeCloseTo(edge)
+      const action = rows[1].querySelector('.queue-delete')!.getBoundingClientRect()
+      expect(parseFloat(line.right)).toBeCloseTo(rows[1].getBoundingClientRect().right - action.right)
+      const more = rows[1].querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!
+      expect(more.offsetWidth > 0).toBe(width === 320)
+      expect(rows[1].querySelector<HTMLElement>('.queue-direct')!.offsetWidth > 0).toBe(width === 720)
+      expect(text.right).toBeLessThan(action.left)
+      expect(text.top + text.height / 2).toBeCloseTo(action.top + action.height / 2, 0)
       const plus = center(host.querySelector('.attachment')!)
       const model = host.querySelector('.model')!.getBoundingClientRect()
       const attachment = host.querySelector('.attachment')!.getBoundingClientRect()
@@ -37,6 +41,24 @@ it.each([320, 720])('aligns both queue edges with the toolbar at %ipx', async (w
         expect(center(row.querySelector('button[aria-label^="Delete message"] svg')!)).toBeCloseTo(stop)
       }
     }
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})
+
+it('edits a queued message from the compact actions menu', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  host.style.width = '320px'
+  const root = createRoot(host)
+  try {
+    root.render(<Demo>Composer</Demo>)
+    await expect.poll(() => host.querySelectorAll('.queue-more').length).toBe(2)
+    const menu = host.querySelector('.queue-more')!
+    menu.querySelector('button')!.click()
+    await expect.poll(() => menu.querySelector(':popover-open')).toBeTruthy()
+    menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')[1].click()
+    await expect.poll(() => host.querySelector('textarea')?.value).toMatch(/changelog/i)
   } finally {
     root.unmount()
     host.remove()

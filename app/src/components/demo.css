@@ -25,7 +25,7 @@
 }
 .ak-bar button,
 .queue-actions,
-.queue-actions button,
+.queue-actions .queue-action,
 .queue-files {
   display: flex;
   align-items: center;
@@ -41,9 +41,10 @@
   scrollbar-width: none;
 }
 .queue-actions {
+  flex: none;
   gap: 6px;
 }
-.queue-actions button {
+.queue-actions .queue-action {
   min-width: 24px;
   height: 26px;
   justify-content: center;
@@ -52,12 +53,12 @@
   gap: 3px;
   padding: 0 5px;
 }
-.queue-actions svg {
+.queue-actions .queue-action svg {
   width: 12px;
   height: 12px;
   flex: none;
 }
-.queue-actions button:hover {
+.queue-actions .queue-action:hover {
   background: var(--soft);
   color: var(--text);
 }
@@ -126,31 +127,27 @@
     gap: 4px;
   }
 }
-@container (max-width:540px) {
-  .queue[data-queue] {
-    max-height: 230px;
+@container (width > 540px) {
+  .queue-actions .queue-more {
+    display: none !important;
   }
+}
+@container (max-width:540px) {
   .queue [data-queue-item] {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    row-gap: 2px;
-    padding-block: 4px;
     --queue-end: 6px;
   }
-  .queue .queue-files {
-    grid-column: 2;
-    max-width: 100%;
-  }
   .queue-actions {
-    grid-column: 2;
-    justify-self: end;
+    gap: 1px;
   }
-  .queue-actions button {
+  .queue-actions .queue-direct {
+    display: none;
+  }
+  .queue-actions .queue-action {
     height: 34px;
     min-width: 36px;
     gap: 6px;
   }
-  .queue-actions svg {
+  .queue-actions .queue-action svg {
     width: 14px;
     height: 14px;
   }

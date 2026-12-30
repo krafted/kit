@@ -2,7 +2,7 @@
   display: flex;
   min-height: 38px;
   gap: 6px;
-  padding-inline: 12px;
+  padding-inline: 12px var(--queue-end, 12px);
 }
 [data-queue] {
   display: block;
@@ -15,6 +15,7 @@
   position: absolute;
   inset: 0 0 auto;
   inset-inline-start: var(--queue-inset);
+  inset-inline-end: var(--queue-end, 12px);
   height: 1px;
   background: color-mix(in srgb, var(--divider) 52%, transparent);
 }
@@ -90,13 +91,6 @@ video[data-queue-thumbnail] {
 html:has([data-queue-dragging]),
 html:has([data-queue-dragging]) * {
   cursor: grabbing !important;
-}
-.ak-addon > [data-queue] {
-  width: calc(100% + 4px) !important;
-  margin-inline-end: -4px;
-}
-.ak-addon > [data-queue] > [data-queue-item] {
-  padding-inline-end: calc(var(--queue-end, 12px) + 4px);
 }
 [data-queue-item]
   :is([data-queue-thumbnail], [data-lightbox-trigger]):has(

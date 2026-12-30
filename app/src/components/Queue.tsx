@@ -2,10 +2,11 @@ import { Attachment } from './QueueAttachment'
 import { Lightbox } from '@kit/react/lightbox'
 import { Queue as List } from '@kit/react/queue'
 import { useEffect } from 'react'
+import { Menu } from '@kit/react/menu'
 import { Hint } from './Hint'
 import { Truncate } from '@kit/react/truncate'
 import { useState, useLayoutEffect } from 'react'
-import { CornerDownRight, Pencil, Trash2 } from 'lucide-react'
+import { CornerDownRight, Ellipsis, Pencil, Trash2 } from 'lucide-react'
 export type Entry = { id: number; text: string; files?: File[] }
 type Props = {
   entries: Entry[]
@@ -30,24 +31,10 @@ export function Queue({ entries, edit, steer, remove, reorder }: Props) {
           <Truncate>{item.text}</Truncate>
           <Files files={item.files} />
           <div className="queue-actions">
-            <Hint label="Use immediately">
-              <button
-                type="button"
-                className="steer"
-                aria-label={`Steer with message ${index + 1}`}
-                onClick={() => steer(item)}
-              >
-                <CornerDownRight />
-                Steer
-              </button>
-            </Hint>
-            <Hint label="Edit message">
-              <button type="button" aria-label={`Edit message ${index + 1}`} onClick={() => edit(item)}>
-                <Pencil />
-              </button>
-            </Hint>
+            <MessageActions item={item} index={index} steer={steer} edit={edit} />
             <Hint label="Delete message">
               <button
+                className="queue-action queue-delete"
                 type="button"
                 aria-label={`Delete message ${index + 1}`}
                 onClick={() => remove(item.id)}
@@ -83,5 +70,65 @@ function Files({ files }: { files?: File[] }) {
         <LocalFile key={i} file={file} />
       ))}
     </Lightbox.Root>
+  )
+}
+
+type ActionProps = Pick<Props, 'steer' | 'edit'> & { item: Entry; index: number }
+function MessageActions({ item, index, steer, edit }: ActionProps) {
+  return (
+    <>
+      <Hint label="Use immediately">
+        <button
+          type="button"
+          className="queue-action queue-direct"
+          aria-label={`Steer with message ${index + 1}`}
+          onClick={() => steer(item)}
+        >
+          <CornerDownRight />
+          Steer
+        </button>
+      </Hint>
+      <Hint label="Edit message">
+        <button
+          className="queue-action queue-direct"
+          type="button"
+          aria-label={`Edit message ${index + 1}`}
+          onClick={() => edit(item)}
+        >
+          <Pencil />
+        </button>
+      </Hint>
+
+      <MoreActions item={item} index={index} steer={steer} edit={edit} />
+    </>
+  )
+}
+function MoreActions({ item, index, steer, edit }: ActionProps) {
+  return (
+    <Menu.Root className="queue-more">
+      <Menu.Trigger
+        className="queue-action"
+        variant="ghost"
+        size="sm"
+        shape="square"
+        aria-label={`More actions for message ${index + 1}`}
+      >
+        <Ellipsis />
+      </Menu.Trigger>
+      <Menu.Content aria-label="Message actions" side="top">
+        <Menu.Item onClick={() => steer(item)}>
+          <Menu.Icon>
+            <CornerDownRight />
+          </Menu.Icon>
+          Steer
+        </Menu.Item>
+        <Menu.Item onClick={() => edit(item)}>
+          <Menu.Icon>
+            <Pencil />
+          </Menu.Icon>
+          Edit
+        </Menu.Item>
+      </Menu.Content>
+    </Menu.Root>
   )
 }
