@@ -66,6 +66,7 @@ html:has(.docs-search[open]) {
   gap: 6px;
 }
 .key-examples {
+  --kbd-size: 11px;
   gap: 20px;
   justify-content: center;
   flex-wrap: wrap;
