@@ -373,7 +373,7 @@ function previousTip() {
 function bind(trigger: HTMLElement, tip: HTMLElement) {
   const controller = new AbortController()
   const transition = motion(tip, trigger)
-  const restore = describe(trigger, tip)
+  const restore = tip.ariaHidden === 'true' ? () => {} : describe(trigger, tip)
   const guard = popupGuard(
     trigger,
     () => {
@@ -437,5 +437,30 @@ export function connectTooltip(root: HTMLElement) {
   return () => {
     observer.disconnect()
     release()
+  }
+}
+
+// The trigger already exposes the full text to assistive technology.
+export function textTooltip(trigger: HTMLElement, text: string) {
+  const tip = document.createElement('span')
+  tip.className = classes.content
+  tip.dataset.kitTip = ''
+  tip.role = 'tooltip'
+  tip.ariaHidden = 'true'
+  tip.popover = 'manual'
+  const label = document.createElement('span')
+  label.dataset.tipLabel = ''
+  label.textContent = text
+  tip.append(label)
+  document.body.append(tip)
+  const release = bind(trigger, tip)
+  return {
+    update(value: string) {
+      if (label.textContent !== value) label.textContent = value
+    },
+    release() {
+      release()
+      tip.remove()
+    },
   }
 }

@@ -83,10 +83,12 @@ function ellipsisTests(mount: Mount) {
         root.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))
         expect(root.getAnimations({ subtree: true })).toHaveLength(0)
         expect(root.style.maskImage).toBe('')
-        expect(root.tabIndex).toBe(-1)
+        await checkTooltip(root, path)
         host.style.width = '50ch'
         await expect.poll(() => root.textContent).toBe(path)
         expect(label()).toBeNull()
+        await expect.poll(() => root.tabIndex).toBe(-1)
+        expect(document.querySelector('[data-kit-tip]:popover-open')).toBeNull()
       } finally {
         release()
         host.remove()
@@ -119,4 +121,16 @@ function checkFade(root: HTMLElement) {
   expect(style.maskImage).toContain('clamp(0px, -')
   reveal.currentTime = Number(reveal.effect!.getTiming().duration)
   expect(style.getPropertyValue('--kit-truncate-offset')).toBe('0px')
+}
+
+async function checkTooltip(root: HTMLElement, path: string) {
+  await expect.poll(() => root.tabIndex).toBe(0)
+  const tip = () => document.querySelector('[data-kit-tip]:popover-open')
+  root.dispatchEvent(new PointerEvent('pointerover', { pointerType: 'mouse' }))
+  expect(tip()?.textContent).toBe(path)
+  expect(root.hasAttribute('aria-describedby')).toBe(false)
+  await userEvent.keyboard('{Escape}')
+  expect(tip()).toBeNull()
+  await userEvent.tab()
+  await expect.poll(() => tip()?.textContent).toBe(path)
 }

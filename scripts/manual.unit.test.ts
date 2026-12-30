@@ -42,6 +42,7 @@ function sourcePrefix(component: string) {
     'turn-trail',
     'selection-group',
     'tabs',
+    'truncate',
     'command',
   ].includes(component)
     ? ''
@@ -55,6 +56,8 @@ it.each(['react', 'solid', 'lit', 'vue', 'svelte', 'remix'])(
     expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/truncate-' + fw + '.json')
     const zip = unzipSync(readFileSync(path + '.zip'))
     expect(zip['truncate/lib/truncate.stylex.ts']).toBeDefined()
+    expect(zip['tooltip/lib/tooltip.ts']).toBeDefined()
+    expect(strFromU8(zip['truncate/lib/truncate.ts'])).toContain('../../tooltip/lib/tooltip')
     expect(zip['tabs/lib/scroll-edges.ts']).toBeDefined()
   },
 )

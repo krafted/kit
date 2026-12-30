@@ -50,8 +50,9 @@ export function TruncateGuide() {
       <h2 id="accessibility">Accessibility</h2>
       <p>
         In fade mode, hover or focus an overflowing line to start the loop. Press Escape to stop it. Swipe or
-        use the arrow keys to scroll manually. Reduced motion turns off automatic scrolling. Both variants
-        give screen readers the full text once.
+        use the arrow keys to scroll manually. Reduced motion turns off automatic scrolling. In ellipsis mode,
+        hover, focus or swipe onto the shortened line to see the full text in a tooltip. Both variants give
+        screen readers the full text once.
       </p>
     </>
   )

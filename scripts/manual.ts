@@ -7,7 +7,8 @@ export function companion(component: string) {
   const companions: Record<string, string[]> = {
     command: ['badge', 'kbd', 'glass'],
     composer: ['glass'],
-    tabs: ['truncate', 'glass'],
+    tabs: ['truncate', 'tooltip', 'glass'],
+    truncate: ['tooltip', 'glass'],
     menu: ['button', 'glass'],
     'context-menu': ['menu', 'button', 'glass'],
     questionnaire: ['button', 'tooltip', 'glass'],

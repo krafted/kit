@@ -1,3 +1,4 @@
+import { textTooltip } from '../tooltip/tooltip'
 import { classes } from './truncate.gen'
 import './truncate.gen.css'
 export { classes }
@@ -151,8 +152,7 @@ export type TruncateOptions = {
 export function connectTruncate(root: HTMLElement) {
   function connect() {
     if (root.dataset.truncateVariant !== 'ellipsis') return marquee(root)
-    if (root.dataset.truncatePosition === 'middle') return middle(root)
-    return () => {}
+    return ellipsis(root)
   }
   let release = connect()
   const changes = new MutationObserver(() => {
@@ -163,6 +163,43 @@ export function connectTruncate(root: HTMLElement) {
   return () => {
     changes.disconnect()
     release()
+  }
+}
+
+function ellipsis(root: HTMLElement) {
+  const track = root.firstElementChild as HTMLElement
+  const source = track.firstElementChild as HTMLElement
+  const center = root.dataset.truncatePosition === 'middle' ? middle(root) : undefined
+  const manage = autoFocus(root)
+  const trigger = root.closest<HTMLElement>('button,a[href],[tabindex]') ?? root
+  let hint: ReturnType<typeof textTooltip> | undefined
+  function clear() {
+    hint?.release()
+    hint = undefined
+    if (manage) root.removeAttribute('tabindex')
+  }
+  function overflows() {
+    center?.update()
+    return center ? source.offsetWidth > root.clientWidth : track.scrollWidth > track.clientWidth
+  }
+  function update() {
+    if (!overflows()) return clear()
+    if (hint) return hint.update(source.textContent)
+    show()
+  }
+  function show() {
+    if (root.closest('[data-kit-tip-trigger]')) return
+    if (manage) root.tabIndex = 0
+    hint = textTooltip(trigger, source.textContent)
+  }
+  const disconnect = observe(root, source, update)
+  document.fonts.addEventListener('loadingdone', update)
+  // The first resize notification runs after any explicit Tooltip has attached.
+  return () => {
+    document.fonts.removeEventListener('loadingdone', update)
+    disconnect()
+    center?.release()
+    clear()
   }
 }
 
@@ -197,16 +234,17 @@ function middle(root: HTMLElement) {
     source.style.opacity = ''
     label.remove()
   }
-  const disconnect = observe(root, source, update)
   void import('@chenglou/pretext').then((module) => {
     if (disposed) return
     measure = module
     update()
   })
-  return () => {
-    disposed = true
-    disconnect()
-    restore()
+  return {
+    update,
+    release() {
+      disposed = true
+      restore()
+    },
   }
 }
 

@@ -146,6 +146,7 @@ async function read(path: string, source: string) {
     content: (await Bun.file(source).text())
       .replaceAll('../../lib/', './')
       .replaceAll("'../components/glass/glass'", "'../../glass/lib/glass'")
+      .replaceAll("'../tooltip/tooltip'", "'../../tooltip/lib/tooltip'")
       .replaceAll("'../glass/glass'", "'../../glass/lib/glass'"),
   }
 }
