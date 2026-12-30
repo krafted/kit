@@ -18,7 +18,7 @@ export function composerTests(mount: Mount) {
     dispose()
   })
   it('grows a compact pill with the draft and collapses when cleared', async () => {
-    dispose = mount(root, { onSubmit, variant: 'compact' })
+    dispose = mount(root, { onSubmit, variant: 'compact', onStop: vi.fn() })
     await checkPill(root)
   })
   const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault())
@@ -32,7 +32,7 @@ export function composerTests(mount: Mount) {
     const onStop = vi.fn()
     dispose = mount(root, { onSubmit, onStop, addon: 'Queued' })
     await expect.element(page.getByText('Queued')).toBeVisible()
-    checkGlow(root)
+    await checkGlow(root)
     expect(getComputedStyle(root.querySelector('form')!).borderRadius).toBe('28px')
     await page.getByRole('textbox', { name: 'Prompt' }).fill('follow-up')
     await userEvent.keyboard('{Enter}')
@@ -54,24 +54,33 @@ export function composerTests(mount: Mount) {
     expect(onSubmit).not.toHaveBeenCalled()
   })
 }
-function checkGlow(root: HTMLElement) {
-  const halo = root.querySelector('.ak-halo')!
-  expect(getComputedStyle(halo).getPropertyValue('--ak-glow').trim()).toBe('#f04291')
-  const [motion] = halo.getAnimations({ subtree: true })
+async function checkGlow(root: HTMLElement) {
+  const light = root.querySelector<HTMLElement>('.ak-flare')!
+  expect(getComputedStyle(light).getPropertyValue('--ak-glow').trim()).toBe('#f04291')
+  await vi.waitFor(() => expect(light.getAnimations()).toHaveLength(1))
+  const [motion] = light.getAnimations()
   expect(motion.effect?.getTiming()).toMatchObject({ duration: 4000, iterations: Infinity })
-  checkCorners(halo.querySelector('span')!, motion)
+  checkSpeed(light, motion)
+  return motion
 }
 
-// At each corner midpoint the light must stay on the rounded border.
-function checkCorners(track: HTMLElement, motion: Animation) {
-  const radius = parseFloat(getComputedStyle(track).borderRadius)
+// Sample every 10 ms, including the points where straight edges meet the arcs.
+function checkSpeed(light: HTMLElement, motion: Animation) {
+  const radius = parseFloat(getComputedStyle(light).borderRadius)
+  const x = light.offsetWidth / 2 - radius
+  const y = light.offsetHeight / 2 - radius
+  const step = (4 * (x + y) + 2 * Math.PI * radius) / 400
   motion.pause()
-  for (const time of [850, 1150, 2850, 3150]) {
-    motion.currentTime = time
-    const position = new DOMMatrix(getComputedStyle(track, '::before').transform)
-    const dx = track.clientWidth / 2 - Math.abs(position.m41) - radius
-    const dy = track.clientHeight / 2 - Math.abs(position.m42) - radius
-    expect(Math.abs(Math.hypot(dx, dy) - radius)).toBeLessThan(1)
+  motion.currentTime = 0
+  let prev = new DOMMatrix(getComputedStyle(light).transform)
+  for (let i = 1; i <= 400; i++) {
+    motion.currentTime = i * 10
+    const pos = new DOMMatrix(getComputedStyle(light).transform)
+    const delta = Math.hypot(pos.m41 - prev.m41, pos.m42 - prev.m42)
+    expect(Math.abs(delta - step)).toBeLessThan(step * 0.02)
+    const corner = Math.hypot(Math.max(0, Math.abs(pos.m41) - x), Math.max(0, Math.abs(pos.m42) - y))
+    expect(Math.abs(corner - radius)).toBeLessThan(1)
+    prev = pos
   }
   motion.play()
 }
@@ -81,6 +90,7 @@ async function checkPill(root: HTMLElement) {
   await expect.element(field).toBeVisible()
   const box = root.querySelector<HTMLElement>('.ak-box')!
   await vi.waitFor(() => expect(box.offsetHeight).toBe(48))
+  const motion = await checkGlow(root)
   await field.fill('One')
   expect(getComputedStyle(box).borderColor).toBe('rgb(98, 98, 98)')
   expect(getComputedStyle(root.querySelector('textarea')!).outlineStyle).toBe('none')
@@ -95,6 +105,7 @@ async function checkPill(root: HTMLElement) {
   await field.fill('')
   await vi.waitFor(() => expect(box.offsetHeight).toBe(48))
   await expect.element(field).toHaveFocus()
+  expect(root.querySelector('.ak-flare')!.getAnimations()[0]).toBe(motion)
 }
 
 async function checkKeyboard(root: HTMLElement, onSubmit: ReturnType<typeof vi.fn>) {

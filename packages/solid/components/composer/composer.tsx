@@ -41,7 +41,9 @@ function Box(props: Layer) {
   return (
     <div {...div} class={'ak-box ' + (p.class ?? '')}>
       <span ref={halo} aria-hidden="true" class="ak-halo">
-        <span />
+        <span>
+          <span class="ak-flare" />
+        </span>
       </span>
       {p.children}
     </div>

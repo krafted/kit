@@ -112,64 +112,24 @@
     linear-gradient(black 0 0);
   mask-composite: exclude;
 }
-/* Move a prepainted highlight under a fixed rounded mask. */
-.ak-halo > span::before {
+.ak-flare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  will-change: transform;
+}
+.ak-flare::before {
   content: '';
   position: absolute;
-  inset: -50%;
-  background: radial-gradient(circle 110px, var(--ak-glow) 6%, transparent 100%);
-  will-change: transform;
-  animation: ak-orbit 4s linear infinite;
-}
-/* The layer is twice the box size. Its center travels between corner centers,
-   rotating the radius around each one. Counter-rotation keeps the layer aligned. */
-@keyframes ak-orbit {
-  0% {
-    transform: translate3d(0, calc(25% - var(--ak-radius)), 0) rotate(0deg) translateY(var(--ak-radius))
-      rotate(0deg);
-  }
-  20% {
-    transform: translate3d(calc(-25% + var(--ak-radius)), calc(25% - var(--ak-radius)), 0) rotate(0deg)
-      translateY(var(--ak-radius)) rotate(0deg);
-  }
-  22.5% {
-    transform: translate3d(calc(-25% + var(--ak-radius)), calc(25% - var(--ak-radius)), 0) rotate(90deg)
-      translateY(var(--ak-radius)) rotate(-90deg);
-  }
-  27.5% {
-    transform: translate3d(calc(-25% + var(--ak-radius)), calc(-25% + var(--ak-radius)), 0) rotate(90deg)
-      translateY(var(--ak-radius)) rotate(-90deg);
-  }
-  30% {
-    transform: translate3d(calc(-25% + var(--ak-radius)), calc(-25% + var(--ak-radius)), 0) rotate(180deg)
-      translateY(var(--ak-radius)) rotate(-180deg);
-  }
-  70% {
-    transform: translate3d(calc(25% - var(--ak-radius)), calc(-25% + var(--ak-radius)), 0) rotate(180deg)
-      translateY(var(--ak-radius)) rotate(-180deg);
-  }
-  72.5% {
-    transform: translate3d(calc(25% - var(--ak-radius)), calc(-25% + var(--ak-radius)), 0) rotate(270deg)
-      translateY(var(--ak-radius)) rotate(-270deg);
-  }
-  77.5% {
-    transform: translate3d(calc(25% - var(--ak-radius)), calc(25% - var(--ak-radius)), 0) rotate(270deg)
-      translateY(var(--ak-radius)) rotate(-270deg);
-  }
-  80% {
-    transform: translate3d(calc(25% - var(--ak-radius)), calc(25% - var(--ak-radius)), 0) rotate(360deg)
-      translateY(var(--ak-radius)) rotate(-360deg);
-  }
-  100% {
-    transform: translate3d(0, calc(25% - var(--ak-radius)), 0) rotate(360deg) translateY(var(--ak-radius))
-      rotate(-360deg);
-  }
+  inset: -110px;
+  background: radial-gradient(circle var(--ak-spread, 0px), var(--ak-glow) 6%, transparent 100%);
 }
 @media (prefers-reduced-motion: reduce) {
-  .ak-halo > span::before {
-    animation: none;
+  .ak-flare {
+    display: none;
+  }
+  .ak-halo > span {
     background: var(--ak-glow);
-    will-change: auto;
   }
 }
 @media (forced-colors: active) {

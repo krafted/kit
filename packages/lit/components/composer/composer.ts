@@ -49,7 +49,9 @@ function Addon(...children: unknown[]) {
 }
 function Box(...children: unknown[]) {
   return html`<div class="ak-box">
-    <span aria-hidden="true" class="ak-halo"><span></span></span>${children}
+    <span aria-hidden="true" class="ak-halo"
+      ><span><span class="ak-flare"></span></span></span
+    >${children}
   </div>`
 }
 function Toolbar(...children: unknown[]) {

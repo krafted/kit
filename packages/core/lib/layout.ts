@@ -1,10 +1,13 @@
+import { observeOrbit } from './orbit'
 // Observe the private halo node so consumer refs on the form and field stay untouched.
 export function observeLayout(anchor: Element) {
   const form = anchor.closest('form')!
+  const orbit = observeOrbit(form)
   const resize = new ResizeObserver(refresh)
   let addon: HTMLElement | null = null
   let width = 0
   function refresh() {
+    orbit.sync()
     const next = form.querySelector<HTMLElement>(':scope > .ak-addon')
     if (next !== addon) {
       resize.disconnect()
@@ -28,6 +31,7 @@ export function observeLayout(anchor: Element) {
   form.addEventListener('reset', reset)
   refresh()
   return () => {
+    orbit.disconnect()
     changes.disconnect()
     resize.disconnect()
     bounds.disconnect()

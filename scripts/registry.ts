@@ -23,6 +23,7 @@ async function makeItem([framework, ext]: string[]) {
         .replace('@agentkit/core/keyboard', './lib/keyboard')
         .replace('@agentkit/core/composer.css', './composer.css'),
     ),
+    file('lib/orbit.ts', await Bun.file('packages/core/lib/orbit.ts').text()),
     file('lib/layout.ts', await Bun.file('packages/core/lib/layout.ts').text()),
     file('lib/keyboard.ts', await Bun.file('packages/core/lib/keyboard.ts').text()),
     file('composer.css', await Bun.file('packages/core/components/composer/composer.css').text()),

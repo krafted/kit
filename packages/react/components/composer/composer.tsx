@@ -37,7 +37,9 @@ function Box({ className = '', children, ...props }: ComponentProps<'div'>) {
   return (
     <div {...props} className={'ak-box ' + className}>
       <span ref={halo} aria-hidden="true" className="ak-halo">
-        <span />
+        <span>
+          <span className="ak-flare" />
+        </span>
       </span>
       {children}
     </div>

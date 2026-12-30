@@ -60,7 +60,11 @@ const Box = defineComponent({
     onUnmounted(() => dispose?.())
     return () =>
       h('div', { class: 'ak-box' }, [
-        h('span', { 'aria-hidden': 'true', ref: halo, class: 'ak-halo' }, h('span')),
+        h(
+          'span',
+          { 'aria-hidden': 'true', ref: halo, class: 'ak-halo' },
+          h('span', h('span', { class: 'ak-flare' })),
+        ),
         slots.default?.(),
       ])
   },
