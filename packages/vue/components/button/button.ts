@@ -1,15 +1,18 @@
 import { defineComponent, h, type PropType } from 'vue'
 import { variantOf, buttonVariants, type ButtonOptions } from '@kit/core/button'
 export { buttonVariants }
+export const buttonProps = {
+  variant: String as PropType<ButtonOptions['variant']>,
+  shape: String as PropType<ButtonOptions['shape']>,
+  size: String as PropType<ButtonOptions['size']>,
+  disabled: Boolean,
+}
 export const Button = defineComponent({
   name: 'KitButton',
   inheritAttrs: false,
   props: {
-    variant: String as PropType<ButtonOptions['variant']>,
-    shape: String as PropType<ButtonOptions['shape']>,
-    size: String as PropType<ButtonOptions['size']>,
+    ...buttonProps,
     href: String,
-    disabled: Boolean,
   },
   setup(props, { attrs, slots }) {
     return () =>

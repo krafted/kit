@@ -10,11 +10,12 @@ primitiveTests((el, choose) => {
     h(Button, { disabled: true }, () => 'C'),
     h(Button, { disabled: true, href: '#hello' }, () => 'D'),
     h(Menu.Root, {}, () => [
-      h(Menu.Trigger, {}, () => 'Options'),
+      h(Menu.Trigger, { variant: 'outline', size: 'sm', shape: 'pill' }, () => 'Options'),
       h(Menu.Content, {}, () => [
-        h(Menu.Item, {}, () => 'One'),
+        h(Menu.Item, {}, () => [h(Menu.Icon), 'One']),
         h(Menu.Item, { disabled: true }, () => 'Two'),
-        h(Menu.RadioItem, { checked: true, onClick: choose }, () => 'Three'),
+        h(Menu.Separator),
+        h(Menu.RadioItem, { intent: 'destructive', checked: true, onClick: choose }, () => 'Three'),
       ]),
     ]),
   ])

@@ -6,10 +6,10 @@ const examples = {
   truncate: '<Truncate>Review the updated release notes before publishing.</Truncate>',
   button: '<Button variant="outline" size="md">Send</Button>',
   menu: `<Menu.Root>
-  <Menu.Trigger>Actions</Menu.Trigger>
+  <Menu.Trigger size="sm" variant="outline">Actions</Menu.Trigger>
   <Menu.Content>
     <Menu.Item onClick={copy}>Copy</Menu.Item>
-    <Menu.Item disabled>Delete</Menu.Item>
+    <Menu.Item intent="destructive">Delete</Menu.Item>
   </Menu.Content>
 </Menu.Root>`,
 }
@@ -17,10 +17,10 @@ const lit = {
   truncate: 'Truncate({}, "Review the updated release notes before publishing.")',
   button: 'Button({ variant: "outline", size: "md" }, "Send")',
   menu: `Menu.Root(
-  Menu.Trigger({}, "Actions"),
+  Menu.Trigger({ size: "sm", variant: "outline" }, "Actions"),
   Menu.Content({},
     Menu.Item({ onClick: copy }, "Copy"),
-    Menu.Item({ disabled: true }, "Delete"),
+    Menu.Item({ intent: "destructive" }, "Delete"),
   ),
 )`,
 }

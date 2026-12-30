@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@kit/react": "workspace:*",
     "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/geist-mono": "^6.0.1",
+    "@kit/core": "workspace:*",
+    "@kit/react": "workspace:*",
     "@pierre/diffs": "^1.7.3",
     "@tanstack/react-router": "^1.172.1",
     "@tanstack/react-start": "^1.170.3",

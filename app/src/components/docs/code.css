@@ -134,7 +134,7 @@
 .file-icon:is([data-icon-token='vue'], [data-icon-token='bash']) {
   color: #5ecc71;
 }
-.docs article > .snippet diffs-container,
+.docs article > .snippet:not([data-numbered]) diffs-container,
 .terminal diffs-container {
   font: var(--ui) var(--mono);
   /* The wrapper contributes 12px and Pierre adds 1ch inside each line. */
@@ -161,10 +161,12 @@
 .source .snippet:has(.snippet-heading) {
   padding-inline: 12px;
 }
-.source .snippet-heading {
+.source .snippet-heading,
+.docs article > .snippet[data-numbered] .snippet-heading {
   padding-left: 12px;
   gap: calc(2ch + var(--gutter-divider));
 }
-.source .file-icon {
+.source .file-icon,
+.docs article > .snippet[data-numbered] .file-icon {
   margin-left: calc(5ch - 16px);
 }

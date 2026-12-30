@@ -10,14 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DocsActionFeedbackRouteImport } from './routes/docs.action-feedback'
 import { Route as DocsButtonRouteImport } from './routes/docs.button'
 import { Route as DocsComposerRouteImport } from './routes/docs.composer'
+import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
 import { Route as DocsTruncateRouteImport } from './routes/docs.truncate'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsActionFeedbackRoute = DocsActionFeedbackRouteImport.update({
+  id: '/docs/action-feedback',
+  path: '/docs/action-feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsButtonRoute = DocsButtonRouteImport.update({
@@ -28,6 +35,11 @@ const DocsButtonRoute = DocsButtonRouteImport.update({
 const DocsComposerRoute = DocsComposerRouteImport.update({
   id: '/docs/composer',
   path: '/docs/composer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsConfirmActionRoute = DocsConfirmActionRouteImport.update({
+  id: '/docs/confirm-action',
+  path: '/docs/confirm-action',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsMenuRoute = DocsMenuRouteImport.update({
@@ -43,45 +55,68 @@ const DocsTruncateRoute = DocsTruncateRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/docs/action-feedback': typeof DocsActionFeedbackRoute
   '/docs/button': typeof DocsButtonRoute
   '/docs/composer': typeof DocsComposerRoute
+  '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/truncate': typeof DocsTruncateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/docs/action-feedback': typeof DocsActionFeedbackRoute
   '/docs/button': typeof DocsButtonRoute
   '/docs/composer': typeof DocsComposerRoute
+  '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/truncate': typeof DocsTruncateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/docs/action-feedback': typeof DocsActionFeedbackRoute
   '/docs/button': typeof DocsButtonRoute
   '/docs/composer': typeof DocsComposerRoute
+  '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/menu': typeof DocsMenuRoute
   '/docs/truncate': typeof DocsTruncateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/docs/button' | '/docs/composer' | '/docs/menu' | '/docs/truncate'
+    | '/'
+    | '/docs/action-feedback'
+    | '/docs/button'
+    | '/docs/composer'
+    | '/docs/confirm-action'
+    | '/docs/menu'
+    | '/docs/truncate'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/docs/button' | '/docs/composer' | '/docs/menu' | '/docs/truncate'
+  to:
+    | '/'
+    | '/docs/action-feedback'
+    | '/docs/button'
+    | '/docs/composer'
+    | '/docs/confirm-action'
+    | '/docs/menu'
+    | '/docs/truncate'
   id:
     | '__root__'
     | '/'
+    | '/docs/action-feedback'
     | '/docs/button'
     | '/docs/composer'
+    | '/docs/confirm-action'
     | '/docs/menu'
     | '/docs/truncate'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocsActionFeedbackRoute: typeof DocsActionFeedbackRoute
   DocsButtonRoute: typeof DocsButtonRoute
   DocsComposerRoute: typeof DocsComposerRoute
+  DocsConfirmActionRoute: typeof DocsConfirmActionRoute
   DocsMenuRoute: typeof DocsMenuRoute
   DocsTruncateRoute: typeof DocsTruncateRoute
 }
@@ -93,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/action-feedback': {
+      id: '/docs/action-feedback'
+      path: '/docs/action-feedback'
+      fullPath: '/docs/action-feedback'
+      preLoaderRoute: typeof DocsActionFeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/button': {
@@ -107,6 +149,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/composer'
       fullPath: '/docs/composer'
       preLoaderRoute: typeof DocsComposerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/confirm-action': {
+      id: '/docs/confirm-action'
+      path: '/docs/confirm-action'
+      fullPath: '/docs/confirm-action'
+      preLoaderRoute: typeof DocsConfirmActionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/menu': {
@@ -128,8 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocsActionFeedbackRoute: DocsActionFeedbackRoute,
   DocsButtonRoute: DocsButtonRoute,
   DocsComposerRoute: DocsComposerRoute,
+  DocsConfirmActionRoute: DocsConfirmActionRoute,
   DocsMenuRoute: DocsMenuRoute,
   DocsTruncateRoute: DocsTruncateRoute,
 }

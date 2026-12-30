@@ -1,16 +1,19 @@
 'use client'
 import type { ComponentProps } from 'react'
+import { Button, type ButtonProps } from '../button/button'
 import { classes, connectMenu } from '@kit/core/menu'
 
 type Span = ComponentProps<'span'>
-type Control = ComponentProps<'button'>
+type Intent = { intent?: 'default' | 'destructive' }
+type Control = Intent & ComponentProps<'button'>
 function Root({ className = '', ...props }: Span) {
   return <span {...props} className={classes.root + ' ' + className} ref={connectMenu} />
 }
-function Trigger({ className = '', ...props }: Control) {
-  return (
-    <button type="button" {...props} aria-haspopup="menu" className={classes.trigger + ' ' + className} />
-  )
+function Trigger(props: Extract<ButtonProps, { href?: never }>) {
+  return <Button {...props} type="button" aria-haspopup="menu" />
+}
+function Icon(props: Span) {
+  return <span {...props} data-menu-icon="" aria-hidden="true" />
 }
 function Content({ side, className = '', ...props }: Span & { side?: 'top' | 'bottom' }) {
   return (
@@ -18,16 +21,18 @@ function Content({ side, className = '', ...props }: Span & { side?: 'top' | 'bo
       {...props}
       className={classes.content + ' ' + className}
       data-side={side}
+      data-kit-menu=""
       role="menu"
       popover="auto"
       tabIndex={-1}
     />
   )
 }
-function Item({ className = '', ...props }: Control) {
+function Item({ intent, className = '', ...props }: Control) {
   return (
     <button
       type="button"
+      data-intent={intent}
       role="menuitem"
       {...props}
       className={classes.item + ' ' + className}
@@ -41,4 +46,4 @@ function RadioItem({ checked, ...props }: Control & { checked: boolean }) {
 function Separator() {
   return <span role="separator" className={classes.separator} />
 }
-export const Menu = { Root, Trigger, Content, Item, RadioItem, Separator }
+export const Menu = { Root, Trigger, Content, Icon, Item, RadioItem, Separator }

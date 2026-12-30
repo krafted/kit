@@ -1,7 +1,9 @@
 import { onMount, onCleanup, splitProps, type JSX } from 'solid-js'
+import { Button, type ButtonProps } from '../button/button'
 import { classes, connectMenu } from '@kit/core/menu'
 type Span = JSX.HTMLAttributes<HTMLSpanElement>
-type Control = JSX.ButtonHTMLAttributes<HTMLButtonElement>
+type Intent = { intent?: 'default' | 'destructive' }
+type Control = Intent & JSX.ButtonHTMLAttributes<HTMLButtonElement>
 function Root(props: Span) {
   let root!: HTMLSpanElement
   onMount(() => onCleanup(connectMenu(root)))
@@ -15,15 +17,11 @@ function Root(props: Span) {
     />
   )
 }
-function Trigger(props: Control) {
-  return (
-    <button
-      type="button"
-      {...props}
-      aria-haspopup="menu"
-      class={classes.trigger + ' ' + (props.class ?? '')}
-    />
-  )
+function Trigger(props: Extract<ButtonProps, { href?: never }>) {
+  return <Button {...props} type="button" aria-haspopup="menu" />
+}
+function Icon(props: Span) {
+  return <span {...props} data-menu-icon="" aria-hidden="true" />
 }
 function Content(props: Span & { side?: 'top' | 'bottom' }) {
   const [local, rest] = splitProps(props, ['side'])
@@ -32,6 +30,7 @@ function Content(props: Span & { side?: 'top' | 'bottom' }) {
       {...rest}
       data-side={local.side}
       class={classes.content + ' ' + (props.class ?? '')}
+      data-kit-menu=""
       role="menu"
       popover="auto"
       tabindex={-1}
@@ -39,11 +38,13 @@ function Content(props: Span & { side?: 'top' | 'bottom' }) {
   )
 }
 function Item(props: Control) {
+  const [local, rest] = splitProps(props, ['intent'])
   return (
     <button
       type="button"
       role="menuitem"
-      {...props}
+      {...rest}
+      data-intent={local.intent}
       class={classes.item + ' ' + (props.class ?? '')}
       tabindex={-1}
     />
@@ -56,4 +57,4 @@ function RadioItem(props: Control & { checked: boolean }) {
 function Separator() {
   return <span role="separator" class={classes.separator} />
 }
-export const Menu = { Root, Trigger, Content, Item, RadioItem, Separator }
+export const Menu = { Root, Trigger, Content, Icon, Item, RadioItem, Separator }

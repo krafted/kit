@@ -1,3 +1,4 @@
+import { useFeedback } from '../../lib/useFeedback'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowUpRight,
@@ -14,7 +15,16 @@ import {
 } from 'lucide-react'
 import { useEffect, useState, type KeyboardEvent } from 'react'
 
-import { headings, neighbors, pages, slug, sectionLinks, mainLinks } from '../../lib/docs-navigation'
+import {
+  headings,
+  neighbors,
+  pages,
+  componentPages,
+  utilityPages,
+  slug,
+  sectionLinks,
+  mainLinks,
+} from '../../lib/docs-navigation'
 import './navigation.css'
 
 export function Library() {
@@ -30,8 +40,14 @@ export function Library() {
         Registry <ArrowUpRight size={14} />
       </a>
       <strong>Components</strong>
-      {pages.slice(1).map((page) => (
+      {componentPages.slice(1).map((page) => (
         <Link key={page.href} {...destination(page)}>
+          {page.title}
+        </Link>
+      ))}
+      <strong>Utils</strong>
+      {utilityPages.map((page) => (
+        <Link key={page.href} to={page.href}>
           {page.title}
         </Link>
       ))}
@@ -163,7 +179,8 @@ export function MobileContents({ name = 'Composer' }: { name?: string }) {
         <div className="destinations">
           <NavigationGroup title="Menu" links={mainLinks} query={query} />
           <NavigationGroup title="Sections" links={sectionLinks} query={query} />
-          <NavigationGroup title="Components" links={pages.slice(1)} name={name} query={query} />
+          <NavigationGroup title="Components" links={componentPages.slice(1)} name={name} query={query} />
+          <NavigationGroup title="Utils" links={utilityPages} name={name} query={query} />
           <NavigationGroup title="On This Page" links={headingLinks(name)} query={query} />
           <p role="status">No results found.</p>
         </div>
@@ -198,16 +215,9 @@ export function DocsHeader({ toggle, light, name }: { toggle: () => void; light:
   )
 }
 export function Title({ name = 'Composer' }: { name?: string }) {
-  const [status, set] = useState('Copy Page')
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(pageText())
-      set('Copied')
-    } catch {
-      set('Copy failed')
-    }
-    setTimeout(() => set('Copy Page'), 2000)
-  }
+  const { state, run } = useFeedback()
+  const status = { idle: 'Copy Page', pending: 'Copying…', success: 'Copied', error: 'Copy failed' }[state]
+  const copy = () => run(() => navigator.clipboard.writeText(pageText()))
   return (
     <div className="page-title">
       <h1 id="preview">{name}</h1>

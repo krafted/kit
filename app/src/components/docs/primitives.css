@@ -63,3 +63,36 @@ article > .primitive-demo {
 .grid .truncate-card {
   grid-column: 1/-1;
 }
+.confirm-demo,
+.feedback-demo {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.confirm-demo {
+  flex-direction: column;
+  min-height: 180px;
+}
+.confirm-demo button {
+  min-width: 166px;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.confirm-demo [role='status'] {
+  font-size: var(--ui);
+  color: #aaa;
+  text-align: center;
+}
+.feedback-demo button {
+  min-width: 112px;
+}
+.feedback-demo code {
+  font: var(--ui) var(--mono);
+}
+.docs article > p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.menu-example [role='menu'] {
+  min-width: 208px;
+}

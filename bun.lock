@@ -34,6 +34,7 @@
       "dependencies": {
         "@fontsource-variable/geist": "^6.0.1",
         "@fontsource-variable/geist-mono": "^6.0.1",
+        "@kit/core": "workspace:*",
         "@kit/react": "workspace:*",
         "@pierre/diffs": "^1.7.3",
         "@tanstack/react-router": "^1.172.1",

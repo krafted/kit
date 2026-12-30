@@ -34,6 +34,7 @@ export function connectMenu(root: HTMLElement) {
     { signal },
   )
   panel.addEventListener('beforetoggle', (event) => expanded(event.newState === 'open'), { signal })
+  panel.addEventListener('pointermove', highlight, { signal })
   panel.addEventListener('keydown', (event) => navigate(event, panel, close), { signal })
   panel.addEventListener(
     'click',
@@ -48,6 +49,13 @@ export function connectMenu(root: HTMLElement) {
   window.addEventListener('resize', follow, { signal })
   document.addEventListener('scroll', follow, { capture: true, signal })
   return () => events.abort()
+}
+function highlight(event: PointerEvent) {
+  if (event.pointerType === 'touch') return
+  const item = (event.target as Element).closest<HTMLElement>(
+    '[role^="menuitem"]:enabled:not([aria-disabled="true"])',
+  )
+  item?.focus({ preventScroll: true })
 }
 function items(panel: HTMLElement) {
   return Array.from(

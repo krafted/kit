@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { headings, neighbors } from './docs-navigation'
 
-it('moves between adjacent component pages and stops at Truncate', () => {
+it('moves between adjacent component pages and continues into Utils', () => {
   expect(neighbors('Button').previous.href).toBe('/#components')
   expect(neighbors('Button').next.href).toBe('/docs/composer')
   expect(neighbors('Composer').previous.href).toBe('/docs/button')
@@ -9,7 +9,9 @@ it('moves between adjacent component pages and stops at Truncate', () => {
   expect(neighbors('Menu').previous.href).toBe('/docs/composer')
   expect(neighbors('Menu').next.href).toBe('/docs/truncate')
   expect(neighbors('Truncate').previous.href).toBe('/docs/menu')
-  expect(neighbors('Truncate').next).toBeUndefined()
+  expect(neighbors('Truncate').next.href).toBe('/docs/action-feedback')
+  expect(neighbors('Action Feedback').next.href).toBe('/docs/confirm-action')
+  expect(neighbors('Confirm Action').next).toBeUndefined()
 })
 
 it('includes the shape, size and variant examples only on Button', () => {

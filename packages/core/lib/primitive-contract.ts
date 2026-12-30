@@ -24,9 +24,13 @@ export function primitiveTests(mount: Mount) {
     cleanup = view.remove
     return view
   }
+  it('shares Button styles, aligns mixed icons and highlights destructive actions', async () => {
+    const { el } = setup()
+    await checkAppearance(el)
+  })
   it('uses native controls and gives matching button and link styles', async () => {
     const { el } = setup()
-    await expect.poll(() => el.querySelectorAll('[data-slot=button]').length).toBe(4)
+    await expect.poll(() => el.querySelectorAll('[data-slot=button]').length).toBe(5)
     const [button, link, disabled, disabledLink] = el.querySelectorAll<HTMLElement>('[data-slot=button]')
     expect(button.getAttribute('type')).toBe('button')
     expect(link.getAttribute('href')).toBe('#hello')
@@ -58,4 +62,34 @@ export function primitiveTests(mount: Mount) {
     expect(document.activeElement).toBe(trigger())
     expect(trigger().getAttribute('aria-expanded')).toBe('false')
   })
+}
+
+async function checkAppearance(el: HTMLElement) {
+  await expect
+    .poll(() => el.querySelector('[aria-haspopup=menu]')?.getAttribute('aria-expanded'))
+    .toBe('false')
+  const trigger = el.querySelector<HTMLButtonElement>('[aria-haspopup=menu]')!
+  expect(trigger.dataset.variant).toBe('outline')
+  expect(getComputedStyle(trigger).height).toBe('30px')
+  expect(getComputedStyle(trigger).borderRadius).toBe('999px')
+  await userEvent.click(trigger)
+  const panel = el.querySelector<HTMLElement>('[role=menu]')!
+  const [first, second, last] = panel.querySelectorAll<HTMLElement>('[role^=menuitem]')
+  const line = panel.querySelector('[role=separator]')!
+  expect(line.getBoundingClientRect().width).toBeCloseTo(panel.clientWidth)
+  expect(
+    parseFloat(getComputedStyle(panel).borderRadius) - parseFloat(getComputedStyle(first).borderRadius),
+  ).toBe(6)
+  const icon = first.querySelector('[data-menu-icon]')!
+  expect(icon.getBoundingClientRect().left).toBeLessThan(first.getBoundingClientRect().left + 36)
+  expect(getComputedStyle(first).paddingLeft).toBe('36px')
+  expect(getComputedStyle(second).paddingLeft).toBe('36px')
+  icon.remove()
+  expect(getComputedStyle(last).paddingLeft).toBe('10px')
+  await userEvent.hover(last)
+  expect(document.activeElement).toBe(last)
+  expect(getComputedStyle(last).color).toBe('rgb(255, 133, 133)')
+  expect(getComputedStyle(last).backgroundColor).toBe('rgb(80, 30, 36)')
+  await userEvent.keyboard('{ArrowDown}')
+  expect(getComputedStyle(last).backgroundColor).toBe('rgba(0, 0, 0, 0)')
 }

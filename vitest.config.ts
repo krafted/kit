@@ -18,7 +18,7 @@ export default defineConfig({
         optimizeDeps: { include: ['lit/directives/ref.js', '@tanstack/react-router', '@pierre/diffs/react'] },
         test: {
           name: 'components',
-          include: ['app/src/**/*.browser.test.tsx', 'packages/{vue,lit,react}/**/*.browser.test.ts*'],
+          include: ['app/src/**/*.browser.test.tsx', 'packages/{core,vue,lit,react}/**/*.browser.test.ts*'],
           browser: browser(),
         },
       },

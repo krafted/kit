@@ -1,3 +1,4 @@
+import { useFeedback } from '../../lib/useFeedback'
 import { FileIcon } from './FileIcon'
 import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
@@ -15,7 +16,7 @@ export function Code({
   markup?: string
 }) {
   return (
-    <div data-source={value} className={filename ? 'snippet' : 'command'}>
+    <div data-numbered={numbered} data-source={value} className={filename ? 'snippet' : 'command'}>
       <Heading filename={filename} markup={markup} />
       <ReadableCode
         key={value}
@@ -42,16 +43,9 @@ function Heading({ filename, markup }: { filename?: string; markup?: string }) {
   )
 }
 function CopyButton({ value }: { value: string }) {
-  const [status, set] = useState('Copy code')
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value)
-      set('Copied')
-    } catch {
-      set('Select and copy manually')
-    }
-    setTimeout(() => set('Copy code'), 2200)
-  }
+  const { state, run } = useFeedback()
+  const status = { idle: 'Copy code', pending: 'Copying…', success: 'Copied', error: 'Copy failed' }[state]
+  const copy = () => run(() => navigator.clipboard.writeText(value))
   return (
     <>
       <button onClick={copy} aria-label={status} title={status}>

@@ -402,3 +402,17 @@ footer a {
 :root[data-light='true'] .hero:before {
   filter: grayscale(1) brightness(0.65);
 }
+
+.utils-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+.utils-grid a {
+  padding: 20px;
+  justify-content: space-between;
+  font-weight: 500;
+}
+.utils-grid a:hover {
+  background: var(--soft);
+}

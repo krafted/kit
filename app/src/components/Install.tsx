@@ -1,5 +1,5 @@
 import { Terminal, ArrowRight } from 'lucide-react'
-import { startTransition, Suspense, useState, type CSSProperties } from 'react'
+import { startTransition, Suspense, useState, type ReactNode, type CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import { frameworks, type Framework } from '../lib/frameworks'
 
@@ -40,7 +40,13 @@ export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
   )
 }
 export function Installation({ fw, component = 'composer' }: { fw: Framework; component?: string }) {
-  const command = installCommand(fw, component)
+  return (
+    <InstallTabs command={installCommand(fw, component)}>
+      <Manual component={component} fw={fw} />
+    </InstallTabs>
+  )
+}
+export function InstallTabs({ command, children }: { command: string; children: ReactNode }) {
   const [manual, choose] = useState(false)
   return (
     <>
@@ -54,7 +60,7 @@ export function Installation({ fw, component = 'composer' }: { fw: Framework; co
         </button>
       </div>
       <Suspense fallback={<TerminalCommand command={command} />}>
-        {manual ? <Manual component={component} fw={fw} /> : <TerminalCommand command={command} />}
+        {manual ? children : <TerminalCommand command={command} />}
       </Suspense>
     </>
   )

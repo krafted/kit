@@ -11,12 +11,13 @@ primitiveTests((el, choose) => {
       Button({ disabled: true }, 'C'),
       Button({ href: '#hello', disabled: true }, 'D'),
       Menu.Root(
-        Menu.Trigger({}, 'Options'),
+        Menu.Trigger({ variant: 'outline', size: 'sm', shape: 'pill' }, 'Options'),
         Menu.Content(
           {},
-          Menu.Item({}, 'One'),
+          Menu.Item({}, Menu.Icon(), 'One'),
           Menu.Item({ disabled: true }, 'Two'),
-          Menu.RadioItem({ checked: true, onClick: choose }, 'Three'),
+          Menu.Separator(),
+          Menu.RadioItem({ intent: 'destructive', checked: true, onClick: choose }, 'Three'),
         ),
       ),
     ],

@@ -1,3 +1,4 @@
+import { samples as examples, type Utility, utilityCommand } from '../app/src/lib/utilities'
 import { manualSource } from './manual'
 import { fileIcons } from './file-icons'
 import { primitiveExample, type Primitive } from '../app/src/lib/primitives'
@@ -7,7 +8,7 @@ import { options, managers, imports, usage, installCommand } from '../app/src/li
 
 type Item = { name: string; dependencies: string[]; files: { path: string; content: string }[] }
 
-export async function generateSnippets(items: Item[]) {
+export async function generateSnippets(items: Item[], utils: Item[]) {
   const blocks: Record<string, string> = {}
   // All snippets use one theme. Store Pierre's shared styles once in the client bundle.
   let styles = ''
@@ -23,7 +24,7 @@ export async function generateSnippets(items: Item[]) {
     return html.slice(start)
   }
   for (const registry of items) {
-    const item = await manualSource(registry)
+    const item = await manualSource(registry, items)
     const fw = frameworks.find((f) => item.name.endsWith('-' + f.id))!
     for (const [name, value, numbered] of samples(fw, item)) {
       blocks[name + '\n' + value] = await render(name, value, numbered)
@@ -39,6 +40,7 @@ export async function generateSnippets(items: Item[]) {
       JSON.stringify({ files, dependencies: item.dependencies }),
     )
   }
+  await renderUtilities(utils, blocks, render)
   await Bun.write('app/generated/snippets.json', JSON.stringify({ styles, blocks, icons: fileIcons() }))
 }
 
@@ -68,4 +70,19 @@ function addCommands(entries: [string, string, boolean?][], command: string, ite
 
 function ensurePre(start: number, name: string) {
   if (start < 0) throw new Error('Missing Pierre pre element for ' + name)
+}
+
+async function renderUtilities(
+  utils: Item[],
+  blocks: Record<string, string>,
+  render: (name: string, contents: string, numbered?: boolean) => Promise<string>,
+) {
+  for (const util of utils) {
+    const name = util.name as Utility
+    const file = util.files[0]
+    blocks[file.path + '\n' + file.content] = await render(file.path, file.content, true)
+    blocks['example.ts\n' + examples[name]] = await render('example.ts', examples[name])
+    for (const [, value] of addCommands([], utilityCommand(name), util))
+      blocks['install.sh\n' + value] = await render('install.sh', value)
+  }
 }

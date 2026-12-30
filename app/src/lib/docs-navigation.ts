@@ -1,10 +1,16 @@
-export const pages = [
+export const componentPages = [
   { title: 'Components', href: '/#components' },
   { title: 'Button', href: '/docs/button' },
   { title: 'Composer', href: '/docs/composer' },
   { title: 'Menu', href: '/docs/menu' },
   { title: 'Truncate', href: '/docs/truncate' },
 ] as const
+
+export const utilityPages = [
+  { title: 'Action Feedback', href: '/docs/action-feedback' },
+  { title: 'Confirm Action', href: '/docs/confirm-action' },
+] as const
+export const pages = [...componentPages, ...utilityPages]
 
 export function neighbors(name: string) {
   const index = pages.findIndex((page) => page.title === name)

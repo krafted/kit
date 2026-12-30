@@ -7,6 +7,7 @@ import '../site.css'
 import '../components/demo.css'
 import '../components/docs/docs.css'
 import { FileSprite } from '../components/docs/FileIcon'
+import { pages } from '../lib/docs-navigation'
 import { DocsHeader } from '../components/docs/Navigation'
 export const Route = createRootRoute({
   head: () => ({
@@ -20,7 +21,9 @@ export const Route = createRootRoute({
   component: Root,
 })
 function Root() {
-  const name = useLocation({ select: (location) => location.pathname.split('/')[2] })
+  const name = useLocation({
+    select: (location) => pages.find((page) => page.href === location.pathname)?.title,
+  })
   const [light, setLight] = useState(false)
   return (
     <html lang="en" data-light={light}>
@@ -31,11 +34,7 @@ function Root() {
         <FileSprite />
         <header>
           {name ? (
-            <DocsHeader
-              name={name.charAt(0).toUpperCase() + name.slice(1)}
-              toggle={() => setLight(!light)}
-              light={light}
-            />
+            <DocsHeader name={name} toggle={() => setLight(!light)} light={light} />
           ) : (
             <HomeHeader light={light} toggle={() => setLight(!light)} />
           )}

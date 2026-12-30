@@ -1,4 +1,5 @@
 import { TruncatePreview } from '../components/docs/TruncateGuide'
+import { utilityPages } from '../lib/docs-navigation'
 import { Button } from '@kit/react/button'
 import { MenuPreview } from '../components/docs/PrimitivePage'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -36,6 +37,18 @@ function Home() {
         </Demo>
         <Install />
         <PrimitiveCards />
+      </div>
+      <h2 id="utils" className="section">
+        <Boxes size={21} />
+        Utils <small>02</small>
+      </h2>
+      <div className="utils-grid">
+        {utilityPages.map((page) => (
+          <Link key={page.href} to={page.href} className="panel">
+            {page.title}
+            <ArrowUpRight size={17} />
+          </Link>
+        ))}
       </div>
     </main>
   )

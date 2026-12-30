@@ -6,13 +6,15 @@ type File = { path: string; content: string }
 const registry = JSON.parse(readFileSync('app/public/r/registry.json', 'utf8')) as {
   items: { name: string; files: File[] }[]
 }
-it.each(registry.items)('ships the editable $name files shown in Manual', ({ name, files }) => {
+const widgets = registry.items.filter((item) => item.name.match(/-(react|solid|lit|vue)$/))
+it.each(widgets)('ships the editable $name files shown in Manual', ({ name, files }) => {
   const component = name.split('-')[0]
   const zip = unzipSync(readFileSync('app/public/r/' + name + '.zip'))
   const manual = JSON.parse(readFileSync('app/generated/' + name + '.json', 'utf8')) as { files: File[] }
-  expect(Object.keys(zip)).toEqual(manual.files.map((file) => component + '/' + file.path))
+  const prefix = sourcePrefix(component)
+  expect(Object.keys(zip)).toEqual(manual.files.map((file) => prefix + file.path))
   for (const file of manual.files) {
-    const source = strFromU8(zip[component + '/' + file.path])
+    const source = strFromU8(zip[prefix + file.path])
     expect(source).toBe(file.content)
     expect(source).not.toMatch(/\.gen\.|@kit\//)
   }
@@ -20,3 +22,16 @@ it.each(registry.items)('ships the editable $name files shown in Manual', ({ nam
   expect(manual.files.some((file) => file.path.endsWith('.stylex.ts'))).toBe(true)
   expect(files.some((file) => file.path.endsWith('.gen.css'))).toBe(true)
 })
+
+it('resolves the same Button dependency for registry and manual menus', () => {
+  for (const fw of ['react', 'solid', 'lit', 'vue']) {
+    const item = JSON.parse(readFileSync('app/public/r/menu-' + fw + '.json', 'utf8'))
+    expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/button-' + fw + '.json')
+    const zip = unzipSync(readFileSync('app/public/r/menu-' + fw + '.zip'))
+    expect(zip['button/lib/button.stylex.ts']).toBeDefined()
+  }
+})
+
+function sourcePrefix(component: string) {
+  return component === 'menu' ? '' : component + '/'
+}

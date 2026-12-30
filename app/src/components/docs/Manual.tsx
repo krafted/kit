@@ -61,8 +61,14 @@ function Steps({ fw, url, item, component }: { fw: Framework; url: string; item:
       <li>
         Add the component.
         <p>
-          Unzip the <code>{component}</code> folder into <code>components/</code> or copy the files below.
-          Keep the folder structure.
+          Unzip into <code>components/</code> or copy the files below, keeping the folder structure.{' '}
+          {component === 'menu' ? (
+            'Menu uses Button. Skip the button folder if you already have it.'
+          ) : (
+            <>
+              Keep the files inside <code>{component}/</code>.
+            </>
+          )}
         </p>
         <a className="source-download" href={url} download>
           <Download size={15} aria-hidden="true" />

@@ -16,11 +16,17 @@ primitiveTests((el, choose) => {
         D
       </Button>
       <Menu.Root>
-        <Menu.Trigger>Options</Menu.Trigger>
+        <Menu.Trigger variant="outline" shape="pill" size="sm">
+          Options
+        </Menu.Trigger>
         <Menu.Content>
-          <Menu.Item>One</Menu.Item>
+          <Menu.Item>
+            <Menu.Icon />
+            One
+          </Menu.Item>
           <Menu.Item disabled>Two</Menu.Item>
-          <Menu.RadioItem checked onClick={choose}>
+          <Menu.Separator />
+          <Menu.RadioItem intent="destructive" checked onClick={choose}>
             Three
           </Menu.RadioItem>
         </Menu.Content>

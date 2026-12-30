@@ -1,3 +1,4 @@
+import { utilities, titles, type Utility } from '../app/src/lib/utilities'
 import { generateSnippets } from './snippets'
 const homepage = 'https://kit.krafted.dev'
 const frameworks = { react: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts' }
@@ -7,14 +8,15 @@ const items = await Promise.all(
     Object.entries(frameworks).map(([framework, ext]) => makeItem(component, framework, ext)),
   ),
 )
-await generateSnippets(items)
+const utils = await Promise.all(utilities.map(makeUtility))
+await generateSnippets(items, utils)
 await Bun.write(
   'app/public/r/registry.json',
   JSON.stringify({
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'kit',
     homepage,
-    items,
+    items: [...items, ...utils],
   }),
 )
 
@@ -37,6 +39,7 @@ async function makeItem(component: string, framework: string, ext: string) {
     type: 'registry:component',
     title: component[0].toUpperCase() + component.slice(1),
     dependencies,
+    registryDependencies: related(component, framework),
     files: files.map((file) => ({
       ...file,
       type: 'registry:file',
@@ -61,4 +64,22 @@ function shared(component: string) {
 }
 async function read(path: string, source: string) {
   return { path, content: await Bun.file(source).text() }
+}
+
+async function makeUtility(name: Utility) {
+  const file = await read(name + '.ts', 'packages/core/lib/' + name + '.ts')
+  const item = {
+    $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+    name,
+    title: titles[name],
+    type: 'registry:lib',
+    dependencies: [],
+    files: [{ ...file, type: 'registry:lib', target: '@lib/' + file.path }],
+  }
+  await Bun.write('app/public/r/' + name + '.json', JSON.stringify(item))
+  return item
+}
+
+function related(component: string, framework: string) {
+  return component === 'menu' ? [homepage + '/r/button-' + framework + '.json'] : []
 }

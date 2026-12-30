@@ -7,7 +7,7 @@ export function ModelPicker() {
   const [model, setModel] = useState(models[0])
   return (
     <Menu.Root>
-      <Menu.Trigger className="model" aria-label={`Model: ${model}`} title={model}>
+      <Menu.Trigger variant="ghost" size="sm" className="model" aria-label={`Model: ${model}`} title={model}>
         <Bot size={15} aria-hidden />
         <span>{model}</span>
         <ChevronDown size={12} />
@@ -15,8 +15,12 @@ export function ModelPicker() {
       <Menu.Content side="top" aria-label="Choose a model">
         {models.map((name) => (
           <Menu.RadioItem key={name} checked={model === name} onClick={() => setModel(name)}>
+            {model === name && (
+              <Menu.Icon>
+                <Check size={15} />
+              </Menu.Icon>
+            )}
             {name}
-            {model === name && <Check size={15} aria-hidden />}
           </Menu.RadioItem>
         ))}
       </Menu.Content>

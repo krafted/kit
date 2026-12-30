@@ -23,7 +23,9 @@ bun dev
 
 ## Primitives
 
-Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu`. Button defaults to primary, rectangle and md. Pass `href` to render an anchor. Menu uses native popovers and supports keyboard selection, disabled items and radio choices.
+Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu`. Button defaults to primary, rectangle and md. Pass `href` to render an anchor. Menu uses native popovers and supports keyboard selection, disabled items and radio choices. Menu.Trigger uses Button’s variant, size and shape. Place an SVG or Menu.Icon inside any item to align the whole menu to an icon column. Use intent="destructive" for destructive actions.
+
+[Confirm Action](https://kit.krafted.dev/docs/confirm-action) gates an existing click handler behind a second click within 3 seconds or an 800 ms hold. [Action Feedback](https://kit.krafted.dev/docs/action-feedback) updates text and icons together as an operation starts, succeeds or fails. Both utilities work across frameworks and have configurable timings. Install them individually from `/r/confirm-action.json` and `/r/action-feedback.json` on kit.krafted.dev.
 
 Edit the shared StyleX sources in `packages/core/components/{button,menu,truncate}`. Run `bun styles` to regenerate the class maps and CSS. The registry ships the compiled styles so consumers do not need a StyleX build plugin. The Composer demo uses Button for attachments, Menu for model selection and Truncate for the message queue.
 

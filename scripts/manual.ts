@@ -3,13 +3,17 @@ import { strToU8, zipSync } from 'fflate'
 type Source = { path: string; content: string }
 type Item = { name: string; files: Source[]; dependencies: string[] }
 
-export async function manualSource(item: Item) {
+export async function manualSource(item: Item, items: Item[]) {
   const [component] = item.name.split('-')
   const manual =
     component === 'composer' ? { files: item.files, dependencies: [] } : await primitive(item, component)
-  const entries = manual.files.map((file) => [component + '/' + file.path, strToU8(file.content)])
+  const source = component === 'menu' ? await withButton(item, items, manual) : manual
+  const entries = source.files.map((file) => [
+    component === 'menu' ? file.path : component + '/' + file.path,
+    strToU8(file.content),
+  ])
   await Bun.write('app/public/r/' + item.name + '.zip', zipSync(Object.fromEntries(entries)))
-  return { name: item.name, ...manual }
+  return { name: item.name, ...source }
 }
 
 async function primitive(item: Item, component: string) {
@@ -28,4 +32,16 @@ async function primitive(item: Item, component: string) {
   ]
   if (cssImport) files.push({ path: 'lib/' + component + '.css', content: await css.text() })
   return { files, dependencies: ['@stylexjs/stylex', ...item.dependencies.slice(1)] }
+}
+
+async function withButton(item: Item, items: Item[], menu: { files: Source[]; dependencies: string[] }) {
+  const dependency = items.find((other) => other.name === item.name.replace('menu-', 'button-'))!
+  const button = await primitive(dependency, 'button')
+  return {
+    files: [...folder('menu', menu.files), ...folder('button', button.files)],
+    dependencies: Array.from(new Set([...menu.dependencies, ...button.dependencies])),
+  }
+}
+function folder(name: string, files: Source[]) {
+  return files.map((file) => ({ ...file, path: name + '/' + file.path }))
 }

@@ -1,3 +1,5 @@
+import { confirmAction } from '@kit/core/confirm-action'
+import { Link } from '@tanstack/react-router'
 import { TruncateGuide, TruncatePreview } from './TruncateGuide'
 import { useState } from 'react'
 import { Button } from '@kit/react/button'
@@ -68,24 +70,31 @@ export function ButtonPreview() {
     </div>
   )
 }
+function confirmDelete(node: HTMLButtonElement | null) {
+  if (node) return confirmAction(node, { confirmText: 'Confirm delete' })
+}
 export function MenuPreview() {
   const [message, set] = useState('')
   return (
     <div className="menu-example">
       <Menu.Root>
-        <Menu.Trigger>
+        <Menu.Trigger variant="outline">
           Actions <ChevronDown size={16} />
         </Menu.Trigger>
         <Menu.Content>
           <Menu.Item onClick={() => set('Copy selected')}>
-            Copy <Copy size={15} />
+            <Menu.Icon>
+              <Copy size={16} />
+            </Menu.Icon>
+            Copy
           </Menu.Item>
-          <Menu.Item onClick={() => set('Duplicate selected')}>
-            Duplicate <Plus size={15} />
-          </Menu.Item>
+          <Menu.Item onClick={() => set('Duplicate selected')}>Duplicate</Menu.Item>
           <Menu.Separator />
-          <Menu.Item disabled>
-            Delete <Trash2 size={15} />
+          <Menu.Item intent="destructive" ref={confirmDelete} onClick={() => set('Delete confirmed')}>
+            <Menu.Icon>
+              <Trash2 size={16} />
+            </Menu.Icon>
+            Delete
           </Menu.Item>
         </Menu.Content>
       </Menu.Root>
@@ -168,7 +177,9 @@ function MenuGuide() {
       <h2 id="composition">Composition</h2>
       <p>
         Place one trigger and one content panel inside each root. Add items in reading order. The panel opens
-        above or below the trigger according to available space.
+        above or below the trigger according to available space. The trigger uses{' '}
+        <Link to="/docs/button">Button</Link> and accepts its <code>variant</code>, <code>size</code> and{' '}
+        <code>shape</code> options.
       </p>
       <h2 id="api-reference">API Reference</h2>
       <p>
@@ -179,6 +190,14 @@ function MenuGuide() {
         Use <code>Menu.Item</code> for actions, <code>Menu.RadioItem</code> with <code>checked</code> for a
         single choice and <code>Menu.Separator</code> between groups. Set <code>disabled</code> on unavailable
         actions.
+      </p>
+      <p>
+        Place artwork inside <code>Menu.Icon</code> or use a direct SVG. The menu reserves a column only when
+        an item has an icon.
+      </p>
+      <p>
+        Use <code>intent="destructive"</code> for destructive actions. The demo also uses{' '}
+        <Link to="/docs/confirm-action">Confirm Action</Link> to require a second click on Delete.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

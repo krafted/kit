@@ -1,4 +1,5 @@
 import { defineComponent, h, onBeforeUnmount, onMounted, ref } from 'vue'
+import { Button, buttonProps } from '../button/button'
 import { classes, connectMenu } from '@kit/core/menu'
 const Root = defineComponent({
   setup(_, { slots }) {
@@ -12,10 +13,12 @@ const Root = defineComponent({
   },
 })
 const Trigger = defineComponent({
+  inheritAttrs: false,
+  props: buttonProps,
   setup:
-    (_, { slots }) =>
+    (props, { attrs, slots }) =>
     () =>
-      h('button', { type: 'button', class: classes.trigger, 'aria-haspopup': 'menu' }, slots.default?.()),
+      h(Button, { ...attrs, ...props, href: undefined, type: 'button', 'aria-haspopup': 'menu' }, slots),
 })
 const Content = defineComponent({
   props: { side: String },
@@ -24,15 +27,33 @@ const Content = defineComponent({
     () =>
       h(
         'span',
-        { class: classes.content, role: 'menu', popover: 'auto', tabindex: -1, 'data-side': p.side },
+        {
+          class: classes.content,
+          'data-kit-menu': '',
+          role: 'menu',
+          popover: 'auto',
+          tabindex: -1,
+          'data-side': p.side,
+        },
         slots.default?.(),
       ),
 })
-const Item = defineComponent({
+const Icon = defineComponent({
   setup:
     (_, { slots }) =>
     () =>
-      h('button', { type: 'button', class: classes.item, role: 'menuitem', tabindex: -1 }, slots.default?.()),
+      h('span', { 'data-menu-icon': '', 'aria-hidden': 'true' }, slots.default?.()),
+})
+const Item = defineComponent({
+  props: { intent: String },
+  setup:
+    (props, { slots }) =>
+    () =>
+      h(
+        'button',
+        { type: 'button', class: classes.item, 'data-intent': props.intent, role: 'menuitem', tabindex: -1 },
+        slots.default?.(),
+      ),
 })
 const RadioItem = defineComponent({
   props: { checked: Boolean },
@@ -42,4 +63,4 @@ const RadioItem = defineComponent({
       h(Item, { role: 'menuitemradio', 'aria-checked': p.checked }, slots),
 })
 const Separator = () => h('span', { role: 'separator', class: classes.separator })
-export const Menu = { Root, Trigger, Content, Item, RadioItem, Separator }
+export const Menu = { Root, Trigger, Content, Icon, Item, RadioItem, Separator }

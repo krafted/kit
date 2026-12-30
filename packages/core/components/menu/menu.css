@@ -1,0 +1,21 @@
+/* Direct SVGs and custom icon slots share one column, even as selection changes. */
+[data-kit-menu]:has(> [role^='menuitem'] > :is(svg, [data-menu-icon])) {
+  --kit-item-start: 36px;
+}
+[data-kit-menu] > [role^='menuitem'] > :is(svg, [data-menu-icon]) {
+  position: absolute;
+  inset-inline-start: 10px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+[data-kit-menu] > [data-intent='destructive'] {
+  --kit-item-color: #ff8585;
+  --kit-item-highlight: #501e24;
+}
+[data-kit-menu] > [role^='menuitem']:disabled {
+  background-color: transparent;
+  cursor: default;
+}

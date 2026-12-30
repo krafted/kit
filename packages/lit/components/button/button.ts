@@ -3,6 +3,7 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 import { variantOf, buttonVariants, type ButtonOptions } from '@kit/core/button'
 export { buttonVariants }
 export type ButtonProps = ButtonOptions & {
+  hasPopup?: 'menu' | 'dialog' | 'listbox' | 'tree' | 'grid'
   href?: string
   target?: string
   rel?: string
@@ -29,6 +30,7 @@ export function Button(p: ButtonProps, children: unknown) {
     value=${ifDefined(p.value)}
     aria-label=${ifDefined(p.label)}
     aria-describedby=${ifDefined(p.descriptionId)}
+    aria-haspopup=${ifDefined(p.hasPopup)}
     ?disabled=${p.disabled}
     @click=${p.onClick}
   >
