@@ -81,13 +81,11 @@ function checkHeaders(host: HTMLElement) {
   expect(files).toHaveLength(8)
   for (const file of files) {
     const icon = file.querySelector('use')!
-    expect(icon.parentElement?.getAttribute('data-icon-token')).toBeTruthy()
+    expect(icon.parentElement!.getAttribute('data-icon-token')).toBeTruthy()
     expect(icon.getBoundingClientRect().width).toBeGreaterThan(0)
-    const title = file.querySelector('button > span, [role=group] button,.snippet-heading')!
-    const range = document.createRange()
-    range.selectNodeContents(title.lastChild!)
+    const start = file.querySelector('button > span') ?? file.querySelector('.file-icon')!
     const code = file.querySelector('diffs-container')!.shadowRoot!
     const token = code.querySelector('[data-content] span')!
-    expect(Math.abs(range.getBoundingClientRect().x - token.getBoundingClientRect().x)).toBeLessThan(1)
+    expect(Math.abs(start.getBoundingClientRect().x - token.getBoundingClientRect().x)).toBeLessThan(1)
   }
 }

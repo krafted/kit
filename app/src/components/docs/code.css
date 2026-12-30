@@ -137,7 +137,8 @@
 .docs article > .snippet diffs-container,
 .terminal diffs-container {
   font: var(--ui) var(--mono);
-  margin-left: calc(32px - 1ch);
+  /* The wrapper contributes 12px and Pierre adds 1ch inside each line. */
+  margin-left: calc(16px - 12px - 1ch);
 }
 .snippet-heading {
   display: flex;
