@@ -109,7 +109,7 @@ function advance(button: HTMLElement, current: () => HTMLElement, go: (by: numbe
   const timer = window.setTimeout(() => {
     clear()
     if (current().dataset.multi !== 'true') go(1)
-  }, 180)
+  }, 360)
   return () => {
     clearTimeout(timer)
     clear()

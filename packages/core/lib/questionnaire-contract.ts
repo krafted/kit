@@ -50,11 +50,15 @@ export function questionnaireTests(mount: Mount) {
   it('flashes then advances, preserves multiple answers and skips disabled options', async () => {
     const { page, save, dispose } = await fixture(mount)
     try {
+      const [first, second] = page().querySelectorAll('[data-q-row]')
+      expect(second.getBoundingClientRect().top - first.getBoundingClientRect().bottom).toBeCloseTo(1)
       await userEvent.keyboard('3')
       expect(page().querySelector('[data-q-flash]')).toBeNull()
+      const start = performance.now()
       page().querySelector<HTMLButtonElement>('[data-answer]')!.click()
       expect(page().querySelector('[data-q-flash]')).toBeTruthy()
       await expect.poll(() => page().dataset.qPage).toBe('b')
+      expect(performance.now() - start).toBeGreaterThanOrEqual(350)
       await userEvent.keyboard('12{ArrowLeft}')
       expect(page().dataset.qPage).toBe('a')
       await userEvent.keyboard('{ArrowRight}')

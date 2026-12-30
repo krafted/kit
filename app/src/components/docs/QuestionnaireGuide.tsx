@@ -162,9 +162,9 @@ export function QuestionnaireGuide() {
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>
-        Focus the questionnaire and use 1–9 to choose an option. A single choice advances after a brief flash.
-        For multiple selections, use Next when ready. Left and Right revisit questions. Inside the response
-        field, arrows move the caret and Enter accepts the response or submits on the last page.
+        Focus the questionnaire and use 1–9 to choose an option. A single choice flashes briefly and advances
+        after 360 ms. For multiple selections, use Next when ready. Left and Right revisit questions. Inside
+        the response field, arrows move the caret and Enter accepts the response or submits on the last page.
       </p>
     </>
   )

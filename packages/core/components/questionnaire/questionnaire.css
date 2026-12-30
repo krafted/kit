@@ -6,7 +6,7 @@
 [data-questionnaire] {
   --q-muted: light-dark(#606060,#aaa);
   --q-active: light-dark(#eee,#272727);
-  --q-pulse: light-dark(#d5d5d5,#414141);
+  --q-pulse: light-dark(#c8c8c8,#505050);
   overflow-wrap: anywhere;
 }
 [data-questionnaire] :is(button:not([data-slot]), input) {
@@ -76,6 +76,9 @@
   color: var(--q-muted);
   font-size: 12px;
   margin: -4px 0 8px;
+}
+[data-q-row] + [data-q-row] {
+  margin-block-start: 1px;
 }
 [data-q-row]:has([aria-pressed='true']),
 [data-q-row]:has([data-answer]:focus-visible) {
@@ -184,11 +187,12 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-q-flash] {
-    animation: kit-answer 180ms ease-out;
+    animation: kit-answer 300ms ease-out;
   }
   @keyframes kit-answer {
-    from {
-      background: var(--q-pulse);
+    0%,
+    25% {
+      background-color: var(--q-pulse);
     }
   }
 }
