@@ -1,28 +1,45 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, ArrowLeft, ArrowRight, Copy, Menu, Check, Contrast, Plus } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import {
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  Copy,
+  Menu,
+  X,
+  Check,
+  Search,
+  CornerDownLeft,
+  Contrast,
+  Plus,
+} from 'lucide-react'
+import { useEffect, useState, type KeyboardEvent } from 'react'
 
-const sections = ['Preview', 'Installation', 'Usage', 'Composition', 'API Reference', 'Accessibility']
-const slug = (title: string) => title.toLowerCase().replaceAll(' ', '-')
+import { headings, neighbors, pages, slug, sectionLinks, mainLinks } from '../../lib/docs-navigation'
+import './navigation.css'
 
 export function Library() {
   return (
     <nav className="library" aria-label="Documentation">
       <strong>Sections</strong>
-      <Link to="/">Overview</Link>
+      <Link to="/">Introduction</Link>
+      <Link to="/" hash="components">
+        Components
+      </Link>
       <a href="#installation">Installation</a>
       <a href="/r/registry.json">
         Registry <ArrowUpRight size={14} />
       </a>
       <strong>Components</strong>
-      <Link to="/docs/button">Button</Link>
-      <Link to="/docs/composer">Composer</Link>
-      <Link to="/docs/menu">Menu</Link>
+      {pages.slice(1).map((page) => (
+        <Link key={page.href} {...destination(page)}>
+          {page.title}
+        </Link>
+      ))}
     </nav>
   )
 }
 
-function currentSection() {
+function currentSection(sections: string[]) {
   if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2)
     return sections.at(-1)!
   return (
@@ -31,14 +48,15 @@ function currentSection() {
   )
 }
 
-export function Contents() {
+export function Contents({ name = 'Composer' }: { name?: string }) {
+  const sections = headings(name)
   const [active, setActive] = useState(sections[0])
   useEffect(() => {
-    const update = () => setActive(currentSection())
+    const update = () => setActive(currentSection(sections))
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
-  }, [])
+  }, [sections])
   return (
     <nav aria-label="On This Page" className="contents">
       <strong>On This Page</strong>
@@ -51,50 +69,107 @@ export function Contents() {
   )
 }
 
+function NavigationGroup({
+  title,
+  links,
+  query,
+  name,
+}: {
+  title: string
+  links: readonly { title: string; href: string }[]
+  query: string
+  name?: string
+}) {
+  const matches = links.filter((link) => link.title.toLowerCase().includes(query.trim().toLowerCase()))
+  if (!matches.length) return null
+  return (
+    <nav aria-label={title}>
+      <strong>{title}</strong>
+      {matches.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          aria-current={name === link.title ? 'page' : undefined}
+          onClick={(event) => event.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover()}
+        >
+          <ArrowRight size={16} /> {link.title}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+function selectFirst(index: number, links: HTMLAnchorElement[]) {
+  if (index === -1) links[0]?.click()
+}
+function startingIndex(index: number, step: number) {
+  return index < 0 && step < 0 ? 0 : index
+}
+function searchKeys(event: KeyboardEvent<HTMLDivElement>) {
+  const links = [...event.currentTarget.querySelectorAll('a')]
+  const index = links.indexOf(document.activeElement as HTMLAnchorElement)
+  if (event.key === 'Enter') return selectFirst(index, links)
+  const step = { ArrowUp: -1, ArrowDown: 1 }[event.key]
+  if (step) moveFocus(event, links, index, step)
+}
+function moveFocus(
+  event: KeyboardEvent<HTMLDivElement>,
+  links: HTMLAnchorElement[],
+  index: number,
+  step: number,
+) {
+  event.preventDefault()
+  const start = startingIndex(index, step)
+  links.at((start + step) % links.length)?.focus()
+}
+
+function headingLinks(name: string) {
+  return headings(name).map((title) => ({
+    title: title === 'Preview' ? name : title,
+    href: '#' + slug(title),
+  }))
+}
 export function MobileContents({ name = 'Composer' }: { name?: string }) {
   const [query, search] = useState('')
   return (
     <>
       <button className="jump" popoverTarget="sections">
         <Menu size={18} />
-        Menu
+        <X size={18} /> Menu
       </button>
       <button className="find" popoverTarget="sections">
         Search documentation...
       </button>
-      <div popover="auto" id="sections">
-        <input
-          type="search"
-          placeholder="Search documentation..."
-          aria-label="Search documentation"
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
-        <nav aria-label="Page sections">
-          <a href="/">Home</a>
-          {['Button', 'Composer', 'Menu']
-            .filter((title) => title !== name)
-            .filter((title) => title.toLowerCase().includes(query.toLowerCase()))
-            .map((title) => (
-              <a key={title} href={'/docs/' + title.toLowerCase()}>
-                {title}
-              </a>
-            ))}
-          {sections
-            .filter((title) => (name + ' ' + title).toLowerCase().includes(query.toLowerCase()))
-            .map((title) => (
-              <a
-                href={'#' + slug(title)}
-                key={title}
-                onClick={(event) => {
-                  event.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover()
-                  search('')
-                }}
-              >
-                {title === 'Preview' ? name : title}
-              </a>
-            ))}
-        </nav>
+      <div
+        popover="auto"
+        id="sections"
+        key={name}
+        onKeyDown={searchKeys}
+        onToggle={(event) => {
+          if (event.newState === 'open') event.currentTarget.querySelector('input')?.focus()
+          else search('')
+        }}
+      >
+        <label>
+          <Search size={16} />
+          <input
+            type="search"
+            placeholder="Search documentation..."
+            aria-label="Search documentation"
+            value={query}
+            onChange={(event) => search(event.target.value)}
+          />
+        </label>
+        <div className="destinations">
+          <NavigationGroup title="Menu" links={mainLinks} query={query} />
+          <NavigationGroup title="Sections" links={sectionLinks} query={query} />
+          <NavigationGroup title="Components" links={pages.slice(1)} name={name} query={query} />
+          <NavigationGroup title="On This Page" links={headingLinks(name)} query={query} />
+          <p role="status">No results found.</p>
+        </div>
+        <small>
+          <CornerDownLeft size={14} /> Go to Page
+        </small>
       </div>
     </>
   )
@@ -140,13 +215,44 @@ export function Title({ name = 'Composer' }: { name?: string }) {
         {status === 'Copied' ? <Check size={14} /> : <Copy size={14} />}
         {status}
       </button>
-      <Link to="/" aria-label="Back to components" title="Components">
-        <ArrowLeft size={16} />
-      </Link>
-      <a href="#installation" aria-label="Next, installation" title="Installation">
-        <ArrowRight size={16} />
-      </a>
+      <PageLinks name={name} />
     </div>
+  )
+}
+
+function destination(page: (typeof pages)[number]) {
+  return page.href === '/#components' ? { to: '/' as const, hash: 'components' } : { to: page.href }
+}
+
+function PageLinks({ name, labels }: { name: string; labels?: boolean }) {
+  const { previous, next } = neighbors(name)
+  return (
+    <>
+      {previous && (
+        <Link {...destination(previous)} aria-label={'Previous, ' + previous.title} title={previous.title}>
+          <ArrowLeft size={16} />
+          {pageLabel(labels, previous.title)}
+        </Link>
+      )}
+      {next && (
+        <Link {...destination(next)} aria-label={'Next, ' + next.title} title={next.title}>
+          {pageLabel(labels, next.title)}
+          <ArrowRight size={16} />
+        </Link>
+      )}
+    </>
+  )
+}
+
+function pageLabel(visible: boolean | undefined, title: string) {
+  return visible ? title : null
+}
+
+export function Pagination({ name = 'Composer' }: { name?: string }) {
+  return (
+    <nav className="pagination" aria-label="Adjacent pages">
+      <PageLinks name={name} labels />
+    </nav>
   )
 }
 

@@ -1,0 +1,139 @@
+#sections {
+  margin: 0 auto;
+  inset: min(15dvh, 128px) 0 auto;
+  width: 520px;
+  color: var(--text);
+  background: var(--card);
+  border: 4px solid var(--soft);
+  border-radius: 18px;
+  padding: 8px 0 0;
+  box-shadow: 0 12px 48px #0003;
+  overscroll-behavior: contain;
+}
+#sections label,
+#sections a,
+#sections small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+#sections label {
+  margin: 0 8px 4px;
+  background: var(--soft);
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+}
+#sections input {
+  flex: 1;
+  background: transparent;
+  outline: 0;
+  border: 0;
+  font: inherit;
+  padding: 0;
+}
+#sections svg,
+#sections small {
+  color: var(--muted);
+}
+#sections small {
+  border-radius: 0;
+  background: var(--soft);
+  font-size: 12px;
+  height: 40px;
+}
+#sections a:hover,
+#sections a:focus-visible {
+  background: var(--soft);
+}
+#sections strong {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 12px 4px;
+}
+@media (min-width: 1024px) {
+  .destinations {
+    height: min(320px, 60dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 8px 8px;
+  }
+  #sections:has(input:focus) nav:first-of-type a:first-of-type {
+    background: var(--soft);
+    outline: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    outline-offset: -1px;
+  }
+}
+#sections p {
+  padding: 20px;
+  text-align: center;
+}
+#sections:has(nav) p,
+.jump svg:last-child,
+.docbar:has(:popover-open) .jump svg:first-child {
+  display: none;
+}
+.docbar:has(:popover-open) .jump svg:last-child {
+  display: block;
+}
+.pagination {
+  margin-top: 56px;
+  display: flex;
+  justify-content: space-between;
+}
+.pagination a {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-weight: 500;
+}
+.pagination a:hover,
+.page-title :is(a, button):hover,
+.library a[aria-current] {
+  background: color-mix(in srgb, var(--text) 12%, var(--soft));
+}
+@media (max-width: 1023px) {
+  html:has(#sections:popover-open) {
+    overflow: hidden;
+  }
+  #sections {
+    position: fixed;
+    inset: 56px 0 0;
+    width: 100%;
+    height: calc(100dvh - 56px);
+    max-height: none;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    padding: 26px 24px calc(48px + env(safe-area-inset-bottom));
+  }
+  #sections label,
+  #sections svg,
+  #sections small {
+    display: none;
+  }
+  #sections nav + nav {
+    margin-top: 42px;
+  }
+  #sections strong {
+    margin: 0 0 10px;
+    line-height: 20px;
+    font-size: 14px;
+  }
+  #sections a {
+    height: 44px;
+    padding: 0;
+    width: fit-content;
+    font-size: 24px;
+    font-weight: 500;
+  }
+  #sections a:hover {
+    background: none;
+    text-decoration: underline;
+  }
+}

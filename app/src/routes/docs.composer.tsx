@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { Instructions } from '../components/Install'
-import { Library, Contents, Title } from '../components/docs/Navigation'
+import { Library, Pagination, Contents, Title } from '../components/docs/Navigation'
 import { Reference } from '../components/docs/Reference'
 import { Preview } from '../components/docs/Preview'
 import { frameworks } from '../lib/frameworks'
@@ -20,6 +20,7 @@ function Docs() {
         <Preview fw={fw} set={set} />
         <Instructions fw={fw} />
         <Reference />
+        <Pagination />
       </article>
       <Contents />
     </main>

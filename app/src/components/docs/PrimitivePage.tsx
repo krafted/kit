@@ -6,7 +6,7 @@ import { frameworks } from '../../lib/frameworks'
 import { type Primitive, labels, primitiveExample } from '../../lib/primitives'
 import { Code } from './Code'
 import { Installation, Picker } from '../Install'
-import { Title, Library, Contents } from './Navigation'
+import { Title, Library, Pagination, Contents } from './Navigation'
 import './primitives.css'
 
 const descriptions = {
@@ -33,8 +33,9 @@ export function PrimitivePage({ name }: { name: Primitive }) {
         <Code filename={fw.filename} value={imports} />
         <Code filename={fw.filename} value={example} />
         {name === 'button' ? <ButtonGuide /> : <MenuGuide />}
+        <Pagination name={labels[name]} />
       </article>
-      <Contents />
+      <Contents name={labels[name]} />
     </main>
   )
 }
@@ -91,7 +92,7 @@ function ButtonGuide() {
         Use a button for an action and pass <code>href</code> for navigation. The link uses the same styles.
         In React, use <code>asChild</code> to style a router link.
       </p>
-      <h3>Variants</h3>
+      <h3 id="variants">Variants</h3>
       <div className="primitive-demo samples">
         {(['primary', 'secondary', 'outline', 'ghost'] as const).map((variant) => (
           <Button key={variant} variant={variant} href="#api-reference">
@@ -99,7 +100,7 @@ function ButtonGuide() {
           </Button>
         ))}
       </div>
-      <h3>Shapes</h3>
+      <h3 id="shapes">Shapes</h3>
       <div className="primitive-demo samples">
         {(['circle', 'squircle', 'square'] as const).map((shape) => (
           <Button key={shape} shape={shape} aria-label={shape + ' example'} href="#api-reference">
@@ -111,7 +112,7 @@ function ButtonGuide() {
           Pill
         </Button>
       </div>
-      <h3>Sizes</h3>
+      <h3 id="sizes">Sizes</h3>
       <div className="primitive-demo samples">
         {(['sm', 'md', 'lg'] as const).map((size) => (
           <Button key={size} size={size} variant="secondary" href="#api-reference">

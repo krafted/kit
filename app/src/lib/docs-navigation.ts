@@ -1,0 +1,23 @@
+export const pages = [
+  { title: 'Components', href: '/#components' },
+  { title: 'Button', href: '/docs/button' },
+  { title: 'Composer', href: '/docs/composer' },
+  { title: 'Menu', href: '/docs/menu' },
+] as const
+
+export function neighbors(name: string) {
+  const index = pages.findIndex((page) => page.title === name)
+  return { previous: pages[index - 1], next: pages[index + 1] }
+}
+
+const sections = ['Preview', 'Installation', 'Usage', 'Composition', 'API Reference', 'Accessibility']
+const buttonSections = [...sections.slice(0, 4), 'Variants', 'Shapes', 'Sizes', ...sections.slice(4)]
+export const headings = (name: string) => (name === 'Button' ? buttonSections : sections)
+export const slug = (title: string) => title.toLowerCase().replaceAll(' ', '-')
+
+export const mainLinks = [{ title: 'Home', href: '/' }, { title: 'Docs', href: '/docs/composer' }, pages[0]]
+export const sectionLinks = [
+  { title: 'Introduction', href: '/' },
+  { title: 'Installation', href: '#installation' },
+  { title: 'Registry', href: '/r/registry.json' },
+]

@@ -23,8 +23,10 @@ it('keeps mobile navigation aligned with the article and code inside the reading
         </main>
       </>,
     )
-    await expect.poll(() => host.querySelectorAll('#sections a[href^="#"]').length).toBe(6)
-    const links = [...host.querySelectorAll<HTMLAnchorElement>('#sections a[href^="#"]')]
+    await expect
+      .poll(() => host.querySelectorAll('#sections nav[aria-label="On This Page"] a').length)
+      .toBe(6)
+    const links = [...host.querySelectorAll<HTMLAnchorElement>('#sections nav[aria-label="On This Page"] a')]
     const headings = [...host.querySelectorAll('article :is(h1,h2)')]
     expect(links.map((link) => link.hash)).toEqual(headings.map((heading) => '#' + heading.id))
     const column = host.querySelector('article')!
