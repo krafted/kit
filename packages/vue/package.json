@@ -13,6 +13,7 @@
     "./truncate": "./components/truncate/truncate.ts",
     "./badge": "./components/badge/badge.ts",
     "./kbd": "./components/kbd/kbd.ts",
+    "./segmented-control": "./components/segmented-control/segmented-control.ts",
     "./command": "./components/command/command.ts"
   },
   "peerDependencies": {

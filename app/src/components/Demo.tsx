@@ -6,21 +6,21 @@ import { Plus, RotateCcw } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { useDemo } from '../lib/useDemo'
 import { Queue } from './Queue'
-export type Variant = 'default' | 'compact'
+export type Size = 'default' | 'compact'
 type Props = {
   children: ReactNode
   onReset?: () => void
   glow?: boolean
-  variant?: Variant
-  onVariant?: (variant: Variant) => void
+  size?: Size
+  onSize?: (size: Size) => void
 }
-export function Demo({ children, onReset, glow, variant, onVariant }: Props) {
-  const [local, change] = useState<Variant>('default')
-  const selected = variant ?? local
+export function Demo({ children, onReset, glow, size, onSize }: Props) {
+  const [local, change] = useState<Size>('default')
+  const selected = size ?? local
   const d = useDemo()
   const [active, setLight] = useState(glow ?? true)
-  function select(value: Variant) {
-    if (onVariant) onVariant(value)
+  function select(value: Size) {
+    if (onSize) onSize(value)
     else change(value)
   }
   function reset() {
@@ -43,14 +43,14 @@ export function Stage({
   glow,
 }: {
   d: ReturnType<typeof useDemo>
-  selected: Variant
+  selected: Size
   glow?: boolean
 }) {
   const mode = demoMode(d.busy, d.stop)
   return (
     <div className="stage">
       <Composer.Root
-        variant={selected}
+        size={selected}
         glow={glow}
         onStop={mode.stop}
         onSubmit={(e) => {
@@ -107,8 +107,8 @@ function demoMode(busy: boolean, stop: () => void) {
 }
 
 type ControlProps = {
-  value: Variant
-  select: (v: Variant) => void
+  value: Size
+  select: (v: Size) => void
   glow: boolean
   toggle: (v: boolean) => void
   reset: () => void
@@ -116,7 +116,7 @@ type ControlProps = {
 export function ComposerControls({ value, select, glow, toggle, reset }: ControlProps) {
   return (
     <PreviewControls>
-      <Choice label="Variant" options={['default', 'compact'] as const} value={value} change={select} />
+      <Choice label="Size" options={['default', 'compact'] as const} value={value} change={select} />
       <Choice
         label="Glow"
         options={['on', 'off'] as const}
@@ -136,6 +136,6 @@ export function ComposerControls({ value, select, glow, toggle, reset }: Control
     </PreviewControls>
   )
 }
-function placeholder(variant: Variant, message: string) {
-  return variant === 'compact' ? 'Message...' : message
+function placeholder(size: Size, message: string) {
+  return size === 'compact' ? 'Message...' : message
 }

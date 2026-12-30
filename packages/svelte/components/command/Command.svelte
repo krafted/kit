@@ -31,7 +31,7 @@
 <div data-command="" class={commandClass(props.class)} {@attach attach}>
   <div data-command-bar="">
     {#if view.parent}
-      <button type="button" data-command-back="" aria-label={backLabel(props)}>←</button>
+      <button type="button" data-command-back="" aria-label={backLabel(props)}></button>
     {/if}
     <input autocomplete="off" {...fieldProps(props, view)} />
     {#if view.loading}<span aria-hidden="true" data-command-spinner=""></span>{/if}

@@ -180,24 +180,7 @@ small {
 }
 .controls .frameworks {
   container-type: inline-size;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  padding: 2px;
-  border-radius: 12px;
-  --tabs-active: var(--soft);
-}
-.controls .frameworks [data-tabs-strip] {
-  width: 100%;
-}
-.controls .frameworks [data-tabs-item] {
-  flex: auto;
-  justify-content: center;
-  gap: 5px;
-  padding-inline: 5px;
-}
-.controls .frameworks [role='tab'] {
-  flex: none;
-  padding-inline: 0 !important;
+  --segment-padding: 5px;
 }
 .frameworks img {
   object-fit: contain;
@@ -303,13 +286,18 @@ footer a {
   .frameworks img {
     display: none;
   }
-  .controls .frameworks [data-tabs-item] {
-    padding-inline: 0;
+  .controls .frameworks [role='radio'] {
+    --segment-padding: 2px;
   }
 }
 @media (max-width: 380px) {
   .topnav {
     gap: 10px;
+  }
+}
+@container (width < 270px) {
+  .controls .frameworks [role='radio'] {
+    --segment-item-size: 12px;
   }
 }
 .snippet {

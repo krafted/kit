@@ -44,14 +44,14 @@ class Palette extends AsyncDirective {
     const input = fieldProps(props, view)
     return html`<div ${ref(this.attach)} data-command class=${commandClass(props.className)}>
       <div data-command-bar>
-        ${view.parent ? html`<button type="button" data-command-back aria-label=${backLabel(props)}>←</button>` : nothing}
+        ${view.parent ? html`<button type="button" data-command-back aria-label=${backLabel(props)}></button>` : nothing}
         <input
           role="combobox"
           autocomplete="off"
           aria-expanded="true"
           aria-autocomplete="list"
           aria-label=${input['aria-label']}
-          placeholder="${input.placeholder}/"
+          placeholder=${input.placeholder}
         />
         ${view.loading ? html`<span data-command-spinner aria-hidden="true"></span>` : nothing}
       </div>

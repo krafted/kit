@@ -1,3 +1,4 @@
+import { SegmentedPreview } from '../components/docs/SegmentedGuide'
 import { KbdPreview } from '../components/docs/KbdGuide'
 import { CommandPreview, BadgePreview } from '../components/docs/CommandGuide'
 import './home.css'
@@ -10,7 +11,7 @@ import { utilityPages } from '../lib/docs-navigation'
 import { Button } from '@kit/react/button'
 import { MenuPreview } from '../components/docs/PrimitivePage'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, ArrowUpRight, Boxes } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Boxes, Wrench } from 'lucide-react'
 import { Demo } from '../components/Demo'
 import { Install } from '../components/Install'
 export const Route = createFileRoute('/')({ component: Home })
@@ -20,7 +21,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>11</small>
+        Components <small>12</small>
       </h2>
       <div className="grid">
         <Demo>
@@ -37,7 +38,7 @@ function Home() {
         <TrailCard />
       </div>
       <h2 id="utils" className="section">
-        <Boxes size={21} />
+        <Wrench size={21} />
         Utils <small>02</small>
       </h2>
       <div className="utils-grid">
@@ -85,6 +86,7 @@ function PrimitiveCards() {
       </section>
       <BadgeCard />
       <KbdCard />
+      <SegmentedCard />
       <section className="panel truncate-card">
         <div className="panelhead">
           <Link to="/docs/truncate">
@@ -166,7 +168,7 @@ function Hero() {
         <h1>
           UI components
           <br />
-          for AI agents.
+          for humans and agents.
         </h1>
         <p>
           Accessible, composable components for React, Vue, Solid, Lit, and Svelte. Install the source and
@@ -220,6 +222,20 @@ function KbdCard() {
       </div>
       <div className="primitive-demo">
         <KbdPreview />
+      </div>
+    </section>
+  )
+}
+function SegmentedCard() {
+  return (
+    <section className="panel segmented-control-card">
+      <div className="panelhead">
+        <Link to="/docs/segmented-control">
+          Segmented control <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <SegmentedPreview />
       </div>
     </section>
   )

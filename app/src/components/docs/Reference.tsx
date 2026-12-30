@@ -24,7 +24,7 @@ function PropsTable() {
       <tbody>
         <tr>
           <td>
-            <code>variant</code>
+            <code>size</code>
           </td>
           <td>
             <code>"default" | "compact"</code>
@@ -62,7 +62,7 @@ function Details() {
     <>
       <h3>Compact mode</h3>
       <p>
-        Set <code>variant="compact"</code> to start with a single row. As you type, the field grows above the
+        Set <code>size="compact"</code> to start with a single row. As you type, the field grows above the
         toolbar for up to eight lines before scrolling. Clear the text to collapse it.
       </p>
       <h3>Active glow</h3>

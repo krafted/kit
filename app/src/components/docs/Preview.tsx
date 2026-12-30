@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDemo } from '../../lib/useDemo'
-import { Stage, ComposerControls, type Variant } from '../Demo'
+import { Stage, ComposerControls, type Size } from '../Demo'
 import { Code } from './Code'
 import type { Framework } from '../../lib/frameworks'
 
@@ -8,9 +8,9 @@ const sample = [{ id: 1, text: 'Run the tests before committing.' }]
 
 export function Preview({ fw }: { fw: Framework }) {
   const d = useDemo(sample)
-  const [variant, select] = useState<Variant>('default')
+  const [size, select] = useState<Size>('default')
   const [glow, toggleGlow] = useState(true)
-  const source = fw.example.replace('true', String(glow)).replace('default', variant)
+  const source = fw.example.replace('true', String(glow)).replace('default', size)
   function reset() {
     d.reset()
     toggleGlow(true)
@@ -18,8 +18,8 @@ export function Preview({ fw }: { fw: Framework }) {
   }
   return (
     <section aria-label="Interactive Composer" className="example">
-      <Stage d={d} selected={variant} glow={glow} />
-      <ComposerControls value={variant} select={select} glow={glow} toggle={toggleGlow} reset={reset} />
+      <Stage d={d} selected={size} glow={glow} />
+      <ComposerControls value={size} select={select} glow={glow} toggle={toggleGlow} reset={reset} />
       <Source value={source} name={fw.filename} />
     </section>
   )

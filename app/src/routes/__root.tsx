@@ -14,7 +14,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Kit — Components for AI agents' },
+      { title: 'Kit — UI components for humans and agents' },
       {
         name: 'description',
         content:

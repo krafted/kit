@@ -5,12 +5,12 @@
   let {
     children,
     onStop,
-    variant,
+    size,
     glow,
     ...rest
   }: SvelteHTMLElements['form'] & {
     onStop?: () => void
-    variant?: 'default' | 'compact'
+    size?: 'default' | 'compact'
     glow?: boolean
   } = $props()
   setTurn(() => onStop)
@@ -20,7 +20,7 @@
   {...rest}
   aria-label={rest['aria-label'] ?? 'Composer'}
   class={['ak-composer', rest.class]}
-  data-variant={variant}
+  data-size={size}
   data-working={!!onStop}
   data-glow={glow}
 >

@@ -31,11 +31,7 @@ export function Command(props: Props) {
       }}
     >
       <div data-command-bar="">
-        {view().parent && (
-          <button type="button" data-command-back="" aria-label={backLabel(props)}>
-            ←
-          </button>
-        )}
+        {view().parent && <button type="button" data-command-back="" aria-label={backLabel(props)}></button>}
         <input autocomplete="off" {...fieldProps(props, view())} />
         {view().loading && <span aria-hidden data-command-spinner="" />}
       </div>

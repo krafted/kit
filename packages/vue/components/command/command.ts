@@ -52,7 +52,7 @@ export const Command = defineComponent({
       return h('div', { ref: root, 'data-command': '', class: commandClass() }, [
         h('div', { 'data-command-bar': '' }, [
           view.parent &&
-            h('button', { type: 'button', 'data-command-back': '', 'aria-label': backLabel(props) }, '←'),
+            h('button', { type: 'button', 'data-command-back': '', 'aria-label': backLabel(props) }),
           h('input', { ...fieldProps(props, view), autocomplete: 'off' }),
           view.loading && h('span', { 'data-command-spinner': '', 'aria-hidden': true }),
         ]),

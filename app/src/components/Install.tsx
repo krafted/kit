@@ -1,3 +1,4 @@
+import { SegmentedControl } from '@kit/react/segmented-control'
 import { Tabs } from '@kit/react/tabs'
 import { Terminal, ArrowRight } from 'lucide-react'
 import { useTransition, Suspense, useState, type ReactNode } from 'react'
@@ -84,18 +85,14 @@ export function InstallTabs({ command, children }: { command: string; children: 
 }
 function Picker({ fw, set }: { fw: Framework; set: (id: string) => void }) {
   return (
-    <Tabs.Root className="frameworks" value={fw.id} onValueChange={set}>
-      <Tabs.List aria-label="Framework">
-        {frameworks.map((f) => (
-          <Tabs.Item key={f.id}>
-            <img src={f.icon} width={15} height={15} alt="" />
-            <Tabs.Trigger value={f.id} aria-selected={fw.id === f.id}>
-              {f.name}
-            </Tabs.Trigger>
-          </Tabs.Item>
-        ))}
-      </Tabs.List>
-    </Tabs.Root>
+    <SegmentedControl.Root className="frameworks" aria-label="Framework" value={fw.id} onValueChange={set}>
+      {frameworks.map((f) => (
+        <SegmentedControl.Item key={f.id} value={f.id} aria-checked={fw.id === f.id}>
+          <img src={f.icon} width={15} height={15} alt="" />
+          {f.name}
+        </SegmentedControl.Item>
+      ))}
+    </SegmentedControl.Root>
   )
 }
 

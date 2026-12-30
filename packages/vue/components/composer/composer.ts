@@ -19,7 +19,7 @@ const Turn: InjectionKey<() => (() => void) | undefined> = Symbol('turn')
 const Root = defineComponent({
   inheritAttrs: false,
   props: {
-    variant: String as PropType<'default' | 'compact'>,
+    size: String as PropType<'default' | 'compact'>,
     onStop: Function as PropType<() => void>,
     glow: { type: Boolean, default: true },
   },
@@ -33,7 +33,7 @@ const Root = defineComponent({
             'aria-label': 'Composer',
             class: 'ak-composer',
             'data-glow': props.glow,
-            'data-variant': props.variant,
+            'data-size': props.size,
             'data-working': !!props.onStop,
           },
           attrs,

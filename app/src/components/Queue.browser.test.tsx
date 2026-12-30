@@ -14,9 +14,9 @@ it.each([320, 720])('aligns both queue edges with the toolbar at %ipx', async (w
   host.style.width = width + 'px'
   const root = createRoot(host)
   try {
-    for (const variant of ['default', 'compact'] as const) {
-      root.render(<Demo variant={variant}>Composer</Demo>)
-      await expect.poll(() => host.querySelector('.ak-composer')?.getAttribute('data-variant')).toBe(variant)
+    for (const size of ['default', 'compact'] as const) {
+      root.render(<Demo size={size}>Composer</Demo>)
+      await expect.poll(() => host.querySelector('.ak-composer')?.getAttribute('data-size')).toBe(size)
       const rows = host.querySelectorAll('.queue li')
       expect(rows).toHaveLength(2)
       const plus = center(host.querySelector('.attachment')!)

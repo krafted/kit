@@ -1,10 +1,10 @@
 import { composerTests } from '../../../core/lib/contract'
 import { render, nothing } from 'lit'
 import { Composer } from './composer'
-composerTests((el, { addon, disabled, variant, glow, onSubmit, onStop }) => {
+composerTests((el, { addon, disabled, size, glow, onSubmit, onStop }) => {
   render(
     Composer.Root(
-      { variant, glow, onSubmit },
+      { size, glow, onSubmit },
       Composer.Addon(addon),
       Composer.Box(
         Composer.Input({ label: 'Prompt' }),

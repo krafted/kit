@@ -138,7 +138,8 @@ export function CommandGuide() {
       <p>
         Use <code>onSelect(item)</code> to handle a choice and <code>onDismiss</code> to close a surrounding
         dialog. Set <code>--command-height</code> to limit the list and <code>--command-radius</code> to
-        adjust both corner radii.
+        adjust both corner radii. Override <code>--command-back-icon</code>, <code>--command-next-icon</code>{' '}
+        or <code>--command-search-icon</code> with a CSS image to replace a glyph.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

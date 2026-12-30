@@ -5,10 +5,10 @@
   box-shadow: 0 0 0 1px #777;
 }
 @container (max-width:540px) {
-  .ak-composer[data-variant='compact']:not([data-filled]) .model > span {
+  .ak-composer[data-size='compact']:not([data-filled]) .model > span {
     display: none;
   }
-  .ak-composer[data-variant='compact']:not([data-filled]) .model {
+  .ak-composer[data-size='compact']:not([data-filled]) .model {
     padding-inline: 5px;
     gap: 3px;
   }

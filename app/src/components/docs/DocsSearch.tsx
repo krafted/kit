@@ -81,7 +81,9 @@ function Trigger({ show }: { show: () => void }) {
     >
       <Search size={16} />
       <span>Search docs</span>
-      <Kbd keys={['Command', 'K']} />
+      <span className="search-keys">
+        <Kbd keys={['Command', 'K']} />
+      </span>
     </button>
   )
 }

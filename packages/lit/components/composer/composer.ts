@@ -8,7 +8,7 @@ import '@kit/core/composer.css'
 export interface ComposerProps {
   label?: string
   glow?: boolean
-  variant?: 'default' | 'compact'
+  size?: 'default' | 'compact'
   onSubmit: (event: SubmitEvent) => void
 }
 export interface InputOptions {
@@ -26,7 +26,7 @@ interface ActionOptions {
   descriptionId?: string
   onStop?: () => void
 }
-function Root({ label, glow, variant, onSubmit }: ComposerProps, ...children: unknown[]) {
+function Root({ label, glow, size, onSubmit }: ComposerProps, ...children: unknown[]) {
   let dispose: (() => void) | undefined
   function connect(node?: Element) {
     dispose?.()
@@ -35,7 +35,7 @@ function Root({ label, glow, variant, onSubmit }: ComposerProps, ...children: un
   return html`<form
     ${ref(connect)}
     class="ak-composer"
-    data-variant=${ifDefined(variant)}
+    data-size=${ifDefined(size)}
     data-glow=${ifDefined(glow)}
     aria-label=${label ?? 'Composer'}
     @submit=${onSubmit}

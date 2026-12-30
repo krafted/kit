@@ -3,6 +3,7 @@ import type { Framework } from './frameworks'
 export const primitives = [
   'badge',
   'kbd',
+  'segmented-control',
   'command',
   'button',
   'menu',
@@ -14,6 +15,7 @@ export const primitives = [
 ] as const
 export type Primitive = (typeof primitives)[number]
 const symbols = {
+  'segmented-control': 'SegmentedControl',
   kbd: 'Kbd',
   badge: 'Badge',
   command: 'Command',
@@ -26,8 +28,17 @@ const symbols = {
   composer: 'Composer',
   truncate: 'Truncate',
 }
-export const labels = { ...symbols, 'selection-group': 'Selection group', 'turn-trail': 'Turn trail' }
+export const labels = {
+  ...symbols,
+  'segmented-control': 'Segmented control',
+  'selection-group': 'Selection group',
+  'turn-trail': 'Turn trail',
+}
 const examples = {
+  'segmented-control': `<SegmentedControl.Root aria-label="View" defaultValue="list">
+  <SegmentedControl.Item value="list">List</SegmentedControl.Item>
+  <SegmentedControl.Item value="grid">Grid</SegmentedControl.Item>
+</SegmentedControl.Root>`,
   kbd: '<Kbd keys={["Command", "K"]} />',
   badge: '<Badge variant="accent">Current</Badge>',
   command: '<Command items={items} onSelect={select} />',
@@ -81,6 +92,10 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  'segmented-control': `SegmentedControl.Root({ label: "View", defaultValue: "list" },
+  SegmentedControl.Item({ value: "list" }, "List"),
+  SegmentedControl.Item({ value: "grid" }, "Grid"),
+)`,
   kbd: 'Kbd({keys:["Command", "K"]})',
   badge: 'Badge({ variant: "accent" }, "Current")',
   command: 'Command({ items, onSelect: select })',

@@ -1,6 +1,3 @@
-[data-kbd] > kbd {
-  corner-shape: squircle;
-}
 [data-kbd] i {
   display: block;
   background: currentColor;

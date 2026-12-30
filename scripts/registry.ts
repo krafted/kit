@@ -7,6 +7,7 @@ const components = [
   'composer',
   'badge',
   'kbd',
+  'segmented-control',
   'command',
   'button',
   'menu',
@@ -68,7 +69,7 @@ function addDependencies(name: string, dependencies: string[]) {
   extraDependencies(name, dependencies)
 }
 function extraDependencies(name: string, dependencies: string[]) {
-  if (name.startsWith('kbd-')) dependencies.push('lucide@^1.97.0')
+  if (/^(kbd|command)-/.test(name)) dependencies.push('lucide@^1.97.0')
   if (name.startsWith('command-')) dependencies.push('fuzzysort@^3.1.0')
 }
 function runtime(framework: string) {
@@ -104,7 +105,13 @@ function shared(component: string) {
   return Promise.all([
     ...['.ts', '.gen.ts', '.gen.css'].map((ext) => read('lib/' + component + ext, dir + component + ext)),
     ...edges(component),
+    ...iconMask(component),
   ])
+}
+function iconMask(component: string) {
+  return ['command', 'kbd'].includes(component)
+    ? [read('lib/icon-mask.ts', 'packages/core/lib/icon-mask.ts')]
+    : []
 }
 function edges(component: string) {
   if (!['turn-trail', 'tabs', 'command'].includes(component)) return []
@@ -115,7 +122,7 @@ function edges(component: string) {
 async function read(path: string, source: string) {
   return {
     path,
-    content: (await Bun.file(source).text()).replaceAll('../../lib/scroll-edges', './scroll-edges'),
+    content: (await Bun.file(source).text()).replaceAll('../../lib/', './'),
   }
 }
 
@@ -139,6 +146,8 @@ function related(component: string, framework: string) {
 }
 
 function title(component: string) {
-  if (component === 'selection-group') return 'SelectionGroup'
-  return component === 'turn-trail' ? 'TurnTrail' : component[0].toUpperCase() + component.slice(1)
+  return component
+    .split('-')
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join('')
 }

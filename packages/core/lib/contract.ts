@@ -8,7 +8,7 @@ type Options = {
   glow?: boolean
   addon?: string
   disabled?: boolean
-  variant?: 'compact' | 'default'
+  size?: 'compact' | 'default'
 }
 type Mount = (el: HTMLElement, options: Options) => () => void
 export function composerTests(mount: Mount) {
@@ -25,7 +25,7 @@ export function composerTests(mount: Mount) {
     expect(getComputedStyle(root.querySelector('.ak-halo')!).display).toBe('none')
   })
   it('grows a compact pill with the draft and collapses when cleared', async () => {
-    dispose = mount(root, { onSubmit, variant: 'compact', onStop: vi.fn() })
+    dispose = mount(root, { onSubmit, size: 'compact', onStop: vi.fn() })
     await checkPill(root)
   })
   const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault())

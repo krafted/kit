@@ -1,8 +1,15 @@
+import { ArrowLeft, ChevronRight, Search } from 'lucide'
+import { mask } from '../../lib/icon-mask'
 import fuzzysort from 'fuzzysort'
 import { scrollEdges } from '../../lib/scroll-edges'
 import { classes } from './command.gen'
 import './command.gen.css'
 export { classes }
+const commandIcons = { back: mask(ArrowLeft), next: mask(ChevronRight), search: mask(Search) }
+function applyIcons(root: HTMLElement) {
+  for (const [key, value] of Object.entries(commandIcons))
+    root.style.setProperty('--kit-command-' + key, value)
+}
 
 export type CommandSearch = (query: string, signal: AbortSignal) => Promise<readonly CommandItem[]>
 export type CommandItem = {
@@ -148,6 +155,7 @@ export class CommandModel {
       this.sync()
       fade()
     }
+    applyIcons(root)
     // A changed query can leave every option node intact.
     this.notify = () => {
       notify()

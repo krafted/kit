@@ -7,18 +7,18 @@ const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
 export type ComposerProps = JSX.FormHTMLAttributes<HTMLFormElement> & {
   onStop?: () => void
   glow?: boolean
-  variant?: 'default' | 'compact'
+  size?: 'default' | 'compact'
 }
 type Layer = JSX.HTMLAttributes<HTMLDivElement>
 
 function Root(props: ComposerProps) {
-  const [p, form] = splitProps(props, ['variant', 'onStop', 'glow', 'class', 'children'])
+  const [p, form] = splitProps(props, ['size', 'onStop', 'glow', 'class', 'children'])
   return (
     <Turn.Provider value={() => p.onStop}>
       <form
         aria-label="Composer"
         {...form}
-        data-variant={p.variant}
+        data-size={p.size}
         data-working={!!p.onStop}
         class={'ak-composer ' + (p.class ?? '')}
         data-glow={p.glow}

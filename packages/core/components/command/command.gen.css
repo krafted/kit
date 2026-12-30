@@ -2,6 +2,7 @@
 [data-command] {
   --command-muted: light-dark(#636363, #999);
   container-type: inline-size;
+  overflow: clip;
 }
 [data-command]:focus-within {
   border-color: light-dark(#bbb, #414141);
@@ -11,6 +12,7 @@
   align-items: center;
   padding: 0 14px;
   height: 44px;
+  margin-inline: 5px;
   gap: 10px;
   color: var(--command-muted);
 }
@@ -33,8 +35,15 @@
   width: 17px;
   height: 17px;
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='8.5' cy='8.5' r='6.5'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+  mask: var(--command-search-icon, var(--kit-command-search, linear-gradient(transparent, transparent)))
+    center/contain no-repeat;
+}
+[data-command-back]::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--command-back-icon, var(--kit-command-back)) center/contain no-repeat;
 }
 [data-command-bar]:has([data-command-back])::before {
   display: none;
@@ -75,6 +84,8 @@
 }
 [data-command-list] {
   --axis: to bottom;
+  box-sizing: border-box;
+  padding: 0 5px 5px;
   scroll-padding-block: 32px;
 }
 [data-command-heading] {
@@ -147,35 +158,38 @@
 }
 [data-command-index][data-submenu]::after {
   content: '';
-  height: 7px;
-  width: 7px;
-  border-block-start: 1.5px solid currentColor;
-  border-inline-end: 1.5px solid currentColor;
-  transform: rotate(45deg);
-  color: var(--command-muted);
-  margin-inline: 4px;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: var(--command-muted);
+  mask: var(--command-next-icon, var(--kit-command-next, linear-gradient(transparent, transparent)))
+    center/contain no-repeat;
 }
-.x14odnwx{padding:5px}
-.x1liz6l5:not(#\#){border-color:light-dark(#ddd,#272727)}
-.x1daqem3:not(#\#){border-radius:calc(var(--command-radius,24px) - 6px)}
-.xqc8fq9:not(#\#){border-radius:var(--command-radius,24px)}
-.x1y0btm7:not(#\#){border-style:solid}
-.xmkeg23:not(#\#){border-width:1px}
-.x883omv:not(#\#){gap:10px}
-.xish69e:not(#\#){overscroll-behavior:contain}
-.xqin4a2:not(#\#){padding-inline:14px}
-.x6s0dn4:not(#\#):not(#\#){align-items:center}
-.xqu01cu:not(#\#):not(#\#){background-color:light-dark(#fff,#0c0c0c)}
-.x9f619:not(#\#):not(#\#){box-sizing:border-box}
-.x98f61v:not(#\#):not(#\#){color:light-dark(#222,#ededed)}
-.x1ypdohk:not(#\#):not(#\#){cursor:pointer}
-.x78zum5:not(#\#):not(#\#){display:flex}
-.xjb2p0i:not(#\#):not(#\#){font-family:inherit}
-.xif65rj:not(#\#):not(#\#){font-size:14px}
-.x37zpob:not(#\#):not(#\#){line-height:1.4}
-.x1rohswg:not(#\#):not(#\#){scrollbar-width:none}
-.x1oxamwp:not(#\#):not(#\#):not(#\#){max-height:var(--command-height,370px)}
-.x141feeh:not(#\#):not(#\#):not(#\#){min-height:38px}
-.xeuugli:not(#\#):not(#\#):not(#\#){min-width:0}
-.x1odjw0f:not(#\#):not(#\#):not(#\#){overflow-y:auto}
-.xh8yej3:not(#\#):not(#\#):not(#\#){width:100%}
+[data-command]:dir(rtl) [data-command-back]::before,
+[data-command]:dir(rtl) [data-submenu]::after {
+  transform: scaleX(-1);
+}
+.x1liz6l5{border-color:light-dark(#ddd,#272727)}
+.x1daqem3{border-radius:calc(var(--command-radius,24px) - 6px)}
+.xqc8fq9{border-radius:var(--command-radius,24px)}
+.x1y0btm7{border-style:solid}
+.xmkeg23{border-width:1px}
+.x883omv{gap:10px}
+.xish69e{overscroll-behavior:contain}
+.xqin4a2{padding-inline:14px}
+.x6s0dn4:not(#\#){align-items:center}
+.xqu01cu:not(#\#){background-color:light-dark(#fff,#0c0c0c)}
+.x9f619:not(#\#){box-sizing:border-box}
+.x98f61v:not(#\#){color:light-dark(#222,#ededed)}
+.x1ypdohk:not(#\#){cursor:pointer}
+.x78zum5:not(#\#){display:flex}
+.xjb2p0i:not(#\#){font-family:inherit}
+.xif65rj:not(#\#){font-size:14px}
+.x37zpob:not(#\#){line-height:1.4}
+.x1rohswg:not(#\#){scrollbar-width:none}
+.x1oxamwp:not(#\#):not(#\#){max-height:var(--command-height,370px)}
+.x141feeh:not(#\#):not(#\#){min-height:38px}
+.xeuugli:not(#\#):not(#\#){min-width:0}
+.x1odjw0f:not(#\#):not(#\#){overflow-y:auto}
+.x123j3cw:not(#\#):not(#\#){padding-top:5px}
+.xh8yej3:not(#\#):not(#\#){width:100%}

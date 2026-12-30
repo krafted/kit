@@ -23,7 +23,7 @@ export function observeLayout(anchor: Element) {
     measureField(form)
   })
   const changes = new MutationObserver(refresh)
-  changes.observe(form, { childList: true, attributes: true, attributeFilter: ['data-variant'] })
+  changes.observe(form, { childList: true, attributes: true, attributeFilter: ['data-size'] })
   bounds.observe(form)
   const input = () => measureField(form)
   form.addEventListener('input', input)
@@ -47,7 +47,7 @@ function measureAddon(form: HTMLElement, addon: HTMLElement | null) {
 }
 
 export function measureField(form: HTMLElement) {
-  const field = form.querySelector<HTMLTextAreaElement>(':scope[data-variant=compact] > .ak-box > textarea')
+  const field = form.querySelector<HTMLTextAreaElement>(':scope[data-size=compact] > .ak-box > textarea')
   if (!field) return
   const filled = field.value.length > 0
   form.toggleAttribute('data-filled', filled)

@@ -1,3 +1,4 @@
+import { SegmentedPreview, SegmentedGuide } from './SegmentedGuide'
 import { KbdPreview, KbdGuide } from './KbdGuide'
 import { CommandGuide, CommandPreview, BadgeGuide, BadgePreview } from './CommandGuide'
 import { PreviewControls, Choice } from './PreviewControls'
@@ -21,6 +22,7 @@ import './primitives.css'
 
 const previews = {
   command: CommandPreview,
+  'segmented-control': SegmentedPreview,
   kbd: KbdPreview,
   badge: BadgePreview,
   tabs: TabsPreview,
@@ -33,6 +35,7 @@ const previews = {
 }
 const guides = {
   command: CommandGuide,
+  'segmented-control': SegmentedGuide,
   kbd: KbdGuide,
   badge: BadgeGuide,
   tabs: TabsGuide,
@@ -44,6 +47,7 @@ const guides = {
   truncate: TruncateGuide,
 }
 const descriptions = {
+  'segmented-control': 'Choose one of several related options in a compact horizontal group.',
   command: 'Find and run actions with keyboard navigation, fuzzy search and nested menus.',
   kbd: 'Display a keyboard shortcut with a separate keycap for each key.',
   badge: 'Show a count, status or short label next to content.',

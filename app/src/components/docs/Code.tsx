@@ -1,4 +1,4 @@
-import { Tabs } from '@kit/react/tabs'
+import { SegmentedControl } from '@kit/react/segmented-control'
 import { useFeedback } from '../../lib/useFeedback'
 import { FileIcon } from './FileIcon'
 import { Check, Copy } from 'lucide-react'
@@ -58,29 +58,23 @@ function CopyButton({ value }: { value: string }) {
 }
 
 export function TerminalCommand({ command = '', packages }: { command?: string; packages?: string }) {
-  const [{ name: selected }, set] = usePackageManager()
+  const [manager, set] = usePackageManager()
   return (
-    <Tabs.Root variant="default" className="terminal" value={selected} onValueChange={set}>
-      <Tabs.Bar>
+    <div className="terminal">
+      <div className="terminal-bar">
         <FileIcon name="install.sh" />
-        <Tabs.List aria-label="Package manager">
+        <SegmentedControl.Root aria-label="Package manager" value={manager.name} onValueChange={set}>
           {managers.map(({ name }) => (
-            <Tabs.Trigger key={name} value={name} aria-selected={selected === name}>
+            <SegmentedControl.Item key={name} value={name} aria-checked={manager.name === name}>
               {name}
-            </Tabs.Trigger>
+            </SegmentedControl.Item>
           ))}
-        </Tabs.List>
-      </Tabs.Bar>
-      {managers.map(({ name, install, runner }) => (
-        <Tabs.Content key={name} value={name} hidden={name !== selected}>
-          {name === selected && (
-            <Code
-              filename="install.sh"
-              value={packages ? install + ' ' + packages : command.replace('bunx', runner)}
-            />
-          )}
-        </Tabs.Content>
-      ))}
-    </Tabs.Root>
+        </SegmentedControl.Root>
+      </div>
+      <Code
+        filename="install.sh"
+        value={packages ? manager.install + ' ' + packages : command.replace('bunx', manager.runner)}
+      />
+    </div>
   )
 }

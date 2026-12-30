@@ -13,7 +13,7 @@ const s = stylex.create({
     borderStyle: 'solid',
     borderColor: 'light-dark(#ddd,#272727)',
     borderRadius: 'var(--command-radius, 24px)',
-    padding: 5,
+    paddingTop: 5,
   },
   list: {
     maxHeight: 'var(--command-height, 370px)',

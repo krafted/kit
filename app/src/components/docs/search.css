@@ -12,7 +12,8 @@ header .find {
 header .find:hover {
   color: var(--text);
 }
-.find [data-kbd] {
+.find .search-keys {
+  display: flex;
   margin-left: auto;
   --kbd-size: 11px;
 }
@@ -42,8 +43,7 @@ html:has(.docs-search[open]) {
     padding: 0;
     background: none;
   }
-  header nav .find > span,
-  header nav .find > [data-kbd] {
+  header nav .find > span {
     display: none;
   }
   header .docbar .catalog {

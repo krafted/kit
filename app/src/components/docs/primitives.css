@@ -102,3 +102,7 @@ article > .primitive-demo.confirm-demo {
 .confirm-demo .preview-controls {
   margin-top: auto;
 }
+
+.view-picker {
+  --segment-padding: 9px;
+}

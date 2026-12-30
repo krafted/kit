@@ -121,10 +121,11 @@ function checkHeaders(host: HTMLElement) {
 
 function checkControls(host: HTMLElement) {
   const shell = host.querySelector('.terminal .file-icon')!.getBoundingClientRect()
-  const first = host.querySelector('.terminal [role=tab]')!.getBoundingClientRect()
+  const first = host.querySelector('.terminal [role=radiogroup]')!.getBoundingClientRect()
   expect(first.left - shell.right).toBe(12)
-  const selected = host.querySelector<HTMLElement>('.terminal [role=tab][aria-selected=true]')!
-  expect(getComputedStyle(selected).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+  const selected = host.querySelector<HTMLButtonElement>('.terminal [role=radio][aria-checked=true]')!
+  expect(selected.value).toBe('bun')
+  expect(getComputedStyle(selected.parentElement!, '::before').backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
 }
 
 async function returnToCommand(tab: HTMLButtonElement) {

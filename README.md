@@ -24,6 +24,8 @@ bun dev
 
 ## Primitives
 
+[Segmented control](https://kit.krafted.dev/docs/segmented-control) groups mutually exclusive choices. Compose `SegmentedControl.Root` with `SegmentedControl.Item` and use `value` or `defaultValue`.
+
 [Command](https://kit.krafted.dev/docs/command) supports nested menus, ranked fuzzy matches and async search. It includes [Badge](https://kit.krafted.dev/docs/badge) for counts and statuses and [Kbd](https://kit.krafted.dev/docs/kbd) for keyboard shortcuts. Both are available separately in each framework.
 
 Import Button and Menu from `@kit/<framework>/button` and `@kit/<framework>/menu`. Button defaults to primary, rectangle and md. Pass `href` to render an anchor. Menu uses native popovers and supports keyboard selection, disabled items and radio choices. Menu.Trigger uses Button’s variant, size and shape. Place an SVG or Menu.Icon inside any item to align the whole menu to an icon column. Use intent="destructive" for destructive actions.
@@ -47,7 +49,7 @@ Manual installation provides editable source for each framework at `/r/<componen
 Each framework exports its own Composer from `@kit/<framework>/composer` within the workspace.
 Compose `Composer.Root` with an optional `Composer.Addon`, then `Composer.Box` containing `Composer.Input` and `Composer.Toolbar`. Place `Composer.Action` after your toolbar controls. This replaces the original flat component and its input prop. Vue now uses a named export from composer.ts. Lit uses template functions under the same Composer namespace.
 
-Set `variant="compact"` on Root for a 48px pill that grows with typed or wrapped lines. Lit accepts `variant: 'compact'` in the Root options. The field scrolls after eight lines. Align the form to the bottom of its container to keep the action anchored. Addon transitions and field resizing respect reduced motion.
+Set `size="compact"` on Root for a 48px pill that grows with typed or wrapped lines. Lit accepts `size: 'compact'` in the Root options. The field scrolls after eight lines. Align the form to the bottom of its container to keep the action anchored. Addon transitions and field resizing respect reduced motion.
 
 During a turn, supply `onStop` on Root (Action for Lit) and set the theme’s `--accent` color. Pass `glow={false}` on Root to disable the effect. The four-second border loop respects reduced motion. Clear the callback when the agent finishes.
 

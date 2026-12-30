@@ -67,28 +67,34 @@
   padding: 0;
   margin-top: 12px;
 }
-.terminal[data-tabs] {
-  gap: 0 !important;
+.terminal {
   color-scheme: dark;
   --muted: #aaa;
+  container-type: inline-size;
 }
-.terminal[data-tabs][data-tabs-variant] > [data-tabs-bar] {
-  border-block-end: none;
-  height: 45px;
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  height: 46px;
   gap: 12px;
   padding: 0 44px 0 16px;
-  color: #aaa;
-  font: var(--ui) var(--mono);
+  font-family: var(--mono);
+  --segment-height: 26px;
+  --segment-padding: 8px;
+  --segment-font-size: 13px;
 }
-.terminal > [data-tabs-bar] > svg {
-  flex: none;
+@container (width < 356px) {
+  .terminal-bar {
+    --segment-padding: 4px;
+    --segment-font-size: 12px;
+  }
 }
-.terminal [data-tabs-list] {
-  padding-inline: 0 !important;
-}
-.terminal [role='tab'] {
-  min-height: 30px;
-  padding-inline: clamp(4px, 5vw - 12px, 10px) !important;
+@container (width < 270px) {
+  .terminal-bar {
+    padding-inline: 8px 40px;
+    gap: 6px;
+    --segment-padding: 2px;
+  }
 }
 .terminal .snippet {
   padding-right: 12px;

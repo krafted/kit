@@ -1,7 +1,4 @@
 /* Generated from kbd.stylex.ts by bun styles */
-[data-kbd] > kbd {
-  corner-shape: squircle;
-}
 [data-kbd] i {
   display: block;
   background: currentColor;
@@ -9,15 +6,18 @@
   height: 1.1em;
   mask: var(--glyph) center/contain no-repeat;
 }
-.x1r9npdd{border-color:color-mix(in srgb,currentColor 22%,transparent)}
+.xx1zzhd{border-color:color-mix(in srgb,currentColor 36%,transparent)}
 .x6zj6p9{border-radius:.52em}
 .x1y0btm7{border-style:solid}
 .xmkeg23{border-width:1px}
+.xa22041{corner-shape:squircle}
 .x1ed6fcf{gap:3px}
 .x1gq2brh{padding-inline:.22em}
 .x1ku5rj1{place-items:center}
+@supports (corner-shape: squircle){.x1kprn79.x1kprn79{border-radius:.84em}}
 .x6s0dn4:not(#\#){align-items:center}
 .x9f619:not(#\#){box-sizing:border-box}
+.x1074l4j:not(#\#){color:var(--kbd-color,color-mix(in srgb,currentColor 68%,transparent))}
 .x3nfvp2:not(#\#){display:inline-flex}
 .xwz0xwf:not(#\#){display:inline-grid}
 .x2lah0s:not(#\#){flex-shrink:0}

@@ -56,6 +56,8 @@ export function commandTests(mount: Mount) {
       await userEvent.keyboard('{ArrowDown}{ArrowRight}')
       await expect.poll(active).toBe('Kit')
       expect(document.activeElement).toBe(input)
+      const back = root.querySelector('[data-command-back]')!
+      expect(getComputedStyle(back, '::before').maskImage).toContain('image/svg+xml')
       await userEvent.keyboard('{Enter}')
       expect(onSelect).toHaveBeenCalledWith(items[2].children![0])
       await userEvent.keyboard('{Escape}')
@@ -113,6 +115,11 @@ function asyncTests(mount: Mount) {
       const list = root.querySelector<HTMLElement>('[data-command-list]')!
       await expect.poll(() => list.hasAttribute('data-after')).toBe(true)
       expect(list.hasAttribute('data-before')).toBe(false)
+      const surface = list.parentElement!.getBoundingClientRect()
+      const edge = list.getBoundingClientRect()
+      expect(surface.bottom - edge.bottom).toBeCloseTo(1)
+      expect(edge.left - surface.left).toBeCloseTo(1)
+      expect(list.querySelector('[role=option]')!.getBoundingClientRect().left - edge.left).toBe(5)
       await userEvent.keyboard('{End}')
       await expect.poll(() => list.hasAttribute('data-before')).toBe(true)
       await expect.poll(() => list.hasAttribute('data-after')).toBe(false)

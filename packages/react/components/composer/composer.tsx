@@ -8,15 +8,15 @@ const Turn = createContext<(() => void) | undefined>(undefined)
 export type ComposerProps = ComponentProps<'form'> & {
   onStop?: () => void
   glow?: boolean
-  variant?: 'default' | 'compact'
+  size?: 'default' | 'compact'
 }
-function Root({ onStop, glow, variant, className = '', ...form }: ComposerProps) {
+function Root({ onStop, glow, size, className = '', ...form }: ComposerProps) {
   return (
     <Turn value={onStop}>
       <form
         aria-label="Composer"
         {...form}
-        data-variant={variant}
+        data-size={size}
         data-working={!!onStop}
         className={'ak-composer ' + className}
         data-glow={glow}

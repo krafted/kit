@@ -18,6 +18,7 @@ import { Route as DocsComposerRouteImport } from './routes/docs.composer'
 import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
 import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
+import { Route as DocsSegmentedControlRouteImport } from './routes/docs.segmented-control'
 import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
 import { Route as DocsTabsRouteImport } from './routes/docs.tabs'
@@ -69,6 +70,11 @@ const DocsMenuRoute = DocsMenuRouteImport.update({
   path: '/docs/menu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsSegmentedControlRoute = DocsSegmentedControlRouteImport.update({
+  id: '/docs/segmented-control',
+  path: '/docs/segmented-control',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsSelectionGroupRoute = DocsSelectionGroupRouteImport.update({
   id: '/docs/selection-group',
   path: '/docs/selection-group',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/tabs': typeof DocsTabsRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/tabs': typeof DocsTabsRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/tabs': typeof DocsTabsRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/kbd'
     | '/docs/menu'
+    | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/tabs'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/kbd'
     | '/docs/menu'
+    | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/tabs'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/kbd'
     | '/docs/menu'
+    | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/tabs'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   DocsConfirmActionRoute: typeof DocsConfirmActionRoute
   DocsKbdRoute: typeof DocsKbdRoute
   DocsMenuRoute: typeof DocsMenuRoute
+  DocsSegmentedControlRoute: typeof DocsSegmentedControlRoute
   DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsShimmerRoute: typeof DocsShimmerRoute
   DocsTabsRoute: typeof DocsTabsRoute
@@ -277,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/segmented-control': {
+      id: '/docs/segmented-control'
+      path: '/docs/segmented-control'
+      fullPath: '/docs/segmented-control'
+      preLoaderRoute: typeof DocsSegmentedControlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/selection-group': {
       id: '/docs/selection-group'
       path: '/docs/selection-group'
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsConfirmActionRoute: DocsConfirmActionRoute,
   DocsKbdRoute: DocsKbdRoute,
   DocsMenuRoute: DocsMenuRoute,
+  DocsSegmentedControlRoute: DocsSegmentedControlRoute,
   DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsShimmerRoute: DocsShimmerRoute,
   DocsTabsRoute: DocsTabsRoute,
