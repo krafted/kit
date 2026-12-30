@@ -1,3 +1,4 @@
+import { PreviewControls, Choice } from './PreviewControls'
 import { TabsGuide, TabsPreview } from './TabsGuide'
 import { SelectionPreview, SelectionGuide } from './SelectionGuide'
 import { TrailGuide, TrailPreview } from './TrailGuide'
@@ -42,7 +43,7 @@ const descriptions = {
   shimmer: 'Move a single highlight across text at a constant speed, whatever the length of the label.',
   truncate:
     'Fade overflowing text at the edges of a single line. Hover to scroll continuously or swipe to read at your own pace.',
-  button: 'A button or link with four visual variants, five shapes and three sizes.',
+  button: 'A button or link with five visual variants, five shapes and three sizes.',
   menu: 'A keyboard-accessible list of actions or choices anchored to a trigger.',
 }
 export function PrimitivePage({ name }: { name: Primitive }) {
@@ -72,23 +73,39 @@ export function PrimitivePage({ name }: { name: Primitive }) {
     </main>
   )
 }
+const variants = ['primary', 'secondary', 'outline', 'ghost', 'destructive'] as const
+const shapes = ['rectangle', 'pill', 'circle', 'squircle', 'square'] as const
+const sizes = ['sm', 'md', 'lg'] as const
+
 export function ButtonPreview() {
+  const [variant, setVariant] = useState<(typeof variants)[number]>('primary')
+  const [shape, setShape] = useState<(typeof shapes)[number]>('rectangle')
+  const [size, setSize] = useState<(typeof sizes)[number]>('md')
+  const [state, setState] = useState('enabled')
   const [sent, set] = useState(false)
+  const { label, Icon } = sent ? { label: 'Sent', Icon: Check } : { label: 'Send', Icon: Send }
   return (
-    <div className="samples button-sample">
-      <Button onClick={() => set(!sent)}>
-        {sent ? <Check size={16} /> : <Send size={16} />}
-        {sent ? 'Sent' : 'Send'}
-      </Button>
-      <Button variant="secondary" shape="pill" href="#usage">
-        Usage
-      </Button>
-      <Button variant="outline" shape="squircle" aria-label="New message" onClick={() => set(false)}>
-        <Plus size={17} />
-      </Button>
-      <Button variant="ghost" href="#api-reference">
-        API
-      </Button>
+    <div className="button-sample">
+      <div className="samples">
+        <Button
+          variant={variant}
+          shape={shape}
+          size={size}
+          disabled={state === 'disabled'}
+          loading={state === 'loading'}
+          aria-label={label}
+          onClick={() => set(!sent)}
+        >
+          <Icon size={16} aria-hidden />
+          {['rectangle', 'pill'].includes(shape) && label}
+        </Button>
+      </div>
+      <PreviewControls>
+        <Choice label="Variant" options={variants} value={variant} change={setVariant} />
+        <Choice label="Shape" options={shapes} value={shape} change={setShape} />
+        <Choice label="Size" options={sizes} value={size} change={setSize} />
+        <Choice label="State" options={['enabled', 'disabled', 'loading']} value={state} change={setState} />
+      </PreviewControls>
     </div>
   )
 }
@@ -134,7 +151,7 @@ function ButtonGuide() {
       </p>
       <h3 id="variants">Variants</h3>
       <div className="primitive-demo samples">
-        {(['primary', 'secondary', 'outline', 'ghost'] as const).map((variant) => (
+        {variants.map((variant) => (
           <Button key={variant} variant={variant} href="#api-reference">
             {variant}
           </Button>
@@ -154,7 +171,7 @@ function ButtonGuide() {
       </div>
       <h3 id="sizes">Sizes</h3>
       <div className="primitive-demo samples">
-        {(['sm', 'md', 'lg'] as const).map((size) => (
+        {sizes.map((size) => (
           <Button key={size} size={size} variant="secondary" href="#api-reference">
             {size}
           </Button>
@@ -170,7 +187,8 @@ function ButtonReference() {
       <h2 id="api-reference">API Reference</h2>
       <p>
         <code>variant</code> defaults to <code>primary</code>. The other options are <code>secondary</code>,{' '}
-        <code>outline</code> and <code>ghost</code>. The outline border matches the secondary background.
+        <code>outline</code>, <code>ghost</code> and <code>destructive</code>. The outline border matches the
+        secondary background.
       </p>
       <p>
         <code>shape</code> defaults to <code>rectangle</code>. Use <code>pill</code> for rounded ends or{' '}
@@ -180,6 +198,11 @@ function ButtonReference() {
       <p>
         <code>size</code> sets the height. Choose <code>sm</code> (30px), <code>md</code> (36px, default) or{' '}
         <code>lg</code> (44px).
+      </p>
+      <p>
+        Use <code>destructive</code> for actions like deleting a project. Set <code>loading</code> while an
+        action is pending to prevent repeat activation. A centered spinner replaces the visible content while
+        preserving the button’s size and accessible name.
       </p>
       <p>
         Buttons default to <code>type="button"</code>. Use <code>submit</code> for forms. Use{' '}

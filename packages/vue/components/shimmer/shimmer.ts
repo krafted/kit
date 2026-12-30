@@ -11,6 +11,10 @@ export const Shimmer = defineComponent({
     })
     onBeforeUnmount(() => dispose())
     return () =>
-      h('span', { ref: root, class: classes.root, 'data-shimmer-speed': props.speed }, slots.default?.())
+      h(
+        'span',
+        { ref: root, class: classes.root, 'data-shimmer-speed': props.speed },
+        h('span', { 'data-shimmer-band': '' }, h('span', { 'data-shimmer-text': '' }, slots.default?.())),
+      )
   },
 })

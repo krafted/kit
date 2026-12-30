@@ -27,6 +27,7 @@ async function fixture(mount: Mount) {
   }
 }
 export function tabsTests(mount: Mount) {
+  highlightTest(mount)
   removalTest(mount)
   singleTabTest(mount)
   underlineTest(mount)
@@ -167,6 +168,35 @@ function removalTest(mount: Mount) {
       expect(list.scrollWidth).toBe(list.clientWidth)
     } finally {
       list.append(item)
+      dispose()
+    }
+  })
+}
+
+function highlightTest(mount: Mount) {
+  it('moves the hover highlight independently of selection without adding overflow', async () => {
+    const { host, list, tabs, dispose, change } = await fixture(mount)
+    try {
+      host.style.width = '600px'
+      const strip = list.parentElement!
+      const point = (tab: HTMLElement) =>
+        tab.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
+      expect(getComputedStyle(tabs[0]).paddingInline).toBe('0px')
+      point(tabs[0])
+      expect(strip.hasAttribute('data-highlight')).toBe(true)
+      expect(strip.style.getPropertyValue('--hover-left')).toBe('0px')
+      expect(new DOMMatrix(getComputedStyle(strip, '::before').transform).m41).toBe(-9)
+      point(tabs[2])
+      expect(parseFloat(strip.style.getPropertyValue('--hover-left'))).toBeGreaterThan(0)
+      expect(tabs[0].ariaSelected).toBe('true')
+      expect(change).not.toHaveBeenCalled()
+      expect(list.scrollWidth).toBe(list.clientWidth)
+      point(tabs[1])
+      expect(strip.hasAttribute('data-highlight')).toBe(false)
+      point(tabs[0])
+      list.dispatchEvent(new PointerEvent('pointerleave'))
+      expect(strip.hasAttribute('data-highlight')).toBe(false)
+    } finally {
       dispose()
     }
   })

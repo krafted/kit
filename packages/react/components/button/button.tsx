@@ -1,20 +1,31 @@
 'use client'
 import type { ComponentProps } from 'react'
 import { Slot } from '@radix-ui/react-slot'
-import { buttonVariants, type ButtonOptions } from '@kit/core/button'
+import { buttonVariants, isBlocked, busyProps, variantOf, type ButtonOptions } from '@kit/core/button'
 export { buttonVariants }
 type Native = ComponentProps<'button'> & { href?: never }
 type Link = ComponentProps<'a'> & { href: string }
 export type ButtonProps = ButtonOptions & { asChild?: boolean } & (Native | Link)
 
-export function Button({ variant, size, shape, disabled, asChild, className, ...rest }: ButtonProps) {
+export function Button({
+  variant,
+  size,
+  shape,
+  disabled,
+  loading,
+  asChild,
+  className,
+  ...rest
+}: ButtonProps) {
+  const blocked = isBlocked({ disabled, loading })
   const attrs = {
+    ...busyProps(loading),
     'data-slot': 'button',
-    'data-variant': variant ?? 'primary',
-    className: buttonVariants({ variant, size, shape, disabled, className }),
+    'data-variant': variantOf({ variant }),
+    className: buttonVariants({ variant, size, shape, disabled, loading, className }),
   }
-  if (asChild) return <Slot {...rest} {...attrs} inert={disabled} aria-disabled={disabled} />
-  return renderButton(rest, attrs, disabled)
+  if (asChild) return <Slot {...rest} {...attrs} inert={blocked} aria-disabled={blocked} />
+  return renderButton(rest, attrs, blocked)
 }
 function renderButton(props: Native | Link, attrs: { className: string }, disabled?: boolean) {
   if (props.href !== undefined) {

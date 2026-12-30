@@ -1,13 +1,49 @@
 /* Generated from button.stylex.ts by bun styles */
+.kit-button-loading {
+  position: relative;
+  pointer-events: none;
+  color: transparent !important;
+}
+.kit-button-loading > * {
+  opacity: 0;
+}
+.kit-button-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--kit-ink);
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kit-button-loading::after {
+    animation: kit-button-spin 750ms linear infinite;
+    will-change: transform;
+  }
+}
+@keyframes kit-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.x1mh3rmi{--kit-active:#a81e2c}
 .x1jb46gc{--kit-active:#e5e5e5}
 .xaa5d6h{--kit-active:light-dark(#d4d4d4,#454545)}
 .xtjkiou{--kit-active:var(--kit-secondary)}
+.x1ctnqb0{--kit-fill:#c42736}
 .xhmsgp3{--kit-fill:#fff}
 .x1k3a5os{--kit-fill:transparent}
 .x8n46g9{--kit-fill:var(--kit-secondary)}
 .xgnhtlv{--kit-height:30px}
 .x1lxlbij{--kit-height:36px}
 .xv5krid{--kit-height:44px}
+.x36h4f6{--kit-ink:#111}
+.x3a7ejn{--kit-ink:#fff}
+.xessma3{--kit-ink:light-dark(#171717,#ededed)}
 .x1jr76si{--kit-secondary:light-dark(#e5e5e5,#303030)}
 .xzswi0f{--kit-x:10px}
 .x8j18ib{--kit-x:14px}
@@ -34,8 +70,7 @@
 .xjyslct:not(#\#):not(#\#):not(#\#){appearance:none}
 .x1e5eiij:not(#\#):not(#\#):not(#\#){background-color:var(--kit-fill)}
 .x9f619:not(#\#):not(#\#):not(#\#){box-sizing:border-box}
-.x1votaj3:not(#\#):not(#\#):not(#\#){color:#111}
-.x13cqyo2:not(#\#):not(#\#):not(#\#){color:light-dark(#171717,#ededed)}
+.x1n8eb1p:not(#\#):not(#\#):not(#\#){color:var(--kit-ink)}
 .x1ypdohk:not(#\#):not(#\#):not(#\#){cursor:pointer}
 .x3nfvp2:not(#\#):not(#\#):not(#\#){display:inline-flex}
 .x2lah0s:not(#\#):not(#\#):not(#\#){flex-shrink:0}

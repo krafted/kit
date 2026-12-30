@@ -11,33 +11,41 @@ function speedOf(root: HTMLElement) {
   return Number.isFinite(speed) ? Math.max(0, speed) : 120
 }
 function sweep(root: HTMLElement, width: number, speed: number) {
-  const duration = ((width + band) * 1000) / speed
-  root.setAttribute('data-shimmer-running', '')
-  return root.animate([{ maskPosition: '100% 0%' }, { maskPosition: '0% 0%' }], {
-    duration,
+  const mask = root.querySelector<HTMLElement>(':scope > [data-shimmer-band]')!
+  const text = mask.firstElementChild!
+  const distance = width + band
+  const half = distance / 2
+  const timing: KeyframeAnimationOptions = {
+    duration: (distance * 1000) / speed,
     iterations: Infinity,
     easing: 'linear',
     direction: root.matches(':dir(rtl)') ? 'reverse' : 'normal',
-  })
+  }
+  root.setAttribute('data-shimmer-running', '')
+  // Both transforms share the document timeline. The text cancels the mask's motion.
+  const frames = [-half, half].map((x) => ({ transform: `translate3d(${x}px, 0, 0)` }))
+  return [mask.animate(frames, timing), text.animate(frames.reverse(), timing)]
 }
 export function connectShimmer(root: HTMLElement) {
   const reduced = matchMedia('(prefers-reduced-motion:reduce), (forced-colors:active)')
-  let animation: Animation | undefined
+  let animations: Animation[] = []
   let speed = 0
   function stop() {
-    animation?.cancel()
-    animation = undefined
+    animations.forEach((animation) => animation.cancel())
+    animations = []
     root.removeAttribute('data-shimmer-running')
   }
   function update() {
-    const distance = (elapsed(animation) * speed) / 1000
+    const distance = (elapsed(animations[0]) * speed) / 1000
     stop()
     speed = speedOf(root)
     if (reduced.matches) return
     const width = root.getBoundingClientRect().width
     if (width * speed <= 0) return
-    animation = sweep(root, width, speed)
-    animation.currentTime = (distance * 1000) / speed
+    animations = sweep(root, width, speed)
+    animations.forEach((animation) => {
+      animation.currentTime = (distance * 1000) / speed
+    })
   }
   const size = new ResizeObserver(update)
   size.observe(root)

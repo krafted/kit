@@ -30,7 +30,7 @@ export function primitiveTests(mount: Mount) {
   })
   it('uses native controls and gives matching button and link styles', async () => {
     const { el } = setup()
-    await expect.poll(() => el.querySelectorAll('[data-slot=button]').length).toBe(5)
+    await expect.poll(() => el.querySelectorAll('[data-slot=button]').length).toBe(7)
     const [button, link, disabled, disabledLink] = el.querySelectorAll<HTMLElement>('[data-slot=button]')
     expect(button.getAttribute('type')).toBe('button')
     expect(link.getAttribute('href')).toBe('#hello')
@@ -44,6 +44,7 @@ export function primitiveTests(mount: Mount) {
     expect(getComputedStyle(button).backgroundColor).toBe('rgb(229, 229, 229)')
     expect((await axe.run(el)).violations.map((v) => v.id)).toEqual([])
   })
+  loadingTest(setup)
   it('skips disabled choices, wraps and restores focus after Escape or selection', async () => {
     const { el, choose } = setup()
     const trigger = () => el.querySelector<HTMLButtonElement>('[aria-haspopup=menu]')!
@@ -92,4 +93,22 @@ async function checkAppearance(el: HTMLElement) {
   expect(getComputedStyle(last).backgroundColor).toBe('rgb(80, 30, 36)')
   await userEvent.keyboard('{ArrowDown}')
   expect(getComputedStyle(last).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+}
+
+function loadingTest(setup: () => ReturnType<typeof fixture>) {
+  it('overlays a spinner and prevents activation of loading buttons and links', async () => {
+    const { el, choose } = setup()
+    await expect.poll(() => el.querySelectorAll('[aria-busy=true]').length).toBe(2)
+    const [button, link] = el.querySelectorAll<HTMLElement>('[aria-busy=true]')
+    expect(button.matches(':disabled')).toBe(true)
+    expect(button.textContent?.trim()).toBe('Delete')
+    expect(getComputedStyle(button).backgroundColor).toBe('rgb(196, 39, 54)')
+    expect(getComputedStyle(button).color).toBe('rgba(0, 0, 0, 0)')
+    expect(getComputedStyle(button, '::after').position).toBe('absolute')
+    expect(link.hasAttribute('href')).toBe(false)
+    expect(link.ariaDisabled).toBe('true')
+    button.click()
+    link.click()
+    expect(choose).not.toHaveBeenCalled()
+  })
 }

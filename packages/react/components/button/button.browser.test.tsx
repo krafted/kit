@@ -3,11 +3,11 @@ import { expect, it } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { Button, buttonVariants } from './button'
 
-const variants = ['ghost', 'outline', 'secondary', 'primary'] as const
+const variants = ['ghost', 'outline', 'secondary', 'primary', 'destructive'] as const
 const shapes = ['circle', 'squircle', 'square', 'rectangle', 'pill'] as const
 const sizes = { sm: 30, md: 36, lg: 44 } as const
 
-it('supports all 60 style combinations and a medium primary default', () => {
+it('supports all 75 style combinations and a medium primary default', () => {
   const host = document.body.appendChild(document.createElement('div'))
   host.style.colorScheme = 'dark'
   const button = host.appendChild(document.createElement('button'))

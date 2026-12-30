@@ -1,6 +1,6 @@
 import { splitProps, type JSX } from 'solid-js'
 import { Dynamic } from 'solid-js/web'
-import { variantOf, buttonVariants, type ButtonOptions } from '@kit/core/button'
+import { variantOf, buttonVariants, isBlocked, busyProps, type ButtonOptions } from '@kit/core/button'
 export { buttonVariants }
 export type ButtonProps = ButtonOptions &
   (
@@ -8,14 +8,15 @@ export type ButtonProps = ButtonOptions &
     | (JSX.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
   )
 export function Button(props: ButtonProps) {
-  const [p, rest] = splitProps(props, ['variant', 'shape', 'size', 'class', 'href', 'disabled'])
+  const [p, rest] = splitProps(props, ['variant', 'shape', 'size', 'class', 'href', 'disabled', 'loading'])
   const link = () => p.href !== undefined
   return (
     <Dynamic
       component={link() ? 'a' : 'button'}
       type={link() ? undefined : 'button'}
       {...rest}
-      {...state(p.href, p.disabled)}
+      {...state(p.href, isBlocked(p))}
+      {...busyProps(p.loading)}
       data-slot="button"
       data-variant={variantOf(p)}
       class={buttonVariants({ ...p, className: p.class })}
@@ -25,6 +26,12 @@ export function Button(props: ButtonProps) {
 function state(href?: string, disabled?: boolean) {
   if (href === undefined) return { disabled }
   return disabled
-    ? { role: 'link' as const, 'aria-disabled': true, tabIndex: -1, href: undefined, onClick: undefined }
+    ? {
+        role: 'link' as const,
+        'aria-disabled': true,
+        tabIndex: -1,
+        href: undefined,
+        onClick: (event: MouseEvent) => event.preventDefault(),
+      }
     : { href }
 }

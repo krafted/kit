@@ -173,10 +173,11 @@ export function TabsGuide() {
       </p>
       <h3>Underline</h3>
       <p>
-        Set <code>variant="underline"</code> on the root to move a line between tabs. Add{' '}
-        <code>Tabs.Badge</code> after the trigger for a count that stays visible when the label scrolls. An
-        optional leading SVG goes before the trigger. The line follows the side of a vertical list and moves
-        instantly when reduced motion is enabled.
+        Set <code>variant="underline"</code> on the root to move a line between tabs. Horizontal labels sit
+        flush with the list edges. The rounded highlight follows hover and keyboard focus while the line marks
+        the selected tab. Add <code>Tabs.Badge</code> after the trigger for a count that stays visible when
+        the label scrolls. An optional leading SVG goes before the trigger. The line follows the side of a
+        vertical list and moves instantly when reduced motion is enabled.
       </p>
       <Routing />
       <h2 id="api-reference">API Reference</h2>

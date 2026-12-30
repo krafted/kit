@@ -1,6 +1,6 @@
 import { html, nothing } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
-import { variantOf, buttonVariants, type ButtonOptions } from '@kit/core/button'
+import { variantOf, buttonVariants, isBlocked, type ButtonOptions } from '@kit/core/button'
 export { buttonVariants }
 export type ButtonProps = ButtonOptions & {
   hasPopup?: 'menu' | 'dialog' | 'listbox' | 'tree' | 'grid'
@@ -21,6 +21,7 @@ export function Button(p: ButtonProps, children: unknown) {
   if (p.href !== undefined) return link(p, children)
   return html`<button
     class=${buttonVariants(p)}
+    aria-busy=${ifDefined(p.loading)}
     data-slot="button"
     data-variant=${variantOf(p)}
     id=${ifDefined(p.id)}
@@ -31,15 +32,17 @@ export function Button(p: ButtonProps, children: unknown) {
     aria-label=${ifDefined(p.label)}
     aria-describedby=${ifDefined(p.descriptionId)}
     aria-haspopup=${ifDefined(p.hasPopup)}
-    ?disabled=${p.disabled}
+    ?disabled=${isBlocked(p)}
     @click=${p.onClick}
   >
     ${children}
   </button>`
 }
 function link(p: ButtonProps, children: unknown) {
+  const blocked = isBlocked(p)
   return html`<a
     class=${buttonVariants(p)}
+    aria-busy=${ifDefined(p.loading)}
     data-slot="button"
     data-variant=${variantOf(p)}
     role="link"
@@ -49,9 +52,9 @@ function link(p: ButtonProps, children: unknown) {
     rel=${ifDefined(p.rel)}
     aria-label=${ifDefined(p.label)}
     aria-describedby=${ifDefined(p.descriptionId)}
-    aria-disabled=${ifDefined(p.disabled)}
-    href=${p.disabled ? nothing : p.href}
-    @click=${p.disabled ? nothing : p.onClick}
+    aria-disabled=${ifDefined(blocked)}
+    href=${blocked ? nothing : p.href}
+    @click=${blocked ? nothing : p.onClick}
     >${children}</a
   >`
 }

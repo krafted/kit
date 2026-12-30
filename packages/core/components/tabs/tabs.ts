@@ -81,6 +81,7 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
   let index = 0
   const fade = scrollEdges(list, signal)
   const dismiss = previews(list, signal)
+  const highlight = trackHighlight(list, signal)
   function apply(next?: Tab) {
     list.toggleAttribute('data-slide', canSlide(list, selected, next))
     selected = next
@@ -91,6 +92,7 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
   }
   function layout() {
     indicator(root, list, selected)
+    highlight()
     fade()
   }
   function refresh() {
@@ -120,6 +122,63 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
     cleanup()
     dismiss()
   }
+}
+function highlightedTab(list: HTMLElement, hovered?: Tab) {
+  if (hovered && list.contains(hovered)) return enabledHover(hovered)
+  return list.querySelector<Tab>('[role=tab]:focus-visible')
+}
+function enabledHover(tab: Tab) {
+  return enabled(tab) ? tab : null
+}
+function trackHighlight(list: HTMLElement, signal: AbortSignal) {
+  const strip = list.parentElement!
+  let hovered: Tab | undefined
+  function update() {
+    if (!list.matches('[data-indicator][data-axis=horizontal]')) return clear()
+    const tab = highlightedTab(list, hovered)
+    if (!tab) return clear()
+    paintHighlight(strip, itemOf(tab))
+  }
+  function clear() {
+    strip.removeAttribute('data-highlight')
+  }
+  function leave() {
+    hovered = undefined
+    update()
+  }
+  function point(event: PointerEvent) {
+    if (event.pointerType === 'touch') return
+    const item = (event.target as Element).closest<HTMLElement>('[data-tabs-item],[role=tab]')
+    if (item) hover(item)
+  }
+  function hover(item: HTMLElement) {
+    const tab = item.matches('[role=tab]') ? (item as Tab) : getTab(item)
+    if (!tab) return leave()
+    hovered = tab
+    update()
+  }
+  list.addEventListener('pointerover', point, { signal })
+  list.addEventListener('pointerleave', leave, { signal })
+  list.addEventListener('focusin', update, { signal })
+  list.addEventListener('focusout', update, { signal })
+  list.addEventListener('keydown', leave, { signal })
+  list.addEventListener('scroll', update, { signal })
+  return update
+}
+function paintHighlight(strip: HTMLElement, item: HTMLElement) {
+  const bounds = strip.getBoundingClientRect()
+  const box = item.getBoundingClientRect()
+  if (box.right <= bounds.left || box.left >= bounds.right) {
+    strip.removeAttribute('data-highlight')
+    return
+  }
+  const left = Math.max(box.left, bounds.left)
+  const width = Math.min(box.right, bounds.right) - left
+  strip.style.setProperty('--hover-left', left - bounds.left + 'px')
+  strip.style.setProperty('--hover-scale', String((width + 18) / 32))
+  strip.style.setProperty('--hover-top', box.top - bounds.top + 'px')
+  strip.style.setProperty('--hover-bottom', bounds.bottom - box.bottom + 'px')
+  strip.setAttribute('data-highlight', '')
 }
 function canSlide(list: HTMLElement, previous: Tab | undefined, next?: Tab) {
   return previous !== next && canMoveLine(list, previous)

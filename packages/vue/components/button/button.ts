@@ -1,11 +1,12 @@
 import { defineComponent, h, type PropType } from 'vue'
-import { variantOf, buttonVariants, type ButtonOptions } from '@kit/core/button'
+import { variantOf, buttonVariants, isBlocked, busyProps, type ButtonOptions } from '@kit/core/button'
 export { buttonVariants }
 export const buttonProps = {
   variant: String as PropType<ButtonOptions['variant']>,
   shape: String as PropType<ButtonOptions['shape']>,
   size: String as PropType<ButtonOptions['size']>,
   disabled: Boolean,
+  loading: Boolean,
 }
 export const Button = defineComponent({
   name: 'KitButton',
@@ -20,7 +21,8 @@ export const Button = defineComponent({
         props.href === undefined ? 'button' : 'a',
         {
           ...attrs,
-          ...state(props.href, props.disabled, attrs.type),
+          ...state(props.href, isBlocked(props), attrs.type),
+          ...busyProps(props.loading),
           'data-slot': 'button',
           'data-variant': variantOf(props),
           class: [buttonVariants(props), attrs.class],

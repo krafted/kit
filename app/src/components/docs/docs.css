@@ -210,13 +210,10 @@ body:has(.docs) header {
   font-weight: 500;
 }
 .docs .docs-tab-list {
-  padding-inline: 0 !important;
-  column-gap: clamp(16px, 5vw, 24px) !important;
   color: var(--text);
 }
 .docs .docs-tab-list [role='tab'] {
   position: relative;
-  padding-inline: 0 !important;
   color: var(--muted);
 }
 .docs .docs-tab-list [role='tab']:is(:hover, :focus-visible, [aria-selected='true']) {

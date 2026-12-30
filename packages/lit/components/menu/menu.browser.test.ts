@@ -10,6 +10,8 @@ primitiveTests((el, choose) => {
       Button({ ...props, href: '#hello' }, 'B'),
       Button({ disabled: true }, 'C'),
       Button({ href: '#hello', disabled: true }, 'D'),
+      Button({ loading: true, variant: 'destructive', onClick: choose }, 'Delete'),
+      Button({ loading: true, href: '#hello', onClick: choose }, 'Open'),
       Menu.Root(
         Menu.Trigger({ variant: 'outline', size: 'sm', shape: 'pill' }, 'Options'),
         Menu.Content(

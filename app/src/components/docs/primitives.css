@@ -39,13 +39,15 @@ article > .primitive-demo {
 .menu-example [role='status'] {
   white-space: nowrap;
 }
-@media (max-width: 480px) {
-  .example .primitive-demo:has(.button-sample) {
-    padding-inline: 10px;
-  }
-  .button-sample {
-    gap: 6px;
-  }
+.primitive-demo:has(> .button-sample) {
+  padding: 0;
+}
+.button-sample {
+  width: 100%;
+  min-width: 0;
+}
+.button-sample > .samples {
+  min-height: 164px;
 }
 .truncate-preview {
   display: flex;

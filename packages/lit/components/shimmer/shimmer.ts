@@ -24,6 +24,6 @@ export function Shimmer(props: Options, ...children: unknown[]) {
     aria-label=${ifDefined(props.label)}
     aria-describedby=${ifDefined(props.descriptionId)}
     role=${ifDefined(props.role)}
-    >${children}</span
+    ><span data-shimmer-band><span data-shimmer-text>${children}</span></span></span
   >`
 }

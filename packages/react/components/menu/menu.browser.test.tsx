@@ -15,6 +15,12 @@ primitiveTests((el, choose) => {
       <Button disabled href="#hello">
         D
       </Button>
+      <Button loading variant="destructive" onClick={choose}>
+        Delete
+      </Button>
+      <Button loading href="#hello" onClick={choose}>
+        Open
+      </Button>
       <Menu.Root>
         <Menu.Trigger variant="outline" shape="pill" size="sm">
           Options

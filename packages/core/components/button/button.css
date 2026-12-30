@@ -1,0 +1,31 @@
+.kit-button-loading {
+  position: relative;
+  pointer-events: none;
+  color: transparent !important;
+}
+.kit-button-loading > * {
+  opacity: 0;
+}
+.kit-button-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--kit-ink);
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kit-button-loading::after {
+    animation: kit-button-spin 750ms linear infinite;
+    will-change: transform;
+  }
+}
+@keyframes kit-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

@@ -1,16 +1,26 @@
 /* Generated from shimmer.stylex.ts by bun styles */
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  [data-shimmer-running] {
-    --kit-shimmer-dim: rgb(0 0 0 / 62%);
-    mask-image: linear-gradient(
-      to right,
-      var(--kit-shimmer-dim) calc(50% - 48px),
-      black 50%,
-      var(--kit-shimmer-dim) calc(50% + 48px)
-    );
-    mask-size: calc(200% + 96px) 100%;
-    mask-repeat: no-repeat;
-  }
+[data-shimmer-band],
+[data-shimmer-text] {
+  display: block;
+}
+[data-shimmer-running] {
+  overflow: clip;
+}
+[data-shimmer-running] > [data-shimmer-band] {
+  /* Extend the mask in both directions without changing the text's layout width. */
+  margin-inline: calc(-50% - 48px);
+  padding-inline: calc(50% + 48px);
+  mask-image: linear-gradient(
+    to right,
+    rgb(0 0 0 / 62%) calc(50% - 48px),
+    black 50%,
+    rgb(0 0 0 / 62%) calc(50% + 48px)
+  );
+  mask-repeat: no-repeat;
+  will-change: transform;
+}
+[data-shimmer-running] > [data-shimmer-band] > [data-shimmer-text] {
+  will-change: transform;
 }
 .x1rg5ohu{display:inline-block}
 .x11njtxf{vertical-align:baseline}
