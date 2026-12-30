@@ -67,16 +67,21 @@ async function checkAppearance(el: HTMLElement) {
   const panel = el.querySelector<HTMLElement>('[role=menu]')!
   const [first, second, last] = panel.querySelectorAll<HTMLElement>('[role^=menuitem]')
   const line = panel.querySelector('[role=separator]')!
-  expect(line.getBoundingClientRect().width).toBeCloseTo(panel.clientWidth)
-  expect(
-    parseFloat(getComputedStyle(panel).borderRadius) - parseFloat(getComputedStyle(first).borderRadius),
-  ).toBe(6)
   const icon = first.querySelector('[data-menu-icon]')!
-  expect(icon.getBoundingClientRect().left).toBeLessThan(first.getBoundingClientRect().left + 36)
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('width', '24')
+  icon.append(svg)
+  expect(svg.getBoundingClientRect().width).toBe(14)
+  expect(line.getBoundingClientRect().left).toBeCloseTo(svg.getBoundingClientRect().left)
+  expect(line.getBoundingClientRect().right).toBeCloseTo(first.getBoundingClientRect().right - 12)
+  expect(getComputedStyle(first).borderRadius).toBe('999px')
+  expect(parseFloat(getComputedStyle(panel).borderRadius)).toBe(first.offsetHeight / 2 + 5)
   expect(getComputedStyle(first).paddingLeft).toBe('36px')
   expect(getComputedStyle(second).paddingLeft).toBe('36px')
   icon.remove()
-  expect(getComputedStyle(last).paddingLeft).toBe('10px')
+  expect(line.getBoundingClientRect().left - last.getBoundingClientRect().left).toBe(
+    parseFloat(getComputedStyle(last).paddingLeft),
+  )
   expect(getComputedStyle(first).backgroundColor).toMatch(/, 0\.\d+\)$/)
   await userEvent.hover(last)
   expect(document.activeElement).toBe(last)

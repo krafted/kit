@@ -270,7 +270,7 @@ function MenuGuide() {
       </p>
       <p>
         Place artwork inside <code>Menu.Icon</code> or use a direct SVG. The menu reserves a column only when
-        an item has an icon.
+        an item has an icon. Dividers align with the first icon or the text in a text-only menu.
       </p>
       <p>
         Use <code>intent="destructive"</code> for destructive actions. The demo also uses{' '}

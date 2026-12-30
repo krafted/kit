@@ -1,16 +1,22 @@
 /* Generated from menu.stylex.ts by bun styles */
+[data-kit-menu] {
+  --kit-menu-inset: 12px;
+}
 /* Direct SVGs and custom icon slots share one column, even as selection changes. */
 [data-kit-menu]:has(> [role^='menuitem'] > :is(svg, [data-menu-icon])) {
   --kit-item-start: 36px;
 }
 [data-kit-menu] > [role^='menuitem'] > :is(svg, [data-menu-icon]) {
   position: absolute;
-  inset-inline-start: 10px;
+  inset-inline-start: var(--kit-menu-inset);
   display: grid;
   place-items: center;
-  width: 16px;
-  height: 16px;
   pointer-events: none;
+}
+[data-kit-menu] > [role^='menuitem'] > :is(svg, [data-menu-icon]),
+[data-kit-menu] [data-menu-icon] > :is(svg, img) {
+  width: 14px;
+  height: 14px;
 }
 [data-kit-menu] > [data-intent='destructive'] {
   --kit-item-color: var(--kit-danger-color);
@@ -27,19 +33,20 @@
 .x1anvkwx{inset:auto}
 .x1ghz6dp{margin:0}
 .x14odnwx{padding:5px}
-.xixl9f9:not(#\#){border-radius:14px}
-.xur7f20:not(#\#){border-radius:8px}
+.x13e3gmj:not(#\#){border-radius:23px}
+.x1e6avla:not(#\#){border-radius:999px}
 .x1y0btm7:not(#\#){border-style:solid}
 .xc342km:not(#\#){border-width:0}
 .x1v2ro7d:not(#\#){gap:12px}
 .x15j7jsh:not(#\#){margin-block:5px}
-.x13jr4wj:not(#\#){margin-inline:-5px}
+.xh3sf3p:not(#\#){margin-inline:var(--kit-menu-inset)}
 .x1a2a7pz:not(#\#){outline:none}
 .xysyzu8:not(#\#){overflow:auto}
 .xt970qd:not(#\#){padding-block:0}
 .xaeyx3t:focus-visible:not(#\#){outline:1px solid #777}
+@media (pointer: coarse){.x18f4gjw.x18f4gjw:not(#\#){border-radius:27px}}
 .x6s0dn4:not(#\#):not(#\#){align-items:center}
-.x9m3u77:not(#\#):not(#\#){background-color:light-dark(#0002,#fff2)}
+.xe9tpb0:not(#\#):not(#\#){background-color:light-dark(#0000001c,#ffffff1c)}
 .xjbqb8w:not(#\#):not(#\#){background-color:transparent}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
 .xpf620p:not(#\#):not(#\#){color:light-dark(#181818,#eee)}
@@ -54,8 +61,8 @@
 .x1nhvcw1:not(#\#):not(#\#){justify-content:flex-start}
 .x1hc1fzr:not(#\#):not(#\#){opacity:1}
 .x1g40iwv:not(#\#):not(#\#){outline-offset:-1px}
-.x2vl965:not(#\#):not(#\#){padding-inline-end:10px}
-.x1ljz9ev:not(#\#):not(#\#){padding-inline-start:var(--kit-item-start,10px)}
+.x1u38e3c:not(#\#):not(#\#){padding-inline-end:var(--kit-menu-inset)}
+.x1lza3qv:not(#\#):not(#\#){padding-inline-start:var(--kit-item-start,var(--kit-menu-inset))}
 .xixxii4:not(#\#):not(#\#){position:fixed}
 .x1n2onr6:not(#\#):not(#\#){position:relative}
 .x1yc453h:not(#\#):not(#\#){text-align:start}
