@@ -1,0 +1,6 @@
+/* Interpolate the marquee's travel distance without a frame-by-frame JS listener. */
+@property --kit-truncate-offset {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}

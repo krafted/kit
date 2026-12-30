@@ -13,5 +13,7 @@ for (const component of ['button', 'menu', 'truncate']) {
   if (code.includes('stylex.')) throw new Error('Expected static StyleX output for ' + component)
   const header = '/* Generated from ' + component + '.stylex.ts by bun styles */\n'
   await Bun.write(prefix + '.gen.ts', header + code + '\n')
-  await Bun.write(prefix + '.gen.css', header + stylex.processStylexRules(rules) + '\n')
+  const css = Bun.file(prefix + '.css')
+  const extra = (await css.exists()) ? await css.text() : ''
+  await Bun.write(prefix + '.gen.css', header + extra + stylex.processStylexRules(rules) + '\n')
 }

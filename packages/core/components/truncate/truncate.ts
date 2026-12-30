@@ -2,43 +2,60 @@ import { classes } from './truncate.gen'
 import './truncate.gen.css'
 export { classes }
 
-const fade = 'min(25%, var(--truncate-fade, 1.5em))'
-function mask(root: HTMLElement, start: boolean, end: boolean) {
-  root.style.maskImage = start || end ? gradient(root, start, end) : ''
+// Like shadcn scroll-fade-x, shrink the mask as each edge approaches its boundary.
+const fade = 'min(12%, var(--truncate-fade, 12px))'
+function mask(root: HTMLElement, start: string, end: string) {
+  const direction = root.matches(':dir(rtl)') ? 'left' : 'right'
+  const leading = 'clamp(0px, ' + start + ', ' + fade + ')'
+  const trailing = 'clamp(0px, ' + end + ', ' + fade + ')'
+  root.style.maskImage = `linear-gradient(to ${direction}, transparent, black ${leading}, black calc(100% - ${trailing}), transparent)`
 }
-function gradient(root: HTMLElement, start: boolean, end: boolean) {
-  const direction = inlineEnd(root)
-  const leading = start ? 'transparent, black ' + fade : 'black'
-  const trailing = end ? 'black calc(100% - ' + fade + '), transparent' : 'black'
-  return 'linear-gradient(to ' + direction + ', ' + leading + ', ' + trailing + ')'
+
+function scrollMask(root: HTMLElement) {
+  const limit = root.scrollWidth - root.clientWidth
+  if (!limit) {
+    root.style.maskImage = ''
+    return
+  }
+  const offset = Math.abs(root.scrollLeft)
+  mask(root, offset + 'px', limit - offset + 'px')
 }
-function inlineEnd(root: HTMLElement) {
-  return root.matches(':dir(rtl)') ? 'left' : 'right'
+
+function loopMask(root: HTMLElement, width: number, period: number, timing: KeyframeAnimationOptions) {
+  const travel = 'var(--kit-truncate-offset)'
+  const limit = width - root.clientWidth
+  // Each edge crosses the original line, the gap, then the next copy.
+  const start = `min(${travel}, ${width}px - ${travel})`
+  const original = `calc(${limit}px - ${travel})`
+  const repeat = `min(${travel} - ${period - root.clientWidth}px, ${period + limit}px - ${travel})`
+  mask(root, start, `max(${original}, ${repeat})`)
+  return root.animate(
+    [{ '--kit-truncate-offset': '0px' }, { '--kit-truncate-offset': period + 'px' }],
+    timing,
+  )
 }
 
 function play(root: HTMLElement, track: HTMLElement, text: HTMLElement) {
   const copy = document.createElement('span')
-  copy.className = classes.copy
+  copy.className = classes.copy ?? ''
   copy.setAttribute('aria-hidden', 'true')
   copy.textContent = text.textContent
   track.append(copy)
   const previous = root.style.overflowX
   root.style.overflowX = 'hidden'
   root.scrollLeft = 0
-  mask(root, true, true)
   const distance = text.getBoundingClientRect().left - copy.getBoundingClientRect().left
   const rate = parseFloat(getComputedStyle(root).getPropertyValue('--truncate-speed'))
   const speed = rate > 0 ? rate : 40
+  const timing = { duration: (Math.abs(distance) * 1000) / speed, iterations: Infinity, easing: 'linear' }
+  const reveal = loopMask(root, text.getBoundingClientRect().width, Math.abs(distance), timing)
   const animation = track.animate(
     [{ transform: 'translateX(0)' }, { transform: 'translateX(' + distance + 'px)' }],
-    {
-      duration: (Math.abs(distance) * 1000) / speed,
-      iterations: Infinity,
-      easing: 'linear',
-    },
+    timing,
   )
   return () => {
     animation.cancel()
+    reveal.cancel()
     copy.remove()
     root.style.overflowX = previous
   }
@@ -61,8 +78,7 @@ export function connectTruncate(root: HTMLElement) {
   let active = false
   function edges() {
     if (stop) return
-    const offset = Math.abs(root.scrollLeft)
-    mask(root, offset > 0, offset < root.scrollWidth - root.clientWidth - 0.5)
+    scrollMask(root)
   }
   function update() {
     stop?.()

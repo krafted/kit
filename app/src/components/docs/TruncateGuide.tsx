@@ -18,7 +18,8 @@ export function TruncateGuide() {
       <h2 id="composition">Composition</h2>
       <p>
         Place plain text inside Truncate and constrain its width with the parent. In a toolbar or queue, keep
-        icons and actions outside the moving text. Short lines stay still.
+        icons and actions outside the moving text. The fade shrinks as each end comes into view. Short lines
+        stay still.
       </p>
       <h2 id="api-reference">API Reference</h2>
       <p>Set these CSS custom properties on the component or a parent.</p>
@@ -40,7 +41,7 @@ export function TruncateGuide() {
             <td>
               <code>--truncate-fade</code>
             </td>
-            <td>1.5em per edge</td>
+            <td>12px, capped at 12% of the line width</td>
           </tr>
           <tr>
             <td>
