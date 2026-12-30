@@ -110,14 +110,20 @@
   grid-column: 1;
 }
 .ak-composer .ak-editor [data-suggestion-token] {
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
+  /* Let the label establish the inline baseline instead of the leading icon. */
+  display: inline-block;
   vertical-align: baseline;
+  appearance: none;
   padding: 0;
-  line-height: inherit;
+  font: inherit;
   max-width: 100%;
   white-space: nowrap;
+}
+.ak-editor [data-suggestion-token] i {
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 4px;
+  vertical-align: -0.15em;
 }
 .ak-editor button[data-suggestion-token]:hover {
   text-decoration: underline dotted;

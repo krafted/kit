@@ -274,6 +274,11 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.ak-composer[data-size='compact'] textarea::placeholder {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .ak-composer[data-size='compact']:not([data-filled]) .ak-bar {
   grid-column: 2;
   margin-top: -30px;

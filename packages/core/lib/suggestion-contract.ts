@@ -22,7 +22,9 @@ export function suggestionTests(mount: (host: HTMLElement) => () => void) {
       expect(host.querySelectorAll('[data-suggestions] > div:not([role])')).toHaveLength(0)
       expect(host.querySelector('mark')).toBeTruthy()
       await userEvent.keyboard('{Enter}')
-      expect(host.querySelector('[data-suggestion-token]')!.textContent).toContain('MAP-24')
+      const token = editor.querySelector('[data-suggestion-token]')!
+      expect(token.textContent).toContain('MAP-24')
+      expect(textTop(token.lastChild!)).toBeCloseTo(textTop(editor.firstChild!), 0)
       expect(new FormData(host.querySelector('form')!).get('message')).toBe('See [MAP-24](kit:context/city) ')
       expect(document.activeElement).toBe(editor)
       await roundTrip(editor)
@@ -53,4 +55,10 @@ async function middle(editor: HTMLElement) {
   expect(field.value).toBe('Before [MAP-24](kit:context/city) after')
   await userEvent.keyboard('{Backspace}{Backspace}')
   expect(field.value).toBe('Before after')
+}
+
+function textTop(node: Node) {
+  const range = document.createRange()
+  range.selectNodeContents(node)
+  return range.getBoundingClientRect().top
 }

@@ -96,6 +96,9 @@ async function checkPill(root: HTMLElement) {
   await expect.element(field).toBeVisible()
   const box = root.querySelector<HTMLElement>('.ak-box')!
   await vi.waitFor(() => expect(box.offsetHeight).toBe(48))
+  const prompt = getComputedStyle(box.querySelector('textarea')!, '::placeholder')
+  expect(prompt.whiteSpace).toBe('nowrap')
+  expect(prompt.textOverflow).toBe('ellipsis')
   const motion = await checkGlow(root)
   await field.fill('One')
   box.style.colorScheme = 'light'
