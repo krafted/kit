@@ -1,11 +1,12 @@
+import { glassPattern } from '../../lib/glass-pattern'
 import { dragGlass } from '../../lib/glass-drag'
 import { Glass } from '@kit/react/glass'
 import { Layers } from 'lucide-react'
 import './glass.css'
 export function GlassPreview() {
   return (
-    <div className="glass-demo" ref={dragGlass}>
-      <img data-glass-source="" src="/gallery/lake.jpg" alt="" draggable={false} />
+    <div className="glass-demo" data-glass-scene="" ref={dragGlass}>
+      <canvas ref={glassPattern} aria-hidden="true" />
       <Glass className="glass-example">
         <button type="button" aria-label="Glass. Drag or use arrow keys to move. Press Enter to center.">
           <Layers size={16} aria-hidden />

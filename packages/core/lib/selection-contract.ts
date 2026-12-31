@@ -42,6 +42,8 @@ export function selectionTests(mount: Mount) {
       expect(getComputedStyle(toolbar).padding).toBe('4px')
       const outer = parseFloat(getComputedStyle(toolbar).borderRadius)
       const inner = parseFloat(getComputedStyle(controls[0]).borderRadius)
+      const height = matchMedia('(pointer: coarse)').matches ? 36 : 26
+      expect(controls[0].offsetHeight).toBe(height)
       expect(inner).toBeGreaterThan(8)
       expect(outer - inner).toBe(4)
       expect(getComputedStyle(controls[1], '::before').width).toBe('1px')
