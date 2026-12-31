@@ -36,6 +36,9 @@
   -webkit-user-select: none;
   user-select: none;
 }
+[data-slot='button'][data-pressed] {
+  --kit-fill: var(--kit-active);
+}
 .xkfrgpp{--kit-active:var(--active)}
 .x1aravyi{--kit-active:var(--destructive-hover)}
 .xtjkiou{--kit-active:var(--kit-secondary)}

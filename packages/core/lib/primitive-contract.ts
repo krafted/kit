@@ -30,6 +30,7 @@ export function primitiveTests(mount: Mount) {
     await checkAppearance(el)
   })
   nativeTest(setup)
+  pressTest(setup)
   touchTest(setup)
   scrollTest(setup)
   it('selects on primary drag release', async () => {
@@ -171,5 +172,26 @@ function scrollTest(setup: () => ReturnType<typeof fixture>) {
     expect(rows[2].getBoundingClientRect().bottom).toBeLessThanOrEqual(
       panel.getBoundingClientRect().bottom + 1,
     )
+  })
+}
+
+function pressTest(setup: () => ReturnType<typeof fixture>) {
+  it('shows feedback only while a touch press is held', async () => {
+    const { el } = setup()
+    await expect.poll(() => el.querySelector('[data-slot=button]')).toBeTruthy()
+    const [button, , disabled] = el.querySelectorAll<HTMLElement>('[data-slot=button]')
+    const event = (type: string) =>
+      new PointerEvent(type, { bubbles: true, pointerType: 'touch', isPrimary: true })
+    const color = () => getComputedStyle(button).backgroundColor
+    const initial = color()
+    for (const finish of ['pointerup', 'pointercancel']) {
+      button.dispatchEvent(event('pointerdown'))
+      expect(button.hasAttribute('data-pressed')).toBe(true)
+      expect(color()).not.toBe(initial)
+      window.dispatchEvent(event(finish))
+      expect(color()).toBe(initial)
+    }
+    disabled.dispatchEvent(event('pointerdown'))
+    expect(disabled.hasAttribute('data-pressed')).toBe(false)
   })
 }
