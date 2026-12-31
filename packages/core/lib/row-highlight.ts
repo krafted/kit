@@ -17,7 +17,6 @@ export function trackMenuFocus(panel: HTMLElement, signal: AbortSignal) {
     highlightRow(panel, row ?? undefined)
   }
   panel.addEventListener('focusin', refresh, { signal })
-  panel.addEventListener('beforetoggle', () => highlightRow(panel), { signal })
   const resize = new ResizeObserver(refresh)
   resize.observe(panel)
   signal.addEventListener('abort', () => resize.disconnect())

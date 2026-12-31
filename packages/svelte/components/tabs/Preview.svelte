@@ -6,5 +6,5 @@
 </script>
 
 <div {...rest} role="tooltip" data-tabs-preview="" popover="manual" class={[classes.preview, rest.class]}>
-  {@render children?.()}
+  <div data-preview-label>{@render children?.()}</div>
 </div>

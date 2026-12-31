@@ -189,9 +189,9 @@ function searchFiles(component: string) {
 function swipeFiles(component: string) {
   const files: Record<string, string[]> = {
     lightbox: ['lightbox-swipe.ts'],
-    tooltip: ['swipe-preview.ts'],
-    tabs: ['swipe-preview.ts', 'list-preview.ts'],
-    'turn-trail': ['swipe-preview.ts', 'list-preview.ts'],
+    tooltip: ['preview-motion.ts', 'swipe-preview.ts'],
+    tabs: ['preview-motion.ts', 'swipe-preview.ts', 'list-preview.ts'],
+    'turn-trail': ['preview-motion.ts', 'swipe-preview.ts', 'list-preview.ts'],
   }
   return (files[component] ?? []).map((name) => read('lib/' + name, 'packages/core/lib/' + name))
 }

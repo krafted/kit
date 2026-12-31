@@ -13,6 +13,8 @@
   data-size={size}
 >
   <span popover="manual" class={classes.preview} dir="auto">
-    {#if children}{@render children()}{:else}{label}{/if}
+    <span data-preview-label
+      >{#if children}{@render children()}{:else}{label}{/if}</span
+    >
   </span>
 </button>

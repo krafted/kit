@@ -103,8 +103,9 @@ export function TrailGuide() {
       </p>
       <p>
         Put preview content inside <code>TurnTrail.Segment</code>. Use text or non-interactive markup. The
-        segment’s label doubles as the preview when empty. On touch, slide in from outside the trail and move
-        across segments to preview turns. Lift to dismiss, or start on the trail to scroll it.
+        segment’s label doubles as the preview when empty. The card follows the pointer and crossfades between
+        turns. On touch, slide in from outside the trail and move across segments to preview turns. Lift to
+        dismiss, or start on the trail to scroll it.
       </p>
       <h2 id="api-reference">API reference</h2>
       <p>

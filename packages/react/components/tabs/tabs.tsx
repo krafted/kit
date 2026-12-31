@@ -97,7 +97,7 @@ function Trigger({ value, className = '', children, ...props }: Button & { value
 function Close(props: Button) {
   return <button type="button" tabIndex={-1} data-tabs-close="" aria-label="Close tab" {...props} />
 }
-function Preview({ className = '', ...props }: Div) {
+function Preview({ children, className = '', ...props }: Div) {
   return (
     <div
       data-tabs-preview=""
@@ -105,7 +105,9 @@ function Preview({ className = '', ...props }: Div) {
       role="tooltip"
       {...props}
       className={classes.preview + ' ' + className}
-    />
+    >
+      <div data-preview-label="">{children}</div>
+    </div>
   )
 }
 function Content({ value, ...props }: Div & { value: string }) {

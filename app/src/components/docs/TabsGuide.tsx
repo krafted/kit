@@ -230,7 +230,8 @@ export function TabsGuide() {
       <p>
         Name the list and each close button. Use the arrow keys along the list to switch tabs, or Home and End
         to jump to either end. Disabled tabs are skipped. Delete activates the focused tab’s close button.
-        Previews open on hover or keyboard focus and dismiss with Escape. Keep preview content noninteractive.
+        Previews open on hover or keyboard focus and crossfade as you move between tabs. Press Escape to
+        dismiss. Keep preview content noninteractive.
       </p>
     </>
   )

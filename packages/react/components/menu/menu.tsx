@@ -15,7 +15,12 @@ function Trigger(props: Extract<ButtonProps, { href?: never }>) {
 function Icon(props: Span) {
   return <span {...props} data-menu-icon="" aria-hidden="true" />
 }
-function Content({ side, className = '', ...props }: Span & { side?: 'center' | 'top' | 'bottom' }) {
+function Content({
+  side,
+  children,
+  className = '',
+  ...props
+}: Span & { side?: 'center' | 'top' | 'bottom' }) {
   return (
     <span
       {...props}
@@ -25,7 +30,9 @@ function Content({ side, className = '', ...props }: Span & { side?: 'center' | 
       role="menu"
       popover="auto"
       tabIndex={-1}
-    />
+    >
+      <span data-menu-list="">{children}</span>
+    </span>
   )
 }
 function Item({ intent, className = '', ...props }: Control) {

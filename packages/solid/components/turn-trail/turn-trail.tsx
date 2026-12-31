@@ -37,7 +37,7 @@ function Segment(props: SegmentOptions & JSX.ButtonHTMLAttributes<HTMLButtonElem
       data-size={local.size}
     >
       <span popover="manual" class={classes.preview} dir="auto">
-        {local.children ?? local.label}
+        <span data-preview-label="">{local.children ?? local.label}</span>
       </span>
     </button>
   )

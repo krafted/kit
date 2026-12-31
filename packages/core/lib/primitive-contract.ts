@@ -71,6 +71,7 @@ async function checkAppearance(el: HTMLElement) {
   await userEvent.click(trigger)
   const panel = el.querySelector<HTMLElement>('[role=menu]')!
   expect(getComputedStyle(panel, '::backdrop').display).toBe('none')
+  const list = panel.querySelector<HTMLElement>('[data-menu-list]')!
   const [first, second, last] = panel.querySelectorAll<HTMLElement>('[role^=menuitem]')
   const line = panel.querySelector('[role=separator]')!
   const icon = first.querySelector('[data-menu-icon]')!
@@ -88,14 +89,14 @@ async function checkAppearance(el: HTMLElement) {
   expect(line.getBoundingClientRect().left - last.getBoundingClientRect().left).toBe(
     parseFloat(getComputedStyle(last).paddingLeft),
   )
-  expect(getComputedStyle(panel, '::before').backgroundColor).toMatch(/, 0\.\d+\)$/)
+  expect(getComputedStyle(list, '::before').backgroundColor).toMatch(/, 0\.\d+\)$/)
   await userEvent.hover(last)
   expect(document.activeElement).toBe(last)
   expect(getComputedStyle(last).color).toMatch(/^rgb\((255, 146, 154|163, 17, 48)\)$/)
-  expect(getComputedStyle(panel, '::before').backgroundColor).toMatch(/^rgba\((255|205), .*0\.[12]\)$/)
+  expect(getComputedStyle(list, '::before').backgroundColor).toMatch(/^rgba\((255|205), .*0\.[12]\)$/)
   await userEvent.keyboard('{ArrowDown}')
-  expect(panel.style.getPropertyValue('--kit-row-y')).toBe(first.offsetTop + 'px')
-  expect(panel.dataset.rowHighlight).toBe('default')
+  expect(list.style.getPropertyValue('--kit-row-y')).toBe(first.offsetTop + 'px')
+  expect(list.dataset.rowHighlight).toBe('default')
   expect(getComputedStyle(first).outlineStyle).toBe('none')
 }
 
@@ -163,12 +164,16 @@ function scrollTest(setup: () => ReturnType<typeof fixture>) {
     panel.style.setProperty('--menu-height', '82px')
     el.querySelector<HTMLElement>('[data-kit-menu-trigger]')!.click()
     const rows = panel.querySelectorAll<HTMLElement>('[role^=menuitem]')
-    expect(panel.clientHeight).toBeLessThan(panel.scrollHeight)
+    const list = panel.querySelector<HTMLElement>('[data-menu-list]')!
+    expect(list.clientHeight).toBeLessThan(list.scrollHeight)
+    await expect.poll(() => list.hasAttribute('data-after')).toBe(true)
     const touch = finger(rows[0])
     touch('start', rows[0])
     await new Promise((resolve) => setTimeout(resolve, 260))
     touch('move', panel, panel.clientHeight - 2)
-    await expect.poll(() => panel.scrollTop).toBeGreaterThan(5)
+    await expect.poll(() => list.scrollTop).toBeGreaterThan(5)
+    expect(panel.scrollTop).toBe(0)
+    expect(list.hasAttribute('data-before')).toBe(true)
     touch('cancel', panel)
     await userEvent.keyboard('{Home}{End}')
     expect(document.activeElement).toBe(rows[2])

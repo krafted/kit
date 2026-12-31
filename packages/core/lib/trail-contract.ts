@@ -28,6 +28,7 @@ async function ready(frame: HTMLElement) {
 }
 export function trailTests(mount: Mount) {
   swipeTests(mount)
+  motionTest(mount)
   it('scales marks and follows the leading visible turn in each direction', async () => {
     const { frame, chat, dispose } = fixture(mount)
     try {
@@ -154,6 +155,39 @@ function swipeTests(mount: Mount) {
       expect(select).not.toHaveBeenCalled()
       marks[4].click()
       expect(select).toHaveBeenCalledExactlyOnceWith('4')
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function motionTest(mount: Mount) {
+  it('crossfades previews between nearby marks and removes the previous content', async () => {
+    const { frame, chat, dispose } = fixture(mount)
+    try {
+      const nav = await ready(frame)
+      await userEvent.hover(chat)
+      const marks = nav.querySelectorAll('button')
+      const hover = (i: number) =>
+        marks[i].dispatchEvent(
+          new PointerEvent('pointerover', {
+            pointerType: 'mouse',
+            bubbles: true,
+            clientY: marks[i].getBoundingClientRect().top + 4,
+            clientX: marks[i].getBoundingClientRect().left + 12,
+          }),
+        )
+      hover(4)
+      hover(6)
+      const preview = marks[6].querySelector<HTMLElement>(':popover-open')!
+      const old = preview.querySelector<HTMLElement>('[data-outgoing]')!
+      expect(old.textContent).toBe('Preview 4')
+      expect(old.inert).toBe(true)
+      expect(old.getAnimations()).toHaveLength(1)
+      expect(
+        preview.querySelector('[data-preview-label]:not([data-outgoing])')?.getAnimations(),
+      ).toHaveLength(1)
+      await expect.poll(() => preview.textContent).toBe('Preview 6')
     } finally {
       dispose()
     }

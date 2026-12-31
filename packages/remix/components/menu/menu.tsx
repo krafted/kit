@@ -20,7 +20,7 @@ function Trigger(h: Handle<Extract<ButtonProps, { href?: never }>>) {
 }
 function Content(h: Handle<Span & { side?: 'center' | 'top' | 'bottom' }>) {
   return () => {
-    const { side, ...props } = h.props
+    const { side, children, ...props } = h.props
     return (
       <span
         {...props}
@@ -30,7 +30,9 @@ function Content(h: Handle<Span & { side?: 'center' | 'top' | 'bottom' }>) {
         role="menu"
         tabIndex={-1}
         class={[classes.content, props.class].join(' ')}
-      />
+      >
+        <span data-menu-list="">{children}</span>
+      </span>
     )
   }
 }

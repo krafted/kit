@@ -1,6 +1,18 @@
 /* Generated from menu.stylex.ts by bun styles */
 [data-kit-menu] {
   --kit-menu-inset: 12px;
+}
+[data-menu-list] {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-height: inherit;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  scroll-padding-block: 5px;
+  padding: 5px;
+  --axis: to bottom;
   overscroll-behavior: contain;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -47,7 +59,7 @@
 }
 .x1anvkwx{inset:auto}
 .x1ghz6dp{margin:0}
-.x14odnwx{padding:5px}
+.x1717udv{padding:0}
 .x1e6avla:not(#\#){border-radius:999px}
 .xqvmrbw:not(#\#){border-radius:calc(var(--radius-xl) - 1px)}
 .x1y0btm7:not(#\#){border-style:solid}
@@ -55,7 +67,7 @@
 .x1v2ro7d:not(#\#){gap:12px}
 .x15j7jsh:not(#\#){margin-block:5px}
 .xh3sf3p:not(#\#){margin-inline:var(--kit-menu-inset)}
-.xysyzu8:not(#\#){overflow:auto}
+.x7giv3:not(#\#){overflow:clip}
 .xt970qd:not(#\#){padding-block:0}
 @media (pointer: coarse){.xb0ouy3.xb0ouy3:not(#\#){border-radius:calc(var(--radius-xl) + 3px)}}
 .x6s0dn4:not(#\#):not(#\#){align-items:center}

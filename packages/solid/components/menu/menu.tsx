@@ -24,7 +24,7 @@ function Icon(props: Span) {
   return <span {...props} data-menu-icon="" aria-hidden="true" />
 }
 function Content(props: Span & { side?: 'center' | 'top' | 'bottom' }) {
-  const [local, rest] = splitProps(props, ['side'])
+  const [local, rest] = splitProps(props, ['side', 'children'])
   return (
     <span
       {...rest}
@@ -34,7 +34,9 @@ function Content(props: Span & { side?: 'center' | 'top' | 'bottom' }) {
       role="menu"
       popover="auto"
       tabindex={-1}
-    />
+    >
+      <span data-menu-list="">{local.children}</span>
+    </span>
   )
 }
 function Item(props: Control) {

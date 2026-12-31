@@ -1,5 +1,17 @@
 [data-kit-menu] {
   --kit-menu-inset: 12px;
+}
+[data-menu-list] {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-height: inherit;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  scroll-padding-block: 5px;
+  padding: 5px;
+  --axis: to bottom;
   overscroll-behavior: contain;
   -webkit-touch-callout: none;
   -webkit-user-select: none;

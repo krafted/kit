@@ -1,4 +1,11 @@
-:is([data-turn-trail], [data-tabs-list], [data-command-list], [data-suggestions], .ak-editor) {
+:is(
+  [data-turn-trail],
+  [data-tabs-list],
+  [data-menu-list],
+  [data-command-list],
+  [data-suggestions],
+  .ak-editor
+) {
   --edge: min(32px, 25%);
   mask-image: linear-gradient(
     var(--axis),
@@ -8,15 +15,30 @@
     transparent
   );
 }
-:is([data-turn-trail], [data-tabs-list], [data-command-list], [data-suggestions], .ak-editor)[data-before] {
+:is(
+  [data-turn-trail],
+  [data-tabs-list],
+  [data-menu-list],
+  [data-command-list],
+  [data-suggestions],
+  .ak-editor
+)[data-before] {
   --start: var(--edge);
 }
-:is([data-turn-trail], [data-tabs-list], [data-command-list], [data-suggestions], .ak-editor)[data-after] {
+:is(
+  [data-turn-trail],
+  [data-tabs-list],
+  [data-menu-list],
+  [data-command-list],
+  [data-suggestions],
+  .ak-editor
+)[data-after] {
   --end: var(--edge);
 }
 :is(
   [data-turn-trail],
   [data-tabs-list],
+  [data-menu-list],
   [data-command-list],
   [data-suggestions],
   .ak-editor

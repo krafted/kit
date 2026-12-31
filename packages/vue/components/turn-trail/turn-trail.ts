@@ -44,7 +44,11 @@ const Segment = defineComponent({
           'data-value': p.value,
           'data-size': p.size,
         },
-        [h('span', { popover: 'manual', class: classes.preview, dir: 'auto' }, slots.default?.() ?? p.label)],
+        [
+          h('span', { popover: 'manual', class: classes.preview, dir: 'auto' }, [
+            h('span', { 'data-preview-label': '' }, slots.default?.() ?? p.label),
+          ]),
+        ],
       )
   },
 })

@@ -71,3 +71,27 @@
   /* The moving menu highlight occupies -1 in this stacking context. */
   z-index: -2;
 }
+
+.kit-glass-panel > [data-preview-label] {
+  display: block;
+}
+.kit-glass-panel > [data-preview-label][data-outgoing] {
+  position: absolute;
+  inset-inline: 14px;
+  top: 50%;
+  translate: 0 -50%;
+}
+.kit-glass-panel:has(> [data-preview-label][data-outgoing]) {
+  overflow: clip;
+}
+/* A fast swipe can cross the previous frame’s card before it follows the finger. */
+.kit-glass-panel[data-swipe] {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kit-glass-panel[data-swipe] {
+    transition:
+      left 95ms ease-out,
+      top 95ms ease-out;
+  }
+}

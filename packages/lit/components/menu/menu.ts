@@ -27,12 +27,16 @@ export class KitMenuIcon extends KitElement {
     this.attrs({ 'data-menu-icon': '', 'aria-hidden': true })
   }
 }
-export class KitMenuContent extends KitElement {
+export class KitMenuContent extends LightElement {
   static properties = { side: {} }
   declare side?: 'center' | 'top' | 'bottom'
   protected firstUpdated() {
+    this.project(this.lastElementChild!)
     this.classes(classes.content)
     this.attrs({ 'data-kit-menu': '', role: 'menu', popover: 'auto', tabindex: -1 })
+  }
+  protected render() {
+    return html`<span data-menu-list></span>`
   }
   protected updated() {
     this.attrs({ 'data-side': this.side })

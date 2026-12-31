@@ -54,7 +54,7 @@ function Segment({
       data-size={size}
     >
       <span popover="manual" className={classes.preview} dir="auto">
-        {children ?? label}
+        <span data-preview-label="">{children ?? label}</span>
       </span>
     </button>
   )

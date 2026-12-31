@@ -14,5 +14,5 @@
   popover="auto"
   tabindex={-1}
 >
-  {@render children?.()}
+  <span data-menu-list="">{@render children?.()}</span>
 </span>

@@ -35,7 +35,7 @@ const Content = defineComponent({
           tabindex: -1,
           'data-side': p.side,
         },
-        slots.default?.(),
+        h('span', { 'data-menu-list': '' }, slots.default?.()),
       ),
 })
 const Icon = defineComponent({

@@ -105,7 +105,7 @@ function Close(props: Button) {
   return <button type="button" tabIndex={-1} data-tabs-close="" aria-label="Close tab" {...props} />
 }
 function Preview(props: Div) {
-  const [p, rest] = splitProps(props, ['class'])
+  const [p, rest] = splitProps(props, ['class', 'children'])
   return (
     <div
       data-tabs-preview=""
@@ -113,7 +113,9 @@ function Preview(props: Div) {
       role="tooltip"
       {...rest}
       class={[classes.preview, p.class].join(' ')}
-    />
+    >
+      <div data-preview-label="">{p.children}</div>
+    </div>
   )
 }
 function Content(props: Div & { value: string }) {

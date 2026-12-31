@@ -32,7 +32,7 @@ export class KitTurnSegment extends LightElement {
   declare disabled?: boolean
   protected firstUpdated() {
     this.transparent()
-    const preview = this.lastElementChild!.firstElementChild!
+    const preview = this.querySelector('[data-preview-label]')!
     this.project(preview)
     if (!preview.hasChildNodes()) preview.textContent = this.label ?? this.value
   }
@@ -46,7 +46,7 @@ export class KitTurnSegment extends LightElement {
       data-value=${this.value}
       data-size=${ifDefined(this.size)}
     >
-      <span popover="manual" class=${classes.preview} dir="auto"></span>
+      <span popover="manual" class=${classes.preview} dir="auto"><span data-preview-label></span></span>
     </button>`
   }
 }

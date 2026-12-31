@@ -336,7 +336,8 @@ function MenuGuide() {
       <p>
         On touch, slide through the items and lift to choose, or release outside to cancel. In long menus,
         swipe to scroll or hold briefly before sliding to select. Move closer to either edge to speed up
-        scrolling. Set <code>--menu-height</code> to limit the panel height.
+        scrolling. The rows scroll inside a fixed glass panel and fade at the edges. Set{' '}
+        <code>--menu-height</code> to limit the panel height.
       </p>
       <p>
         <code>Menu.Root</code> connects <code>Menu.Trigger</code> to <code>Menu.Content</code>. Set{' '}

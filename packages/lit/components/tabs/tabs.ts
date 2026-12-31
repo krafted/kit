@@ -124,8 +124,12 @@ export class KitTabsClose extends LightElement {
     ></button>`
   }
 }
-export class KitTabsPreview extends KitElement {
+export class KitTabsPreview extends LightElement {
+  protected render() {
+    return html`<div data-preview-label></div>`
+  }
   protected firstUpdated() {
+    this.project(this.lastElementChild!)
     this.classes(classes.preview)
     this.attrs({ 'data-tabs-preview': '', popover: 'manual', role: 'tooltip' })
   }

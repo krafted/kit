@@ -94,7 +94,9 @@ function Preview(h: Handle<Div>) {
       role="tooltip"
       popover="manual"
       class={[classes.preview, h.props.class].join(' ')}
-    />
+    >
+      <div data-preview-label="">{h.props.children}</div>
+    </div>
   )
 }
 function Close(h: Handle<Props<'button'>>) {

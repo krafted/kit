@@ -118,11 +118,20 @@ const Close = part('button', {
 })
 const Item = part('div', { role: 'presentation', 'data-tabs-item': '' })
 const Bar = part('div', { 'data-tabs-bar': '' })
-const Preview = part('div', {
-  popover: 'manual',
-  role: 'tooltip',
-  'data-tabs-preview': '',
-  class: classes.preview,
+const Preview = defineComponent({
+  setup(_, { slots }) {
+    return () =>
+      h(
+        'div',
+        {
+          popover: 'manual',
+          role: 'tooltip',
+          'data-tabs-preview': '',
+          class: classes.preview,
+        },
+        [h('div', { 'data-preview-label': '' }, slots.default?.())],
+      )
+  },
 })
 const Badge = part('span', { 'data-tabs-badge': '' })
 export const Tabs = { Root, Bar, List, Item, Trigger, Badge, Close, Preview, Content }

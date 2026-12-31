@@ -5,11 +5,11 @@ const s = stylex.create({
     position: 'fixed',
     inset: 'auto',
     margin: 0,
-    padding: 5,
+    padding: 0,
     boxSizing: 'border-box',
     minWidth: 184,
     maxWidth: 'calc(100vw - 16px)',
-    overflow: 'auto',
+    overflow: 'clip',
     color: 'var(--secondary-foreground)',
     borderRadius: {
       default: 'calc(var(--radius-xl) - 1px)',

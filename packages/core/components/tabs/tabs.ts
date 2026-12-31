@@ -1,4 +1,4 @@
-import { swipePreviews } from '../../lib/list-preview'
+import { swipePreviews, previewCards } from '../../lib/list-preview'
 import '../../theme.css'
 import { arrange, connectOrder, itemOf, triggers, type OrderChange } from '../../lib/tab-order'
 import { placePanel } from '../../lib/anchor'
@@ -379,12 +379,11 @@ function previewFor(target: Element) {
 }
 
 function previews(list: HTMLElement, signal: AbortSignal) {
-  let card: HTMLElement | undefined
+  const cards = previewCards()
   let timer: number | undefined
   function close() {
     window.clearTimeout(timer)
-    card?.hidePopover()
-    card = undefined
+    cards.close()
   }
   function show(event: Event) {
     const item = (event.target as Element).closest<HTMLElement>('[data-tabs-item]')
@@ -394,14 +393,12 @@ function previews(list: HTMLElement, signal: AbortSignal) {
     const next = item.querySelector<HTMLElement>('[data-tabs-preview]')
     if (!next) return
     window.clearTimeout(timer)
-    if (next === card) return
-    close()
-    timer = window.setTimeout(() => {
+    const open = () => {
       if (!next.isConnected || list.hasAttribute('data-dragging')) return
-      card = next
-      card.showPopover()
-      position(list, item, card)
-    }, 250)
+      cards.show(next, () => position(list, item, next))
+    }
+    if (cards.current()) open()
+    else timer = window.setTimeout(open, 250)
   }
   list.addEventListener(
     'pointerover',
@@ -425,7 +422,7 @@ function previews(list: HTMLElement, signal: AbortSignal) {
     },
     { signal },
   )
-  outsideEvents(list, signal, close, () => card)
+  outsideEvents(list, signal, close, cards.current)
   return close
 }
 function outsideEvents(
@@ -434,7 +431,15 @@ function outsideEvents(
   close: () => void,
   current: () => HTMLElement | undefined,
 ) {
-  list.addEventListener('focusout', close, { signal })
+  list.addEventListener(
+    'focusout',
+    (event) => {
+      const next = event.relatedTarget as Element | null
+      if (!list.contains(next)) return close()
+      if (!previewFor(next!)) close()
+    },
+    { signal },
+  )
   list.addEventListener('pointerdown', close, { signal })
   document.addEventListener(
     'keydown',

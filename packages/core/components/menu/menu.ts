@@ -1,6 +1,6 @@
 import '../../theme.css'
 import { touchList } from '../../lib/touch-drag'
-import { edgeMotion, type Point as ClientPoint } from '../../lib/scroll-edges'
+import { scrollEdges, edgeMotion, type Point as ClientPoint } from '../../lib/scroll-edges'
 import { placePanel, releasePanel } from '../../lib/anchor'
 import { trackMenuFocus } from '../../lib/row-highlight'
 import { glassClass, glassPopovers } from '../glass/glass'
@@ -14,8 +14,7 @@ export function connectMenu(root: HTMLElement) {
   const events = new AbortController()
   glassPopovers(root, events.signal)
   const { signal } = events
-  trackMenuFocus(panel, signal)
-  touchList(panel, signal, '[role^="menuitem"]:enabled:not([aria-disabled=true])', focusItem)
+  connectList(panel, signal)
   label(trigger, panel)
   const context = trigger.hasAttribute('data-context-trigger')
   let point: Point | undefined
@@ -57,8 +56,32 @@ export function connectMenu(root: HTMLElement) {
   signal.addEventListener('abort', () => releasePanel(panel))
   return () => events.abort()
 }
+function menuList(panel: HTMLElement) {
+  return panel.querySelector<HTMLElement>('[data-menu-list]')!
+}
+const enabledItem = '[role^="menuitem"]:enabled:not([aria-disabled=true])'
+function connectList(panel: HTMLElement, signal: AbortSignal) {
+  const list = menuList(panel)
+  list.dataset.scrollMode = 'buttons'
+  const fade = scrollEdges(list, signal)
+  const resize = new ResizeObserver(fade)
+  resize.observe(list)
+  signal.addEventListener('abort', () => resize.disconnect())
+  trackMenuFocus(list, signal)
+  panel.addEventListener('beforetoggle', () => list.removeAttribute('data-row-highlight'), { signal })
+  list.addEventListener(
+    'pointerdown',
+    (event) => {
+      if (event.pointerType === 'touch')
+        focusItem((event.target as Element).closest<HTMLElement>(enabledItem))
+    },
+    { signal },
+  )
+  touchList(list, signal, enabledItem, focusItem)
+}
 function focusEdge(panel: HTMLElement, index: number) {
-  panel.scrollTop = index < 0 ? panel.scrollHeight : 0
+  const list = menuList(panel)
+  list.scrollTop = index < 0 ? list.scrollHeight : 0
   focusItem(items(panel).at(index) ?? panel)
 }
 function primaryTrigger(
@@ -207,7 +230,7 @@ function offset(trigger: HTMLElement, panel: HTMLElement) {
   placePanel(panel, trigger, { side: up ? 'top' : 'bottom', align: 0, gap: 6 })
 }
 function preferTop(panel: HTMLElement, above: number, below: number) {
-  const height = panel.scrollHeight + 2
+  const height = menuList(panel).scrollHeight + 2
   const preferred = panel.dataset.side === 'top' ? above : below
   if (preferred >= height) return panel.dataset.side === 'top'
   return above > below
@@ -245,7 +268,7 @@ function dragSelect(
   signal: AbortSignal,
   context: boolean,
 ) {
-  const motion = edgeMotion(panel, signal, (p) => focusItem(hit(panel, p)))
+  const motion = edgeMotion(menuList(panel), signal, (p) => focusItem(hit(panel, p)))
   const button = context ? 2 : 0
   let start: PointerEvent | undefined
   const state = { dragging: false }
@@ -314,7 +337,7 @@ function longPress(
   signal: AbortSignal,
 ) {
   let start: PointerEvent | undefined
-  const motion = edgeMotion(panel, signal, (p) => focusItem(hit(panel, p)))
+  const motion = edgeMotion(menuList(panel), signal, (p) => focusItem(hit(panel, p)))
   const state = { held: false, dragged: false }
   let timer = 0
   function stop() {

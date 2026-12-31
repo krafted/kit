@@ -1,5 +1,5 @@
 import '../../theme.css'
-import { swipePreviews } from '../../lib/list-preview'
+import { swipePreviews, previewCards } from '../../lib/list-preview'
 import { placePanel } from '../../lib/anchor'
 import {
   horizontal,
@@ -296,23 +296,18 @@ function segmentPreview(element: Element) {
   return mark?.querySelector<HTMLElement>(':scope > [popover]')
 }
 function previews(root: HTMLElement, signal: AbortSignal) {
-  let card: HTMLElement | undefined
+  const cards = previewCards()
   let timer: number | undefined
   function close() {
     window.clearTimeout(timer)
-    card?.hidePopover()
-    card = undefined
+    cards.close()
   }
   function show(event: Event) {
     const mark = target(event)
     if (!mark) return
     const next = mark.querySelector<HTMLElement>(':scope > [popover]')!
     window.clearTimeout(timer)
-    if (card === next) return
-    close()
-    card = next
-    card.showPopover()
-    position(card, mark, root.dataset.side!)
+    cards.show(next, () => position(next, mark, root.dataset.side!))
   }
   root.addEventListener(
     'pointerover',
@@ -335,8 +330,14 @@ function previews(root: HTMLElement, signal: AbortSignal) {
     },
     { signal },
   )
-  root.addEventListener('focusout', close, { signal })
-  dismiss(root, signal, close, () => card)
+  root.addEventListener(
+    'focusout',
+    (event) => {
+      if (!root.contains(event.relatedTarget as Node | null)) close()
+    },
+    { signal },
+  )
+  dismiss(root, signal, close, cards.current)
   return close
 }
 function dismissOnScroll(target: EventTarget | null, root: HTMLElement, card?: HTMLElement) {
