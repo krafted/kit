@@ -40,6 +40,7 @@ export function tooltipTests(mount: Mount) {
       expect(button.getAttribute('aria-describedby')).toBe('note ' + tip.id)
       await userEvent.tab()
       expect(opened()).toBe(true)
+      expect(getComputedStyle(tip, '::backdrop').display).toBe('none')
       expect(getComputedStyle(tip).pointerEvents).toBe('none')
       expect(getComputedStyle(tip).textAlign).toBe('center')
       expect(tip.querySelector('strong')?.textContent).toBe('changes')

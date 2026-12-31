@@ -44,6 +44,8 @@ export function primitiveTests(mount: Mount) {
     await expect.poll(() => trigger()?.getAttribute('aria-expanded')).toBe('false')
     trigger().focus()
     await userEvent.keyboard('{ArrowDown}')
+    const last = el.querySelectorAll('[role^=menuitem]')[2]
+    last.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }))
     expect(document.activeElement!.textContent!.trim()).toBe('One')
     await userEvent.keyboard('{ArrowUp}')
     expect(document.activeElement!.textContent!.trim()).toBe('Three')
@@ -68,6 +70,7 @@ async function checkAppearance(el: HTMLElement) {
   expect(getComputedStyle(trigger).borderRadius).toBe('999px')
   await userEvent.click(trigger)
   const panel = el.querySelector<HTMLElement>('[role=menu]')!
+  expect(getComputedStyle(panel, '::backdrop').display).toBe('none')
   const [first, second, last] = panel.querySelectorAll<HTMLElement>('[role^=menuitem]')
   const line = panel.querySelector('[role=separator]')!
   const icon = first.querySelector('[data-menu-icon]')!

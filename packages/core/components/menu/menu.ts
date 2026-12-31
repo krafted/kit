@@ -141,12 +141,17 @@ function isContextKey(e: KeyboardEvent) {
   if (e.shiftKey) return e.key === 'F10'
   return ['ContextMenu', 'Enter', ' '].includes(e.key)
 }
+// WebKit can dispatch pointermove under a stationary mouse when a popover appears.
+function stationary(event: PointerEvent) {
+  return event.pointerType === 'mouse' && event.movementX === 0 && event.movementY === 0
+}
 function highlight(event: PointerEvent) {
+  if (stationary(event)) return
   if (event.pointerType === 'touch') return
   const item = (event.target as Element).closest<HTMLElement>(
     '[role^="menuitem"]:enabled:not([aria-disabled="true"])',
   )
-  item?.focus({ preventScroll: true })
+  focusItem(item)
 }
 function items(panel: HTMLElement) {
   return Array.from(
@@ -298,7 +303,7 @@ function chooseAt(panel: HTMLElement, e: PointerEvent, dragging: boolean) {
   if (!dragging) return
   hit(panel, e)?.click()
 }
-function focusItem(item?: HTMLElement) {
+function focusItem(item?: HTMLElement | null) {
   item?.focus({ preventScroll: true })
 }
 

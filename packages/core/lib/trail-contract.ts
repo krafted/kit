@@ -134,6 +134,9 @@ function swipeTests(mount: Mount) {
       const nav = await ready(frame)
       const marks = nav.querySelectorAll('button')
       const opened = () => nav.querySelector(':popover-open')?.textContent
+      // Move the browser's mouse off the trail before simulating a separate touch.
+      await userEvent.hover(chat)
+      await expect.poll(opened).toBeUndefined()
       const direct = finger(marks[4])
       direct('start', marks[4])
       expect(direct('move', marks[5])).toBe(false)
