@@ -44,7 +44,9 @@ export function SegmentedGuide() {
       <p>
         Set <code>material="glass"</code> to float the control over artwork. The default is flat. Give each{' '}
         <code>SegmentedControl.Item</code> a unique value. Add icons alongside the label or use text alone.
-        The selected option stays highlighted while a softer highlight follows the pointer.
+        The selected option stays highlighted while a softer highlight follows the pointer. On touchscreens,
+        tap a choice or slide across the control and lift to select. If the choices overflow, swipe to scroll
+        and tap to select.
       </p>
       <ApiReference component="segmented-control" />
       <p>

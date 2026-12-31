@@ -22,6 +22,7 @@ async function fixture(mount: Mount) {
   }
 }
 export function segmentTests(mount: Mount) {
+  slideTests(mount)
   it('cycles enabled items, preserves tab order and names the radio group', async () => {
     const { root, items, active, change, dispose } = await fixture(mount)
     try {
@@ -60,6 +61,59 @@ export function segmentTests(mount: Mount) {
       root.dispatchEvent(new PointerEvent('pointerleave'))
       expect(root.hasAttribute('data-preview-segment')).toBe(false)
       expect(x()).toBe(before)
+    } finally {
+      dispose()
+    }
+  })
+}
+function finger(item: HTMLElement, type: string) {
+  const { left, width } = item.getBoundingClientRect()
+  item.dispatchEvent(
+    new PointerEvent(type, {
+      pointerType: 'touch',
+      isPrimary: true,
+      clientX: left + width / 2,
+      bubbles: true,
+    }),
+  )
+}
+function slideTests(mount: Mount) {
+  it('lifts, slides across disabled choices and commits once on release', async () => {
+    const { root, items, change, active, dispose } = await fixture(mount)
+    try {
+      finger(items[1], 'pointerdown')
+      expect(root.hasAttribute('data-lifted')).toBe(false)
+      finger(items[0], 'pointerdown')
+      const x = () => root.style.getPropertyValue('--slide-x')
+      const start = x()
+      expect(start).toBeTruthy()
+      finger(items[1], 'pointermove')
+      expect(x()).not.toBe(start)
+      finger(items[2], 'pointermove')
+      expect(active()).toBe('a')
+      expect(change).not.toHaveBeenCalled()
+      finger(items[2], 'pointerup')
+      expect(active()).toBe('c')
+      expect(change).toHaveBeenCalledExactlyOnceWith('c')
+      expect(root.hasAttribute('data-lifted')).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+  it('restores selection on cancellation and preserves scrolling on narrow tracks', async () => {
+    const { root, items, change, active, dispose } = await fixture(mount)
+    try {
+      root.dir = 'rtl'
+      finger(items[0], 'pointerdown')
+      finger(items[2], 'pointermove')
+      finger(items[2], 'pointercancel')
+      expect(root.hasAttribute('data-lifted')).toBe(false)
+      expect(active()).toBe('a')
+      expect(change).not.toHaveBeenCalled()
+      root.style.width = '42px'
+      await expect.poll(() => getComputedStyle(root).overflowX).toBe('auto')
+      finger(items[0], 'pointerdown')
+      expect(root.hasAttribute('data-lifted')).toBe(false)
     } finally {
       dispose()
     }

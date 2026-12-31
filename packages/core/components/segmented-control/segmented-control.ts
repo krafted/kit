@@ -105,6 +105,99 @@ function preview(root: HTMLElement, signal: AbortSignal) {
   root.addEventListener('pointercancel', clear, { signal })
   return refresh
 }
+type Stop = { item: Item; left: number; width: number; center: number }
+function stops(root: HTMLElement) {
+  return enabled(root)
+    .filter((item) => item.offsetWidth)
+    .map((item) => {
+      const { left, width } = item.getBoundingClientRect()
+      return { item, left, width, center: left + width / 2 }
+    })
+    .sort((a, b) => a.left - b.left)
+}
+function nearest(track: Stop[], x: number) {
+  return track.reduce((a, b) => (Math.abs(x - a.center) <= Math.abs(x - b.center) ? a : b))
+}
+function progress(a: Stop, b: Stop, x: number) {
+  return a === b ? 0 : (x - a.center) / (b.center - a.center)
+}
+function follow(root: HTMLElement, track: Stop[], x: number) {
+  const a = track.findLast((stop) => stop.center <= x) ?? track[0]
+  const b = track.find((stop) => stop.center >= x) ?? track.at(-1)!
+  const t = progress(a, b, x)
+  const left = a.left + t * (b.left - a.left)
+  const width = a.width + t * (b.width - a.width)
+  root.style.setProperty('--slide-x', left - root.getBoundingClientRect().left - root.clientLeft + 'px')
+  root.style.setProperty('--slide-scale', String(width / 64))
+}
+function capture(root: HTMLElement, event: PointerEvent) {
+  if (event.isTrusted) root.setPointerCapture(event.pointerId)
+  root.setAttribute('data-sliding', '')
+}
+function slide(root: HTMLElement, start: PointerEvent, choose: (item: Item) => void, signal: AbortSignal) {
+  const track = stops(root)
+  const first = track.find((stop) => stop.item === target(start))
+  if (!first) return
+  const listeners = new AbortController()
+  const options = { signal: listeners.signal }
+  const cleanup = () => {
+    listeners.abort()
+    signal.removeEventListener('abort', cleanup)
+    root.removeAttribute('data-lifted')
+    root.removeAttribute('data-sliding')
+    root.style.removeProperty('--slide-x')
+    root.style.removeProperty('--slide-scale')
+  }
+  function dragging(event: PointerEvent) {
+    return root.hasAttribute('data-sliding') || Math.abs(event.clientX - start.clientX) >= 5
+  }
+  function move(event: PointerEvent) {
+    if (event.pointerId !== start.pointerId) return
+    if (!dragging(event)) return
+    capture(root, event)
+    follow(root, track, event.clientX)
+  }
+  function finish(event: PointerEvent) {
+    if (event.pointerId !== start.pointerId) return
+    const commit = root.hasAttribute('data-sliding')
+    cleanup()
+    if (commit) commitSlide(root, track, event.clientX, choose)
+  }
+  function cancel(event: PointerEvent) {
+    if (event.pointerId === start.pointerId) cleanup()
+  }
+  follow(root, track, first.center)
+  root.setAttribute('data-lifted', '')
+  signal.addEventListener('abort', cleanup)
+  root.addEventListener('pointermove', move, options)
+  root.addEventListener('pointerup', finish, options)
+  root.addEventListener('pointercancel', cancel, options)
+  root.addEventListener(
+    'lostpointercapture',
+    (event) => {
+      if (event.target === root) cancel(event)
+    },
+    options,
+  )
+}
+function commitSlide(root: HTMLElement, track: Stop[], x: number, choose: (item: Item) => void) {
+  const { item } = track.find((stop) => x >= stop.left && x <= stop.left + stop.width) ?? nearest(track, x)
+  if (enabled(root).includes(item)) choose(item)
+}
+function primaryTouch(event: PointerEvent) {
+  return event.pointerType === 'touch' && event.isPrimary
+}
+function touch(root: HTMLElement, choose: (item: Item) => void, signal: AbortSignal) {
+  root.addEventListener(
+    'pointerdown',
+    (event) => {
+      if (!primaryTouch(event)) return
+      if (!root.hasAttribute('data-slideable')) return
+      slide(root, event, choose, signal)
+    },
+    { signal },
+  )
+}
 export function connectSegments(root: HTMLElement, change: (value: string) => void) {
   const events = new AbortController()
   const { signal } = events
@@ -112,6 +205,7 @@ export function connectSegments(root: HTMLElement, change: (value: string) => vo
   const current = () => root.dataset.value ?? value ?? root.dataset.default
   const refreshPreview = preview(root, signal)
   function refresh() {
+    root.toggleAttribute('data-slideable', root.scrollWidth <= root.clientWidth)
     update(root, current())
     refreshPreview()
   }
@@ -143,6 +237,7 @@ export function connectSegments(root: HTMLElement, change: (value: string) => vo
     },
     { signal },
   )
+  touch(root, choose, signal)
   const release = observe(root, refresh)
   return () => {
     events.abort()
