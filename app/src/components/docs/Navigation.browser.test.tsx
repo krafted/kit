@@ -207,7 +207,7 @@ it('returns the contents highlight to the current section after hovering another
     const [first, second] = list.querySelectorAll('a')
     await expect.poll(y).toBe(second.offsetTop + 'px')
     await userEvent.hover(first)
-    expect(y()).toBe(first.offsetTop + 'px')
+    await expect.poll(y).toBe(first.offsetTop + 'px')
     expect(current()).toBe('Usage')
     await userEvent.unhover(first)
     await expect.poll(y).toBe(second.offsetTop + 'px')

@@ -9,14 +9,16 @@ export const thumbClass = glassClass + ' kit-toggle-thumb'
 
 type Drag = { id: number; start: number; initial: number; travel: number; position: number; moved: boolean }
 function startDrag(input: HTMLInputElement, e: PointerEvent): Drag {
-  const distance = parseFloat(getComputedStyle(input).getPropertyValue('--toggle-distance'))
+  const style = getComputedStyle(input)
+  const distance = parseFloat(style.getPropertyValue('--toggle-distance'))
+  const expansion = Number(style.getPropertyValue('--toggle-expansion'))
   const dir = input.matches(':dir(rtl)') ? -1 : 1
   const initial = Number(input.checked)
   return {
     id: e.pointerId,
     start: e.clientX,
     initial,
-    travel: dir * distance,
+    travel: dir * distance * expansion,
     position: initial,
     moved: false,
   }
