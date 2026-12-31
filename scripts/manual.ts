@@ -5,15 +5,16 @@ type Item = { name: string; files: Source[]; dependencies: string[] }
 
 export function companion(component: string) {
   const companions: Record<string, string[]> = {
-    'suggestion-menu': ['composer', 'glass', 'kbd', 'highlight'],
+    'suggestion-menu': ['composer', 'glass', 'kbd', 'highlight', 'popover'],
     command: ['badge', 'kbd', 'glass', 'highlight'],
-    composer: ['glass', 'kbd'],
+    composer: ['glass', 'kbd', 'popover'],
     toggle: ['glass'],
     tabs: ['truncate', 'tooltip', 'glass'],
     truncate: ['tooltip', 'glass'],
     menu: ['button', 'glass'],
     'context-menu': ['menu', 'button', 'glass'],
     questionnaire: ['button', 'tooltip', 'glass'],
+    popover: ['glass'],
     tooltip: ['glass'],
     'turn-trail': ['glass'],
     'selection-group': ['button', 'glass'],

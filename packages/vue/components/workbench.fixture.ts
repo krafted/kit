@@ -11,6 +11,7 @@ import { Shimmer } from './shimmer/shimmer'
 import { Table } from './table/table'
 import { SuggestionMenu } from './suggestion-menu/suggestion-menu'
 import { Tabs } from './tabs/tabs'
+import { Popover } from './popover/popover'
 import { Tooltip } from './tooltip/tooltip'
 import { Truncate } from './truncate/truncate'
 import { TurnTrail } from './turn-trail/turn-trail'
@@ -18,6 +19,10 @@ import { commands, questions, suggestions, filename, quote } from '../../core/li
 import { createApp, h, ref } from 'vue'
 function controls() {
   return h('section', { id: 'controls' }, [
+    h(Popover.Root, {}, () => [
+      h('button', { type: 'button', 'data-show-details': '' }, 'Details'),
+      h(Popover.Content, {}, () => 'More information'),
+    ]),
     h(Tooltip.Root, {}, () => [h(Button, {}, () => 'Save'), h(Tooltip.Content, {}, () => 'Save changes')]),
     h(Button, { disabled: true }, () => 'Locked'),
     h(Menu.Root, {}, () => [

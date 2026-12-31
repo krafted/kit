@@ -262,6 +262,19 @@ export const simple = {
   button,
   table,
   toggle,
+  popover: ({ tag: t, options: o }: Example) =>
+    t(
+      'Popover.Root',
+      {},
+      t('Button', { variant: 'outline', type: 'button' }, 'Project details'),
+      t(
+        'Popover.Content',
+        { 'aria-label': 'Project details', side: o.Side, align: o.Align, activation: o.Open },
+        t('strong', {}, 'Atlas'),
+        '<br />',
+        '12 files · Updated today',
+      ),
+    ),
   tooltip,
   menu,
   'context-menu': (e: Example) => menuExample(e, 'context'),

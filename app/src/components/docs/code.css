@@ -117,6 +117,7 @@
 .demo-reveal {
   display: grid;
   grid-template-rows: 0fr;
+  scroll-margin-top: 86px;
   min-height: 102px;
   overflow: hidden;
 }
@@ -143,27 +144,53 @@
   mask-image: linear-gradient(#000a, transparent);
 }
 .demo-source[data-open='false'] :is(.snippet-heading, .code-actions) {
-  display: none;
+  opacity: 0;
 }
-.docs .demo-source > button {
+.demo-source[data-open='false'] .snippet-heading {
+  height: 0;
+  overflow: hidden;
+}
+.docs .demo-action > button {
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: 9px;
   background: var(--bg);
   color: var(--text);
-  margin: 10px auto 14px;
-}
-.docs .demo-source[data-open='false'] > button {
   position: absolute;
-  top: 35px;
+  top: 0;
   left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
+  transform: translate(-50%, calc(-50% - 52px));
+  font-size: var(--ui);
+  white-space: nowrap;
 }
-.docs .demo-source > button:hover {
+.docs .demo-action {
+  position: relative;
+  height: 0;
+}
+.docs .demo-action[data-open='true'] {
+  height: 48px;
+}
+.docs .demo-action[data-open='true'] > button {
+  transform: translate(-50%, 12px);
+}
+.docs .demo-action > button:hover {
   background: var(--soft);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .demo-source .snippet-heading {
+    transition:
+      height 280ms var(--ease),
+      opacity 180ms;
+  }
+  .demo-source .code-actions {
+    transition: opacity 180ms;
+  }
+  .docs .demo-action {
+    transition: height 280ms var(--ease);
+  }
+  .docs .demo-action > button {
+    transition: transform 280ms var(--ease);
+  }
   .demo-reveal {
     transition: grid-template-rows 280ms var(--ease);
   }

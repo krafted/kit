@@ -261,6 +261,12 @@ body > header {
   gap: 0;
 }
 .docs .example {
+  overflow: visible;
+}
+.docs .example-frame {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 18px;
 }

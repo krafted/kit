@@ -1,0 +1,39 @@
+/* Generated from popover.stylex.ts by bun styles */
+@media (prefers-reduced-motion: no-preference) {
+  [data-kit-popover] {
+    transition:
+      opacity 110ms,
+      scale var(--duration-fast) var(--ease),
+      display var(--duration-fast) allow-discrete,
+      overlay var(--duration-fast) allow-discrete;
+    opacity: 0;
+    scale: 0.94;
+  }
+  [data-kit-popover]:popover-open {
+    opacity: 1;
+    scale: 1;
+    @starting-style {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+}
+.x1anvkwx{inset:auto}
+.x1ghz6dp{margin:0}
+.x1gnqi22{padding:14px}
+.x1m3ak92:not(#\#){border-radius:20px}
+.xc342km:not(#\#){border-width:0}
+.xysyzu8:not(#\#){overflow:auto}
+.xish69e:not(#\#){overscroll-behavior:contain}
+.x9f619:not(#\#):not(#\#){box-sizing:border-box}
+.x11jfisy:not(#\#):not(#\#){color:var(--foreground)}
+.xjp7ctv:not(#\#):not(#\#){display:contents}
+.xhtk421:not(#\#):not(#\#){font-family:var(--font-sans)}
+.x1fxxpgq:not(#\#):not(#\#){font-size:var(--text-sm)}
+.x1evy7pa:not(#\#):not(#\#){line-height:1.5}
+.xj0a0fe:not(#\#):not(#\#){overflow-wrap:anywhere}
+.xixxii4:not(#\#):not(#\#){position:fixed}
+.x1yc453h:not(#\#):not(#\#){text-align:start}
+.x1dsybvd:not(#\#):not(#\#):not(#\#){max-height:calc(100dvh - 16px)}
+.x1t7q94w:not(#\#):not(#\#):not(#\#){max-width:min(24rem,100vw - 16px)}
+.xezivpi:not(#\#):not(#\#):not(#\#){width:max-content}

@@ -1,6 +1,4 @@
-import { connectGlass, glassClass } from '../components/glass/glass'
-import { placePanel, releasePanel } from './anchor'
-
+import { bindPopover, classes } from '../components/popover/popover'
 type Segment = { label: string; tokens: number; color?: string }
 export type ContextUsage = {
   capacity: number
@@ -94,115 +92,56 @@ function totals(panel: HTMLElement, data: ContextUsage) {
   if (data.cost) footer.append(row('Cost', data.cost))
   panel.append(footer)
 }
-function position(panel: HTMLElement, button: HTMLElement) {
-  const top = button.getBoundingClientRect().top
-  const side = top < panel.offsetHeight + 16 && top < innerHeight / 2 ? 'bottom' : 'top'
-  placePanel(panel, button, { side, gap: 8, align: 1 })
-}
-function open(button: HTMLElement, close: () => void) {
+
+function attach(button: HTMLElement) {
   const panel = node('div')
-  panel.className = glassClass + ' kit-glass-panel ak-context-panel'
+  panel.className = classes.content + ' ak-context-panel'
   panel.popover = 'auto'
   panel.role = 'region'
   panel.ariaLabel = 'Context usage'
-  const controller = new AbortController()
-  const { signal } = controller
+  Object.assign(panel.dataset, {
+    kitPopover: '',
+    activation: 'hover',
+    side: 'top',
+    align: 'end',
+    alignOffset: '24',
+  })
   const body = node('section')
   panel.append(body)
   const refresh = () => {
     body.replaceChildren()
     breakdown(body, JSON.parse(button.dataset.contextUsage!))
-    position(panel, button)
   }
-  button.after(panel)
-  panel.showPopover()
-  refresh()
-  button.ariaExpanded = 'true'
-  const release = connectGlass(panel)
-  const observe = new MutationObserver(refresh)
-  const detached = new MutationObserver(() => {
-    if (!button.isConnected) close()
+  panel.addEventListener('beforetoggle', (e) => {
+    if (e.newState === 'open') refresh()
   })
-  detached.observe(button.closest('form')!, { childList: true, subtree: true })
-  observe.observe(button, { attributes: true, attributeFilter: ['data-context-usage'] })
-  const place = () => position(panel, button)
-  window.addEventListener('resize', place, { signal })
-  window.addEventListener('scroll', place, { capture: true, signal })
-  const stop = interactions(button, panel, close, signal)
+  button.after(panel)
+  const release = bindPopover(button, panel)
+  const observer = new MutationObserver(() => {
+    if (panel.matches(':popover-open')) refresh()
+  })
+  observer.observe(button, { attributes: true, attributeFilter: ['data-context-usage'] })
   return () => {
-    controller.abort()
-    observe.disconnect()
-    detached.disconnect()
-    stop()
+    observer.disconnect()
     release()
-    releasePanel(panel)
     panel.remove()
-    button.ariaExpanded = 'false'
   }
-}
-function interactions(button: HTMLElement, panel: HTMLElement, close: () => void, signal: AbortSignal) {
-  let timer: ReturnType<typeof setTimeout>
-  const cancel = () => clearTimeout(timer)
-  const leave = () => {
-    cancel()
-    timer = setTimeout(close, 180)
-  }
-  for (const el of [button, panel]) {
-    el.addEventListener('pointerenter', cancel, { signal })
-    el.addEventListener(
-      'pointerleave',
-      (e) => {
-        if (e.pointerType !== 'touch') leave()
-      },
-      { signal },
-    )
-    el.addEventListener('focusin', cancel, { signal })
-    el.addEventListener('focusout', leave, { signal })
-  }
-  panel.addEventListener(
-    'beforetoggle',
-    (event) => {
-      if (event.newState === 'closed') queueMicrotask(close)
-    },
-    { signal },
-  )
-  return cancel
 }
 export function contextEvents(form: HTMLElement) {
-  const controller = new AbortController()
-  const { signal } = controller
-  let active: HTMLElement | undefined
-  let dispose: (() => void) | undefined
-  function close() {
-    dispose?.()
-    dispose = undefined
-    active = undefined
+  let current: HTMLElement | null = null
+  let release = () => {}
+  function sync() {
+    const button = form.querySelector<HTMLElement>('button[data-context-usage]')
+    if (button === current) return
+    release()
+    current = button
+    if (button) release = attach(button)
   }
-  function show(event: Event) {
-    const button = (event.target as Element).closest<HTMLElement>('button[data-context-usage]')
-    if (!button || active === button) return
-    close()
-    active = button
-    dispose = open(button, close)
-  }
-  form.addEventListener(
-    'pointerover',
-    (e) => {
-      if (e.pointerType !== 'touch') show(e)
-    },
-    { signal },
-  )
-  form.addEventListener(
-    'focusin',
-    (e) => {
-      if ((e.target as Element).matches(':focus-visible')) show(e)
-    },
-    { signal },
-  )
-  form.addEventListener('click', show, { signal })
-
+  const observer = new MutationObserver(sync)
+  observer.observe(form, { childList: true, subtree: true })
+  sync()
   return () => {
-    controller.abort()
-    close()
+    observer.disconnect()
+    release()
   }
 }

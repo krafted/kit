@@ -30,6 +30,7 @@ const components = [
   'highlight',
   'toggle',
   'suggestion-menu',
+  'popover',
   'tooltip',
   'segmented-control',
   'command',
@@ -158,7 +159,6 @@ function shared(component: string) {
       read('lib/completion.ts', 'packages/core/lib/completion.ts'),
       read('lib/orbit.ts', 'packages/core/lib/orbit.ts'),
       read('lib/context.ts', 'packages/core/lib/context.ts'),
-      read('lib/anchor.ts', 'packages/core/lib/anchor.ts'),
       read('context.css', dir + 'context.css'),
       read('lib/layout.ts', 'packages/core/lib/layout.ts'),
       read('lib/keyboard.ts', 'packages/core/lib/keyboard.ts'),
@@ -183,7 +183,7 @@ function lensFiles(component: string) {
     : []
 }
 function anchorFiles(component: string) {
-  if (!['menu', 'tabs', 'turn-trail', 'tooltip', 'selection-group'].includes(component)) return []
+  if (!['menu', 'tabs', 'turn-trail', 'tooltip', 'popover', 'selection-group'].includes(component)) return []
   return [read('lib/anchor.ts', 'packages/core/lib/anchor.ts')]
 }
 function searchFiles(component: string) {
@@ -230,6 +230,7 @@ async function read(path: string, source: string) {
       .replaceAll("'../components/highlight/highlight'", "'../../highlight/lib/highlight'")
       .replaceAll("'../highlight/highlight'", "'../../highlight/lib/highlight'")
       .replaceAll('../../lib/', './')
+      .replaceAll("'../components/popover/popover'", "'../../popover/lib/popover'")
       .replaceAll("'../components/glass/glass'", "'../../glass/lib/glass'")
       .replaceAll("'../tooltip/tooltip'", "'../../tooltip/lib/tooltip'")
       .replaceAll("'../glass/glass'", "'../../glass/lib/glass'"),

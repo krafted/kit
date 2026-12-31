@@ -39,6 +39,10 @@ function hover() {
 }
 async function menus() {
   find('#controls button[data-slot=button]:disabled').click()
+  find('#controls [data-show-details]').click()
+  await present('[data-kit-popover]:popover-open')
+  find('[data-kit-popover]:popover-open').hidePopover()
+  covered.add('popover')
   hover()
   await present('#controls [role=tooltip]:popover-open')
   covered.add('button').add('tooltip')

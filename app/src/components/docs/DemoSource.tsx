@@ -17,24 +17,54 @@ export function DemoSource({ name, children }: { name: Demo; children: ReactNode
   const [fw] = useFramework()
   return (
     <SettingsContext value={set}>
-      {children}
-      <Disclosure value={source(name, fw.id, settings)} filename={fw.filename} />
+      <Disclosure value={source(name, fw.id, settings)} filename={fw.filename}>
+        {children}
+      </Disclosure>
     </SettingsContext>
   )
 }
-function Disclosure({ value, filename }: { value: string; filename: string }) {
+function Disclosure({ value, filename, children }: { value: string; filename: string; children: ReactNode }) {
   const [open, toggle] = useState(false)
   const id = useId()
+  function change() {
+    if (open) resetPeek(document.getElementById(id)!)
+    toggle(!open)
+  }
   return (
-    <div className="demo-source" data-open={open}>
-      <div className="demo-reveal" id={id} inert={!open}>
-        <div>
-          <Code filename={filename} value={value} numbered live />
+    <>
+      <div className="example-frame">
+        {children}
+        <div className="demo-source" data-open={open}>
+          <div className="demo-reveal" id={id} inert={!open}>
+            <div>
+              <Code filename={filename} value={value} numbered live />
+            </div>
+          </div>
         </div>
       </div>
-      <button type="button" aria-controls={id} aria-expanded={open} onClick={() => toggle(!open)}>
-        {open ? 'Hide code' : 'View code'}
-      </button>
-    </div>
+      <div className="demo-action" data-open={open}>
+        <button type="button" aria-controls={id} aria-expanded={open} onClick={change}>
+          {open ? 'Hide code' : 'View code'}
+        </button>
+      </div>
+    </>
   )
+}
+
+function resetPeek(reveal: HTMLElement) {
+  resetScroll(reveal.querySelector('diffs-container'))
+  if (reveal.getBoundingClientRect().top < 86)
+    reveal.scrollIntoView({
+      block: 'start',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+}
+
+function resetScroll(viewport: Element | null) {
+  if (!viewport) return
+  viewport.scrollTo(0, 0)
+  resetInline(viewport.shadowRoot)
+}
+function resetInline(root: ShadowRoot | null) {
+  root?.querySelector('code')?.scrollTo(0, 0)
 }

@@ -14,6 +14,7 @@ const recipes: Record<Demo, (e: Example) => string> = {
   'selection-group': selection,
 }
 const initial: Partial<Record<Demo, Settings>> = {
+  popover: { Side: 'top', Align: 'center', Open: 'click' },
   button: { Variant: 'primary', Size: 'md', Shape: 'rectangle' },
   table: { Density: 'default', Highlight: 'auto' },
   tabs: { Style: 'default', Layout: 'horizontal', Scroll: 'buttons' },

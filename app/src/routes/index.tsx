@@ -8,6 +8,7 @@ import { SegmentedPreview } from '../components/docs/SegmentedGuide'
 import { KbdPreview } from '../components/docs/KbdGuide'
 import { GlassPreview } from '../components/docs/GlassGuide'
 import { QuestionnairePreview } from '../components/docs/QuestionnaireGuide'
+import { PopoverPreview } from '../components/docs/PopoverGuide'
 import { TooltipPreview } from '../components/docs/TooltipGuide'
 import { CommandPreview, BadgePreview } from '../components/docs/CommandGuide'
 import './home.css'
@@ -32,7 +33,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>23</small>
+        Components <small>24</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -55,6 +56,7 @@ function Home() {
           <TableCard />
           <ToggleCard />
           <HighlightCard />
+          <PopoverCard />
           <TooltipCard />
           <TabsCard />
           <TrailCard />
@@ -252,6 +254,21 @@ function ExtraCards() {
     </>
   )
 }
+function PopoverCard() {
+  return (
+    <section className="panel popover-card">
+      <div className="panelhead">
+        <Link to="/docs/popover">
+          Popover <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <PopoverPreview />
+      </div>
+    </section>
+  )
+}
+
 function TooltipCard() {
   return (
     <section className="panel tooltip-card">

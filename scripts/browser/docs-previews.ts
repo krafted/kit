@@ -20,6 +20,10 @@ async function contextRing(page: Page) {
   const ring = page.locator('article .ak-context').first()
   await ring.hover()
   const panel = page.locator('.ak-context-panel:popover-open')
+  const edge = await ring.evaluate((el) => el.getBoundingClientRect().right + 24)
+  assert.equal(await panel.evaluate((el: HTMLElement) => el.offsetWidth), 384)
+  const right = await panel.evaluate((el: HTMLElement) => el.offsetLeft + el.offsetWidth)
+  assert.ok(Math.abs(edge - right) < 2)
   await panel.locator('div[data-part]').first().hover()
   assert.equal(await panel.locator('[data-muted]').count(), 6)
   await panel.locator('.ak-budget i').nth(1).hover()
@@ -135,6 +139,17 @@ const checks: Record<string, (page: Page) => Promise<void>> = {
   async tabs(page) {
     await page.locator('article .example [role=tab]:has-text("Files")').first().click()
     await page.locator('article .example').first().getByText('README.md').first().waitFor()
+  },
+  async popover(page) {
+    const trigger = page.getByRole('button', { name: 'Project details' })
+    await trigger.click()
+    const panel = page.locator('[data-kit-popover]:popover-open')
+    await panel.waitFor()
+    await page.waitForFunction(
+      () => document.querySelector<HTMLElement>('[data-kit-popover]:popover-open')?.style.transformOrigin,
+    )
+    await page.keyboard.press('Escape')
+    await panel.waitFor({ state: 'detached' })
   },
   async menu(page) {
     const example = page.locator('article .example').first()

@@ -24,6 +24,16 @@ it('mounts pre-highlighted previews immediately, including disabled glow', async
     expect(scroll.scrollLeft).toBeGreaterThan(0)
     expect(gutter.getBoundingClientRect().left).toBe(left)
     expect(getComputedStyle(gutter).backgroundColor).toBe('rgb(23, 23, 23)')
+    const viewport = host.querySelector<HTMLElement>('diffs-container')!
+    viewport.style.cssText = 'display:block;max-height:100px;overflow:auto'
+    const content = scroll.querySelector<HTMLElement>('[data-content]')!
+    await expect.poll(() => content.style.maskImage.split('linear-gradient').length).toBe(3)
+    expect(content.style.maskComposite).toBe('intersect')
+    const initial = gutter.style.maskImage
+    viewport.scrollTop = 70
+    await expect.poll(() => gutter.style.maskImage).not.toBe(initial)
+    expect(viewport.style.maskImage).toBe('')
+    expect(scroll.style.maskImage).toBe('')
   } finally {
     root.unmount()
     host.remove()

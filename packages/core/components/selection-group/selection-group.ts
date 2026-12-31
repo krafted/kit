@@ -1,5 +1,5 @@
 import '../../theme.css'
-import { placePanel, releasePanel } from '../../lib/anchor'
+import { panelOrigin, placePanel, releasePanel } from '../../lib/anchor'
 import { glassClass, glassPopovers } from '../glass/glass'
 import { classes as base } from './selection-group.gen'
 import './selection-group.gen.css'
@@ -218,7 +218,7 @@ function position(toolbar: HTMLElement, rect: DOMRect) {
   const gap = 10
   const cross = alignment(align, side, toolbar)
   placePanel(toolbar, rect, { side, gap, align: cross })
-  toolbar.style.transformOrigin = origin(rect, toolbar.offsetLeft, toolbar.offsetTop, width, height)
+  toolbar.style.transformOrigin = panelOrigin(rect, toolbar.offsetLeft, toolbar.offsetTop, width, height)
   toolbar.dataset.placement = side
 }
 function visible(r: DOMRect) {
@@ -245,9 +245,4 @@ function chooseSide(toolbar: HTMLElement, r: DOMRect, w: number, h: number): Sid
   const choices: Side[] = [preferred, opposite[preferred], 'top', 'bottom', 'left', 'right']
   const fit = choices.find((side) => room[side] >= 18)
   return fit ?? choices.sort((a, b) => room[b] - room[a])[0]
-}
-function origin(rect: DOMRect, left: number, top: number, width: number, height: number) {
-  const x = Math.max(0, Math.min(width, rect.left + rect.width / 2 - left))
-  const y = Math.max(0, Math.min(height, rect.top + rect.height / 2 - top))
-  return x + 'px ' + y + 'px'
 }

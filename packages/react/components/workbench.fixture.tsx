@@ -11,6 +11,7 @@ import { Shimmer } from './shimmer/shimmer'
 import { Table } from './table/table'
 import { SuggestionMenu } from './suggestion-menu/suggestion-menu'
 import { Tabs } from './tabs/tabs'
+import { Popover } from './popover/popover'
 import { Tooltip } from './tooltip/tooltip'
 import { Truncate } from './truncate/truncate'
 import { TurnTrail } from './turn-trail/turn-trail'
@@ -58,6 +59,12 @@ export function mountWorkbench(host: HTMLElement) {
 function controls() {
   return (
     <section id="controls">
+      <Popover.Root>
+        <button type="button" data-show-details="">
+          Details
+        </button>
+        <Popover.Content>More information</Popover.Content>
+      </Popover.Root>
       <Tooltip.Root>
         <Button>Save</Button>
         <Tooltip.Content>Save changes</Tooltip.Content>

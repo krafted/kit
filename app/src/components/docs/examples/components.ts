@@ -17,6 +17,7 @@ import { Highlight } from '@kit/react/highlight'
 import { Toggle } from '@kit/react/toggle'
 import { SuggestionMenu } from '@kit/react/suggestion-menu'
 import { Glass } from '@kit/react/glass'
+import { Popover } from '@kit/react/popover'
 import { Tooltip } from '@kit/react/tooltip'
 import { SegmentedControl } from '@kit/react/segmented-control'
 import { Command } from '@kit/react/command'
@@ -42,6 +43,7 @@ export const components = {
   Toggle,
   SuggestionMenu,
   Glass,
+  Popover,
   Tooltip,
   SegmentedControl,
   Command,

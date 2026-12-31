@@ -12,6 +12,7 @@ export const primitives = [
   'lightbox',
   'highlight',
   'toggle',
+  'popover',
   'tooltip',
   'segmented-control',
   'command',
@@ -28,6 +29,7 @@ export const primitives = [
 export type Primitive = (typeof primitives)[number]
 const symbols = {
   'segmented-control': 'SegmentedControl',
+  popover: 'Popover',
   tooltip: 'Tooltip',
   glass: 'Glass',
   'context-menu': 'ContextMenu',
@@ -85,6 +87,10 @@ const examples = {
 </ContextMenu.Root>`,
   glass: '<Glass>Preview</Glass>',
   questionnaire: '<Questionnaire questions={questions} onSubmit={save} />',
+  popover: `<Popover.Root>
+  <button type="button">Project details</button>
+  <Popover.Content aria-label="Project details">12 files · Updated today</Popover.Content>
+</Popover.Root>`,
   tooltip: `<Tooltip.Root>
   <button type="button">Save</button>
   <Tooltip.Content side="top">Save changes</Tooltip.Content>
@@ -178,6 +184,10 @@ const lit = {
   <kit-segment value="list">List</kit-segment>
   <kit-segment value="grid">Grid</kit-segment>
 </kit-segmented-control>`,
+  popover: `<kit-popover>
+  <button type="button">Project details</button>
+  <kit-popover-content label="Project details">12 files · Updated today</kit-popover-content>
+</kit-popover>`,
   tooltip: `<kit-tooltip>
   <button type="button">Save</button>
   <kit-tooltip-content side="top">Save changes</kit-tooltip-content>

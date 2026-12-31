@@ -11,6 +11,7 @@ for (const component of [
   'highlight',
   'toggle',
   'suggestion-menu',
+  'popover',
   'tooltip',
   'segmented-control',
   'command',

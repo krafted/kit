@@ -17,6 +17,7 @@ import '@kit/native/highlight'
 import '@kit/native/toggle'
 import '@kit/native/suggestion-menu'
 import '@kit/native/glass'
+import '@kit/native/popover'
 import '@kit/native/tooltip'
 import '@kit/native/segmented-control'
 import '@kit/native/command'
@@ -113,6 +114,10 @@ function view(node) {
         ${list(node.children)}
       </table></kit-table
     >`
+  return elementView(node)
+}
+function elementView(node) {
+  if (node.kind === 'br') return html`<br />`
   const type = unsafeStatic(tag(node.kind))
   return html`<${type} ${configure(node)}>${list(node.children)}</${type}>`
 }

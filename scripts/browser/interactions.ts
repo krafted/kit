@@ -79,6 +79,7 @@ const scenarios: Record<string, Step[]> = {
     ],
   ],
   glass: [['moved', 'button', press('ArrowRight')]],
+  popover: [['open', 'button', click, '[data-kit-popover]:popover-open']],
   tooltip: [['open', 'button', hover, '[role=tooltip]:popover-open']],
   'segmented-control': [
     ['hover', '[role=radio]:has-text("Grid")', hover],

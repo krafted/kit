@@ -11,6 +11,7 @@ export const componentPages = [
   { title: 'Kbd', href: '/docs/kbd' },
   { title: 'Lightbox', href: '/docs/lightbox' },
   { title: 'Menu', href: '/docs/menu' },
+  { title: 'Popover', href: '/docs/popover' },
   { title: 'Questionnaire', href: '/docs/questionnaire' },
   { title: 'Queue', href: '/docs/queue' },
   { title: 'Segmented control', href: '/docs/segmented-control' },

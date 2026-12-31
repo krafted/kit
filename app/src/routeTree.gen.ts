@@ -24,6 +24,7 @@ import { Route as DocsHighlightRouteImport } from './routes/docs.highlight'
 import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
 import { Route as DocsLightboxRouteImport } from './routes/docs.lightbox'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
+import { Route as DocsPopoverRouteImport } from './routes/docs.popover'
 import { Route as DocsQuestionnaireRouteImport } from './routes/docs.questionnaire'
 import { Route as DocsQueueRouteImport } from './routes/docs.queue'
 import { Route as DocsSegmentedControlRouteImport } from './routes/docs.segmented-control'
@@ -113,6 +114,11 @@ const DocsMenuRoute = DocsMenuRouteImport.update({
   path: '/docs/menu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsPopoverRoute = DocsPopoverRouteImport.update({
+  id: '/docs/popover',
+  path: '/docs/popover',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsQuestionnaireRoute = DocsQuestionnaireRouteImport.update({
   id: '/docs/questionnaire',
   path: '/docs/questionnaire',
@@ -195,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/popover': typeof DocsPopoverRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/queue': typeof DocsQueueRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
@@ -225,6 +232,7 @@ export interface FileRoutesByTo {
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/popover': typeof DocsPopoverRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/queue': typeof DocsQueueRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
+  '/docs/popover': typeof DocsPopoverRoute
   '/docs/questionnaire': typeof DocsQuestionnaireRoute
   '/docs/queue': typeof DocsQueueRoute
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
@@ -288,6 +297,7 @@ export interface FileRouteTypes {
     | '/docs/kbd'
     | '/docs/lightbox'
     | '/docs/menu'
+    | '/docs/popover'
     | '/docs/questionnaire'
     | '/docs/queue'
     | '/docs/segmented-control'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/docs/kbd'
     | '/docs/lightbox'
     | '/docs/menu'
+    | '/docs/popover'
     | '/docs/questionnaire'
     | '/docs/queue'
     | '/docs/segmented-control'
@@ -348,6 +359,7 @@ export interface FileRouteTypes {
     | '/docs/kbd'
     | '/docs/lightbox'
     | '/docs/menu'
+    | '/docs/popover'
     | '/docs/questionnaire'
     | '/docs/queue'
     | '/docs/segmented-control'
@@ -379,6 +391,7 @@ export interface RootRouteChildren {
   DocsKbdRoute: typeof DocsKbdRoute
   DocsLightboxRoute: typeof DocsLightboxRoute
   DocsMenuRoute: typeof DocsMenuRoute
+  DocsPopoverRoute: typeof DocsPopoverRoute
   DocsQuestionnaireRoute: typeof DocsQuestionnaireRoute
   DocsQueueRoute: typeof DocsQueueRoute
   DocsSegmentedControlRoute: typeof DocsSegmentedControlRoute
@@ -501,6 +514,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/popover': {
+      id: '/docs/popover'
+      path: '/docs/popover'
+      fullPath: '/docs/popover'
+      preLoaderRoute: typeof DocsPopoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/questionnaire': {
       id: '/docs/questionnaire'
       path: '/docs/questionnaire'
@@ -611,6 +631,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsKbdRoute: DocsKbdRoute,
   DocsLightboxRoute: DocsLightboxRoute,
   DocsMenuRoute: DocsMenuRoute,
+  DocsPopoverRoute: DocsPopoverRoute,
   DocsQuestionnaireRoute: DocsQuestionnaireRoute,
   DocsQueueRoute: DocsQueueRoute,
   DocsSegmentedControlRoute: DocsSegmentedControlRoute,

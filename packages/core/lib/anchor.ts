@@ -131,3 +131,9 @@ function position(
   panel.style.left = inset(name, x, rect.left + x.fraction * rect.width, dx, innerWidth - size.width, edge)
   panel.style.top = inset(name, y, rect.top + y.fraction * rect.height, dy, innerHeight - size.height, edge)
 }
+
+export function panelOrigin(rect: DOMRect, left: number, top: number, width: number, height: number) {
+  const x = Math.max(0, Math.min(width, rect.left + rect.width / 2 - left))
+  const y = Math.max(0, Math.min(height, rect.top + rect.height / 2 - top))
+  return x + 'px ' + y + 'px'
+}
