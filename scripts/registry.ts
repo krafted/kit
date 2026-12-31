@@ -70,10 +70,12 @@ async function makeItem(component: string, framework: string, ext: string) {
       path: filename,
       content: source
         .replace('../../lib/element', './lib/element')
+        .replace('../../lib/button-child', './lib/button-child')
         .replaceAll('@kit/core/', './lib/')
         .replace('./lib/composer.css', './composer.css'),
     },
     ...(await shared(component)),
+    ...(await reactParts(name)),
     ...(framework === 'lit' ? [await read('lib/element.ts', 'packages/lit/lib/element.ts')] : []),
     ...(framework === 'svelte' ? await svelteParts(component) : []),
   ]
@@ -96,7 +98,6 @@ async function makeItem(component: string, framework: string, ext: string) {
   return item
 }
 function addDependencies(name: string, dependencies: string[]) {
-  if (name === 'button-react') dependencies.push('@radix-ui/react-slot')
   if (name.startsWith('truncate-')) dependencies.push('@chenglou/pretext@^1.0.0')
   queueDependency(name, dependencies)
   extraDependencies(name, dependencies)
@@ -127,6 +128,10 @@ function runtime(framework: string) {
       framework
     ] ?? framework
   )
+}
+async function reactParts(name: string) {
+  if (name !== 'button-react') return []
+  return [await read('lib/button-child.ts', 'packages/react/lib/button-child.ts')]
 }
 async function svelteParts(component: string) {
   const dir = 'packages/svelte/components/' + component

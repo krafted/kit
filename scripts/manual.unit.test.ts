@@ -69,3 +69,12 @@ it('installs the same theme file for standalone components and bundles', () => {
     expect(item.registryDependencies).toContain('https://kit.krafted.dev/r/theme.json')
   }
 })
+
+it('ships React Button with its local child helper in both installs', () => {
+  const item = JSON.parse(readFileSync('app/public/r/button-react.json', 'utf8'))
+  expect(item.dependencies).toEqual(['react'])
+  expect(item.files[0].content).toContain("from './lib/button-child'")
+  const helper = item.files.find((file: File) => file.path === 'lib/button-child.ts')
+  const zip = unzipSync(readFileSync('app/public/r/button-react.zip'))
+  expect(strFromU8(zip['button/lib/button-child.ts'])).toBe(helper.content)
+})

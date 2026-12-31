@@ -84,3 +84,67 @@ it('styles a slotted anchor and gives keyboard focus a matching offset ring', as
     host.remove()
   }
 })
+
+it('composes child styles, handlers and React 19 ref cleanup', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  const calls: string[] = []
+  const ref = { current: null as HTMLButtonElement | null }
+  try {
+    root.render(
+      <Button
+        asChild
+        ref={ref}
+        className="outer"
+        style={{ color: 'red', opacity: 0.8 }}
+        onClick={() => calls.push('outer')}
+      >
+        <button
+          className="inner"
+          style={{ color: 'blue' }}
+          ref={() => () => {
+            calls.push('cleanup')
+          }}
+          onClick={() => calls.push('inner')}
+        >
+          Save
+        </button>
+      </Button>,
+    )
+    await expect.poll(() => ref.current).toBeTruthy()
+    const button = host.querySelector('button')!
+    expect(ref.current).toBe(button)
+    expect(button.classList.contains('outer')).toBe(true)
+    expect(button.classList.contains('inner')).toBe(true)
+    expect(button.style.color).toBe('blue')
+    expect(button.style.opacity).toBe('0.8')
+    await userEvent.click(button)
+    expect(calls).toEqual(['inner', 'outer'])
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+  expect(ref.current).toBeNull()
+  expect(calls.at(-1)).toBe('cleanup')
+})
+
+it('keeps a loading child link out of the tab order', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  try {
+    root.render(
+      <Button asChild loading>
+        <a href="#loading">Save</a>
+      </Button>,
+    )
+    await expect.poll(() => host.querySelector('a')?.inert).toBe(true)
+    const link = host.querySelector('a')!
+    link.focus()
+    expect(document.activeElement).not.toBe(link)
+    expect(link.getAttribute('aria-disabled')).toBe('true')
+    expect(link.getAttribute('aria-busy')).toBe('true')
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})

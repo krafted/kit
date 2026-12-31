@@ -1,6 +1,6 @@
 'use client'
 import type { ComponentProps } from 'react'
-import { Slot } from '@radix-ui/react-slot'
+import { buttonChild } from '../../lib/button-child'
 import { buttonVariants, isBlocked, busyProps, variantOf, type ButtonOptions } from '@kit/core/button'
 export { buttonVariants }
 type Native = ComponentProps<'button'> & { href?: never }
@@ -24,7 +24,7 @@ export function Button({
     'data-variant': variantOf({ variant }),
     className: buttonVariants({ variant, size, shape, disabled, loading, className }),
   }
-  if (asChild) return <Slot {...rest} {...attrs} inert={blocked} aria-disabled={blocked} />
+  if (asChild) return buttonChild({ ...rest, ...attrs, inert: blocked, 'aria-disabled': blocked })
   return renderButton(rest, attrs, blocked)
 }
 function renderButton(props: Native | Link, attrs: { className: string }, disabled?: boolean) {
