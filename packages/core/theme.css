@@ -23,7 +23,6 @@
     --selected: color-mix(in srgb, var(--muted) 24%, transparent);
     --disabled: 0.5;
     --ring: light-dark(#777777, #999999);
-    --field-focus-shadow: 0 0 8px light-dark(#0003, #ffffff29);
 
     /* Actions and status */
     --primary: light-dark(#181818, #ffffff);

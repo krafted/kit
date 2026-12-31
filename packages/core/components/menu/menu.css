@@ -1,6 +1,10 @@
 [data-kit-menu] {
   --kit-menu-inset: 12px;
 }
+/* The moving row highlight already indicates keyboard focus. */
+[data-kit-menu] [role^='menuitem']:focus {
+  outline: none;
+}
 /* Direct SVGs and custom icon slots share one column, even as selection changes. */
 [data-kit-menu]:has([role^='menuitem'] > :is(svg, [data-menu-icon])) {
   --kit-item-start: 36px;

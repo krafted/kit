@@ -2,6 +2,10 @@
 [data-kit-menu] {
   --kit-menu-inset: 12px;
 }
+/* The moving row highlight already indicates keyboard focus. */
+[data-kit-menu] [role^='menuitem']:focus {
+  outline: none;
+}
 /* Direct SVGs and custom icon slots share one column, even as selection changes. */
 [data-kit-menu]:has([role^='menuitem'] > :is(svg, [data-menu-icon])) {
   --kit-item-start: 36px;
@@ -47,10 +51,8 @@
 .x1v2ro7d:not(#\#){gap:12px}
 .x15j7jsh:not(#\#){margin-block:5px}
 .xh3sf3p:not(#\#){margin-inline:var(--kit-menu-inset)}
-.x1a2a7pz:not(#\#){outline:none}
 .xysyzu8:not(#\#){overflow:auto}
 .xt970qd:not(#\#){padding-block:0}
-.x114y1c1:focus-visible:not(#\#){outline:1px solid var(--ring)}
 @media (pointer: coarse){.xb0ouy3.xb0ouy3:not(#\#){border-radius:calc(var(--radius-xl) + 3px)}}
 .x6s0dn4:not(#\#):not(#\#){align-items:center}
 .xjbqb8w:not(#\#):not(#\#){background-color:transparent}
@@ -67,7 +69,6 @@
 .x1fxxpgq:not(#\#):not(#\#){font-size:var(--text-sm)}
 .x1nhvcw1:not(#\#):not(#\#){justify-content:flex-start}
 .x1hc1fzr:not(#\#):not(#\#){opacity:1}
-.x1g40iwv:not(#\#):not(#\#){outline-offset:-1px}
 .x1u38e3c:not(#\#):not(#\#){padding-inline-end:var(--kit-menu-inset)}
 .x1lza3qv:not(#\#):not(#\#){padding-inline-start:var(--kit-item-start,var(--kit-menu-inset))}
 .xixxii4:not(#\#):not(#\#){position:fixed}

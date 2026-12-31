@@ -39,8 +39,6 @@ const s = stylex.create({
     cursor: 'pointer',
     color: 'var(--kit-item-color, var(--foreground))',
     backgroundColor: 'transparent',
-    outline: { default: 'none', ':focus-visible': '1px solid var(--ring)' },
-    outlineOffset: -1,
     opacity: { default: 1, ':disabled': 0.45 },
   },
   separator: {

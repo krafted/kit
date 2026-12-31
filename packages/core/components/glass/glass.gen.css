@@ -7,12 +7,7 @@
 /* Embedded fields need less reflected light than floating surfaces. */
 .kit-glass:is(.ak-box, [data-command]) {
   --glass-sheen: 0.5;
-  --field-shadow: 0 3px 10px -5px #0003;
-  box-shadow: var(--field-shadow);
-}
-.kit-glass:is(.ak-box, [data-command]):focus-within,
-.kit-glass.ak-box:has(> .ak-bar [aria-expanded='true']) {
-  box-shadow: var(--field-focus-shadow), var(--field-shadow);
+  box-shadow: 0 3px 10px -5px #0003;
 }
 @media (forced-colors: active) {
   .kit-glass[data-command]:focus-within {

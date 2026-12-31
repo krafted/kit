@@ -48,7 +48,10 @@ function pointerTest(mount: Mount) {
     try {
       const surface = input.closest<HTMLElement>('[data-command]')!
       expect(getComputedStyle(surface).borderTopWidth).toBe('0px')
-      expect(getComputedStyle(surface).boxShadow).toContain('8px')
+      const shadow = getComputedStyle(surface).boxShadow
+      input.blur()
+      expect(getComputedStyle(surface).boxShadow).toBe(shadow)
+      input.focus()
       const list = root.querySelector<HTMLElement>('[data-command-list]')!
       const rows = list.querySelectorAll<HTMLElement>('[data-command-index]')
       const y = () => list.style.getPropertyValue('--kit-row-y')

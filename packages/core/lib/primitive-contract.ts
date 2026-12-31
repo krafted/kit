@@ -90,6 +90,7 @@ async function checkAppearance(el: HTMLElement) {
   await userEvent.keyboard('{ArrowDown}')
   expect(panel.style.getPropertyValue('--kit-row-y')).toBe(first.offsetTop + 'px')
   expect(panel.dataset.rowHighlight).toBe('default')
+  expect(getComputedStyle(first).outlineStyle).toBe('none')
 }
 
 function loadingTest(setup: () => ReturnType<typeof fixture>) {
