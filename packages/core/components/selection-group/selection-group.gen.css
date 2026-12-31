@@ -1,15 +1,15 @@
 /* Generated from selection-group.stylex.ts by bun styles */
 [data-selection-toolbar] {
   --selection-inset: 4px;
-  --selection-action-radius: var(--radius-lg);
+  --selection-radius: 999px;
 }
 [data-selection-toolbar]:popover-open {
   display: flex;
   align-items: stretch;
 }
 [data-selection-toolbar] button {
-  --radius-md: var(--selection-action-radius);
-  max-height: calc(var(--kit-height) - 4px);
+  --radius-md: var(--selection-radius);
+  max-height: calc(var(--kit-height) - 6px);
   position: relative;
   outline-offset: -3px !important;
 }
@@ -35,10 +35,10 @@
 }
 @media (pointer: coarse) {
   [data-selection-toolbar] {
-    --selection-action-radius: calc(var(--radius-lg) + 4px);
+    --selection-inset: 5px;
   }
   [data-selection-toolbar] button {
-    min-height: 36px;
+    min-height: 34px;
   }
   /* Keep the full inset tappable without enlarging the highlighted pill. */
   [data-selection-toolbar] button:not(.kit-button-loading)::after {
@@ -69,7 +69,7 @@
 .x1anvkwx{inset:auto}
 .x1ghz6dp{margin:0}
 .xu4yzhi{padding:var(--selection-inset)}
-.x5gjm7i:not(#\#){border-radius:calc(var(--selection-action-radius) + var(--selection-inset))}
+.x1hawjo:not(#\#){border-radius:var(--selection-radius)}
 .x1y0btm7:not(#\#){border-style:solid}
 .xc342km:not(#\#){border-width:0}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}

@@ -1,14 +1,14 @@
 [data-selection-toolbar] {
   --selection-inset: 4px;
-  --selection-action-radius: var(--radius-lg);
+  --selection-radius: 999px;
 }
 [data-selection-toolbar]:popover-open {
   display: flex;
   align-items: stretch;
 }
 [data-selection-toolbar] button {
-  --radius-md: var(--selection-action-radius);
-  max-height: calc(var(--kit-height) - 4px);
+  --radius-md: var(--selection-radius);
+  max-height: calc(var(--kit-height) - 6px);
   position: relative;
   outline-offset: -3px !important;
 }
@@ -34,10 +34,10 @@
 }
 @media (pointer: coarse) {
   [data-selection-toolbar] {
-    --selection-action-radius: calc(var(--radius-lg) + 4px);
+    --selection-inset: 5px;
   }
   [data-selection-toolbar] button {
-    min-height: 36px;
+    min-height: 34px;
   }
   /* Keep the full inset tappable without enlarging the highlighted pill. */
   [data-selection-toolbar] button:not(.kit-button-loading)::after {

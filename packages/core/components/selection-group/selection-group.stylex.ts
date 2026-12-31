@@ -10,7 +10,7 @@ const s = stylex.create({
     width: 'max-content',
     maxWidth: 'calc(100vw - 16px)',
     boxSizing: 'border-box',
-    borderRadius: 'calc(var(--selection-action-radius) + var(--selection-inset))',
+    borderRadius: 'var(--selection-radius)',
     borderWidth: 0,
     borderStyle: 'solid',
     userSelect: 'none',

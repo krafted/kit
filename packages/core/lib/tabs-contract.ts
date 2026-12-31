@@ -33,6 +33,34 @@ export function tabsTests(mount: Mount) {
   underlineTest(mount)
   navigationTests(mount)
   verticalTests(mount)
+  overscrollTests(mount)
+}
+function overscrollTests(mount: Mount) {
+  it.each(['ltr', 'rtl'])('clears the leading mask and arrow during %s rubber-banding', async (dir) => {
+    const { list, dispose } = await fixture(mount)
+    try {
+      list.dir = dir
+      const sign = dir === 'rtl' ? -1 : 1
+      const previous = list.parentElement!.querySelector<HTMLElement>('[data-tabs-scroll=previous]')!
+      // A scrollLeft assignment is clamped by the browser. Simulate WebKit's live touch readings.
+      function drag(offset: number) {
+        Object.defineProperty(list, 'scrollLeft', { configurable: true, value: offset * sign })
+        list.dispatchEvent(new Event('scroll'))
+      }
+      drag(20)
+      expect(list.hasAttribute('data-before')).toBe(true)
+      expect(previous.offsetWidth).toBeGreaterThan(0)
+      drag(-16.5)
+      expect(list.hasAttribute('data-before')).toBe(false)
+      expect(previous.offsetWidth).toBe(0)
+      expect(list.hasAttribute('data-after')).toBe(true)
+      drag(list.scrollWidth - list.clientWidth + 20)
+      expect(list.hasAttribute('data-after')).toBe(false)
+      expect(list.hasAttribute('data-before')).toBe(true)
+    } finally {
+      dispose()
+    }
+  })
 }
 function navigationTests(mount: Mount) {
   it('links panels, skips disabled tabs, wraps and handles close requests', async () => {

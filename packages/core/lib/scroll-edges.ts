@@ -9,8 +9,12 @@ export function setOffset(root: HTMLElement, value: number) {
 }
 export function axis(root: HTMLElement) {
   return horizontal(root)
-    ? { current: Math.abs(root.scrollLeft), total: root.clientWidth, extent: root.scrollWidth }
-    : { current: root.scrollTop, total: root.clientHeight, extent: root.scrollHeight }
+    ? metrics(root.scrollLeft * direction(root), root.clientWidth, root.scrollWidth)
+    : metrics(root.scrollTop, root.clientHeight, root.scrollHeight)
+}
+function metrics(offset: number, total: number, extent: number) {
+  // Safari can report positions outside the scroll range during a touch drag.
+  return { current: clamp(offset, 0, extent - total), total, extent }
 }
 export function scrollEdges(root: HTMLElement, signal: AbortSignal) {
   let speed = 0,

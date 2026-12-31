@@ -39,13 +39,11 @@ export function selectionTests(mount: Mount) {
       await expect.poll(open).toBe(true)
       expect(toolbar.dataset.placement).toBe('top')
       expect(controls[0].dataset.slot).toBe('button')
-      expect(getComputedStyle(toolbar).padding).toBe('4px')
-      const outer = parseFloat(getComputedStyle(toolbar).borderRadius)
-      const inner = parseFloat(getComputedStyle(controls[0]).borderRadius)
-      const height = matchMedia('(pointer: coarse)').matches ? 36 : 26
-      expect(controls[0].offsetHeight).toBe(height)
-      expect(inner).toBeGreaterThan(8)
-      expect(outer - inner).toBe(4)
+      const touch = matchMedia('(pointer: coarse)').matches
+      expect(getComputedStyle(toolbar).padding).toBe(touch ? '5px' : '4px')
+      expect(controls[0].offsetHeight).toBe(touch ? 34 : 24)
+      expect(getComputedStyle(toolbar).borderRadius).toBe('999px')
+      expect(getComputedStyle(controls[0]).borderRadius).toBe('999px')
       expect(getComputedStyle(controls[1], '::before').width).toBe('1px')
       controls[1].click()
       expect(action).not.toHaveBeenCalled()
