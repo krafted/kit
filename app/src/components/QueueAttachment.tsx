@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'react'
+import { Example } from './docs/examples/Example'
 import { Queue } from '@kit/react/queue'
 import { Lightbox } from '@kit/react/lightbox'
-export function Attachment({ file }: { file: { name: string; src?: string; kind?: 'image' | 'video' } }) {
-  if (!file.src) return <Queue.Attachment name={file.name} />
+export function attachment(file: { name: string; src?: string; kind?: 'image' | 'video' }, key: string) {
+  if (!file.src) return <Queue.Attachment key={key} name={file.name} />
   return (
-    <Lightbox.Trigger src={file.src} alt={file.name} kind={file.kind}>
+    <Lightbox.Trigger key={key} src={file.src} alt={file.name} kind={file.kind}>
       {file.kind === 'video' ? (
         <video
           data-queue-thumbnail=""
@@ -19,4 +21,38 @@ export function Attachment({ file }: { file: { name: string; src?: string; kind?
       )}
     </Lightbox.Trigger>
   )
+}
+
+type Thumbnail = { name: string; src?: string; kind: 'image' | 'video' }
+function thumbnail(file: File): Thumbnail {
+  const media = /^(image|video)\//.test(file.type)
+  return {
+    name: file.name,
+    src: media ? URL.createObjectURL(file) : undefined,
+    kind: file.type.startsWith('video/') ? 'video' : 'image',
+  }
+}
+export function Files({ files, draft }: { files?: File[]; draft?: boolean }) {
+  const [items, set] = useState<Thumbnail[]>([])
+  useEffect(() => {
+    const next = files?.map(thumbnail) ?? []
+    set(next)
+    return () =>
+      next.forEach((file) => {
+        if (file.src) URL.revokeObjectURL(file.src)
+      })
+  }, [files])
+  if (!items.length) return null
+  return (
+    <Example>
+      <Lightbox.Root {...groupProps(draft)}>
+        {items.map((file, i) => attachment(file, file.name + i))}
+      </Lightbox.Root>
+    </Example>
+  )
+}
+function groupProps(draft?: boolean) {
+  return draft
+    ? { className: 'ak-attachments', 'aria-label': 'Draft attachments' }
+    : { className: 'queue-files', 'aria-label': 'Message attachments' }
 }

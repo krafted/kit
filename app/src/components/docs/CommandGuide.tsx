@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { Command, type CommandItem } from '@kit/react/command'
 import { Badge } from '@kit/react/badge'
 import {
@@ -104,13 +105,15 @@ export function CommandPreview() {
   const [result, select] = useState('')
   return (
     <div className="command-sample">
-      <Command
-        items={items}
-        renderIcon={icon}
-        search={search}
-        onSelect={(item) => select(item.label)}
-        onDismiss={() => select('')}
-      />
+      <Example>
+        <Command
+          items={items}
+          renderIcon={icon}
+          search={search}
+          onSelect={(item) => select(item.label)}
+          onDismiss={() => select('')}
+        />
+      </Example>
       <span role="status">{result && 'Selected “' + result + '”'}</span>
     </div>
   )
@@ -168,9 +171,15 @@ export function CommandGuide() {
 export function BadgePreview() {
   return (
     <div className="samples">
-      <Badge>24</Badge>
-      <Badge variant="accent">Current</Badge>
-      <Badge variant="outline">Beta</Badge>
+      <Example>
+        <Badge>24</Badge>
+      </Example>
+      <Example>
+        <Badge variant="accent">Current</Badge>
+      </Example>
+      <Example>
+        <Badge variant="outline">Beta</Badge>
+      </Example>
     </div>
   )
 }

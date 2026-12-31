@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { Crossfade } from '@kit/react/crossfade'
 import { Button } from '@kit/react/button'
 import { Repeat2 } from 'lucide-react'
@@ -8,19 +9,21 @@ const states = ['Draft', 'In review', 'Published']
 export function CrossfadePreview() {
   const [step, setStep] = useState(1)
   return (
-    <Button
-      className="publish-state"
-      variant="outline"
-      shape="pill"
-      aria-label={'Change status, currently ' + states[step]}
-      onClick={() => setStep((n) => (n + 1) % states.length)}
-    >
-      <span className="publish-dot" data-step={step} aria-hidden />
-      <Crossfade role="status" style={{ width: '4.8em', textAlign: 'center' }}>
-        {states[step]}
-      </Crossfade>
-      <Repeat2 size={16} aria-hidden />
-    </Button>
+    <Example>
+      <Button
+        className="publish-state"
+        variant="outline"
+        shape="pill"
+        aria-label={'Change status, currently ' + states[step]}
+        onClick={() => setStep((n) => (n + 1) % states.length)}
+      >
+        <span className="publish-dot" data-step={step} aria-hidden />
+        <Crossfade role="status" style={{ width: '4.8em', textAlign: 'center' }}>
+          {states[step]}
+        </Crossfade>
+        <Repeat2 size={16} aria-hidden />
+      </Button>
+    </Example>
   )
 }
 export function CrossfadeGuide() {

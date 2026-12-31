@@ -11,10 +11,12 @@
     "check:svelte": "svelte-check --tsconfig packages/svelte/tsconfig.json",
     "test": "bun registry && vitest run",
     "fuzz": "bun scripts/browser/fuzz.ts",
+    "test:previews": "bun scripts/browser/docs-previews.ts",
     "styles": "bun scripts/styles.ts",
     "registry": "bun styles && bun scripts/registry.ts",
-    "dev": "bun registry && cd app && vite",
-    "build": "bun registry && cd app && vite build",
+    "previews": "bun scripts/previews.ts",
+    "dev": "bun registry && bun run previews && cd app && vite",
+    "build": "bun registry && bun run previews && cd app && vite build",
     "prepare": "bun scripts/setup-hooks.ts"
   },
   "devDependencies": {

@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { Hint } from '../Hint'
 import { useHydrated, useSearch, useNavigate } from '@tanstack/react-router'
 import { routingExample, orderExample } from '../../lib/tabs-routing'
@@ -54,9 +55,9 @@ const workspace: Entry[] = [
   })),
 ]
 
-function WorkspaceTab({ entry, close }: { entry: Entry; close: () => void }) {
+function workspaceTab({ entry, close }: { entry: Entry; close: () => void }) {
   return (
-    <Tabs.Item>
+    <Tabs.Item key={entry.name}>
       <entry.icon aria-hidden />
       <Tabs.Trigger value={entry.name}>{entry.name}</Tabs.Trigger>
       {entry !== workspace[0] && (
@@ -101,28 +102,28 @@ export function TabsPreview() {
   const [mode, scroll] = useState<'buttons' | 'hover'>('buttons')
   return (
     <div className="workspace-demo">
-      <Tabs.Root
-        variant={variant}
-        orientation={orientation}
-        scrollMode={mode}
-        reorderable={reorder === 'on'}
-        value={value}
-        onValueChange={select}
-      >
-        <Tabs.Bar>
-          <Tabs.List aria-label="Workspace">
-            {tabs.map((t) => (
-              <WorkspaceTab key={t.name} entry={t} close={() => close(t)} />
-            ))}
-          </Tabs.List>
-          <NewTab add={add} />
-        </Tabs.Bar>
-        {tabs.map((t) => (
-          <Tabs.Content key={t.name} value={t.name} hidden={value !== t.name}>
-            <WorkspaceRows rows={t.rows} />
-          </Tabs.Content>
-        ))}
-      </Tabs.Root>
+      <Example>
+        <Tabs.Root
+          variant={variant}
+          orientation={orientation}
+          scrollMode={mode}
+          reorderable={reorder === 'on'}
+          value={value}
+          onValueChange={select}
+        >
+          <Tabs.Bar>
+            <Tabs.List aria-label="Workspace">
+              {tabs.map((t) => workspaceTab({ entry: t, close: () => close(t) }))}
+            </Tabs.List>
+            <NewTab add={add} />
+          </Tabs.Bar>
+          {tabs.map((t) => (
+            <Tabs.Content key={t.name} value={t.name} hidden={value !== t.name}>
+              <WorkspaceRows rows={t.rows} />
+            </Tabs.Content>
+          ))}
+        </Tabs.Root>
+      </Example>
       <PreviewControls>
         <Choice label="Tabs" options={['few', 'many'] as const} value={count} change={reset} />
         <Choice
@@ -142,7 +143,9 @@ function WorkspaceRows({ rows }: { rows: Row[] }) {
   return rows.map((row) => (
     <div className="workspace-row" key={row.label}>
       <row.icon aria-hidden size={16} />
-      <Truncate>{row.label}</Truncate>
+      <Example>
+        <Truncate>{row.label}</Truncate>
+      </Example>
       {row.detail && <span className="row-detail">{row.detail}</span>}
     </div>
   ))
@@ -161,32 +164,34 @@ function Reviews() {
   }
   return (
     <div className="review-tabs">
-      <Tabs.Root variant="underline" value={tab} onValueChange={select}>
-        <Tabs.Bar>
-          <Tabs.List aria-label="Pull requests">
-            <Tabs.Item>
-              <Tabs.Trigger value="pulls" aria-selected={tab === 'pulls'}>
-                My PRs
-              </Tabs.Trigger>
-              <Tabs.Badge>17</Tabs.Badge>
-            </Tabs.Item>
-            <Tabs.Item>
-              <Tabs.Trigger value="reviews" aria-selected={tab === 'reviews'}>
-                My reviews
-              </Tabs.Trigger>
-              <Tabs.Badge>5</Tabs.Badge>
-            </Tabs.Item>
-          </Tabs.List>
-        </Tabs.Bar>
-        <Tabs.Content value="pulls" hidden={tab !== 'pulls'}>
-          <GitPullRequest size={16} aria-hidden />
-          Add keyboard shortcuts
-        </Tabs.Content>
-        <Tabs.Content value="reviews" hidden={tab !== 'reviews'}>
-          <GitPullRequest size={16} aria-hidden />
-          Update the release notes
-        </Tabs.Content>
-      </Tabs.Root>
+      <Example>
+        <Tabs.Root variant="underline" value={tab} onValueChange={select}>
+          <Tabs.Bar>
+            <Tabs.List aria-label="Pull requests">
+              <Tabs.Item>
+                <Tabs.Trigger value="pulls" aria-selected={tab === 'pulls'}>
+                  My PRs
+                </Tabs.Trigger>
+                <Tabs.Badge>17</Tabs.Badge>
+              </Tabs.Item>
+              <Tabs.Item>
+                <Tabs.Trigger value="reviews" aria-selected={tab === 'reviews'}>
+                  My reviews
+                </Tabs.Trigger>
+                <Tabs.Badge>5</Tabs.Badge>
+              </Tabs.Item>
+            </Tabs.List>
+          </Tabs.Bar>
+          <Tabs.Content value="pulls" hidden={tab !== 'pulls'}>
+            <GitPullRequest size={16} aria-hidden />
+            Add keyboard shortcuts
+          </Tabs.Content>
+          <Tabs.Content value="reviews" hidden={tab !== 'reviews'}>
+            <GitPullRequest size={16} aria-hidden />
+            Update the release notes
+          </Tabs.Content>
+        </Tabs.Root>
+      </Example>
     </div>
   )
 }

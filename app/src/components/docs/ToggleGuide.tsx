@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { Toggle } from '@kit/react/toggle'
 import { useState } from 'react'
 import { PreviewControls, Choice } from './PreviewControls'
@@ -10,7 +11,9 @@ export function TogglePreview() {
     <div className="toggle-example">
       <label>
         Notifications
-        <Toggle name="alerts" size={size} defaultChecked disabled={state === 'disabled'} />
+        <Example>
+          <Toggle name="alerts" size={size} defaultChecked disabled={state === 'disabled'} />
+        </Example>
       </label>
       <PreviewControls>
         <Choice label="Size" options={['sm', 'md', 'lg'] as const} value={size} change={resize} />

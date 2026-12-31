@@ -1,4 +1,4 @@
-.ak-addon:has([data-suggestions]:not([hidden])) > :not([data-suggestions]) {
+.ak-addon:has([data-suggestions]:not([hidden])) > :not([data-suggestions], :has([data-suggestions])) {
   display: none;
 }
 [data-suggestions][hidden] {

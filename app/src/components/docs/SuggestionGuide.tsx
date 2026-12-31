@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { Composer } from '@kit/react/composer'
 import { DraftSuggestions } from '../DraftSuggestions'
 import { useState } from 'react'
@@ -6,23 +7,26 @@ export function SuggestionPreview() {
   const [result, set] = useState('')
   return (
     <div className="suggestion-demo">
-      <Composer.Root
-        onSubmit={(e) => {
-          e.preventDefault()
-          set(String(new FormData(e.currentTarget).get('message')))
-          e.currentTarget.reset()
-        }}
-      >
-        <Composer.Addon>
-          <DraftSuggestions />
-        </Composer.Addon>
-        <Composer.Box>
-          <Composer.Input defaultValue="Review [MAP-24](kit:context/MAP-24) " />
-          <Composer.Toolbar>
-            <Composer.Action />
-          </Composer.Toolbar>
-        </Composer.Box>
-      </Composer.Root>
+      <Example>
+        <Composer.Root
+          onSubmit={(e) => {
+            e.preventDefault()
+            const form = e.target as HTMLFormElement
+            set(String(new FormData(form).get('message')))
+            form.reset()
+          }}
+        >
+          <Composer.Addon>
+            <DraftSuggestions />
+          </Composer.Addon>
+          <Composer.Box>
+            <Composer.Input defaultValue="Review [MAP-24](kit:context/MAP-24) " />
+            <Composer.Toolbar>
+              <Composer.Action />
+            </Composer.Toolbar>
+          </Composer.Box>
+        </Composer.Root>
+      </Example>
       <div role="status">{result || 'Type @, / or $ to browse. Send to see the Markdown.'}</div>
     </div>
   )
@@ -55,8 +59,8 @@ export function SuggestionGuide() {
       <h2 id="accessibility">Accessibility</h2>
       <p>
         Label the input and use <code>label</code> to name the list. Up and Down cycle through options while
-        focus stays in the editor. Enter inserts the highlighted token. Escape dismisses the menu. Use
-        Shift+Enter for a new line.
+        focus stays in the editor. Enter inserts the highlighted token. After typing a search, Tab also
+        completes the highlighted item. Escape dismisses the menu. Use Shift+Enter for a new line.
       </p>
     </>
   )

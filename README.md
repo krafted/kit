@@ -28,16 +28,18 @@ bunx playwright install chromium
 bun dev
 ```
 
-| Command                | Purpose                                                               |
-| ---------------------- | --------------------------------------------------------------------- |
-| `bun fmt`              | Format authored files                                                 |
-| `bun lint`             | Check complexity and size limits with Bun                             |
-| `bun check`            | Type-check TypeScript sources and the docs                            |
-| `bun run check:svelte` | Type-check Svelte templates and scripts                               |
-| `bun run test`         | Run Vitest and Chromium interaction and axe checks                    |
-| `bun run fuzz`         | Exercise native framework fixtures in headless Chromium with Bombadil |
-| `bun registry`         | Generate shadcn items in app/public/r                                 |
-| `bun run build`        | Generate registry and prerender TanStack Start into app/dist/client   |
+| Command                 | Purpose                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
+| `bun fmt`               | Format authored files                                                                    |
+| `bun lint`              | Check complexity and size limits with Bun                                                |
+| `bun check`             | Type-check TypeScript sources and the docs                                               |
+| `bun run check:svelte`  | Type-check Svelte templates and scripts                                                  |
+| `bun run test`          | Run Vitest and Chromium interaction and axe checks                                       |
+| `bun run fuzz`          | Exercise native framework fixtures in headless Chromium with Bombadil                    |
+| `bun registry`          | Generate shadcn items in app/public/r                                                    |
+| `bun run previews`      | Refresh the framework preview modules after editing component sources during development |
+| `bun run test:previews` | Check the built docs examples in Chromium across all six frameworks                      |
+| `bun run build`         | Generate registry and prerender TanStack Start into app/dist/client                      |
 
 ## Browser checks
 

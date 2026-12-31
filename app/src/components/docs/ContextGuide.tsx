@@ -1,39 +1,42 @@
+import { Example } from './examples/Example'
 import { ContextMenu } from '@kit/react/context-menu'
 import { Copy, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 export function ContextPreview() {
   const [value, set] = useState('Right-click or long-press')
   return (
-    <ContextMenu.Root>
-      <ContextMenu.Trigger className="context-target" aria-label={'Projects · ' + value}>
-        <span className="project-folder" aria-hidden>
-          <span />
-        </span>
-        <strong>Projects</strong>
-        <span role="status">{value}</span>
-      </ContextMenu.Trigger>
-      <ContextMenu.Content aria-label="Project actions">
-        <ContextMenu.Item onClick={() => set('Rename selected')}>
-          <ContextMenu.Icon>
-            <Pencil />
-          </ContextMenu.Icon>
-          Rename
-        </ContextMenu.Item>
-        <ContextMenu.Item onClick={() => set('Duplicate selected')}>
-          <ContextMenu.Icon>
-            <Copy />
-          </ContextMenu.Icon>
-          Duplicate
-        </ContextMenu.Item>
-        <ContextMenu.Separator />
-        <ContextMenu.Item intent="destructive" onClick={() => set('Delete selected')}>
-          <ContextMenu.Icon>
-            <Trash2 />
-          </ContextMenu.Icon>
-          Delete
-        </ContextMenu.Item>
-      </ContextMenu.Content>
-    </ContextMenu.Root>
+    <Example>
+      <ContextMenu.Root>
+        <ContextMenu.Trigger className="context-target" aria-label={'Projects · ' + value}>
+          <span className="project-folder" aria-hidden>
+            <span />
+          </span>
+          <strong>Projects</strong>
+          <span role="status">{value}</span>
+        </ContextMenu.Trigger>
+        <ContextMenu.Content aria-label="Project actions">
+          <ContextMenu.Item onClick={() => set('Rename selected')}>
+            <ContextMenu.Icon>
+              <Pencil />
+            </ContextMenu.Icon>
+            Rename
+          </ContextMenu.Item>
+          <ContextMenu.Item onClick={() => set('Duplicate selected')}>
+            <ContextMenu.Icon>
+              <Copy />
+            </ContextMenu.Icon>
+            Duplicate
+          </ContextMenu.Item>
+          <ContextMenu.Separator />
+          <ContextMenu.Item intent="destructive" onClick={() => set('Delete selected')}>
+            <ContextMenu.Icon>
+              <Trash2 />
+            </ContextMenu.Icon>
+            Delete
+          </ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu.Root>
+    </Example>
   )
 }
 export function ContextGuide() {

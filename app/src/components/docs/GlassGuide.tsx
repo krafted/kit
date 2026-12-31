@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { glassPattern } from '../../lib/glass-pattern'
 import { dragGlass } from '../../lib/glass-drag'
 import { Glass } from '@kit/react/glass'
@@ -7,12 +8,14 @@ export function GlassPreview() {
   return (
     <div className="glass-demo" data-glass-scene="" ref={dragGlass}>
       <canvas ref={glassPattern} aria-hidden="true" />
-      <Glass className="glass-example">
-        <button type="button" aria-label="Glass. Drag or use arrow keys to move. Press Enter to center.">
-          <Layers size={16} aria-hidden />
-          Glass
-        </button>
-      </Glass>
+      <Example>
+        <Glass className="glass-example">
+          <button type="button" aria-label="Glass. Drag or use arrow keys to move. Press Enter to center.">
+            <Layers size={16} aria-hidden />
+            Glass
+          </button>
+        </Glass>
+      </Example>
     </div>
   )
 }

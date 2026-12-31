@@ -11,3 +11,4 @@ __screenshots__
 .vitest-attachments
 
 app/generated/*.json
+app/generated/previews/

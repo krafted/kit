@@ -54,7 +54,7 @@ async function roundTrip(editor: HTMLElement) {
 
 async function middle(editor: HTMLElement) {
   await userEvent.keyboard(navigator.platform.includes('Mac') ? '{Meta>}a{/Meta}' : '{Control>}a{/Control}')
-  await userEvent.keyboard('Before after{ArrowLeft>5}@cty{Enter}')
+  await userEvent.keyboard('Before after{ArrowLeft>5}@cty{Tab}')
   const field = editor.closest('form')!.querySelector('textarea')!
   expect(field.value).toBe('Before [MAP-24](kit:context/city) after')
   await userEvent.keyboard('{Backspace}{Backspace}')

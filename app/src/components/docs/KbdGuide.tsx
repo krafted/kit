@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { Kbd } from '@kit/react/kbd'
 export function KbdPreview() {
   return (
@@ -9,7 +10,9 @@ export function KbdPreview() {
       ].map(([action, key]) => (
         <span key={key}>
           {action}
-          <Kbd keys={['Command', key]} />
+          <Example>
+            <Kbd keys={['Command', key]} />
+          </Example>
         </span>
       ))}
     </div>

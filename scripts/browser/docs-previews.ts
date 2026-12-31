@@ -1,0 +1,93 @@
+import { chromium, type Page } from 'playwright'
+import assert from 'node:assert/strict'
+
+// Exercise the production assets, including the runtime selected at hydration.
+const frameworks = ['react', 'vue', 'solid', 'lit', 'svelte', 'remix']
+const manifest = await Bun.file('packages/react/package.json').json()
+const pages = Object.keys(manifest.exports).map((key) => key.slice(2))
+const server = Bun.serve({
+  port: 0,
+  hostname: '127.0.0.1',
+  fetch(request) {
+    const path = new URL(request.url).pathname
+    return new Response(Bun.file('app/dist/client' + path + (path.startsWith('/docs/') ? '/index.html' : '')))
+  },
+})
+const browser = await chromium.launch()
+const failures: string[] = []
+async function composer(page: Page) {
+  const stage = page.locator('article .example .stage').first()
+  await stage.locator('.ak-editor').click()
+  await page.keyboard.type('@map')
+  await stage.locator('[data-suggestions] [role=option]').first().waitFor()
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Tab')
+  await stage.locator('[data-suggestion-token]').waitFor()
+  assert.equal(await stage.locator('textarea').inputValue(), '[MAP-38](kit:context/MAP-38) ')
+  await stage
+    .locator('input[type=file]')
+    .setInputFiles(['app/public/gallery/lake.jpg', 'app/public/gallery/hills.jpg'])
+  const triggers = stage.locator('.ak-attachments [data-lightbox-trigger]')
+  await triggers.first().click()
+  assert.equal(await triggers.count(), 2)
+  await page.locator('dialog[open]').first().waitFor()
+  await page.keyboard.press('Escape')
+}
+async function preview(page: Page, framework: string, name: string) {
+  await page.goto(server.url + 'docs/' + name, { waitUntil: 'domcontentloaded' })
+  const example = page.locator('article .example').first()
+  await example.waitFor()
+  if (framework !== 'react')
+    await example
+      .locator('[data-example-framework="' + framework + '"] > *')
+      .first()
+      .waitFor({ state: 'attached' })
+  await checks[name]?.(page)
+}
+const checks: Record<string, (page: Page) => Promise<void>> = {
+  composer,
+  async toggle(page) {
+    const sample = page.locator('article .example label').first()
+    const input = sample.locator('input')
+    assert.ok(await input.isChecked())
+    await sample.click()
+    assert.ok(!(await input.isChecked()))
+  },
+  async button(page) {
+    await page.locator('article .example button:has-text("Send")').first().click()
+    await page.locator('article .example button:has-text("Sent")').first().waitFor()
+  },
+  async tabs(page) {
+    await page.locator('article .example [role=tab]:has-text("Files")').first().click()
+    await page.locator('article .example').first().getByText('README.md').first().waitFor()
+  },
+  async menu(page) {
+    const example = page.locator('article .example').first()
+    await example.locator('button:has-text("Actions")').first().click()
+    await example.locator('button:has-text("Copy")').first().click()
+    await example.getByText('Copy selected').waitFor()
+  },
+}
+async function verify(framework: string) {
+  const page = await browser.newPage()
+  page.setDefaultTimeout(8000)
+  let name = ''
+  page.on('pageerror', (error) => failures.push(framework + '/' + name + ' ' + error.message))
+  await page.addInitScript((value) => localStorage.setItem('kit.framework', value), framework)
+  for (name of pages) {
+    try {
+      await preview(page, framework, name)
+    } catch (error) {
+      failures.push(framework + '/' + name + ' ' + String(error))
+    }
+  }
+  await page.close()
+}
+try {
+  await Promise.all(frameworks.map(verify))
+  assert.deepEqual(failures, [])
+  console.log('Verified ' + pages.length + ' docs examples across ' + frameworks.length + ' frameworks.')
+} finally {
+  await browser.close()
+  server.stop()
+}

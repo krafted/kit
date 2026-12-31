@@ -1,22 +1,25 @@
+import { Example } from './docs/examples/Example'
 import { placePanel, releasePanel } from '@kit/core/anchor'
 import { SuggestionMenu, type Suggestion } from '@kit/react/suggestion-menu'
 import { Glass } from '@kit/react/glass'
-import { useRef, useState, useLayoutEffect } from 'react'
+import { memo, useRef, useState, useLayoutEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { suggestions } from '../lib/suggestions'
 import './suggestions.css'
 
 type Preview = { item: Suggestion; anchor: HTMLElement }
-export function DraftSuggestions() {
+export const DraftSuggestions = memo(function DraftSuggestions() {
   const [preview, set] = useState<Preview>()
   return (
     <>
-      <SuggestionMenu items={suggestions} onTokenClick={(item, anchor) => set({ item, anchor })} />
+      <Example>
+        <SuggestionMenu items={suggestions} onTokenClick={(item, anchor) => set({ item, anchor })} />
+      </Example>
       {preview &&
         createPortal(<TokenPreview preview={preview} close={() => set(undefined)} />, document.body)}
     </>
   )
-}
+})
 function TokenPreview({ preview, close }: { preview: Preview; close: () => void }) {
   const { item, anchor } = preview
   const ref = useRef<HTMLDivElement>(null)
@@ -49,11 +52,13 @@ function TokenPreview({ preview, close }: { preview: Preview; close: () => void 
         if (e.newState === 'closed') close()
       }}
     >
-      <Glass className="token-card">
-        <span style={{ color: item.color }}>{item.group}</span>
-        <strong>{item.label}</strong>
-        <span>{item.detail}</span>
-      </Glass>
+      <Example>
+        <Glass className="token-card">
+          <span style={{ color: item.color }}>{item.group}</span>
+          <strong>{item.label}</strong>
+          <span>{item.detail}</span>
+        </Glass>
+      </Example>
     </div>
   )
 }

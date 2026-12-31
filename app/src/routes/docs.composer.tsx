@@ -1,3 +1,4 @@
+import { ExampleFramework } from '../components/docs/examples/Example'
 import { createFileRoute } from '@tanstack/react-router'
 import { Instructions } from '../components/Install'
 import { Library, Pagination, Contents, Title } from '../components/docs/Navigation'
@@ -16,7 +17,9 @@ function Docs() {
       <article>
         <Title />
         <p className="lead">A message input with a toolbar, a send button and an optional queue.</p>
-        <Preview fw={fw} />
+        <ExampleFramework value={fw.id}>
+          <Preview fw={fw} />
+        </ExampleFramework>
         <Instructions fw={fw} />
         <Reference />
         <Pagination />

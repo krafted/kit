@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { useState } from 'react'
 import { Questionnaire, type Answers, type Question } from '@kit/react/questionnaire'
 import { Button } from '@kit/react/button'
@@ -70,12 +71,14 @@ function useSurvey() {
     d.say(value)
   }
   const survey = (
-    <Questionnaire
-      key={version}
-      questions={samples[kind]}
-      onSubmit={(values) => finish(summary(values))}
-      onDismiss={() => finish('Dismissed')}
-    />
+    <Example key={version}>
+      <Questionnaire
+        key={version}
+        questions={samples[kind]}
+        onSubmit={(values) => finish(summary(values))}
+        onDismiss={() => finish('Dismissed')}
+      />
+    </Example>
   )
   return { d, survey, kind, setKind, mode, setMode, result, reset }
 }
@@ -90,9 +93,11 @@ function SurveyStage({ d, survey, mode, result, reset }: ReturnType<typeof useSu
       {result ? (
         <div className="q-result" role="status">
           {result}
-          <Button variant="outline" size="sm" onClick={reset}>
-            Start again
-          </Button>
+          <Example>
+            <Button variant="outline" size="sm" onClick={reset}>
+              Start again
+            </Button>
+          </Example>
         </div>
       ) : (
         survey

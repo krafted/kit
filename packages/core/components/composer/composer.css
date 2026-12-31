@@ -311,3 +311,31 @@
   overflow: hidden;
   text-overflow: inherit;
 }
+
+.ak-box .ak-attachments {
+  display: flex;
+  grid-area: 1 / 1 / 2 / -1;
+  min-width: 0;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 6px;
+  margin-bottom: 4px;
+}
+.ak-attachments :is([data-lightbox-trigger], [data-queue-thumbnail], img, video) {
+  display: block;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+}
+.ak-composer > .ak-box:has(.ak-attachments) :is(textarea, .ak-editor) {
+  grid-row: 2;
+}
+.ak-composer[data-size='compact'] > .ak-box:has(.ak-attachments) .ak-bar {
+  grid-row: 3;
+}

@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { Lightbox } from '@kit/react/lightbox'
 import { Play } from 'lucide-react'
 import './lightbox.css'
@@ -10,20 +11,22 @@ export const gallery = [
 
 export function LightboxPreview() {
   return (
-    <Lightbox.Root className="gallery-example" aria-label="Nature gallery">
-      {gallery.map(({ src, alt, kind }) => (
-        <Lightbox.Trigger key={src} src={src} alt={alt} kind={kind}>
-          {kind === 'image' ? (
-            <img src={src} alt="" draggable={false} />
-          ) : (
-            <>
-              <video muted playsInline preload="metadata" src={src + '#t=0.1'} />
-              <Play size={16} aria-hidden fill="currentColor" />
-            </>
-          )}
-        </Lightbox.Trigger>
-      ))}
-    </Lightbox.Root>
+    <Example>
+      <Lightbox.Root className="gallery-example" aria-label="Nature gallery">
+        {gallery.map(({ src, alt, kind }) => (
+          <Lightbox.Trigger key={src} src={src} alt={alt} kind={kind}>
+            {kind === 'image' ? (
+              <img src={src} alt="" draggable={false} />
+            ) : (
+              <>
+                <video muted playsInline preload="metadata" src={src + '#t=0.1'} />
+                <Play size={16} aria-hidden fill="currentColor" />
+              </>
+            )}
+          </Lightbox.Trigger>
+        ))}
+      </Lightbox.Root>
+    </Example>
   )
 }
 export function LightboxGuide() {

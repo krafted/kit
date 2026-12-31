@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { useState } from 'react'
 import { Heart, ThumbsUp, PartyPopper, Lightbulb, Smile } from 'lucide-react'
 import { Button } from '@kit/react/button'
@@ -19,21 +20,23 @@ export function TooltipPreview() {
     <div className="tooltip-demo">
       <div className="samples" role="group" aria-label="Reactions">
         {reactions.map(([label, Icon, color]) => (
-          <Tooltip.Root key={label}>
-            <Button
-              variant={active === label ? 'secondary' : 'ghost'}
-              shape="circle"
-              aria-label={label}
-              aria-pressed={active === label}
-              onClick={() => select(active === label ? '' : label)}
-            >
-              <Icon aria-hidden size={18} color={active === label ? color : 'var(--muted-foreground)'} />
-            </Button>
-            <Tooltip.Content side={side} align={align}>
-              <Icon size={14} color={color} aria-hidden />
-              {label}
-            </Tooltip.Content>
-          </Tooltip.Root>
+          <Example key={label}>
+            <Tooltip.Root key={label}>
+              <Button
+                variant={active === label ? 'secondary' : 'ghost'}
+                shape="circle"
+                aria-label={label}
+                aria-pressed={active === label}
+                onClick={() => select(active === label ? '' : label)}
+              >
+                <Icon aria-hidden size={18} color={active === label ? color : 'var(--muted-foreground)'} />
+              </Button>
+              <Tooltip.Content side={side} align={align}>
+                <Icon size={14} color={color} aria-hidden />
+                {label}
+              </Tooltip.Content>
+            </Tooltip.Root>
+          </Example>
         ))}
       </div>
       <PlacementControls {...{ side, align, setSide, setAlign }} />

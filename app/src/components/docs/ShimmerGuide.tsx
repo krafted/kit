@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { useShimmerWord } from '../../lib/use-shimmer-word'
 import { Hint } from '../Hint'
 import { PreviewControls, Choice } from './PreviewControls'
@@ -18,9 +19,11 @@ export function ShimmerPreview() {
   return (
     <div className="shimmer-demo">
       <div className="shimmer-sample">
-        <Shimmer speed={paused ? 0 : parseFloat(speed)}>
-          <Crossfade className="shimmer-word">{word}</Crossfade>
-        </Shimmer>
+        <Example>
+          <Shimmer speed={paused ? 0 : parseFloat(speed)}>
+            <Crossfade className="shimmer-word">{word}</Crossfade>
+          </Shimmer>
+        </Example>
       </div>
       <PreviewControls>
         <Choice
@@ -55,11 +58,13 @@ export function ShimmerGuide() {
       </p>
       <div className="primitive-demo">
         <div className="shimmer-truncate">
-          <Shimmer>
-            <Truncate>
-              Reviewing the pull request and checking the latest changes to the keyboard shortcuts…
-            </Truncate>
-          </Shimmer>
+          <Example>
+            <Shimmer>
+              <Truncate>
+                Reviewing the pull request and checking the latest changes to the keyboard shortcuts…
+              </Truncate>
+            </Shimmer>
+          </Example>
         </div>
       </div>
       <h2 id="api-reference">API reference</h2>

@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { PlacementControls } from './PreviewControls'
 import { segmentLength } from '@kit/core/turn-trail'
 import { Truncate } from '@kit/react/truncate'
@@ -66,27 +67,29 @@ export function TrailPreview() {
     <div className="trail-sample">
       <div className="trail-frame" data-placement={side}>
         <Conversation id={id} chat={chat} />
-        <TurnTrail.Root
-          viewportId={id}
-          side={side}
-          align={align}
-          onTurnSelect={(value) => jump(chat.current!, value)}
-        >
-          {turns.map((t) => (
-            <TurnTrail.Segment
-              key={t.id}
-              value={t.id}
-              size={t.size}
-              style={{ '--length': segmentLength(t.size, largest) } as CSSProperties}
-              label={'Turn ' + t.id + ': ' + t.prompt}
-            >
-              <strong className="trail-meta">
-                <Truncate>{t.prompt}</Truncate>
-              </strong>
-              <span className="trail-reply">{t.reply}</span>
-            </TurnTrail.Segment>
-          ))}
-        </TurnTrail.Root>
+        <Example>
+          <TurnTrail.Root
+            viewportId={id}
+            side={side}
+            align={align}
+            onTurnSelect={(value) => jump(chat.current!, value)}
+          >
+            {turns.map((t) => (
+              <TurnTrail.Segment
+                key={t.id}
+                value={t.id}
+                size={t.size}
+                style={{ '--length': segmentLength(t.size, largest) } as CSSProperties}
+                label={'Turn ' + t.id + ': ' + t.prompt}
+              >
+                <strong className="trail-meta">
+                  <Truncate>{t.prompt}</Truncate>
+                </strong>
+                <span className="trail-reply">{t.reply}</span>
+              </TurnTrail.Segment>
+            ))}
+          </TurnTrail.Root>
+        </Example>
       </div>
       <PlacementControls side={side} align={align} setSide={setSide} setAlign={setAlign} />
     </div>

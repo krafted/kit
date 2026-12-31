@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { Link } from '@tanstack/react-router'
 import { Highlight } from '@kit/react/highlight'
 import { Search } from 'lucide-react'
@@ -18,7 +19,9 @@ export function HighlightPreview() {
           placeholder="Search…"
         />
       </label>
-      <Highlight text="Project notes" query={query} />
+      <Example>
+        <Highlight text="Project notes" query={query} />
+      </Example>
     </div>
   )
 }

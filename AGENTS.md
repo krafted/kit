@@ -12,3 +12,4 @@ Use idiomatic slots, templates and children. Keep framework-specific hooks in th
 - Colocate Vitest unit tests and Vitest Browser Mode component tests. Run `bun fmt`, `bun lint`, `bun check`, `bun run test` and `bun run build`.
 - Use Conventional Commits for commits and PR titles. Keep the prek commit-msg hook and GitHub PR check on the shared validator. Example: `feat(composer): add attachment controls`.
 - Use sentence case throughout the site, including navigation, headings, controls and example labels. Preserve proper names, acronyms and code identifiers.
+- Commit and push the changes at each completed checkpoint.

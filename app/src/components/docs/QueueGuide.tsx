@@ -1,4 +1,5 @@
-import { Attachment } from '../QueueAttachment'
+import { Example } from './examples/Example'
+import { attachment } from '../QueueAttachment'
 import { Queue } from '@kit/react/queue'
 import { Truncate } from '@kit/react/truncate'
 import { useState } from 'react'
@@ -15,18 +16,18 @@ const messages = [
 export function QueuePreview() {
   const [items, set] = useState(messages)
   return (
-    <Queue.Root className="queue-preview" onReorder={(from, to) => set((list) => moveItem(list, from, to))}>
-      {items.map((item) => (
-        <Queue.Item key={item.text} label={'Move: ' + item.text}>
-          <Truncate>{item.text}</Truncate>
-          <Lightbox.Root aria-label={item.text}>
-            {item.files.map((file) => (
-              <Attachment key={file.name} file={file} />
-            ))}
-          </Lightbox.Root>
-        </Queue.Item>
-      ))}
-    </Queue.Root>
+    <Example>
+      <Queue.Root className="queue-preview" onReorder={(from, to) => set((list) => moveItem(list, from, to))}>
+        {items.map((item) => (
+          <Queue.Item key={item.text} label={'Move: ' + item.text}>
+            <Truncate>{item.text}</Truncate>
+            <Lightbox.Root aria-label={item.text}>
+              {item.files.map((file) => attachment(file, file.name))}
+            </Lightbox.Root>
+          </Queue.Item>
+        ))}
+      </Queue.Root>
+    </Example>
   )
 }
 export function QueueGuide() {

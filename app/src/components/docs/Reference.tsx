@@ -66,6 +66,14 @@ function Details() {
         toolbar for up to eight lines before scrolling. Clear the text to collapse it. In both sizes, a fade
         at the top or bottom indicates more text in that direction.
       </p>
+      <h3>Attachments</h3>
+      <p>
+        To preview attachments, install <a href="/docs/lightbox">Lightbox</a> and put a{' '}
+        <code>Lightbox.Root</code> with the class <code>ak-attachments</code> before{' '}
+        <code>Composer.Input</code> inside <code>Composer.Box</code>. Add one <code>Lightbox.Trigger</code>{' '}
+        per image or video, with a thumbnail inside. Omit the group when the draft has no attachments. Try the
+        plus button above to select local files.
+      </p>
       <h3>Suggestions</h3>
       <p>
         Install the <a href="/docs/suggestion-menu">suggestion menu</a> and place it in{' '}
@@ -82,6 +90,13 @@ function Details() {
         falling back to blue. During a turn the glow travels around the border every four seconds. Reduced
         motion keeps the outline still.
       </p>
+      <Accessibility />
+    </>
+  )
+}
+function Accessibility() {
+  return (
+    <>
       <h2 id="accessibility">Accessibility</h2>
       <p>
         Use <code>aria-label</code> for the field and toolbar buttons, and <code>aria-describedby</code> for
@@ -90,13 +105,15 @@ function Details() {
       </p>
       <ul>
         <li>
-          <kbd>Enter</kbd> submits a message or queues a follow-up.
+          <kbd>Enter</kbd> accepts the highlighted suggestion or, when the menu is closed, submits a message
+          or queues a follow-up.
         </li>
         <li>
           <kbd>Shift</kbd> + <kbd>Enter</kbd> inserts a line break.
         </li>
         <li>
-          <kbd>Tab</kbd> moves between controls.
+          <kbd>Tab</kbd> completes a highlighted suggestion after a shortcut and search text. Otherwise it
+          moves between controls.
         </li>
       </ul>
     </>

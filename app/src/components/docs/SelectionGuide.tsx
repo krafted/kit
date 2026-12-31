@@ -1,3 +1,4 @@
+import { Example } from './examples/Example'
 import { PlacementControls } from './PreviewControls'
 import type { Side, Align } from '@kit/core/selection-group'
 import { SelectionGroup } from '@kit/react/selection-group'
@@ -20,22 +21,26 @@ export function SelectionPreview() {
   }
   return (
     <div className="selection-preview">
-      <SelectionGroup.Root>
-        <p>
-          Good design starts with <span ref={passage}>a good question</span>.
-        </p>
-        <SelectionGroup.Toolbar side={side} align={align}>
-          <SelectionGroup.Action onClick={(text) => setResult('Chat · ' + text)}>
-            <MessageSquareText aria-hidden /> Add to chat
-          </SelectionGroup.Action>
-          <SelectionGroup.Action onClick={(text) => setResult('Side chat · ' + text)}>
-            <MessageSquareShare aria-hidden /> Add to side chat
-          </SelectionGroup.Action>
-        </SelectionGroup.Toolbar>
-      </SelectionGroup.Root>
-      <Button size="sm" variant="secondary" shape="pill" onClick={select}>
-        <TextSelect size={14} aria-hidden /> Select text
-      </Button>
+      <Example>
+        <SelectionGroup.Root>
+          <p>
+            Good design starts with <span ref={passage}>a good question</span>.
+          </p>
+          <SelectionGroup.Toolbar side={side} align={align}>
+            <SelectionGroup.Action onClick={(text) => setResult('Chat · ' + text)}>
+              <MessageSquareText aria-hidden /> Add to chat
+            </SelectionGroup.Action>
+            <SelectionGroup.Action onClick={(text) => setResult('Side chat · ' + text)}>
+              <MessageSquareShare aria-hidden /> Add to side chat
+            </SelectionGroup.Action>
+          </SelectionGroup.Toolbar>
+        </SelectionGroup.Root>
+      </Example>
+      <Example>
+        <Button size="sm" variant="secondary" shape="pill" onClick={select}>
+          <TextSelect size={14} aria-hidden /> Select text
+        </Button>
+      </Example>
       <span role="status">{result}</span>
       <PlacementControls side={side} align={align} setSide={setSide} setAlign={setAlign} />
     </div>

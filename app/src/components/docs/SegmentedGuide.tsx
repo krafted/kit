@@ -1,21 +1,24 @@
+import { Example } from './examples/Example'
 import { SegmentedControl } from '@kit/react/segmented-control'
 import { List, LayoutGrid, Columns3 } from 'lucide-react'
 export function SegmentedPreview() {
   return (
-    <SegmentedControl.Root className="view-picker" aria-label="View" defaultValue="list">
-      <SegmentedControl.Item value="list" aria-checked>
-        <List size={15} />
-        List
-      </SegmentedControl.Item>
-      <SegmentedControl.Item value="grid">
-        <LayoutGrid size={15} />
-        Grid
-      </SegmentedControl.Item>
-      <SegmentedControl.Item value="board">
-        <Columns3 size={15} />
-        Board
-      </SegmentedControl.Item>
-    </SegmentedControl.Root>
+    <Example>
+      <SegmentedControl.Root className="view-picker" aria-label="View" defaultValue="list">
+        <SegmentedControl.Item value="list" aria-checked>
+          <List size={15} />
+          List
+        </SegmentedControl.Item>
+        <SegmentedControl.Item value="grid">
+          <LayoutGrid size={15} />
+          Grid
+        </SegmentedControl.Item>
+        <SegmentedControl.Item value="board">
+          <Columns3 size={15} />
+          Board
+        </SegmentedControl.Item>
+      </SegmentedControl.Root>
+    </Example>
   )
 }
 export function SegmentedGuide() {

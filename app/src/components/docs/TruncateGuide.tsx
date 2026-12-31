@@ -1,18 +1,23 @@
-import { useState } from 'react'
+import { Example, ExampleFramework } from './examples/Example'
+import { useState, useContext } from 'react'
 import { Truncate } from '@kit/react/truncate'
 import { FileCode } from 'lucide-react'
 import { Choice, PreviewControls } from './PreviewControls'
 
 export function TruncatePreview() {
+  const framework = useContext(ExampleFramework)
+  const extension = ['react', 'solid', 'remix'].includes(framework) ? 'tsx' : 'ts'
   const [variant, setVariant] = useState<'fade' | 'ellipsis'>('fade')
   const [position, setPosition] = useState<'start' | 'middle' | 'end'>('end')
   return (
     <div className="truncate-demo">
       <div className="truncate-preview">
         <FileCode size={16} aria-hidden />
-        <Truncate variant={variant} position={position}>
-          ~/Code/web/kit/packages/react/components/truncate/truncate.browser.test.tsx
-        </Truncate>
+        <Example>
+          <Truncate variant={variant} position={position}>
+            {`~/Code/web/kit/packages/${framework}/components/truncate/truncate.browser.test.${extension}`}
+          </Truncate>
+        </Example>
       </div>
       <PreviewControls>
         <Choice label="Variant" options={['fade', 'ellipsis'] as const} value={variant} change={setVariant} />

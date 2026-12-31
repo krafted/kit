@@ -1,7 +1,6 @@
-import { Attachment } from './QueueAttachment'
-import { Lightbox } from '@kit/react/lightbox'
+import { Example } from './docs/examples/Example'
+import { Files } from './QueueAttachment'
 import { Queue as List } from '@kit/react/queue'
-import { useEffect } from 'react'
 import { Menu } from '@kit/react/menu'
 import { Hint } from './Hint'
 import { Truncate } from '@kit/react/truncate'
@@ -26,26 +25,28 @@ export function Queue({ editingId, entries, edit, steer, remove, reorder }: Prop
   const visible = leaving ? last : entries
   if (!visible.length) return null
   return (
-    <List.Root onReorder={reorder} className="queue" inert={leaving} onAnimationEnd={() => remember([])}>
-      {visible.map((item, index) => (
-        <List.Item
-          aria-current={editingId === item.id || undefined}
-          key={item.id}
-          label={'Move message ' + (index + 1)}
-        >
-          <Truncate>{item.text.replace(/\[([^\]]+)\]\(kit:[^()\s]+\)/g, '$1')}</Truncate>
-          <Files files={item.files} />
-          <RowActions
-            item={item}
-            index={index}
-            steer={steer}
-            edit={edit}
-            remove={remove}
-            editingId={editingId}
-          />
-        </List.Item>
-      ))}
-    </List.Root>
+    <Example>
+      <List.Root onReorder={reorder} className="queue" inert={leaving} onAnimationEnd={() => remember([])}>
+        {visible.map((item, index) => (
+          <List.Item
+            aria-current={editingId === item.id || undefined}
+            key={item.id}
+            label={'Move message ' + (index + 1)}
+          >
+            <Truncate>{item.text.replace(/\[([^\]]+)\]\(kit:[^()\s]+\)/g, '$1')}</Truncate>
+            <Files files={item.files} />
+            <RowActions
+              item={item}
+              index={index}
+              steer={steer}
+              edit={edit}
+              remove={remove}
+              editingId={editingId}
+            />
+          </List.Item>
+        ))}
+      </List.Root>
+    </Example>
   )
 }
 function RowActions({
@@ -79,30 +80,6 @@ function RowActions({
     </div>
   )
 }
-function LocalFile({ file }: { file: File }) {
-  const [src, set] = useState<string>()
-  useEffect(() => {
-    if (!/^(image|video)\//.test(file.type)) return
-    const url = URL.createObjectURL(file)
-    set(url)
-    return () => URL.revokeObjectURL(url)
-  }, [file])
-  return (
-    <Attachment file={{ name: file.name, src, kind: file.type.startsWith('video/') ? 'video' : 'image' }} />
-  )
-}
-
-function Files({ files }: { files?: File[] }) {
-  if (!files?.length) return null
-  return (
-    <Lightbox.Root aria-label="Message attachments" className="queue-files">
-      {files.map((file, i) => (
-        <LocalFile key={i} file={file} />
-      ))}
-    </Lightbox.Root>
-  )
-}
-
 type ActionProps = Pick<Props, 'steer' | 'edit'> & { item: Entry; index: number; locked: boolean }
 function MessageActions({ locked, item, index, steer, edit }: ActionProps) {
   return (
@@ -136,30 +113,32 @@ function MessageActions({ locked, item, index, steer, edit }: ActionProps) {
 }
 function MoreActions({ locked, item, index, steer, edit }: ActionProps) {
   return (
-    <Menu.Root className="queue-more">
-      <Menu.Trigger
-        className="queue-action"
-        variant="ghost"
-        size="sm"
-        shape="square"
-        aria-label={`More actions for message ${index + 1}`}
-      >
-        <Ellipsis />
-      </Menu.Trigger>
-      <Menu.Content aria-label="Message actions" side="top">
-        <Menu.Item onClick={() => steer(item)}>
-          <Menu.Icon>
-            <CornerDownRight />
-          </Menu.Icon>
-          Steer
-        </Menu.Item>
-        <Menu.Item disabled={locked} onClick={() => edit(item)}>
-          <Menu.Icon>
-            <Pencil />
-          </Menu.Icon>
-          Edit
-        </Menu.Item>
-      </Menu.Content>
-    </Menu.Root>
+    <Example>
+      <Menu.Root className="queue-more">
+        <Menu.Trigger
+          className="queue-action"
+          variant="ghost"
+          size="sm"
+          shape="square"
+          aria-label={`More actions for message ${index + 1}`}
+        >
+          <Ellipsis />
+        </Menu.Trigger>
+        <Menu.Content aria-label="Message actions" side="top">
+          <Menu.Item onClick={() => steer(item)}>
+            <Menu.Icon>
+              <CornerDownRight />
+            </Menu.Icon>
+            Steer
+          </Menu.Item>
+          <Menu.Item disabled={locked} onClick={() => edit(item)}>
+            <Menu.Icon>
+              <Pencil />
+            </Menu.Icon>
+            Edit
+          </Menu.Item>
+        </Menu.Content>
+      </Menu.Root>
+    </Example>
   )
 }

@@ -1,3 +1,4 @@
+import { Example, ExampleFramework } from './examples/Example'
 import { SuggestionPreview, SuggestionGuide } from './SuggestionGuide'
 import { LightboxPreview, LightboxGuide } from './LightboxGuide'
 import { HighlightPreview, HighlightGuide } from './HighlightGuide'
@@ -108,21 +109,23 @@ export function PrimitivePage({ name }: { name: Primitive }) {
   return (
     <main className="wrap docs">
       <Library />
-      <article>
-        <Title name={labels[name]} />
-        <p className="lead">{descriptions[name]}</p>
-        <section className="example" aria-label={labels[name] + ' preview'}>
-          <div className="primitive-demo">
-            <Preview />
-          </div>
-        </section>
-        <Installation fw={fw} component={name} />
-        <h2 id="usage">Usage</h2>
-        <Code filename={fw.filename} value={imports} />
-        <Code filename={fw.filename} value={example} />
-        <Guide />
-        <Pagination name={labels[name]} />
-      </article>
+      <ExampleFramework value={fw.id}>
+        <article>
+          <Title name={labels[name]} />
+          <p className="lead">{descriptions[name]}</p>
+          <section className="example" aria-label={labels[name] + ' preview'}>
+            <div className="primitive-demo">
+              <Preview />
+            </div>
+          </section>
+          <Installation fw={fw} component={name} />
+          <h2 id="usage">Usage</h2>
+          <Code filename={fw.filename} value={imports} />
+          <Code filename={fw.filename} value={example} />
+          <Guide />
+          <Pagination name={labels[name]} />
+        </article>
+      </ExampleFramework>
       <Contents name={labels[name]} />
     </main>
   )
@@ -141,18 +144,20 @@ export function ButtonPreview() {
   return (
     <div className="control-sample">
       <div className="samples">
-        <Button
-          variant={variant}
-          shape={shape}
-          size={size}
-          disabled={state === 'disabled'}
-          loading={state === 'loading'}
-          aria-label={label}
-          onClick={() => set(!sent)}
-        >
-          <Icon size={16} aria-hidden />
-          {['rectangle', 'pill'].includes(shape) && label}
-        </Button>
+        <Example>
+          <Button
+            variant={variant}
+            shape={shape}
+            size={size}
+            disabled={state === 'disabled'}
+            loading={state === 'loading'}
+            aria-label={label}
+            onClick={() => set(!sent)}
+          >
+            <Icon size={16} aria-hidden />
+            {['rectangle', 'pill'].includes(shape) && label}
+          </Button>
+        </Example>
       </div>
       <PreviewControls>
         <Choice label="Variant" options={variants} value={variant} change={setVariant} />
@@ -212,37 +217,39 @@ function ExampleMenu({ length }: { length: 'short' | 'long' }) {
   const [message, set] = useState('')
   return (
     <div className="menu-example">
-      <Menu.Root>
-        <Menu.Trigger variant="outline">
-          {long ? 'Projects' : 'Actions'} <ChevronDown size={16} />
-        </Menu.Trigger>
-        <Menu.Content data-length={length}>
-          {long ? (
-            projects.map((project) => (
-              <Menu.Item key={project} onClick={() => set(project + ' selected')}>
-                {project}
-              </Menu.Item>
-            ))
-          ) : (
-            <>
-              <Menu.Item onClick={() => set('Copy selected')}>
-                <Menu.Icon>
-                  <Copy size={16} />
-                </Menu.Icon>
-                Copy
-              </Menu.Item>
-              <Menu.Item onClick={() => set('Duplicate selected')}>Duplicate</Menu.Item>
-              <Menu.Separator />
-              <Menu.Item intent="destructive" ref={confirmDelete} onClick={() => set('Delete confirmed')}>
-                <Menu.Icon>
-                  <Trash2 size={16} />
-                </Menu.Icon>
-                Delete
-              </Menu.Item>
-            </>
-          )}
-        </Menu.Content>
-      </Menu.Root>
+      <Example>
+        <Menu.Root>
+          <Menu.Trigger variant="outline">
+            {long ? 'Projects' : 'Actions'} <ChevronDown size={16} />
+          </Menu.Trigger>
+          <Menu.Content data-length={length}>
+            {long ? (
+              projects.map((project) => (
+                <Menu.Item key={project} onClick={() => set(project + ' selected')}>
+                  {project}
+                </Menu.Item>
+              ))
+            ) : (
+              <>
+                <Menu.Item onClick={() => set('Copy selected')}>
+                  <Menu.Icon>
+                    <Copy size={16} />
+                  </Menu.Icon>
+                  Copy
+                </Menu.Item>
+                <Menu.Item onClick={() => set('Duplicate selected')}>Duplicate</Menu.Item>
+                <Menu.Separator />
+                <Menu.Item intent="destructive" ref={confirmDelete} onClick={() => set('Delete confirmed')}>
+                  <Menu.Icon>
+                    <Trash2 size={16} />
+                  </Menu.Icon>
+                  Delete
+                </Menu.Item>
+              </>
+            )}
+          </Menu.Content>
+        </Menu.Root>
+      </Example>
       <span role="status">{message}</span>
     </div>
   )
@@ -258,29 +265,39 @@ function ButtonGuide() {
       <h3 id="variants">Variants</h3>
       <div className="primitive-demo samples">
         {variants.map((variant) => (
-          <Button key={variant} variant={variant} href="#api-reference">
-            {variant}
-          </Button>
+          <Example key={variant}>
+            <Button key={variant} variant={variant} href="#api-reference">
+              {variant}
+            </Button>
+          </Example>
         ))}
       </div>
       <h3 id="shapes">Shapes</h3>
       <div className="primitive-demo samples">
         {(['circle', 'squircle', 'square'] as const).map((shape) => (
-          <Button key={shape} shape={shape} aria-label={shape + ' example'} href="#api-reference">
-            <Plus size={16} />
-          </Button>
+          <Example key={shape}>
+            <Button key={shape} shape={shape} aria-label={shape + ' example'} href="#api-reference">
+              <Plus size={16} />
+            </Button>
+          </Example>
         ))}
-        <Button href="#api-reference">Rectangle</Button>
-        <Button shape="pill" href="#api-reference">
-          Pill
-        </Button>
+        <Example>
+          <Button href="#api-reference">Rectangle</Button>
+        </Example>
+        <Example>
+          <Button shape="pill" href="#api-reference">
+            Pill
+          </Button>
+        </Example>
       </div>
       <h3 id="sizes">Sizes</h3>
       <div className="primitive-demo samples">
         {sizes.map((size) => (
-          <Button key={size} size={size} variant="secondary" href="#api-reference">
-            {size}
-          </Button>
+          <Example key={size}>
+            <Button key={size} size={size} variant="secondary" href="#api-reference">
+              {size}
+            </Button>
+          </Example>
         ))}
       </div>
       <ButtonReference />

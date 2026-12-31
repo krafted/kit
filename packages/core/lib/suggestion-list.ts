@@ -159,8 +159,17 @@ export class Suggestions {
     const row = this.entries[this.active]
     if (row && this.current) this.pick(row.item, this.current)
   }
+  private complete() {
+    if (!this.current!.text || !this.entries[this.active]) return false
+    this.accept()
+    return true
+  }
   key(key: string) {
     if (!this.current) return false
+    if (key === 'Tab') return this.complete()
+    return this.handle(key)
+  }
+  private handle(key: string) {
     const actions: Record<string, () => void> = {
       ArrowUp: () => this.move(-1),
       ArrowDown: () => this.move(1),

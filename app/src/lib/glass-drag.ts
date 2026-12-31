@@ -10,10 +10,27 @@ function limit(value: number, space: number) {
 }
 export function dragGlass(stage: HTMLElement | null) {
   if (!stage) return
-  return attach(stage)
+  let release: (() => void) | undefined
+  let current: HTMLElement | null = null
+  function sync() {
+    const surface = stage!.querySelector<HTMLElement>('.glass-example')
+    if (surface === current) return
+    dispose(release)
+    current = surface
+    release = surface ? attach(stage!, surface) : undefined
+  }
+  sync()
+  const observer = new MutationObserver(sync)
+  observer.observe(stage, { childList: true, subtree: true })
+  return () => {
+    observer.disconnect()
+    release?.()
+  }
 }
-function attach(stage: HTMLElement) {
-  const surface = stage.querySelector<HTMLElement>('.glass-example')!
+function dispose(fn?: () => void) {
+  fn?.()
+}
+function attach(stage: HTMLElement, surface: HTMLElement) {
   const handle = surface.querySelector('button')!
   const events = new AbortController()
   const { signal } = events

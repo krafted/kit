@@ -1,3 +1,5 @@
+import { Files } from './QueueAttachment'
+import { Example } from './docs/examples/Example'
 import { DraftSuggestions } from './DraftSuggestions'
 import { Hint } from './Hint'
 import { PreviewControls, Choice } from './docs/PreviewControls'
@@ -61,33 +63,36 @@ export function Stage({
   const settings = editSettings(d.editing, selected)
   return (
     <div className="stage">
-      <Composer.Root
-        size={settings.size}
-        glow={glow}
-        onStop={d.busy ? d.stop : undefined}
-        onKeyDownCapture={settings.onKeyDown}
-        onSubmit={(e) => {
-          e.preventDefault()
-          d.send()
-        }}
-      >
-        <Composer.Addon>
-          <DraftSuggestions />
-          {addon ?? <Queue {...d.queue} />}
-        </Composer.Addon>
-        <Composer.Box>
-          <Composer.Input
-            {...settings.input}
-            ref={d.field}
-            value={d.draft}
-            onChange={(e) => d.write(e.target.value)}
-          />
-          <Composer.Toolbar>
-            <Tools say={d.say} attach={d.attach} />
-            <DraftActions d={d} />
-          </Composer.Toolbar>
-        </Composer.Box>
-      </Composer.Root>
+      <Example>
+        <Composer.Root
+          size={settings.size}
+          glow={glow}
+          onStop={d.busy ? d.stop : undefined}
+          onKeyDownCapture={settings.onKeyDown}
+          onSubmit={(e) => {
+            e.preventDefault()
+            d.send()
+          }}
+        >
+          <Composer.Addon>
+            <DraftSuggestions />
+            {addon ?? <Queue {...d.queue} />}
+          </Composer.Addon>
+          <Composer.Box>
+            <Files draft files={d.files} />
+            <Composer.Input
+              {...settings.input}
+              ref={d.field}
+              value={d.draft}
+              onChange={(e) => d.write(e.target.value)}
+            />
+            <Composer.Toolbar>
+              <Tools say={d.say} attach={(files) => d.attach([...d.files, ...files])} />
+              {draftActions({ d })}
+            </Composer.Toolbar>
+          </Composer.Box>
+        </Composer.Root>
+      </Example>
       <span className="notice" role="status">
         {d.notice}
       </span>
@@ -129,8 +134,13 @@ function Tools({ say, attach }: { attach: (files: File[]) => void; say: (text: s
   )
 }
 type DemoState = ReturnType<typeof useDemo>
+function nativeKey(e: React.KeyboardEvent | KeyboardEvent) {
+  return 'nativeEvent' in e ? e.nativeEvent : e
+}
 function cancelOnEscape(e: React.KeyboardEvent, editing: DemoState['editing']) {
-  if (e.key !== 'Escape' || e.nativeEvent.isComposing) return
+  const keyboard = nativeKey(e)
+  if (keyboard.key !== 'Escape') return
+  if (keyboard.isComposing) return
   cancelEdit(e, editing)
 }
 function cancelEdit(e: React.KeyboardEvent, editing: DemoState['editing']) {
@@ -138,7 +148,7 @@ function cancelEdit(e: React.KeyboardEvent, editing: DemoState['editing']) {
   e.preventDefault()
   editing.cancel()
 }
-function DraftActions({ d }: { d: DemoState }) {
+function draftActions({ d }: { d: DemoState }) {
   if (!d.editing.active)
     return (
       <>
@@ -148,12 +158,16 @@ function DraftActions({ d }: { d: DemoState }) {
     )
   return (
     <span className="edit-actions">
-      <Button size="sm" variant="ghost" shape="pill" onClick={d.editing.cancel}>
-        Cancel
-      </Button>
-      <Button size="sm" variant="primary" shape="pill" type="submit" disabled={!d.draft.trim()}>
-        Save
-      </Button>
+      <Example>
+        <Button size="sm" variant="ghost" shape="pill" onClick={d.editing.cancel}>
+          Cancel
+        </Button>
+      </Example>
+      <Example>
+        <Button size="sm" variant="primary" shape="pill" type="submit" disabled={!d.draft.trim()}>
+          Save
+        </Button>
+      </Example>
     </span>
   )
 }
