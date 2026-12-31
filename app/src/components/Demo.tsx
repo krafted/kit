@@ -4,7 +4,7 @@ import { PreviewControls, Choice } from './docs/PreviewControls'
 import { Button } from '@kit/react/button'
 import { Composer } from '@kit/react/composer'
 import { ModelPicker } from './model-picker/ModelPicker'
-import { Pencil, Plus, RotateCcw } from 'lucide-react'
+import { Plus, RotateCcw } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { useDemo } from '../lib/useDemo'
 import { Queue } from './Queue'
@@ -37,14 +37,6 @@ export function Demo({ children, onReset, glow, size, onSize }: Props) {
       <Stage d={d} selected={selected} glow={active} />
       <ComposerControls value={selected} select={select} glow={active} toggle={setLight} reset={reset} />
     </section>
-  )
-}
-function EditHeader({ d, addon }: { d: DemoState; addon?: ReactNode }) {
-  if (!d.editing.active) return addon ?? <Queue {...d.queue} />
-  return (
-    <div className="editing-message" role="status">
-      <Pencil size={14} aria-hidden /> Editing message {d.editing.position} of {d.queue.entries.length}
-    </div>
   )
 }
 function editSettings(editing: DemoState['editing'], selected: Size) {
@@ -81,7 +73,7 @@ export function Stage({
       >
         <Composer.Addon>
           <DraftSuggestions />
-          <EditHeader d={d} addon={addon} />
+          {addon ?? <Queue {...d.queue} />}
         </Composer.Addon>
         <Composer.Box>
           <Composer.Input

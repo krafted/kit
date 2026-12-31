@@ -10,7 +10,7 @@ export function useDemo(seed = initial) {
   const [entries, set] = useState(seed)
   const [busy, run] = useState(true)
   const [notice, say] = useState('')
-  const editing = useEdit(entries, set, say)
+  const editing = useEdit(set, say)
   const field = useRef<HTMLTextAreaElement>(null)
   const send = useSend(compose, busy, run, set, say)
   const reorder = (from: number, to: number) => set((list) => moveItem(list, from, to))
@@ -37,7 +37,7 @@ export function useDemo(seed = initial) {
   useLayoutEffect(() => {
     if (editing.active) field.current?.focus()
   }, [editing.active])
-  const queue = { entries, remove, edit: editing.start, steer, reorder }
+  const queue = { entries, remove, editingId: editing.id, edit: editing.start, steer, reorder }
   const active = editing.active ? { ...editing, send: editing.save } : { ...compose, send }
   return { ...active, queue, busy, stop, field, reset, notice, say, editing }
 }
@@ -64,11 +64,7 @@ function useSend(
   }
 }
 
-function useEdit(
-  entries: Entry[],
-  set: React.Dispatch<React.SetStateAction<Entry[]>>,
-  say: (message: string) => void,
-) {
+function useEdit(set: React.Dispatch<React.SetStateAction<Entry[]>>, say: (message: string) => void) {
   const [id, select] = useState<number>()
   const edit = useDraft()
   function start(entry: Entry) {
@@ -90,8 +86,7 @@ function useEdit(
     edit.clear()
     say('Message saved')
   }
-  const position = entries.findIndex((entry) => entry.id === id) + 1
-  return { ...edit, active: id !== undefined, start, cancel, save, position }
+  return { ...edit, active: id !== undefined, start, cancel, save, id }
 }
 
 export function moveItem<T>(items: T[], from: number, to: number) {

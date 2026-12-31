@@ -191,14 +191,18 @@
   }
 }
 
-.editing-message {
-  display: flex;
+.queue-editing {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 38px;
-  padding-inline: 17px;
-  font-size: var(--text-sm);
-  color: var(--subtle-foreground);
+  flex: none;
+  gap: 5px;
+  padding-inline: 6px;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+.queue-action:disabled {
+  opacity: var(--disabled);
+  pointer-events: none;
 }
 .edit-actions {
   display: inline-flex;
