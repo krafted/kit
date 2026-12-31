@@ -1,3 +1,4 @@
+import { contextSample } from './usage'
 import { Example, js } from './native'
 import { repeat, conditional } from './collections'
 import { samples } from './samples'
@@ -13,7 +14,7 @@ function suggestionMenu(e: Example) {
     group,
     detail,
   }))
-  e.data.push('const suggestions = ' + JSON.stringify(items, null, 2))
+  e.data.push('const suggestions = [\n  ' + items.map((item) => JSON.stringify(item)).join(',\n  ') + '\n]')
   return e.tag('SuggestionMenu', { items: js('suggestions') })
 }
 function attachments(e: Example) {
@@ -62,17 +63,23 @@ function tools(e: Example) {
   const menu = t(
     'Menu.Root',
     {},
-    t('Menu.Trigger', { variant: 'ghost', size: 'sm' }, e.text(model.value)),
+    t(
+      'Menu.Trigger',
+      { variant: 'ghost', size: 'sm', 'aria-label': js(model.value) },
+      '✽',
+      e.options.Size === 'compact' ? '' : e.text(model.value),
+      '⌄',
+    ),
     t('Menu.Content', {}, ...choices),
   )
   return t(
     'span',
-    { style: 'display:flex; gap:1px' },
+    { class: 'ak-tools' },
     t(
       'label',
       { 'aria-label': 'Choose local attachment' },
       '+',
-      t('input', { type: 'file', hidden: true, multiple: true }),
+      t('input', { type: 'file', name: 'attachments', hidden: true, multiple: true }),
     ),
     menu,
   )
@@ -114,6 +121,11 @@ function draft(e: Example) {
   const onInput = js(param + ' => { ' + text.set(value) + ' }')
   return { suggestion, input: e.tag('Composer.Input', { onInput, 'aria-label': 'Message' }) }
 }
+function context(e: Example) {
+  if (e.options.Context === 'off') return ''
+  e.data.push('const usage = ' + JSON.stringify(contextSample(e.options.Context), null, 2))
+  return e.tag('Composer.Context', { usage: js('usage') })
+}
 function glowing(glow: string, survey?: string) {
   return !survey && glow !== 'off'
 }
@@ -122,18 +134,7 @@ export function composer(e: Example, survey?: string) {
   const addon = t('Composer.Addon', {}, suggestionMenu(e), survey ?? queue(e))
   const strip = o.Attachments === 'on' ? attachments(e) : ''
   const { suggestion, input } = draft(e)
-  const bar = t(
-    'Composer.Toolbar',
-    {},
-    tools(e),
-    t('span', {
-      role: 'img',
-      'aria-label': 'Activity',
-      style:
-        'margin-inline-start:auto; width:18px; height:18px; border:2px solid var(--divider); border-radius:50%',
-    }),
-    t('Composer.Action'),
-  )
+  const bar = t('Composer.Toolbar', {}, tools(e), context(e), t('Composer.Action'))
   const props = {
     size: o.Size,
     glow: glowing(o.Glow, survey),

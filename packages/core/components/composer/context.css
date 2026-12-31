@@ -1,0 +1,95 @@
+kit-composer-context {
+  display: contents;
+}
+.ak-bar .ak-context {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 30px;
+  flex: none;
+  margin-inline-start: auto;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ak-context > i {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  mask: radial-gradient(closest-side, transparent 74%, black 80%);
+}
+.ak-bar:has(.ak-context) .ak-action {
+  margin-inline-start: 0;
+}
+.ak-context-panel[popover] {
+  --glass-tint: color-mix(in srgb, var(--glass-panel-tint) 48%,var(--popover));
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: min(384px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 20px;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--text-sm, 14px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-align: start;
+}
+.ak-context-panel :is(div, footer > div) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 3px;
+}
+.ak-context-panel :is(strong + div, span:last-child) {
+  color: var(--muted-foreground);
+}
+.ak-context-panel span:last-child {
+  margin-inline-start: auto;
+}
+.ak-context-panel [data-warning] span:first-child {
+  color: var(--destructive, #f54d52);
+}
+.ak-context-panel .ak-budget {
+  padding: 0;
+  height: 8px;
+  margin-block: 6px;
+  border-radius: 8px;
+  gap: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ak-budget i {
+  height: 100%;
+}
+.ak-context-panel div[data-part] i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+.ak-context-panel footer:empty {
+  display: none;
+}
+.ak-context-panel footer {
+  border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  margin: 10px -14px -3px;
+  padding: 8px 14px 0;
+}
+.ak-context-panel [data-muted] {
+  opacity: 0.36;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ak-context-panel [data-part] {
+    transition: opacity 130ms ease;
+  }
+}

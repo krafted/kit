@@ -13,18 +13,20 @@ function Details() {
       <h3>Compact mode</h3>
       <p>
         Set <code>size="compact"</code> to start with a single row. As you type, the field grows above the
-        toolbar for up to eight lines before scrolling. Clear the text to collapse it. In both sizes, a fade
-        at the top or bottom indicates more text in that direction.
+        toolbar for up to eight lines before scrolling. Wrap leading toolbar controls in{' '}
+        <code>span.ak-tools</code> to place them before the empty field. Clear the text to collapse it. In
+        both sizes, a fade at the top or bottom indicates more text in that direction.
       </p>
       <Completions />
+      <ContextDetails />
       <h3>Attachments</h3>
       <p>
         To preview attachments, install <a href="/docs/lightbox">Lightbox</a> and put a{' '}
         <code>Lightbox.Root</code> with the class <code>ak-attachments</code> before{' '}
         <code>Composer.Input</code> inside <code>Composer.Box</code>. Add one <code>Lightbox.Trigger</code>{' '}
         per image or video, with a thumbnail inside. Omit the group when the draft has no attachments. Set
-        Attachments to On to try the scrolling strip or use the plus button to select local files. For
-        removal, wrap each thumbnail in <code>span.ak-attachment</code> and put a named
+        Attachments to On to preview two photos or use the plus button to select local files. For removal,
+        wrap each thumbnail in <code>span.ak-attachment</code> and put a named
         <code> button.ak-remove</code> beside the trigger. Use <code>type="button"</code> and remove the item
         from your draft on click.
       </p>
@@ -45,6 +47,28 @@ function Details() {
         motion keeps the outline still.
       </p>
       <Accessibility />
+    </>
+  )
+}
+function ContextDetails() {
+  return (
+    <>
+      <h3>Context and cost</h3>
+      <p>
+        Place <code>Composer.Context</code> before <code>Composer.Action</code> in the toolbar. In Lit, use{' '}
+        <code>kit-composer-context</code> with a <code>.usage</code> property. Omit the component to hide the
+        ring.
+      </p>
+      <p>
+        Pass <code>usage</code> with a token <code>capacity</code> and a list of <code>segments</code>. Each
+        segment has a <code>label</code>, a token count in <code>tokens</code> and an optional CSS{' '}
+        <code>color</code>. The ring turns red at 90% by default. Set <code>warningAt</code> to a fraction
+        between 0 and 1 to change that threshold.
+      </p>
+      <p>
+        Supply <code>totalTokens</code> and a formatted <code>cost</code> string to show session totals.
+        Hover, focus or tap the ring to inspect the breakdown. Press Escape to close it.
+      </p>
     </>
   )
 }

@@ -14,6 +14,7 @@ import {
 } from 'vue'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
+import { contextRing, contextLabel, type ContextUsage } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 const Turn: InjectionKey<() => (() => void) | undefined> = Symbol('turn')
@@ -123,4 +124,29 @@ function glyph(stop: boolean) {
         }),
   ])
 }
-export const Composer = { Root, Addon: layer('ak-addon'), Box, Input, Toolbar: layer('ak-bar'), Action }
+const Context = defineComponent({
+  props: { usage: { type: Object as PropType<ContextUsage>, required: true } },
+  setup(props) {
+    return () =>
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'ak-context',
+          'aria-expanded': 'false',
+          'aria-label': contextLabel(props.usage),
+          'data-context-usage': JSON.stringify(props.usage),
+        },
+        h('i', { style: { background: contextRing(props.usage) } }),
+      )
+  },
+})
+export const Composer = {
+  Context,
+  Root,
+  Addon: layer('ak-addon'),
+  Box,
+  Input,
+  Toolbar: layer('ak-bar'),
+  Action,
+}

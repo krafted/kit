@@ -2,6 +2,7 @@ import { Kbd } from '../kbd/kbd'
 import { ref, on, type Handle, type Props } from 'remix/component'
 import { submitOnEnter, actionAttributes } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout } from '@kit/core/layout'
+import { contextRing, contextLabel, type ContextUsage } from '@kit/core/layout'
 import '@kit/core/composer.css'
 export type ComposerProps = Props<'form'> & {
   onStop?: () => void
@@ -89,7 +90,20 @@ function Action(h: Handle<Props<'button'>>) {
     )
   }
 }
-export const Composer = { Root, Box, Addon, Toolbar, Input, Action }
+function Context(h: Handle<{ usage: ContextUsage }>) {
+  return () => (
+    <button
+      type="button"
+      class="ak-context"
+      aria-label={contextLabel(h.props.usage)}
+      aria-expanded="false"
+      data-context-usage={JSON.stringify(h.props.usage)}
+    >
+      <i style={{ background: contextRing(h.props.usage) }} />
+    </button>
+  )
+}
+export const Composer = { Context, Root, Box, Addon, Toolbar, Input, Action }
 function glyph(stop: boolean) {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16">

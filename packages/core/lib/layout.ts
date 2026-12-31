@@ -1,8 +1,18 @@
+import { contextEvents } from './context'
+export { contextLabel, contextRing, type ContextUsage } from './context'
 import { connectCompletion } from './completion'
 import { observeOrbit } from './orbit'
 import { connectGlass, glassClass } from '../components/glass/glass'
 export const boxClass = 'ak-box ' + glassClass
 
+function connectInputs(form: HTMLElement) {
+  const completion = connectCompletion(form)
+  const context = contextEvents(form)
+  return () => {
+    completion()
+    context()
+  }
+}
 function observeBox(form: HTMLElement) {
   let box: HTMLElement | null = null
   let release = () => {}
@@ -19,7 +29,7 @@ function observeBox(form: HTMLElement) {
 // Observe the private halo node so consumer refs on the form and field stay untouched.
 export function observeLayout(anchor: Element) {
   const form = anchor.closest('form')!
-  const release = connectCompletion(form)
+  const release = connectInputs(form)
   const cancel = enableMotion(form)
   const orbit = observeOrbit(form)
   const box = observeBox(form)
@@ -55,6 +65,7 @@ export function observeLayout(anchor: Element) {
   refresh()
   return () => {
     release()
+
     cancel()
     orbit.disconnect()
     box.disconnect()

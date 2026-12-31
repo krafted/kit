@@ -4,6 +4,7 @@ import { html, nothing, svg } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout } from '@kit/core/layout'
+import { contextRing, contextLabel, type ContextUsage } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 export class KitComposer extends LightElement {
@@ -136,6 +137,24 @@ export class KitComposerAction extends LightElement {
     </button>`
   }
 }
+export class KitComposerContext extends LightElement {
+  static properties = { usage: { attribute: false } }
+  declare usage: ContextUsage
+  protected render() {
+    if (!this.usage) return nothing
+    return html`<button
+      type="button"
+      class="ak-context"
+      aria-label=${this.label ?? contextLabel(this.usage)}
+      aria-describedby=${ifDefined(this.descriptionId)}
+      aria-expanded="false"
+      data-context-usage=${JSON.stringify(this.usage)}
+    >
+      <i style=${'background:' + contextRing(this.usage)}></i>
+    </button>`
+  }
+}
+define('kit-composer-context', KitComposerContext)
 define('kit-composer', KitComposer)
 define('kit-composer-addon', KitComposerAddon)
 define('kit-composer-box', KitComposerBox)
@@ -150,6 +169,7 @@ function glyph(stop: boolean) {
 
 declare global {
   interface HTMLElementTagNameMap {
+    'kit-composer-context': KitComposerContext
     'kit-composer': KitComposer
     'kit-composer-addon': KitComposerAddon
     'kit-composer-box': KitComposerBox

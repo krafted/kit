@@ -16,6 +16,18 @@ const server = Bun.serve({
 })
 const browser = await chromium.launch()
 const failures: string[] = []
+async function contextRing(page: Page) {
+  const ring = page.locator('article .ak-context').first()
+  await ring.hover()
+  const panel = page.locator('.ak-context-panel:popover-open')
+  await panel.locator('div[data-part]').first().hover()
+  assert.equal(await panel.locator('[data-muted]').count(), 6)
+  await panel.locator('.ak-budget i').nth(1).hover()
+  assert.equal(await panel.locator('div[data-part]:not([data-muted])').getAttribute('data-part'), '1')
+  await page.keyboard.press('Escape')
+  await panel.waitFor({ state: 'detached' })
+  await page.mouse.move(0, 0)
+}
 async function composer(page: Page) {
   const stage = page.locator('article .example .stage').first()
   await stage.locator('.ak-editor').waitFor()
@@ -28,6 +40,7 @@ async function composer(page: Page) {
     }),
     undefined,
   )
+  await contextRing(page)
   await page.keyboard.type('Rev')
   await stage.locator('.ak-completion kbd').waitFor()
   await page.keyboard.press('Tab')

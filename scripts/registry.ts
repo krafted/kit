@@ -157,6 +157,9 @@ function shared(component: string) {
     return Promise.all([
       read('lib/completion.ts', 'packages/core/lib/completion.ts'),
       read('lib/orbit.ts', 'packages/core/lib/orbit.ts'),
+      read('lib/context.ts', 'packages/core/lib/context.ts'),
+      read('lib/anchor.ts', 'packages/core/lib/anchor.ts'),
+      read('context.css', dir + 'context.css'),
       read('lib/layout.ts', 'packages/core/lib/layout.ts'),
       read('lib/keyboard.ts', 'packages/core/lib/keyboard.ts'),
       read('composer.css', dir + 'composer.css'),

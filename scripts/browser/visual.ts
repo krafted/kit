@@ -46,7 +46,7 @@ async function load(page: Page, index: number, name: string) {
   // The selected framework and source snippet differ behind translucent overlays.
   await page.addStyleTag({
     content:
-      '*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}.framework-picker,.example .source{visibility:hidden}',
+      '*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}.framework-picker,.example .demo-source{visibility:hidden}',
   })
   await page.evaluate(() => document.fonts.ready)
 }
@@ -181,6 +181,14 @@ async function strip() {
         count - 1,
       )
       await page.mouse.move(0, 0)
+    }),
+  )
+  await Promise.all(
+    pages.map(async (page) => {
+      await page
+        .getByRole('button', { name: 'Reset example' })
+        .evaluate((button) => (button as HTMLElement).click())
+      await page.locator('article .ak-attachments').waitFor({ state: 'detached' })
     }),
   )
 }

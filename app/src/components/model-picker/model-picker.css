@@ -4,14 +4,13 @@
 .model[aria-expanded='true'] {
   box-shadow: 0 0 0 1px #777;
 }
-@container (max-width:540px) {
-  .ak-composer[data-size='compact']:not([data-filled]) .model > span {
-    display: none;
-  }
-  .ak-composer[data-size='compact']:not([data-filled]) .model {
-    padding-inline: 5px;
-    gap: 3px;
-  }
+
+.ak-composer[data-size='compact'] .model > span {
+  display: none;
+}
+.ak-composer[data-size='compact'] .model {
+  padding-inline: 5px;
+  gap: 3px;
 }
 .model-check {
   display: inline-flex;

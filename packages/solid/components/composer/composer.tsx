@@ -2,6 +2,7 @@ import { Kbd } from '../kbd/kbd'
 import { createEffect, onMount, onCleanup, createContext, useContext, splitProps, type JSX } from 'solid-js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
+import { contextRing, contextLabel, type ContextUsage } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
@@ -125,7 +126,20 @@ function Action(props: Button) {
     </button>
   )
 }
-export const Composer = { Root, Addon, Box, Input, Toolbar, Action }
+function Context(props: { usage: ContextUsage }) {
+  return (
+    <button
+      type="button"
+      class="ak-context"
+      aria-label={contextLabel(props.usage)}
+      aria-expanded="false"
+      data-context-usage={JSON.stringify(props.usage)}
+    >
+      <i style={{ background: contextRing(props.usage) }} />
+    </button>
+  )
+}
+export const Composer = { Context, Root, Addon, Box, Input, Toolbar, Action }
 function Glyph(props: { stop: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16">

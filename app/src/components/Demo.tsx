@@ -1,3 +1,4 @@
+import { contextSample, type ContextMode } from '../lib/examples/usage'
 import { Files } from './QueueAttachment'
 import { Example } from './docs/examples/Example'
 import { DraftSuggestions } from './DraftSuggestions'
@@ -59,13 +60,14 @@ function exampleSuffix(text: string) {
   return sentence.slice(text.length)
 }
 type StageProps = {
+  context?: ContextMode
   assist?: boolean
   addon?: ReactNode
   d: ReturnType<typeof useDemo>
   selected: Size
   glow?: boolean
 }
-export function Stage({ d, addon, assist, selected, glow }: StageProps) {
+export function Stage({ d, context, addon, assist, selected, glow }: StageProps) {
   const settings = editSettings(d.editing, selected)
   return (
     <div className="stage">
@@ -96,7 +98,7 @@ export function Stage({ d, addon, assist, selected, glow }: StageProps) {
             />
             <Composer.Toolbar>
               <Tools say={d.say} attach={(files) => d.attach([...d.files, ...files])} />
-              {draftActions({ d })}
+              {draftActions(d, context)}
             </Composer.Toolbar>
           </Composer.Box>
         </Composer.Root>
@@ -123,7 +125,7 @@ function Tools({ say, attach }: { attach: (files: File[]) => void; say: (text: s
           e.target.value = ''
         }}
       />
-      <span className="composer-tools">
+      <span className="ak-tools">
         <Hint label="Choose local attachment">
           <Button
             variant="ghost"
@@ -156,11 +158,11 @@ function cancelEdit(e: React.KeyboardEvent, editing: DemoState['editing']) {
   e.preventDefault()
   editing.cancel()
 }
-function draftActions({ d }: { d: DemoState }) {
+function draftActions(d: DemoState, context?: ContextMode) {
   if (!d.editing.active)
     return (
       <>
-        <span className="meter" role="img" aria-label={d.busy ? 'Generating' : 'Idle'} />
+        {context !== 'off' && <Composer.Context usage={contextSample(context)} />}
         <Composer.Action />
       </>
     )

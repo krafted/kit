@@ -67,52 +67,6 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.composer-tools {
-  display: inline-flex;
-  align-items: center;
-  gap: 1px;
-  flex: none;
-}
-.stage .ak-composer[data-size='compact']:not([data-filled]) {
-  & > .ak-box {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    column-gap: 4px;
-  }
-  & .ak-bar {
-    display: contents;
-  }
-  & .ak-box:has(.ak-attachments) {
-    --tools-row: 2;
-  }
-  & .composer-tools {
-    grid-column: 1;
-    grid-row: var(--tools-row, 1);
-  }
-  & .ak-box :is(.ak-editor, textarea) {
-    grid-column: 2;
-    padding-inline: 4px;
-  }
-  & .meter {
-    grid-column: 3;
-    grid-row: var(--tools-row, 1);
-    align-self: center;
-  }
-  & .ak-action {
-    grid-column: 4;
-    grid-row: var(--tools-row, 1);
-  }
-}
-.meter {
-  margin-left: auto;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--soft);
-  border-radius: 100%;
-}
-.ak-bar > .meter + .ak-action,
-.ak-bar > .meter + kit-composer-action > .ak-action {
-  margin-left: 4px;
-}
 .notice {
   position: absolute;
   bottom: 8px;
@@ -154,21 +108,6 @@
   .queue-actions :is(button.queue-action, kit-menu-trigger.queue-action > button) svg {
     width: 14px;
     height: 14px;
-  }
-  .ak-composer[data-size='compact']:not([data-filled]) .meter {
-    display: none;
-  }
-}
-@container (max-width:360px) {
-  .ak-bar {
-    gap: 3px;
-  }
-  .meter {
-    display: none;
-  }
-  .ak-bar > .meter + .ak-action,
-  .ak-bar > .meter + kit-composer-action > .ak-action {
-    margin-left: auto;
   }
 }
 @media (max-width: 700px) {

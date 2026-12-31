@@ -1,4 +1,5 @@
 @import '../../theme.css';
+@import './context.css';
 
 .ak-composer {
   --ak-radius: var(--radius-xl);
@@ -364,6 +365,16 @@
   color: var(--muted-foreground);
   z-index: 1;
 }
+.ak-composer[data-size='compact']:not([data-filled]) .ak-completion[data-visible] {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.ak-composer[data-size='compact']:not([data-filled]) .ak-completion > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .ak-completion:not([data-visible]) {
   display: none;
 }
@@ -419,4 +430,39 @@
 }
 .ak-box:has(.ak-completion[data-visible]) .ak-prompt {
   visibility: hidden;
+}
+.ak-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+}
+.ak-composer:has(.ak-tools)[data-size='compact']:not([data-filled]) {
+  & > .ak-box {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    column-gap: 4px;
+  }
+  & .ak-bar {
+    display: contents;
+  }
+  & .ak-box:has(.ak-attachments) {
+    --tools-row: 2;
+  }
+  & .ak-tools {
+    grid-column: 1;
+    grid-row: var(--tools-row, 1);
+  }
+  & .ak-box :is(.ak-editor, textarea) {
+    grid-column: 2;
+    padding-inline: 4px;
+  }
+  & .ak-context {
+    grid-column: 3;
+    grid-row: var(--tools-row, 1);
+    align-self: center;
+  }
+  & .ak-action {
+    grid-column: 4;
+    grid-row: var(--tools-row, 1);
+  }
 }

@@ -17,6 +17,7 @@ const specs: Record<string, Record<string, Spec>> = {
     Addon: ['div', 'Queue, questionnaire or suggestions above the box.'],
     Box: ['div', 'Attachment strip, input and toolbar.'],
     Input: ['textarea', '', 'input change keydown'],
+    Context: ['button'],
     Toolbar: ['div', 'Tools and the primary action.'],
     Action: ['button', 'Optional replacement for the send or stop icon.', 'click'],
   },

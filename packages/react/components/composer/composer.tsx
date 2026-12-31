@@ -3,6 +3,7 @@ import { Kbd } from '../kbd/kbd'
 import { createContext, use, useLayoutEffect, useRef, type ComponentProps } from 'react'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
+import { contextRing, contextLabel, type ContextUsage } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 const Suggestion = createContext<string | undefined>(undefined)
@@ -94,7 +95,20 @@ function Action({ children, className = '', onClick, ...props }: ComponentProps<
     </button>
   )
 }
-export const Composer = { Root, Addon, Box, Input, Toolbar, Action }
+function Context({ usage }: { usage: ContextUsage }) {
+  return (
+    <button
+      type="button"
+      className="ak-context"
+      aria-label={contextLabel(usage)}
+      aria-expanded="false"
+      data-context-usage={JSON.stringify(usage)}
+    >
+      <i style={{ background: contextRing(usage) }} />
+    </button>
+  )
+}
+export const Composer = { Context, Root, Addon, Box, Input, Toolbar, Action }
 function Glyph({ stop }: { stop: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16">
