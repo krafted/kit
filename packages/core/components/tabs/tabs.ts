@@ -1,4 +1,4 @@
-import { swipePreviews } from '../../lib/tab-preview'
+import { swipePreviews } from '../../lib/list-preview'
 import '../../theme.css'
 import { arrange, connectOrder, itemOf, triggers, type OrderChange } from '../../lib/tab-order'
 import { placePanel } from '../../lib/anchor'
@@ -94,7 +94,7 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
   let selected: Tab | undefined
   let index = 0
   const fade = scrollEdges(list, signal)
-  swipePreviews(list, signal)
+  swipePreviews(list, signal, previewFor)
   const dismiss = previews(list, signal)
   const highlight = trackHighlight(list, signal)
   function apply(next?: Tab) {
@@ -372,6 +372,12 @@ function destination(list: HTMLElement, tabs: Tab[], key: string, i: number) {
   const index = edges[key] ?? (i + arrows[key] + tabs.length) % tabs.length
   return tabs[index]
 }
+function previewFor(target: Element) {
+  if (target.closest('[data-dragging],[data-tabs-close],[data-tabs-scroll],[data-kit-tip-trigger]')) return
+  const item = target.closest('[data-tabs-item]')
+  return item?.querySelector<HTMLElement>('[data-tabs-preview]')
+}
+
 function previews(list: HTMLElement, signal: AbortSignal) {
   let card: HTMLElement | undefined
   let timer: number | undefined

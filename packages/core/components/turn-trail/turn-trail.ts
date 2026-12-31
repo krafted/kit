@@ -1,4 +1,5 @@
 import '../../theme.css'
+import { swipePreviews } from '../../lib/list-preview'
 import { placePanel } from '../../lib/anchor'
 import {
   horizontal,
@@ -40,6 +41,7 @@ export function connectTrail(root: HTMLElement, select: (value: string) => void)
   glassPopovers(root, events.signal)
   const { signal } = events
 
+  swipePreviews(root, signal, segmentPreview)
   const preview = previews(root, signal)
   const fade = scrollEdges(root, signal)
   root.addEventListener('wheel', (event) => wheel(root, event), { signal, passive: false })
@@ -288,6 +290,10 @@ function reveal(root: HTMLElement, mark: Mark) {
   const margin = Math.min(fadeLength(total), Math.max(0, (total - length) / 2))
   const next = clamp(current, pos + length + margin - total, pos - margin)
   setOffset(root, next)
+}
+function segmentPreview(element: Element) {
+  const mark = element.closest<Mark>('button[data-value]:enabled')
+  return mark?.querySelector<HTMLElement>(':scope > [popover]')
 }
 function previews(root: HTMLElement, signal: AbortSignal) {
   let card: HTMLElement | undefined

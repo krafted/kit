@@ -1,3 +1,4 @@
+import { finger } from './drag-contract'
 import { it, expect, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 type Mount = (host: HTMLElement, values: string[], select: (value: string) => void) => () => void
@@ -26,6 +27,7 @@ async function ready(frame: HTMLElement) {
   return frame.querySelector<HTMLElement>('nav, [role=navigation]')!
 }
 export function trailTests(mount: Mount) {
+  swipeTests(mount)
   it('scales marks and follows the leading visible turn in each direction', async () => {
     const { frame, chat, dispose } = fixture(mount)
     try {
@@ -123,4 +125,34 @@ function checkTrailColors(nav: HTMLElement, first: HTMLElement, second: HTMLElem
   nav.style.colorScheme = 'dark'
   expect(getComputedStyle(first, '::before').backgroundColor).toBe('rgb(184, 184, 184)')
   expect(getComputedStyle(second, '::before').backgroundColor).toBe('rgb(68, 68, 68)')
+}
+
+function swipeTests(mount: Mount) {
+  it('previews turns on swipe-in without selecting or intercepting direct scrolling', async () => {
+    const { frame, chat, select, dispose } = fixture(mount)
+    try {
+      const nav = await ready(frame)
+      const marks = nav.querySelectorAll('button')
+      const opened = () => nav.querySelector(':popover-open')?.textContent
+      const direct = finger(marks[4])
+      direct('start', marks[4])
+      expect(direct('move', marks[5])).toBe(false)
+      await new Promise(requestAnimationFrame)
+      expect(opened()).toBeUndefined()
+      direct('end', marks[5])
+      const swipe = finger(chat)
+      swipe('start', chat)
+      expect(swipe('move', marks[4])).toBe(false)
+      await expect.poll(opened).toBe('Preview 4')
+      swipe('move', marks[0])
+      await expect.poll(opened).toBe('Preview 0')
+      swipe('end', marks[0])
+      expect(opened()).toBeUndefined()
+      expect(select).not.toHaveBeenCalled()
+      marks[4].click()
+      expect(select).toHaveBeenCalledExactlyOnceWith('4')
+    } finally {
+      dispose()
+    }
+  })
 }
