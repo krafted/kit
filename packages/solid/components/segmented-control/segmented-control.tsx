@@ -1,7 +1,7 @@
 import { onMount, onCleanup, splitProps, type JSX } from 'solid-js'
-import { classes, connectSegments, type SegmentOptions } from '@kit/core/segmented-control'
+import { classes, segmentClass, connectSegments, type SegmentOptions } from '@kit/core/segmented-control'
 function Root(props: JSX.HTMLAttributes<HTMLDivElement> & SegmentOptions) {
-  const [local, rest] = splitProps(props, ['value', 'defaultValue', 'onValueChange', 'class'])
+  const [local, rest] = splitProps(props, ['material', 'value', 'defaultValue', 'onValueChange', 'class'])
   let root!: HTMLDivElement
   onMount(() => onCleanup(connectSegments(root, (v) => local.onValueChange?.(v))))
   return (
@@ -14,7 +14,7 @@ function Root(props: JSX.HTMLAttributes<HTMLDivElement> & SegmentOptions) {
       data-segments=""
       data-default={local.defaultValue}
       data-value={local.value}
-      class={classes.root + ' ' + (local.class ?? '')}
+      class={segmentClass(local.material) + ' ' + (local.class ?? '')}
     />
   )
 }

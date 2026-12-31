@@ -1,0 +1,106 @@
+.kit-toolbar {
+  --toolbar-pad: 5px;
+  --toolbar-control: 34px;
+  --toolbar-gap: 5px;
+  --glass-blur: 14px;
+  --glass-tint: color-mix(in srgb,var(--popover) 84%, transparent);
+  --glass-shadow: inset 0 1px 0 light-dark(#fffd,#ffffff15), 0 2px 4px #00000009, 0 6px 18px -6px #0003;
+  color: var(--foreground);
+  border: 1px solid light-dark(#0002, #ffffff26);
+  border-radius: calc(var(--radius-md) + var(--toolbar-pad) + 1px);
+  padding: var(--toolbar-pad);
+  gap: var(--toolbar-gap);
+  justify-content: center;
+  font: var(--text-sm)/1.3 var(--font-sans);
+}
+.kit-toolbar:not(.kit-glass) {
+  background: var(--popover);
+  box-shadow: var(--glass-shadow);
+}
+.kit-toolbar[data-size='compact'] {
+  --toolbar-pad: 3px;
+  --toolbar-control: 28px;
+  --toolbar-gap: 3px;
+}
+.kit-toolbar-group {
+  min-width: 0;
+  justify-content: center;
+}
+.kit-toolbar-separator {
+  width: 1px;
+  height: calc(var(--toolbar-control) - 12px);
+  margin-inline: 2px;
+}
+.kit-toolbar[aria-orientation='vertical'],
+.kit-toolbar[aria-orientation='vertical'] .kit-toolbar-group {
+  flex-direction: column;
+}
+.kit-toolbar[aria-orientation='vertical'] .kit-toolbar-separator {
+  height: 1px;
+  width: calc(100% - 12px);
+  margin: 2px 0;
+}
+.kit-toolbar :is(button, [role='button'], input, select, a[href]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.kit-toolbar :where(button, a[href], [role='button']) {
+  touch-action: manipulation;
+}
+.kit-toolbar :where(button:not([data-slot]):not([role]), [data-variant='ghost']) {
+  min-block-size: var(--toolbar-control);
+  min-inline-size: var(--toolbar-control);
+  border-radius: var(--radius-md);
+}
+.kit-toolbar button:not([data-slot]):not([role]) {
+  color: inherit;
+  font: inherit;
+  border: none;
+  background: transparent;
+  padding: 0 8px;
+}
+.kit-toolbar button:not([data-slot]):not([role]):enabled:hover {
+  background: var(--control-fill);
+}
+.kit-toolbar button:not([data-slot]):not([role]):is(:active, [aria-pressed='true']) {
+  background: var(--divider);
+}
+.kit-toolbar button:not([data-slot]):not([role]):disabled {
+  opacity: var(--disabled);
+}
+@media (forced-colors: active) {
+  .kit-toolbar.kit-toolbar {
+    border-color: CanvasText;
+    box-shadow: none;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .kit-toolbar .kit-toolbar-separator {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .kit-toolbar :is(button, [role='button'], input, select, a[href]):focus-visible {
+    outline-color: Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kit-toolbar :is(button, input, select) {
+    transition: none;
+  }
+}
+.kit-toolbar[data-material='flat'] {
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: none;
+}
+.kit-toolbar [data-slot='button'][data-variant='ghost'] {
+  --kit-height: var(--toolbar-control);
+  --kit-active: var(--control-fill);
+}
+.kit-toolbar [data-slot='button'][data-variant='ghost'][aria-pressed='true'] {
+  --kit-fill: var(--divider);
+}
+.kit-toolbar :is(input, select) {
+  max-width: 100%;
+  box-sizing: border-box;
+}

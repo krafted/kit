@@ -12,6 +12,7 @@
   import { Table } from './table/table'
   import { SuggestionMenu } from './suggestion-menu/suggestion-menu'
   import { Tabs } from './tabs/tabs'
+  import { Toolbar } from './toolbar/toolbar'
   import { Popover } from './popover/popover'
   import { Tooltip } from './tooltip/tooltip'
   import { Truncate } from './truncate/truncate'
@@ -24,6 +25,9 @@
 </script>
 
 <section id="controls">
+  <Toolbar.Root aria-label="Zoom"
+    ><button type="button">Less</button><button type="button">More</button></Toolbar.Root
+  >
   <Popover.Root
     ><button type="button" data-show-details="">Details</button><Popover.Content
       >More information</Popover.Content

@@ -11,6 +11,7 @@ import './shimmer/shimmer'
 import './table/table'
 import './suggestion-menu/suggestion-menu'
 import './tabs/tabs'
+import './toolbar/toolbar'
 import './popover/popover'
 import './tooltip/tooltip'
 import './truncate/truncate'
@@ -49,6 +50,9 @@ export function mountWorkbench(host: HTMLElement) {
 
 function controls() {
   return html`<section id="controls">
+    <kit-toolbar label="Zoom"
+      ><button type="button">Less</button><button type="button">More</button></kit-toolbar
+    >
     <kit-popover
       ><button data-show-details type="button">Details</button
       ><kit-popover-content>More information</kit-popover-content></kit-popover

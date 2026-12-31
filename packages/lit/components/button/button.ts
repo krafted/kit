@@ -17,6 +17,7 @@ export class KitButton extends LightElement {
     type: {},
     name: {},
     value: {},
+    pressed: { attribute: 'aria-pressed' },
     hasPopup: { attribute: 'has-popup' },
   }
   declare variant: ButtonOptions['variant']
@@ -30,6 +31,7 @@ export class KitButton extends LightElement {
   declare type?: 'submit' | 'reset' | 'button'
   declare name?: string
   declare value?: string
+  declare pressed?: 'true' | 'false' | 'mixed'
   declare hasPopup?: string
   private control?: HTMLElement
 
@@ -69,6 +71,7 @@ export class KitButton extends LightElement {
       aria-label=${ifDefined(this.label)}
       aria-describedby=${ifDefined(this.descriptionId)}
       aria-haspopup=${ifDefined(this.hasPopup)}
+      aria-pressed=${ifDefined(this.pressed)}
       ?disabled=${isBlocked(this)}
       @click=${this.activate}
     ></button>`

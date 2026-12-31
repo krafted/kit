@@ -1,8 +1,13 @@
 import '../../theme.css'
 import { classes } from './segmented-control.gen'
 import './segmented-control.gen.css'
+import { glassClass } from '../glass/glass'
+export function segmentClass(material: SegmentOptions['material']) {
+  return material === 'glass' ? classes.root + ' ' + glassClass : classes.root
+}
 export { classes }
 export type SegmentOptions = {
+  material?: 'flat' | 'glass'
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void

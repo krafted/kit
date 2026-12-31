@@ -39,6 +39,11 @@ function hover() {
 }
 async function menus() {
   find('#controls button[data-slot=button]:disabled').click()
+  const first = find('#controls [role=toolbar] button')
+  first.focus()
+  first.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+  await until('toolbar focus', () => document.activeElement?.textContent === 'More')
+  covered.add('toolbar')
   find('#controls [data-show-details]').click()
   await present('[data-kit-popover]:popover-open')
   find('[data-kit-popover]:popover-open').hidePopover()

@@ -1,0 +1,145 @@
+import { useState } from 'react'
+import { Toolbar } from '@kit/react/toolbar'
+import { Button } from '@kit/react/button'
+import { SegmentedControl } from '@kit/react/segmented-control'
+import { Camera, Grid2x2, Maximize, Minus, Plus, Video } from 'lucide-react'
+import { ApiReference } from './components/api/ApiReference'
+import { Example } from './examples/Example'
+import { Choice, PreviewControls } from './PreviewControls'
+
+const icon = { type: 'button', variant: 'ghost', shape: 'square', size: 'sm' } as const
+function useZoom() {
+  const [zoom, set] = useState(100)
+  const [grid, toggle] = useState(false)
+  const actions = (
+    <>
+      <Toolbar.Group aria-label="Zoom">
+        <Button {...icon} aria-label="Zoom out" disabled={zoom <= 25} onClick={() => set(zoom - 25)}>
+          <Minus size={16} />
+        </Button>
+        <Button type="button" aria-label="Reset zoom" variant="ghost" size="sm" onClick={() => set(100)}>
+          {zoom}%
+        </Button>
+        <Button {...icon} aria-label="Zoom in" disabled={zoom >= 200} onClick={() => set(zoom + 25)}>
+          <Plus size={16} />
+        </Button>
+      </Toolbar.Group>
+      <Toolbar.Separator />
+      <Toolbar.Group aria-label="Canvas">
+        <Button {...icon} aria-label="Fit to canvas" onClick={() => set(75)}>
+          <Maximize size={16} />
+        </Button>
+        <Button {...icon} aria-label="Grid" aria-pressed={grid} onClick={() => toggle(!grid)}>
+          <Grid2x2 size={16} />
+        </Button>
+      </Toolbar.Group>
+    </>
+  )
+  return { zoom, grid, actions }
+}
+function useCapture() {
+  const [record, set] = useState(false)
+  const [shots, snap] = useState(0)
+  return (
+    <>
+      <SegmentedControl.Root aria-label="View" defaultValue="front">
+        <SegmentedControl.Item value="front">Front</SegmentedControl.Item>
+        <SegmentedControl.Item value="3d">3D</SegmentedControl.Item>
+      </SegmentedControl.Root>
+      <Toolbar.Separator />
+      <Toolbar.Group aria-label="Capture">
+        <Button
+          {...icon}
+          shape={shots ? 'rectangle' : 'square'}
+          aria-label={'Take snapshot, ' + shots + ' saved'}
+          onClick={() => snap(shots + 1)}
+        >
+          <Camera size={16} />
+          {shots > 0 && shots}
+        </Button>
+        <Button {...icon} aria-label="Record" aria-pressed={record} onClick={() => set(!record)}>
+          <Video size={16} />
+        </Button>
+      </Toolbar.Group>
+    </>
+  )
+}
+const playback = (
+  <>
+    <input type="range" aria-label="Playback position" min="0" max="100" />
+    <Toolbar.Separator />
+    <select aria-label="Playback speed">
+      <option>1×</option>
+      <option>1.5×</option>
+      <option>2×</option>
+    </select>
+  </>
+)
+export function ToolbarPreview() {
+  const [mode, show] = useState<'zoom' | 'capture' | 'playback'>('zoom')
+  const [material, style] = useState<'glass' | 'solid' | 'flat'>('glass')
+  const [size, resize] = useState<'default' | 'compact'>('default')
+  const [orientation, orient] = useState<'horizontal' | 'vertical'>('horizontal')
+  const { zoom, grid, actions } = useZoom()
+  const capture = useCapture()
+  return (
+    <div className="tooltip-demo">
+      <div
+        className="samples toolbar-art"
+        data-grid={mode === 'zoom' && grid}
+        style={{ backgroundSize: (mode === 'zoom' ? zoom : 100) * 1.4 + '% auto' }}
+      >
+        <Example>
+          <Toolbar.Root aria-label="Canvas tools" material={material} size={size} orientation={orientation}>
+            {{ zoom: actions, capture, playback }[mode]}
+          </Toolbar.Root>
+        </Example>
+      </div>
+      <PreviewControls>
+        <Choice
+          label="Example"
+          options={['zoom', 'capture', 'playback'] as const}
+          value={mode}
+          change={show}
+        />
+        <Choice
+          label="Material"
+          options={['glass', 'solid', 'flat'] as const}
+          value={material}
+          change={style}
+        />
+        <Choice label="Size" options={['default', 'compact'] as const} value={size} change={resize} />
+        <Choice
+          label="Orientation"
+          options={['horizontal', 'vertical'] as const}
+          value={orientation}
+          change={orient}
+        />
+      </PreviewControls>
+    </div>
+  )
+}
+export function ToolbarGuide() {
+  return (
+    <>
+      <h2 id="composition">Composition</h2>
+      <p>
+        Place <code>Toolbar.Root</code> in your layout and position it over the canvas or inline. Use{' '}
+        <code>Toolbar.Group</code> for related controls and <code>Toolbar.Separator</code> between groups.
+        Groups wrap when space runs out. You can also put less common actions in a Menu.
+      </p>
+      <p>
+        Glass adapts to the theme and falls back to an opaque surface when blur is unavailable or reduced
+        transparency is enabled. Choose <code>solid</code> for an opaque floating surface or <code>flat</code>{' '}
+        for an inline surface without a shadow.
+      </p>
+      <ApiReference component="toolbar" />
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        Name the toolbar and each icon button. Use Left and Right to move between actions, or Up and Down in a
+        vertical toolbar. Home and End move to the first and last available action. Tab reaches embedded
+        fields and segmented controls, which keep their own arrow keys.
+      </p>
+    </>
+  )
+}

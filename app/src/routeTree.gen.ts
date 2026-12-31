@@ -35,6 +35,7 @@ import { Route as DocsTableRouteImport } from './routes/docs.table'
 import { Route as DocsTabsRouteImport } from './routes/docs.tabs'
 import { Route as DocsThemeRouteImport } from './routes/docs.theme'
 import { Route as DocsToggleRouteImport } from './routes/docs.toggle'
+import { Route as DocsToolbarRouteImport } from './routes/docs.toolbar'
 import { Route as DocsTooltipRouteImport } from './routes/docs.tooltip'
 import { Route as DocsTruncateRouteImport } from './routes/docs.truncate'
 import { Route as DocsTurnTrailRouteImport } from './routes/docs.turn-trail'
@@ -169,6 +170,11 @@ const DocsToggleRoute = DocsToggleRouteImport.update({
   path: '/docs/toggle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsToolbarRoute = DocsToolbarRouteImport.update({
+  id: '/docs/toolbar',
+  path: '/docs/toolbar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsTooltipRoute = DocsTooltipRouteImport.update({
   id: '/docs/tooltip',
   path: '/docs/tooltip',
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/toggle': typeof DocsToggleRoute
+  '/docs/toolbar': typeof DocsToolbarRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -243,6 +250,7 @@ export interface FileRoutesByTo {
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/toggle': typeof DocsToggleRoute
+  '/docs/toolbar': typeof DocsToolbarRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -275,6 +283,7 @@ export interface FileRoutesById {
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/toggle': typeof DocsToggleRoute
+  '/docs/toolbar': typeof DocsToolbarRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -308,6 +317,7 @@ export interface FileRouteTypes {
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/toggle'
+    | '/docs/toolbar'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -339,6 +349,7 @@ export interface FileRouteTypes {
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/toggle'
+    | '/docs/toolbar'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -370,6 +381,7 @@ export interface FileRouteTypes {
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/toggle'
+    | '/docs/toolbar'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -402,6 +414,7 @@ export interface RootRouteChildren {
   DocsTabsRoute: typeof DocsTabsRoute
   DocsThemeRoute: typeof DocsThemeRoute
   DocsToggleRoute: typeof DocsToggleRoute
+  DocsToolbarRoute: typeof DocsToolbarRoute
   DocsTooltipRoute: typeof DocsTooltipRoute
   DocsTruncateRoute: typeof DocsTruncateRoute
   DocsTurnTrailRoute: typeof DocsTurnTrailRoute
@@ -591,6 +604,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsToggleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/toolbar': {
+      id: '/docs/toolbar'
+      path: '/docs/toolbar'
+      fullPath: '/docs/toolbar'
+      preLoaderRoute: typeof DocsToolbarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/tooltip': {
       id: '/docs/tooltip'
       path: '/docs/tooltip'
@@ -642,6 +662,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsTabsRoute: DocsTabsRoute,
   DocsThemeRoute: DocsThemeRoute,
   DocsToggleRoute: DocsToggleRoute,
+  DocsToolbarRoute: DocsToolbarRoute,
   DocsTooltipRoute: DocsTooltipRoute,
   DocsTruncateRoute: DocsTruncateRoute,
   DocsTurnTrailRoute: DocsTurnTrailRoute,

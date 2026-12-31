@@ -21,6 +21,7 @@ export const componentPages = [
   { title: 'Table', href: '/docs/table' },
   { title: 'Tabs', href: '/docs/tabs' },
   { title: 'Toggle', href: '/docs/toggle' },
+  { title: 'Toolbar', href: '/docs/toolbar' },
   { title: 'Tooltip', href: '/docs/tooltip' },
   { title: 'Truncate', href: '/docs/truncate' },
   { title: 'Turn trail', href: '/docs/turn-trail' },

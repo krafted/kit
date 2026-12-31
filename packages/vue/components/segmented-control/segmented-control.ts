@@ -1,7 +1,11 @@
 import { defineComponent, h, onMounted, onBeforeUnmount, ref } from 'vue'
-import { classes, connectSegments } from '@kit/core/segmented-control'
+import { classes, segmentClass, connectSegments } from '@kit/core/segmented-control'
 const Root = defineComponent({
-  props: { value: String, defaultValue: String },
+  props: {
+    material: String as import('vue').PropType<'flat' | 'glass'>,
+    value: String,
+    defaultValue: String,
+  },
   emits: ['valueChange'],
   setup(props, { slots, emit }) {
     const root = ref<HTMLElement>()
@@ -19,7 +23,7 @@ const Root = defineComponent({
           'data-segments': '',
           'data-default': props.defaultValue,
           'data-value': props.value,
-          class: classes.root,
+          class: segmentClass(props.material),
         },
         slots.default?.(),
       )

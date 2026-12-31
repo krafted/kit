@@ -1,8 +1,8 @@
 'use client'
 import { useLayoutEffect, useRef, type ComponentPropsWithoutRef } from 'react'
-import { classes, connectSegments, type SegmentOptions } from '@kit/core/segmented-control'
+import { classes, segmentClass, connectSegments, type SegmentOptions } from '@kit/core/segmented-control'
 type Props = Omit<ComponentPropsWithoutRef<'div'>, 'defaultValue'> & SegmentOptions
-function Root({ value, defaultValue, onValueChange, className = '', ...props }: Props) {
+function Root({ material, value, defaultValue, onValueChange, className = '', ...props }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const change = useRef(onValueChange)
   useLayoutEffect(() => {
@@ -17,7 +17,7 @@ function Root({ value, defaultValue, onValueChange, className = '', ...props }: 
       data-segments=""
       data-default={defaultValue}
       data-value={value}
-      className={classes.root + ' ' + className}
+      className={segmentClass(material) + ' ' + className}
     />
   )
 }

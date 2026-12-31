@@ -11,6 +11,7 @@ import { Shimmer } from './shimmer/shimmer'
 import { Table } from './table/table'
 import { SuggestionMenu } from './suggestion-menu/suggestion-menu'
 import { Tabs } from './tabs/tabs'
+import { Toolbar } from './toolbar/toolbar'
 import { Popover } from './popover/popover'
 import { Tooltip } from './tooltip/tooltip'
 import { Truncate } from './truncate/truncate'
@@ -19,6 +20,10 @@ import { commands, questions, suggestions, filename, quote } from '../../core/li
 import { createApp, h, ref } from 'vue'
 function controls() {
   return h('section', { id: 'controls' }, [
+    h(Toolbar.Root, { 'aria-label': 'Zoom' }, () => [
+      h('button', { type: 'button' }, 'Less'),
+      h('button', { type: 'button' }, 'More'),
+    ]),
     h(Popover.Root, {}, () => [
       h('button', { type: 'button', 'data-show-details': '' }, 'Details'),
       h(Popover.Content, {}, () => 'More information'),

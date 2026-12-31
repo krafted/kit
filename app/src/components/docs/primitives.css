@@ -219,3 +219,32 @@ article > .primitive-demo.confirm-demo {
 .context-target {
   isolation: isolate;
 }
+.tooltip-demo .toolbar-art {
+  position: relative;
+  isolation: isolate;
+  min-height: 210px;
+  padding: 24px 12px;
+  background:
+    repeating-radial-gradient(ellipse at 14% 160%, transparent 0 8px, #ffffff24 9px, transparent 10px 13px),
+    linear-gradient(120deg, #35485f 20%, #688497 48%, #abab9e 51%, #d2b9a3 66%, #814b41 82%);
+  background-position: center;
+}
+.toolbar-art[data-grid='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#ffffff55 1px, transparent 1px), linear-gradient(90deg, #ffffff55 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.toolbar-art input {
+  accent-color: var(--foreground);
+  max-width: 100%;
+}
+.toolbar-art select {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  border: none;
+}

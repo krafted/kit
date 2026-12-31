@@ -8,6 +8,7 @@ import { TogglePreview, ToggleGuide } from './ToggleGuide'
 import { QueueGuide, QueuePreview } from './QueueGuide'
 import { SegmentedPreview, SegmentedGuide } from './SegmentedGuide'
 import { KbdPreview, KbdGuide } from './KbdGuide'
+import { ToolbarPreview, ToolbarGuide } from './ToolbarGuide'
 import { PopoverPreview, PopoverGuide } from './PopoverGuide'
 import { TooltipPreview, TooltipGuide } from './TooltipGuide'
 import { QuestionnairePreview, QuestionnaireGuide } from './QuestionnaireGuide'
@@ -41,6 +42,7 @@ const previews = {
   command: CommandPreview,
   'segmented-control': SegmentedPreview,
   kbd: KbdPreview,
+  toolbar: ToolbarPreview,
   popover: PopoverPreview,
   tooltip: TooltipPreview,
   'suggestion-menu': SuggestionPreview,
@@ -66,6 +68,7 @@ const guides = {
   command: CommandGuide,
   'segmented-control': SegmentedGuide,
   kbd: KbdGuide,
+  toolbar: ToolbarGuide,
   popover: PopoverGuide,
   tooltip: TooltipGuide,
   'suggestion-menu': SuggestionGuide,
@@ -98,6 +101,7 @@ const descriptions = {
   'segmented-control': 'Choose one of several related options in a compact horizontal group.',
   command: 'Find and run actions with keyboard navigation, fuzzy search and nested menus.',
   kbd: 'Display a keyboard shortcut with a separate keycap for each key.',
+  toolbar: 'Group related controls in a floating or inline toolbar.',
   popover: 'Open a glass panel anchored to a button, with room for details or actions.',
   tooltip: 'Show a glass label on hover, keyboard focus or a swipe across a control.',
   badge: 'Show a count, status or short label next to content.',

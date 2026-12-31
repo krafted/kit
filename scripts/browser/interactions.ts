@@ -79,6 +79,10 @@ const scenarios: Record<string, Step[]> = {
     ],
   ],
   glass: [['moved', 'button', press('ArrowRight')]],
+  toolbar: [
+    ['zoom', 'button[aria-label="Zoom in"]', click],
+    ['grid', 'button[aria-label=Grid]', click],
+  ],
   popover: [['open', 'button', click, '[data-kit-popover]:popover-open']],
   tooltip: [['open', 'button', hover, '[role=tooltip]:popover-open']],
   'segmented-control': [

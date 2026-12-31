@@ -1,5 +1,6 @@
 import type { Primitive } from '../primitives'
 import { Example, type Syntax, type Settings } from './native'
+import { toolbar } from './toolbar'
 import { simple } from './simple'
 import { collections } from './collections'
 import { composer, questionnaire, suggestion, selection } from './composer'
@@ -7,6 +8,7 @@ import { composer, questionnaire, suggestion, selection } from './composer'
 export type Demo = Primitive | 'composer'
 const recipes: Record<Demo, (e: Example) => string> = {
   ...simple,
+  toolbar,
   ...collections,
   composer,
   questionnaire,
@@ -14,6 +16,7 @@ const recipes: Record<Demo, (e: Example) => string> = {
   'selection-group': selection,
 }
 const initial: Partial<Record<Demo, Settings>> = {
+  toolbar: { Example: 'zoom', Material: 'glass', Size: 'default', Orientation: 'horizontal' },
   popover: { Side: 'top', Align: 'center', Open: 'click' },
   button: { Variant: 'primary', Size: 'md', Shape: 'rectangle' },
   table: { Density: 'default', Highlight: 'auto' },

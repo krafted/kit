@@ -21,7 +21,7 @@ it('moves between adjacent component pages and continues into Utils', () => {
   expect(neighbors('Shimmer').next.href).toBe('/docs/suggestion-menu')
   expect(neighbors('Suggestion menu').next.href).toBe('/docs/table')
   expect(neighbors('Table').next.href).toBe('/docs/tabs')
-  expect(neighbors('Tooltip').previous.href).toBe('/docs/toggle')
+  expect(neighbors('Tooltip').previous.href).toBe('/docs/toolbar')
   expect(neighbors('Truncate').previous.href).toBe('/docs/tooltip')
   expect(neighbors('Truncate').next.href).toBe('/docs/turn-trail')
   expect(neighbors('Turn trail').next.href).toBe('/docs/action-feedback')

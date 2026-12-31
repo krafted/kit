@@ -8,6 +8,7 @@ import { SegmentedPreview } from '../components/docs/SegmentedGuide'
 import { KbdPreview } from '../components/docs/KbdGuide'
 import { GlassPreview } from '../components/docs/GlassGuide'
 import { QuestionnairePreview } from '../components/docs/QuestionnaireGuide'
+import { ToolbarPreview } from '../components/docs/ToolbarGuide'
 import { PopoverPreview } from '../components/docs/PopoverGuide'
 import { TooltipPreview } from '../components/docs/TooltipGuide'
 import { CommandPreview, BadgePreview } from '../components/docs/CommandGuide'
@@ -33,7 +34,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>24</small>
+        Components <small>25</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -41,21 +42,13 @@ function Home() {
           <CommandCard />
           <PrimitiveCards />
           <ExtraCards />
-          <section className="panel">
-            <div className="panelhead">
-              <Link to="/docs/lightbox">
-                Lightbox <ArrowUpRight size={17} />
-              </Link>
-            </div>
-            <div className="primitive-demo">
-              <LightboxPreview />
-            </div>
-          </section>
+          <LightboxCard />
           <SelectionCard />
           <ShimmerCard />
           <TableCard />
           <ToggleCard />
           <HighlightCard />
+          <ToolbarCard />
           <PopoverCard />
           <TooltipCard />
           <TabsCard />
@@ -254,6 +247,21 @@ function ExtraCards() {
     </>
   )
 }
+function ToolbarCard() {
+  return (
+    <section className="panel toolbar-card">
+      <div className="panelhead">
+        <Link to="/docs/toolbar">
+          Toolbar <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <ToolbarPreview />
+      </div>
+    </section>
+  )
+}
+
 function PopoverCard() {
   return (
     <section className="panel popover-card">
@@ -418,6 +426,21 @@ function HighlightCard() {
       </div>
       <div className="primitive-demo">
         <HighlightPreview />
+      </div>
+    </section>
+  )
+}
+
+function LightboxCard() {
+  return (
+    <section className="panel">
+      <div className="panelhead">
+        <Link to="/docs/lightbox">
+          Lightbox <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <LightboxPreview />
       </div>
     </section>
   )

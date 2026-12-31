@@ -1,8 +1,8 @@
 import { type Handle, type Props, ref } from 'remix/component'
-import { classes, connectSegments, type SegmentOptions } from '@kit/core/segmented-control'
+import { classes, segmentClass, connectSegments, type SegmentOptions } from '@kit/core/segmented-control'
 function Root(h: Handle<Props<'div'> & SegmentOptions>) {
   return () => {
-    const { value, defaultValue, onValueChange, ...p } = h.props
+    const { material, value, defaultValue, onValueChange, ...p } = h.props
     return (
       <div
         {...p}
@@ -10,7 +10,7 @@ function Root(h: Handle<Props<'div'> & SegmentOptions>) {
         data-segments=""
         data-value={value}
         data-default={defaultValue}
-        class={[classes.root, p.class].join(' ')}
+        class={[segmentClass(material), p.class].join(' ')}
         mix={[
           p.mix,
           ref((node, signal) =>

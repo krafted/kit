@@ -64,6 +64,7 @@ const specs: Record<string, Record<string, Spec>> = {
   toggle: { Toggle: ['input', '', 'input change'] },
   'suggestion-menu': { SuggestionMenu: ['div'] },
   glass: { Glass: ['div', 'Content above the glass surface.'] },
+  toolbar: { Root: ['div', 'Groups of controls.'], Group: ['div', 'Related controls.'], Separator: ['span'] },
   popover: {
     Root: ['span', 'A button followed by the popover content.'],
     Content: ['span', 'Interactive content in a glass panel.', 'toggle'],

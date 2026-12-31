@@ -12,6 +12,7 @@ export const primitives = [
   'lightbox',
   'highlight',
   'toggle',
+  'toolbar',
   'popover',
   'tooltip',
   'segmented-control',
@@ -29,6 +30,7 @@ export const primitives = [
 export type Primitive = (typeof primitives)[number]
 const symbols = {
   'segmented-control': 'SegmentedControl',
+  toolbar: 'Toolbar',
   popover: 'Popover',
   tooltip: 'Tooltip',
   glass: 'Glass',
@@ -87,6 +89,15 @@ const examples = {
 </ContextMenu.Root>`,
   glass: '<Glass>Preview</Glass>',
   questionnaire: '<Questionnaire questions={questions} onSubmit={save} />',
+  toolbar: `<Toolbar.Root aria-label="Zoom">
+  <Toolbar.Group>
+    <button type="button" aria-label="Zoom out">−</button>
+    <button type="button">100%</button>
+    <button type="button" aria-label="Zoom in">+</button>
+  </Toolbar.Group>
+  <Toolbar.Separator />
+  <button type="button">Fit</button>
+</Toolbar.Root>`,
   popover: `<Popover.Root>
   <button type="button">Project details</button>
   <Popover.Content aria-label="Project details">12 files · Updated today</Popover.Content>
@@ -184,6 +195,15 @@ const lit = {
   <kit-segment value="list">List</kit-segment>
   <kit-segment value="grid">Grid</kit-segment>
 </kit-segmented-control>`,
+  toolbar: `<kit-toolbar label="Zoom">
+  <kit-toolbar-group>
+    <button type="button" aria-label="Zoom out">−</button>
+    <button type="button">100%</button>
+    <button type="button" aria-label="Zoom in">+</button>
+  </kit-toolbar-group>
+  <kit-toolbar-separator></kit-toolbar-separator>
+  <button type="button">Fit</button>
+</kit-toolbar>`,
   popover: `<kit-popover>
   <button type="button">Project details</button>
   <kit-popover-content label="Project details">12 files · Updated today</kit-popover-content>

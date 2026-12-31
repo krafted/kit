@@ -2,24 +2,39 @@ import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { SegmentedControl } from '@kit/react/segmented-control'
 import { List, LayoutGrid, Columns3 } from 'lucide-react'
+import { useState } from 'react'
+import { PreviewControls, Choice } from './PreviewControls'
 export function SegmentedPreview() {
+  const [material, set] = useState<'flat' | 'glass'>('flat')
   return (
-    <Example>
-      <SegmentedControl.Root className="view-picker" aria-label="View" defaultValue="list">
-        <SegmentedControl.Item value="list" aria-checked>
-          <List size={15} />
-          List
-        </SegmentedControl.Item>
-        <SegmentedControl.Item value="grid">
-          <LayoutGrid size={15} />
-          Grid
-        </SegmentedControl.Item>
-        <SegmentedControl.Item value="board">
-          <Columns3 size={15} />
-          Board
-        </SegmentedControl.Item>
-      </SegmentedControl.Root>
-    </Example>
+    <div className="tooltip-demo">
+      <div className={material === 'glass' ? 'samples toolbar-art' : 'samples'}>
+        <Example>
+          <SegmentedControl.Root
+            material={material}
+            className="view-picker"
+            aria-label="View"
+            defaultValue="list"
+          >
+            <SegmentedControl.Item value="list" aria-checked>
+              <List size={15} />
+              List
+            </SegmentedControl.Item>
+            <SegmentedControl.Item value="grid">
+              <LayoutGrid size={15} />
+              Grid
+            </SegmentedControl.Item>
+            <SegmentedControl.Item value="board">
+              <Columns3 size={15} />
+              Board
+            </SegmentedControl.Item>
+          </SegmentedControl.Root>
+        </Example>
+      </div>
+      <PreviewControls>
+        <Choice label="Material" options={['flat', 'glass'] as const} value={material} change={set} />
+      </PreviewControls>
+    </div>
   )
 }
 export function SegmentedGuide() {
@@ -27,8 +42,9 @@ export function SegmentedGuide() {
     <>
       <h2 id="composition">Composition</h2>
       <p>
-        Give each <code>SegmentedControl.Item</code> a unique value. Add icons alongside the label or use text
-        alone. The selected option stays highlighted while a softer highlight follows the pointer.
+        Set <code>material="glass"</code> to float the control over artwork. The default is flat. Give each{' '}
+        <code>SegmentedControl.Item</code> a unique value. Add icons alongside the label or use text alone.
+        The selected option stays highlighted while a softer highlight follows the pointer.
       </p>
       <ApiReference component="segmented-control" />
       <p>

@@ -123,8 +123,42 @@ async function attachments(page: Page) {
   assert.equal(value.match(/https:\/\/kit.krafted.dev\/gallery\/\w+.jpg/g)?.length, 2)
   assert.ok(value.includes('hills.jpg'))
 }
+async function toolbar(page: Page) {
+  const bar = page.getByRole('toolbar', { name: 'Canvas tools' })
+  const plus = bar.getByRole('button', { name: 'Zoom in' })
+  await plus.press('ArrowRight')
+  assert.ok(await bar.getByRole('button', { name: 'Fit to canvas' }).evaluate((el) => el.matches(':focus')))
+  const grid = bar.getByRole('button', { name: 'Grid' })
+  await grid.click()
+  await bar.locator('button[aria-pressed=true]').waitFor()
+  await page.getByRole('button', { name: 'Example zoom' }).click()
+  await page.getByRole('menuitemradio', { name: 'Capture' }).click()
+  await bar.getByRole('radio', { name: 'Front' }).press('ArrowRight')
+  await bar.locator('[role=radio][aria-checked=true]:has-text("3D")').waitFor()
+}
+async function touchToolbar() {
+  const page = await browser.newPage({
+    viewport: { width: 340, height: 700 },
+    hasTouch: true,
+    colorScheme: 'dark',
+  })
+  page.setDefaultTimeout(6000)
+  try {
+    await page.goto(server.url + 'docs/toolbar')
+    const bar = page.getByRole('toolbar', { name: 'Canvas tools' })
+    await page.locator('[data-api-framework=react] table').first().waitFor({ state: 'attached' })
+    await bar.getByRole('button', { name: 'Zoom in' }).tap()
+    await bar.getByText('125%').waitFor()
+    assert.ok(await bar.evaluate((el) => el.scrollWidth <= el.clientWidth))
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+    assert.equal(await bar.evaluate((el) => getComputedStyle(el).backdropFilter), 'none')
+  } finally {
+    await page.close()
+  }
+}
 const checks: Record<string, (page: Page) => Promise<void>> = {
   composer,
+  toolbar,
   async toggle(page) {
     const sample = page.locator('article .example label').first()
     const input = sample.locator('input')
@@ -175,6 +209,7 @@ async function verify(framework: string) {
   await page.close()
 }
 try {
+  await touchToolbar()
   await Promise.all(frameworks.map(verify))
   assert.deepEqual(failures, [])
   console.log('Verified ' + pages.length + ' docs examples across ' + frameworks.length + ' frameworks.')

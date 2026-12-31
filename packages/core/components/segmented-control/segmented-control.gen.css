@@ -51,6 +51,30 @@
     outline-offset: -1px;
   }
 }
+[data-segments].kit-glass {
+  --glass-blur: 14px;
+  --glass-tint: color-mix(in srgb,var(--popover) 84%,transparent);
+  --segment-border: light-dark(#0002,#ffffff26);
+  --segment-track: var(--popover);
+  --segment-highlight: light-dark(#ffffffd9,#ffffff26);
+  --glass-shadow: inset 0 1px 0 light-dark(#fffd,#ffffff15),0 4px 12px -4px #0002;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-segments].kit-glass {
+    --segment-track: var(--glass-tint);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-segments].kit-glass {
+    --segment-track: var(--popover);
+  }
+}
+@media (forced-colors: active) {
+  [data-segments].kit-glass {
+    --segment-track: Canvas;
+    box-shadow: none;
+  }
+}
 .x1ghz6dp{margin:0}
 .xyf9f8g{padding:1px}
 .xj31ufs:not(#\#){border-color:var(--segment-border,var(--border))}

@@ -204,10 +204,10 @@ function lightbox({ tag: t }: Example) {
     }),
   )
 }
-function segmented({ tag: t }: Example) {
+function segmented({ tag: t, options }: Example) {
   return t(
     'SegmentedControl.Root',
-    { 'aria-label': 'View', defaultValue: 'list' },
+    { 'aria-label': 'View', defaultValue: 'list', material: options.Material ?? 'flat' },
     ...['List', 'Grid', 'Board'].map((label) =>
       t('SegmentedControl.Item', { value: label.toLowerCase() }, label),
     ),

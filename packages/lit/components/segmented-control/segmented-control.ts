@@ -1,16 +1,17 @@
 import { html } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { KitElement, LightElement, define } from '../../lib/element'
-import { classes, connectSegments } from '@kit/core/segmented-control'
+import { classes, segmentClass, connectSegments } from '@kit/core/segmented-control'
 export class KitSegmentedControl extends KitElement {
-  static properties = { value: {}, defaultValue: { attribute: 'default-value' } }
+  static properties = { material: {}, value: {}, defaultValue: { attribute: 'default-value' } }
   declare value?: string
+  declare material?: 'glass' | 'flat'
   declare defaultValue?: string
   protected firstUpdated() {
-    this.classes(classes.root)
     this.attrs({ role: 'radiogroup', 'data-segments': '' })
   }
   protected updated() {
+    this.classes(segmentClass(this.material))
     this.attrs({
       'aria-label': this.label,
       'aria-describedby': this.descriptionId,
