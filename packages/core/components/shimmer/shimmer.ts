@@ -33,28 +33,35 @@ export function connectShimmer(root: HTMLElement) {
   const reduced = matchMedia('(prefers-reduced-motion:reduce), (forced-colors:active)')
   let animations: Animation[] = []
   let speed = 0
+  let width = 0
   function stop() {
     animations.forEach((animation) => animation.cancel())
     animations = []
     root.removeAttribute('data-shimmer-running')
+  }
+  function resize() {
+    const next = parseFloat(getComputedStyle(root).width)
+    if (next === width) return
+    width = next
+    update()
   }
   function update() {
     const distance = (elapsed(animations[0]) * speed) / 1000
     stop()
     speed = speedOf(root)
     if (reduced.matches) return
-    const width = parseFloat(getComputedStyle(root).width)
     if (!(width * speed > 0)) return
     animations = sweep(root, width, speed)
     animations.forEach((animation) => {
       animation.currentTime = (distance * 1000) / speed
     })
   }
-  // WebKit can resize the line when the mask starts. Write outside the resize delivery cycle.
-  let frame = 0
+  // A reload can delay the first resize notification. Start independently and
+  // keep mask writes outside resize delivery to avoid a feedback loop in WebKit.
+  let frame = requestAnimationFrame(resize)
   const size = new ResizeObserver(() => {
     cancelAnimationFrame(frame)
-    frame = requestAnimationFrame(update)
+    frame = requestAnimationFrame(resize)
   })
   size.observe(root)
   const attrs = new MutationObserver(update)

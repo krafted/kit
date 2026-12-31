@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 type Mount = (host: HTMLElement, text: string, truncate: boolean) => () => void
 
@@ -25,6 +25,19 @@ function velocity(root: HTMLElement) {
   return ((root.getBoundingClientRect().width + 96) * 1000) / Number(timing.duration)
 }
 export function shimmerTests(mount: Mount) {
+  it('starts a single sweep before the first resize notification', async () => {
+    const observe = vi.spyOn(ResizeObserver.prototype, 'observe').mockImplementation(() => {})
+    const host = document.body.appendChild(document.createElement('div'))
+    const release = mount(host, 'Rendering…', false)
+    const animations = () => host.querySelector('[data-shimmer-band]')?.getAnimations()
+    try {
+      await expect.poll(() => animations()?.length).toBe(1)
+    } finally {
+      observe.mockRestore()
+      release()
+      host.remove()
+    }
+  })
   it('keeps one constant-speed sweep after resizing and reacts to speed changes', async () => {
     const { root, host, dispose } = await fixture(mount)
     try {
