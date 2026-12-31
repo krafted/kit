@@ -1,3 +1,4 @@
+import { exampleFilename } from '../../lib/snippets'
 import { createContext, useContext, useState, useLayoutEffect, useId, type ReactNode } from 'react'
 import { Code } from './Code'
 import { source, type Demo } from '../../lib/examples/source'
@@ -17,7 +18,7 @@ export function DemoSource({ name, children }: { name: Demo; children: ReactNode
   const [fw] = useFramework()
   return (
     <SettingsContext value={set}>
-      <Disclosure value={source(name, fw.id, settings)} filename={fw.filename}>
+      <Disclosure value={source(name, fw.id, settings)} filename={exampleFilename(name, fw)}>
         {children}
       </Disclosure>
     </SettingsContext>

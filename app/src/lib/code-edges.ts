@@ -14,53 +14,40 @@ function release(host: HTMLElement) {
   cleanups.delete(host)
 }
 
+// Only the stationary edge decorations change. Never clip the scrolling text to
+// coordinates sampled on the main thread, which can lag behind momentum scrolling.
 function observeCode(host: HTMLElement, code: HTMLElement) {
+  const frame = host.parentElement!
   const gutter = code.querySelector<HTMLElement>('[data-gutter]')
-  const content = code.querySelector<HTMLElement>('[data-content]')
-  if (!content) return () => {}
-  function update() {
-    const vertical = verticalMask(host, content!)
-    const horizontal = horizontalMask(code, content!, gutter)
-    content!.style.maskImage = [horizontal, vertical].filter(Boolean).join(', ')
-    content!.style.maskComposite = 'intersect'
-    if (gutter) gutter.style.maskImage = vertical
+  const horizontal = () => fades(frame, 'left', 'right', code.scrollLeft, code.scrollWidth - code.clientWidth)
+  const vertical = () => fades(frame, 'top', 'bottom', host.scrollTop, host.scrollHeight - host.clientHeight)
+  function resize() {
+    frame.style.setProperty('--code-gutter', (gutter?.offsetWidth ?? 0) + 'px')
+    frame.style.setProperty('--code-width', host.clientWidth + 'px')
+    frame.style.setProperty('--code-rail', code.offsetHeight - code.clientHeight + 'px')
+    horizontal()
+    vertical()
   }
-  host.addEventListener('scroll', update, { passive: true })
-  const observer = new ResizeObserver(update)
+  const observer = new ResizeObserver(resize)
   observer.observe(host)
   observer.observe(code)
   if (gutter) observer.observe(gutter)
-  observer.observe(content)
-  code.addEventListener('scroll', update, { passive: true })
-  update()
+  const content = code.querySelector('[data-content]')
+  if (content) observer.observe(content)
+  host.addEventListener('scroll', vertical, { passive: true })
+  code.addEventListener('scroll', horizontal, { passive: true })
+  resize()
   return () => {
     observer.disconnect()
-    host.removeEventListener('scroll', update)
-    if (gutter) gutter.style.maskImage = ''
-    content.style.maskComposite = ''
-    code.removeEventListener('scroll', update)
-    content.style.maskImage = ''
+    host.removeEventListener('scroll', vertical)
+    code.removeEventListener('scroll', horizontal)
+    for (const key of ['left', 'right', 'top', 'bottom', 'gutter', 'width', 'rail'])
+      frame.style.removeProperty('--code-' + key)
   }
 }
 
-function verticalMask(host: HTMLElement, content: HTMLElement) {
-  const remaining = host.scrollHeight - host.clientHeight
-  if (remaining <= 0) return ''
-  const offset = Math.max(0, host.scrollTop)
-  const start = host.getBoundingClientRect().top + host.clientTop - content.getBoundingClientRect().top
-  return mask('bottom', start, start + host.clientHeight, offset, remaining - offset)
-}
-// Keep Pierre's sticky line numbers outside the horizontal fade.
-function horizontalMask(code: HTMLElement, content: HTMLElement, gutter: HTMLElement | null) {
-  const remaining = code.scrollWidth - code.clientWidth
-  if (remaining <= 0) return ''
-  const offset = Math.max(0, code.scrollLeft)
-  const width = gutter ? gutter.offsetWidth : 0
-  const start = code.getBoundingClientRect().left + width - content.getBoundingClientRect().left
-  return mask('right', start, start + code.clientWidth - width, offset, remaining - offset)
-}
-function mask(direction: string, start: number, end: number, before: number, after: number) {
-  const left = Math.min(24, before)
-  const right = Math.min(24, Math.max(0, after))
-  return `linear-gradient(to ${direction}, transparent ${start}px, black ${start + left}px, black ${end - right}px, transparent ${end}px)`
+function fades(frame: HTMLElement, start: string, end: string, position: number, range: number) {
+  const offset = Math.max(0, Math.min(position, range))
+  frame.style.setProperty('--code-' + start, Math.min(24, offset) + 'px')
+  frame.style.setProperty('--code-' + end, Math.max(0, Math.min(24, range - offset)) + 'px')
 }

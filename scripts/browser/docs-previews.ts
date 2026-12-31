@@ -102,6 +102,11 @@ async function verifyCode(page: Page, framework: string, name: string) {
   const snippet = page.locator('.demo-source .snippet')
   await snippet.locator('code').first().waitFor()
   assert.equal(await snippet.count(), 1)
+  const heading = await snippet.locator('.snippet-heading').innerText()
+  assert.ok(heading.toLowerCase().startsWith(name.split('-')[0]), name + ' example titled ' + heading)
+  const usage = page.locator('article > .snippet .snippet-heading')
+  const titles = await usage.allInnerTexts()
+  titles.forEach((title) => assert.equal(title, heading))
   const source = await snippet.getAttribute('data-source')
   const markers: Record<string, string> = {
     lit: 'LitElement',
@@ -126,6 +131,8 @@ async function attachments(page: Page) {
 async function toolbar(page: Page) {
   const bar = page.getByRole('toolbar', { name: 'Canvas tools' })
   const plus = bar.getByRole('button', { name: 'Zoom in' })
+  // React may have painted the server markup before keyboard behavior is attached.
+  await bar.locator('button[tabindex="-1"]').first().waitFor()
   await plus.press('ArrowRight')
   assert.ok(await bar.getByRole('button', { name: 'Fit to canvas' }).evaluate((el) => el.matches(':focus')))
   const grid = bar.getByRole('button', { name: 'Grid' })

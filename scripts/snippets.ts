@@ -6,7 +6,15 @@ import { fileIcons } from './file-icons'
 import { primitiveExample, type Primitive } from '../app/src/lib/primitives'
 import { preloadFile } from '@pierre/diffs/ssr'
 import { composerSetup, frameworks, type Framework } from '../app/src/lib/frameworks'
-import { snippetFile, options, managers, imports, usage, installCommand } from '../app/src/lib/snippets'
+import {
+  exampleFilename,
+  snippetFile,
+  options,
+  managers,
+  imports,
+  usage,
+  installCommand,
+} from '../app/src/lib/snippets'
 
 type Item = { name: string; dependencies: string[]; files: { path: string; content: string }[] }
 
@@ -51,14 +59,15 @@ export async function generateSnippets(items: Item[], utils: Item[]) {
 
 function samples(fw: Framework, item: Item) {
   const component = item.name.split('-').slice(0, -1).join('-')
+  const filename = exampleFilename(component, fw)
   const command = installCommand(fw, component)
   const entries: [string, string, boolean?][] = [
-    [fw.filename, composerSetup(fw, 'default', true), true],
-    [fw.filename, composerSetup(fw, 'default', false), true],
-    [fw.filename, composerSetup(fw, 'compact', true), true],
-    [fw.filename, composerSetup(fw, 'compact', false), true],
-    [fw.filename, imports(fw)],
-    [fw.filename, usage(fw)],
+    [filename, composerSetup(fw, 'default', true), true],
+    [filename, composerSetup(fw, 'default', false), true],
+    [filename, composerSetup(fw, 'compact', true), true],
+    [filename, composerSetup(fw, 'compact', false), true],
+    [filename, imports(fw)],
+    [filename, usage(fw)],
   ]
   if (component === 'composer') {
     managers.forEach(({ runner }) => {
@@ -66,7 +75,7 @@ function samples(fw: Framework, item: Item) {
     })
   } else {
     entries.length = 0
-    for (const value of primitiveExample(component as Primitive, fw)) entries.push([fw.filename, value])
+    for (const value of primitiveExample(component as Primitive, fw)) entries.push([filename, value])
   }
   return addCommands(entries, command, item)
 }
@@ -92,7 +101,8 @@ async function renderUtilities(
     const name = util.name as Utility
     const file = util.files[0]
     blocks[file.path + '\n' + file.content] = await render(file.path, file.content, true)
-    blocks['example.ts\n' + examples[name]] = await render('example.ts', examples[name])
+    const filename = exampleFilename(name)
+    blocks[filename + '\n' + examples[name]] = await render(filename, examples[name])
     for (const [, value] of addCommands([], utilityCommand(name), util))
       blocks['install.sh\n' + value] = await render('install.sh', value)
   }

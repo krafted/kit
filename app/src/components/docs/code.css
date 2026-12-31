@@ -88,8 +88,8 @@
 .file-icon:is([data-icon-token='vue'], [data-icon-token='bash']) {
   color: light-dark(#177c38, #5ecc71);
 }
-.docs article > .snippet:not([data-numbered]) diffs-container,
-.terminal diffs-container {
+.docs article > .snippet:not([data-numbered]) .code-viewport,
+.terminal .code-viewport {
   font: var(--ui) var(--mono);
   /* The wrapper contributes 12px and Pierre adds 1ch inside each line. */
   margin-left: calc(16px - 12px - 1ch);
@@ -100,6 +100,8 @@
   font: var(--ui) var(--mono);
   height: 46px;
   gap: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
   padding: 0 76px 0 16px;
   margin: -6px -12px 0;
 }

@@ -117,24 +117,24 @@ export function Chat(h: Handle<{ onStop?: () => void }>) {
   )
 }`
 export const frameworks = [
-  { id: 'react', name: 'React', icon: '/frameworks/react.svg', example: jsx, filename: 'Chat.tsx' },
-  { id: 'vue', name: 'Vue', icon: '/frameworks/vue.svg', example: vueExample, filename: 'Chat.vue' },
-  { id: 'solid', name: 'Solid', icon: '/frameworks/solidjs-icon.svg', example: jsx, filename: 'Chat.tsx' },
-  { id: 'lit', name: 'Lit', icon: '/frameworks/lit-icon.svg', example: litExample, filename: 'chat.ts' },
+  { id: 'react', name: 'React', icon: '/frameworks/react.svg', example: jsx, extension: 'tsx' },
+  { id: 'vue', name: 'Vue', icon: '/frameworks/vue.svg', example: vueExample, extension: 'vue' },
+  { id: 'solid', name: 'Solid', icon: '/frameworks/solidjs-icon.svg', example: jsx, extension: 'tsx' },
+  { id: 'lit', name: 'Lit', icon: '/frameworks/lit-icon.svg', example: litExample, extension: 'ts' },
   {
     id: 'svelte',
     name: 'Svelte',
     icon: '/frameworks/svelte-icon.svg',
 
     example: svelteExample,
-    filename: 'Chat.svelte',
+    extension: 'svelte',
   },
   {
     id: 'remix',
     name: 'Remix',
     icon: '/frameworks/remix-icon.svg',
     example: remixExample,
-    filename: 'Chat.tsx',
+    extension: 'tsx',
   },
 ]
 export type Framework = (typeof frameworks)[number]

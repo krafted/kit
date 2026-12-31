@@ -1,5 +1,14 @@
 import type { Framework } from './frameworks'
 
+export function exampleFilename(component: string, fw?: Framework) {
+  if (!fw || fw.id === 'lit') return component + '-example.ts'
+  const name = component
+    .split('-')
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join('')
+  return name + 'Example.' + fw.extension
+}
+
 export const managers = [
   { name: 'pnpm', runner: 'pnpm dlx', install: 'pnpm add' },
   { name: 'npm', runner: 'npx', install: 'npm install' },

@@ -6,7 +6,7 @@ import { frameworks, type Framework } from '../lib/frameworks'
 import { useFramework } from '../lib/preferences'
 import { Manual } from './docs/Manual'
 import { Code, TerminalCommand } from './docs/Code'
-import { installCommand, imports, usage } from '../lib/snippets'
+import { exampleFilename, installCommand, imports, usage } from '../lib/snippets'
 export function Install() {
   const [fw] = useFramework()
   return (
@@ -25,8 +25,8 @@ export function Instructions({ fw = frameworks[0] }: { fw?: Framework }) {
     <>
       <Installation fw={fw} />
       <h2 id="usage">Usage</h2>
-      <Code filename={fw.filename} value={imports(fw)} />
-      <Code filename={fw.filename} value={usage(fw)} />
+      <Code filename={exampleFilename('composer', fw)} value={imports(fw)} />
+      <Code filename={exampleFilename('composer', fw)} value={usage(fw)} />
       <Composition fw={fw} />
     </>
   )

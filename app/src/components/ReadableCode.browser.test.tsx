@@ -1,3 +1,4 @@
+import { exampleFilename } from '../lib/snippets'
 import { Theme } from '../lib/theme'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
@@ -12,7 +13,7 @@ it('mounts pre-highlighted previews immediately, including disabled glow', async
   const root = createRoot(host)
   const contents = frameworks[0].example.replace('true', 'false')
   try {
-    root.render(<ReadableCode name="Chat.tsx" contents={contents} numbered />)
+    root.render(<ReadableCode name="ComposerExample.tsx" contents={contents} numbered />)
     const code = () => host.querySelector('diffs-container')?.shadowRoot?.querySelector('code')
     await expect.poll(() => code()?.textContent).toContain('glow={false}')
     expect(code()?.querySelector('span[style]')).toBeTruthy()
@@ -27,11 +28,21 @@ it('mounts pre-highlighted previews immediately, including disabled glow', async
     const viewport = host.querySelector<HTMLElement>('diffs-container')!
     viewport.style.cssText = 'display:block;max-height:100px;overflow:auto'
     const content = scroll.querySelector<HTMLElement>('[data-content]')!
-    await expect.poll(() => content.style.maskImage.split('linear-gradient').length).toBe(3)
-    expect(content.style.maskComposite).toBe('intersect')
-    const initial = gutter.style.maskImage
-    viewport.scrollTop = 70
-    await expect.poll(() => gutter.style.maskImage).not.toBe(initial)
+    const frame = viewport.parentElement!
+    const fade = (edge: string) => frame.style.getPropertyValue('--code-' + edge)
+    await expect.poll(() => fade('bottom')).toBe('24px')
+    expect(fade('top')).toBe('0px')
+    expect(getComputedStyle(frame, '::after').pointerEvents).toBe('none')
+    expect(getComputedStyle(frame, '::after').bottom).toBe('0px')
+    const firstLine = content.firstElementChild
+    viewport.scrollTop = viewport.scrollHeight
+    scroll.scrollLeft = scroll.scrollWidth
+    // The scroll handler hasn't run yet. Even a full-page jump must not reveal masked-out lines.
+    expect(getComputedStyle(content).maskImage).toBe('none')
+    expect(getComputedStyle(gutter).maskImage).toBe('none')
+    expect(content.firstElementChild).toBe(firstLine)
+    await expect.poll(() => fade('top')).toBe('24px')
+    await expect.poll(() => fade('bottom')).toBe('0px')
     expect(viewport.style.maskImage).toBe('')
     expect(scroll.style.maskImage).toBe('')
   } finally {
@@ -48,7 +59,7 @@ it('changes token and gutter colors together without remounting the code block',
     host.style.setProperty('--code-bg', theme === 'dark' ? '#171717' : '#f6f7f8')
     root.render(
       <Theme value={theme}>
-        <ReadableCode name="Chat.tsx" contents={frameworks[0].example} numbered />
+        <ReadableCode name="ComposerExample.tsx" contents={frameworks[0].example} numbered />
       </Theme>,
     )
   }
@@ -79,25 +90,25 @@ it('keeps the number gutter clear and fades only the hidden edges of scrollable 
   host.style.width = '260px'
   const root = createRoot(host)
   try {
-    root.render(<ReadableCode name="Chat.tsx" contents={frameworks[0].example} numbered />)
+    root.render(<ReadableCode name="ComposerExample.tsx" contents={frameworks[0].example} numbered />)
     const code = () => host.querySelector('diffs-container')?.shadowRoot?.querySelector('code')
-    await expect
-      .poll(() => code()?.querySelector<HTMLElement>('[data-content]')?.style.maskImage)
-      .toContain('linear-gradient')
+    const frame = () => host.querySelector<HTMLElement>('.code-viewport')!
+    const fade = (edge: string) => frame()?.style.getPropertyValue('--code-' + edge)
+    await expect.poll(() => fade('right')).toBe('24px')
     const scroll = code()!
     expect(scroll.style.maskImage).toBe('')
-    const content = scroll.querySelector<HTMLElement>('[data-content]')!
-    const number = scroll.querySelector('[data-column-number]')!
-    expect(getComputedStyle(number).borderRightWidth).toBe('0px')
-    const start = content.style.maskImage
+    expect(getComputedStyle(scroll.querySelector('[data-column-number]')!).borderRightWidth).toBe('0px')
+    expect(fade('left')).toBe('0px')
+    expect(getComputedStyle(frame(), '::before').left).toBe(
+      scroll.querySelector<HTMLElement>('[data-gutter]')!.offsetWidth + 'px',
+    )
     scroll.scrollLeft = 60
-    await expect.poll(() => content.style.maskImage).not.toBe(start)
-    const middle = content.style.maskImage
+    await expect.poll(() => fade('left')).toBe('24px')
+    expect(fade('right')).toBe('24px')
     scroll.scrollLeft = scroll.scrollWidth
-    await expect.poll(() => content.style.maskImage).not.toBe(middle)
-    expect(content.style.maskImage).toContain('linear-gradient')
+    await expect.poll(() => fade('right')).toBe('0px')
     host.style.width = '1500px'
-    await expect.poll(() => content.style.maskImage).toBe('')
+    await expect.poll(() => fade('left')).toBe('0px')
   } finally {
     root.unmount()
     host.remove()
@@ -121,7 +132,9 @@ it('highlights Lit template tags and attributes inside TypeScript even after wra
   }
   try {
     for (const wrap of [false, true]) {
-      root.render(<ReadableCode name={lit.filename} contents={lit.example} numbered wrap={wrap} />)
+      root.render(
+        <ReadableCode name={exampleFilename('composer', lit)} contents={lit.example} numbered wrap={wrap} />,
+      )
       await expect.poll(() => color('kit-composer-box')).toBeTruthy()
       expect(color('size')).toBeTruthy()
       expect(color('"default"')).toBeTruthy()

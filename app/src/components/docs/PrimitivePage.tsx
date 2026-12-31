@@ -1,3 +1,4 @@
+import { exampleFilename } from '../../lib/snippets'
 import { projects } from '../../lib/examples/projects'
 import { ApiReference } from './components/api/ApiReference'
 import { Example, ExampleFramework } from './examples/Example'
@@ -137,8 +138,8 @@ export function PrimitivePage({ name }: { name: Primitive }) {
           </section>
           <Installation fw={fw} component={name} />
           <h2 id="usage">Usage</h2>
-          <Code filename={fw.filename} value={imports} />
-          <Code filename={fw.filename} value={example} />
+          <Code filename={exampleFilename(name, fw)} value={imports} />
+          <Code filename={exampleFilename(name, fw)} value={example} />
           <Guide />
           <Pagination name={labels[name]} />
         </article>

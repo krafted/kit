@@ -10,7 +10,7 @@ it('toggles Pierre wrapping across snippets and saves the choice', async () => {
   host.className = 'docs'
   host.style.width = '290px'
   const root = createRoot(host)
-  const sample = <Code value={frameworks[0].example} filename="Chat.tsx" numbered />
+  const sample = <Code value={frameworks[0].example} filename="ComposerExample.tsx" numbered />
   const modes = () =>
     Array.from(
       host.querySelectorAll('diffs-container'),

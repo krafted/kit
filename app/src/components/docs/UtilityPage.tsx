@@ -1,3 +1,4 @@
+import { exampleFilename } from '../../lib/snippets'
 import { FilterPreview, FilterGuide } from './FilterGuide'
 import filterSource from '@kit/core/filter-and-sort?raw'
 import { PreviewControls, Choice } from './PreviewControls'
@@ -59,7 +60,7 @@ export function UtilityPage({ name }: { name: Utility }) {
           <Code filename={name + '.ts'} value={source} numbered />
         </InstallTabs>
         <h2 id="usage">Usage</h2>
-        <Code filename="example.ts" value={samples[name]} />
+        <Code filename={exampleFilename(name)} value={samples[name]} />
         <Guide />
         <Pagination name={title} />
       </article>

@@ -257,3 +257,31 @@ diffs-container {
 img[src$='/remix-icon.svg'] {
   filter: invert(1);
 }
+
+.code-viewport {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+}
+.code-viewport::before,
+.code-viewport::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  top: 0;
+  /* The horizontal scrollbar travels with the last line of the file. */
+  bottom: max(0px, var(--code-rail, 0px) - var(--code-bottom, 0px));
+  width: var(--code-width, 100%);
+  left: 0;
+  background:
+    linear-gradient(to bottom, var(--code-bg), transparent) top / 100% var(--code-top, 0px) no-repeat,
+    linear-gradient(to top, var(--code-bg), transparent) bottom / 100% var(--code-bottom, 0px) no-repeat;
+}
+.code-viewport::before {
+  left: var(--code-gutter, 0px);
+  width: calc(var(--code-width, 100%) - var(--code-gutter, 0px));
+  background:
+    linear-gradient(to right, var(--code-bg), transparent) left / var(--code-left, 0px) 100% no-repeat,
+    linear-gradient(to left, var(--code-bg), transparent) right / var(--code-right, 0px) 100% no-repeat;
+}

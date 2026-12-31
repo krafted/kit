@@ -19,11 +19,13 @@ export function ReadableCode({ name, contents, numbered, markup, live, wrap = na
   const theme = use(Theme)
   const body = live ? undefined : rendered(name, contents, markup)
   return (
-    <File
-      file={snippetFile(name, contents)}
-      options={{ ...options(numbered, wrap, theme), onPostRender: codeEdges }}
-      prerenderedHTML={body}
-    />
+    <div className="code-viewport">
+      <File
+        file={snippetFile(name, contents)}
+        options={{ ...options(numbered, wrap, theme), onPostRender: codeEdges }}
+        prerenderedHTML={body}
+      />
+    </div>
   )
 }
 
