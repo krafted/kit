@@ -21,6 +21,7 @@ for (const component of [
   'selection-group',
   'crossfade',
   'shimmer',
+  'table',
   'tabs',
 ]) {
   const prefix = 'packages/core/components/' + component + '/' + component

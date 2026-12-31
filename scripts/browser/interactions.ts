@@ -34,6 +34,10 @@ const scenarios: Record<string, Step[]> = {
   ],
   'selection-group': [['selected', 'button:has-text("Select text")', click, open]],
   crossfade: [['changed', '.publish-state', click, '[role=status]:has-text("Published")']],
+  table: [
+    ['column', 'thead th', hover],
+    ['row', 'tbody td', hover],
+  ],
   shimmer: [['paused', 'button[aria-label="Pause shimmer"]', click, 'button[aria-label="Play shimmer"]']],
   tabs: [
     ['preview', '[role=tab]', hover, open],

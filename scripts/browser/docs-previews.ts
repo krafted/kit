@@ -78,6 +78,8 @@ async function preview(page: Page, framework: string, name: string) {
     .first()
     .waitFor({ state: 'attached' })
   await checks[name]?.(page)
+  await example.getByRole('button', { name: 'View code', exact: true }).click()
+  await example.locator('.demo-source .snippet').first().waitFor()
 }
 const checks: Record<string, (page: Page) => Promise<void>> = {
   composer,

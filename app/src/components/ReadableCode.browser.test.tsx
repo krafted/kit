@@ -71,19 +71,23 @@ it('keeps the number gutter clear and fades only the hidden edges of scrollable 
   try {
     root.render(<ReadableCode name="Chat.tsx" contents={frameworks[0].example} numbered />)
     const code = () => host.querySelector('diffs-container')?.shadowRoot?.querySelector('code')
-    await expect.poll(() => code()?.style.maskImage).toContain('linear-gradient')
+    await expect
+      .poll(() => code()?.querySelector<HTMLElement>('[data-content]')?.style.maskImage)
+      .toContain('linear-gradient')
     const scroll = code()!
+    expect(scroll.style.maskImage).toBe('')
+    const content = scroll.querySelector<HTMLElement>('[data-content]')!
     const number = scroll.querySelector('[data-column-number]')!
     expect(getComputedStyle(number).borderRightWidth).toBe('0px')
-    const start = scroll.style.maskImage
+    const start = content.style.maskImage
     scroll.scrollLeft = 60
-    await expect.poll(() => scroll.style.maskImage).not.toBe(start)
-    const middle = scroll.style.maskImage
+    await expect.poll(() => content.style.maskImage).not.toBe(start)
+    const middle = content.style.maskImage
     scroll.scrollLeft = scroll.scrollWidth
-    await expect.poll(() => scroll.style.maskImage).not.toBe(middle)
-    expect(scroll.style.maskImage).toContain('linear-gradient')
+    await expect.poll(() => content.style.maskImage).not.toBe(middle)
+    expect(content.style.maskImage).toContain('linear-gradient')
     host.style.width = '1500px'
-    await expect.poll(() => scroll.style.maskImage).toBe('')
+    await expect.poll(() => content.style.maskImage).toBe('')
   } finally {
     root.unmount()
     host.remove()

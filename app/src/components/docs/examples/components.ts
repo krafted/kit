@@ -4,6 +4,7 @@ import { Menu } from '@kit/react/menu'
 import { SelectionGroup } from '@kit/react/selection-group'
 import { Crossfade } from '@kit/react/crossfade'
 import { Shimmer } from '@kit/react/shimmer'
+import { Table } from '@kit/react/table'
 import { Tabs } from '@kit/react/tabs'
 import { TurnTrail } from '@kit/react/turn-trail'
 import { Truncate } from '@kit/react/truncate'
@@ -28,6 +29,7 @@ export const components = {
   SelectionGroup,
   Crossfade,
   Shimmer,
+  Table,
   Tabs,
   TurnTrail,
   Truncate,

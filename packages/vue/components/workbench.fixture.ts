@@ -8,6 +8,7 @@ import { Questionnaire } from './questionnaire/questionnaire'
 import { SegmentedControl } from './segmented-control/segmented-control'
 import { SelectionGroup } from './selection-group/selection-group'
 import { Shimmer } from './shimmer/shimmer'
+import { Table } from './table/table'
 import { SuggestionMenu } from './suggestion-menu/suggestion-menu'
 import { Tabs } from './tabs/tabs'
 import { Tooltip } from './tooltip/tooltip'
@@ -52,6 +53,7 @@ function navigation() {
 function text(label: string) {
   return h('section', { id: 'text' }, [
     h(Crossfade, {}, () => label),
+    h(Table, {}, () => h('tbody', h('tr', h('td', 'Preview')))),
     h(Shimmer, {}, () => 'Rendering…'),
     h(Truncate, { variant: 'ellipsis', position: 'middle' }, () => filename),
     h(SelectionGroup.Root, {}, () => [

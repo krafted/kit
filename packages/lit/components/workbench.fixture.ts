@@ -8,6 +8,7 @@ import './questionnaire/questionnaire'
 import './segmented-control/segmented-control'
 import './selection-group/selection-group'
 import './shimmer/shimmer'
+import './table/table'
 import './suggestion-menu/suggestion-menu'
 import './tabs/tabs'
 import './tooltip/tooltip'
@@ -21,7 +22,15 @@ export function mountWorkbench(host: HTMLElement) {
       html`${controls()} ${navigation()}
         <section id="text">
           <kit-crossfade .text=${label}></kit-crossfade>
-          <kit-shimmer>Rendering…</kit-shimmer>
+          <kit-table
+            ><table>
+              <tbody>
+                <tr>
+                  <td>Preview</td>
+                </tr>
+              </tbody>
+            </table></kit-table
+          ><kit-shimmer>Rendering…</kit-shimmer>
           <kit-truncate variant="ellipsis" position="middle">${filename}</kit-truncate>
           <kit-selection-group @selection-action=${(event: CustomEvent<string>) => quote(event.detail)}
             ><p>Selected words</p>

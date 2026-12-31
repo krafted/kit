@@ -30,6 +30,7 @@ import { Route as DocsSegmentedControlRouteImport } from './routes/docs.segmente
 import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
 import { Route as DocsSuggestionMenuRouteImport } from './routes/docs.suggestion-menu'
+import { Route as DocsTableRouteImport } from './routes/docs.table'
 import { Route as DocsTabsRouteImport } from './routes/docs.tabs'
 import { Route as DocsThemeRouteImport } from './routes/docs.theme'
 import { Route as DocsToggleRouteImport } from './routes/docs.toggle'
@@ -142,6 +143,11 @@ const DocsSuggestionMenuRoute = DocsSuggestionMenuRouteImport.update({
   path: '/docs/suggestion-menu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsTableRoute = DocsTableRouteImport.update({
+  id: '/docs/table',
+  path: '/docs/table',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsTabsRoute = DocsTabsRouteImport.update({
   id: '/docs/tabs',
   path: '/docs/tabs',
@@ -195,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
+  '/docs/table': typeof DocsTableRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/toggle': typeof DocsToggleRoute
@@ -224,6 +231,7 @@ export interface FileRoutesByTo {
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
+  '/docs/table': typeof DocsTableRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/toggle': typeof DocsToggleRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
+  '/docs/table': typeof DocsTableRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
   '/docs/toggle': typeof DocsToggleRoute
@@ -285,6 +294,7 @@ export interface FileRouteTypes {
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/suggestion-menu'
+    | '/docs/table'
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/toggle'
@@ -314,6 +324,7 @@ export interface FileRouteTypes {
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/suggestion-menu'
+    | '/docs/table'
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/toggle'
@@ -343,6 +354,7 @@ export interface FileRouteTypes {
     | '/docs/selection-group'
     | '/docs/shimmer'
     | '/docs/suggestion-menu'
+    | '/docs/table'
     | '/docs/tabs'
     | '/docs/theme'
     | '/docs/toggle'
@@ -373,6 +385,7 @@ export interface RootRouteChildren {
   DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsShimmerRoute: typeof DocsShimmerRoute
   DocsSuggestionMenuRoute: typeof DocsSuggestionMenuRoute
+  DocsTableRoute: typeof DocsTableRoute
   DocsTabsRoute: typeof DocsTabsRoute
   DocsThemeRoute: typeof DocsThemeRoute
   DocsToggleRoute: typeof DocsToggleRoute
@@ -530,6 +543,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsSuggestionMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/table': {
+      id: '/docs/table'
+      path: '/docs/table'
+      fullPath: '/docs/table'
+      preLoaderRoute: typeof DocsTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/tabs': {
       id: '/docs/tabs'
       path: '/docs/tabs'
@@ -597,6 +617,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsShimmerRoute: DocsShimmerRoute,
   DocsSuggestionMenuRoute: DocsSuggestionMenuRoute,
+  DocsTableRoute: DocsTableRoute,
   DocsTabsRoute: DocsTabsRoute,
   DocsThemeRoute: DocsThemeRoute,
   DocsToggleRoute: DocsToggleRoute,

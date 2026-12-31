@@ -80,6 +80,12 @@
   isolation: isolate;
 }
 
+/* Match the field over the add-on surface until the first glass frame. */
+.ak-composer:has(> .ak-addon:not(:empty)):not([data-addon='closed']) > .ak-box:not(:has(> .kit-refraction)) {
+  background-image:
+    linear-gradient(var(--glass-field-tint), var(--glass-field-tint)),
+    linear-gradient(var(--muted), var(--muted));
+}
 .ak-halo {
   display: none;
   position: absolute;
@@ -111,6 +117,10 @@
   inset: 0;
   border-radius: inherit;
   will-change: transform;
+}
+.ak-flare:not([style]) {
+  transform: translateY(50%);
+  --ak-spread: 110px;
 }
 .ak-flare::before {
   content: '';
@@ -357,10 +367,27 @@
 .ak-completion:not([data-visible]) {
   display: none;
 }
+/* Use the field's native inset until the editor has measured its first line. */
+.ak-composer:not([data-addon]):not([data-size='compact'])
+  .ak-box:has(textarea:placeholder-shown):not(:has(.ak-attachments))
+  .ak-completion:not([data-visible]):has([data-initial]:not([data-initial=''])) {
+  display: block;
+  inset: 1px 9px auto;
+  height: 79px;
+  padding: 15px 11px 3px;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+.ak-composer:not([data-addon]) .ak-completion:not([data-visible]) [data-initial]:empty::before {
+  content: attr(data-initial);
+}
 .ak-completion [data-kbd] {
   margin-inline-start: 6px;
   vertical-align: middle;
 }
+.ak-composer:not([data-addon]):not([data-size='compact'])
+  .ak-box:has([data-initial]:not([data-initial=''])):not(:has(.ak-attachments))
+  textarea::placeholder,
 .ak-box:has(.ak-completion[data-visible]) textarea::placeholder {
   opacity: 0;
 }

@@ -20,6 +20,7 @@ export const primitives = [
   'selection-group',
   'crossfade',
   'shimmer',
+  'table',
   'tabs',
   'truncate',
   'turn-trail',
@@ -41,6 +42,7 @@ const symbols = {
   command: 'Command',
   crossfade: 'Crossfade',
   shimmer: 'Shimmer',
+  table: 'Table',
   tabs: 'Tabs',
   'selection-group': 'SelectionGroup',
   'turn-trail': 'TurnTrail',
@@ -95,6 +97,14 @@ const examples = {
   badge: '<Badge variant="accent">Current</Badge>',
   command: '<Command items={items} onSelect={select} />',
   crossfade: '<Crossfade role="status">{status}</Crossfade>',
+  table: `<Table aria-label="Projects">
+  <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col" align="right">Files</th></tr></thead>
+  <tbody>
+    <tr><td>Atlas</td><td>Active</td><td align="right">128</td></tr>
+    <tr><td>Bloom</td><td>In review</td><td align="right">42</td></tr>
+    <tr><td>Harbor</td><td>Draft</td><td align="right">9</td></tr>
+  </tbody>
+</Table>`,
   shimmer: '<Shimmer speed={120}>Thinking…</Shimmer>',
   tabs: `<Tabs.Root variant="underline" defaultValue="files">
   <Tabs.List aria-label="Workspace">
@@ -188,6 +198,14 @@ const lit = {
   @command-select=\${(e: CustomEvent<CommandItem>) => select(e.detail)}>
 </kit-command>`,
   crossfade: '<kit-crossfade role="status">${status}</kit-crossfade>',
+  table: `<kit-table><table aria-label="Projects">
+  <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col" align="right">Files</th></tr></thead>
+  <tbody>
+    <tr><td>Atlas</td><td>Active</td><td align="right">128</td></tr>
+    <tr><td>Bloom</td><td>In review</td><td align="right">42</td></tr>
+    <tr><td>Harbor</td><td>Draft</td><td align="right">9</td></tr>
+  </tbody>
+</table></kit-table>`,
   shimmer: '<kit-shimmer speed="120">Thinking…</kit-shimmer>',
   tabs: `<kit-tabs variant="underline" default-value="files">
   <kit-tabs-list label="Workspace">

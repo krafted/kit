@@ -13,6 +13,7 @@ import { CommandPreview, BadgePreview } from '../components/docs/CommandGuide'
 import './home.css'
 import { CrossfadePreview } from '../components/docs/CrossfadeGuide'
 import { ShimmerPreview } from '../components/docs/ShimmerGuide'
+import { TablePreview } from '../components/docs/TableGuide'
 import { TabsPreview } from '../components/docs/TabsGuide'
 import { SelectionPreview } from '../components/docs/SelectionGuide'
 import { TrailPreview } from '../components/docs/TrailGuide'
@@ -31,7 +32,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>22</small>
+        Components <small>23</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -51,6 +52,7 @@ function Home() {
           </section>
           <SelectionCard />
           <ShimmerCard />
+          <TableCard />
           <ToggleCard />
           <HighlightCard />
           <TooltipCard />
@@ -179,6 +181,21 @@ function ShimmerCard() {
       </div>
       <div className="primitive-demo">
         <ShimmerPreview />
+      </div>
+    </section>
+  )
+}
+
+function TableCard() {
+  return (
+    <section className="panel table-card">
+      <div className="panelhead">
+        <Link to="/docs/table">
+          Table <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <TablePreview />
       </div>
     </section>
   )

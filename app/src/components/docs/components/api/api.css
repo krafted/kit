@@ -28,7 +28,6 @@
 .docs .api-reference :is(th, td) {
   vertical-align: top;
   overflow-wrap: anywhere;
-  padding-inline-end: 10px;
 }
 .docs .api-reference th:first-child {
   width: 28%;
@@ -60,29 +59,29 @@
     height: 1px;
     overflow: hidden;
   }
-  .docs .api-reference tr {
+  .docs .api-reference table[data-table] tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     border-bottom: 1px solid var(--line);
     padding-block: 12px;
     gap: 6px;
   }
-  .docs .api-reference tr th:first-child,
-  .docs .api-reference tr td {
+  .docs .api-reference table[data-table] tr th:first-child,
+  .docs .api-reference table[data-table] tr td {
     border: 0;
     padding: 0;
     width: auto;
   }
-  .docs .api-reference tr td:first-of-type {
+  .docs .api-reference table[data-table] tr td:first-of-type {
     grid-row: 2;
     grid-column: 1/-1;
   }
-  .docs .api-reference tr td:last-child {
+  .docs .api-reference table[data-table] tr td:last-child {
     max-width: 38cqi;
     text-align: right;
     color: var(--muted-foreground);
   }
-  .docs .api-reference tr td[data-default]::before {
+  .docs .api-reference table[data-table] tr td[data-default]::before {
     content: 'Default · ';
     font-size: 0.75rem;
   }

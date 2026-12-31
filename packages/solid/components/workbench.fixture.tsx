@@ -8,6 +8,7 @@ import { Questionnaire } from './questionnaire/questionnaire'
 import { SegmentedControl } from './segmented-control/segmented-control'
 import { SelectionGroup } from './selection-group/selection-group'
 import { Shimmer } from './shimmer/shimmer'
+import { Table } from './table/table'
 import { SuggestionMenu } from './suggestion-menu/suggestion-menu'
 import { Tabs } from './tabs/tabs'
 import { Tooltip } from './tooltip/tooltip'
@@ -25,6 +26,13 @@ export function mountWorkbench(host: HTMLElement) {
         {navigation()}
         <section id="text">
           <Crossfade>{label()}</Crossfade>
+          <Table>
+            <tbody>
+              <tr>
+                <td>Preview</td>
+              </tr>
+            </tbody>
+          </Table>
           <Shimmer>Rendering…</Shimmer>
           <Truncate variant="ellipsis" position="middle">
             {filename}

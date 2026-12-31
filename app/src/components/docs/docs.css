@@ -234,21 +234,9 @@ body > header {
 .docs ol a {
   text-decoration: underline;
 }
-.docs table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
+.docs table[data-table] {
   margin: 18px 0;
   font-size: var(--ui);
-}
-.docs td,
-.docs th {
-  padding: 12px 4px;
-  border-bottom: 1px solid var(--line);
-}
-.docs th {
-  color: var(--muted-foreground);
-  font-weight: 500;
 }
 .docs .docs-tab-list {
   color: var(--text);
@@ -345,4 +333,12 @@ body > header {
   .docbar {
     gap: 10px;
   }
+}
+.table-demo {
+  width: 100%;
+  font-size: var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+.docs .table-demo table[data-table] {
+  margin: 0;
 }

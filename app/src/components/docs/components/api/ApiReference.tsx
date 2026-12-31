@@ -1,3 +1,4 @@
+import { Table as KitTable } from '@kit/react/table'
 import generated from '../../../../../generated/api.json'
 import { useFramework } from '../../../../lib/preferences'
 import { initial, description, type Page, type Part, type Field } from './fields'
@@ -41,7 +42,7 @@ function Table({ page }: { page: Page }) {
       </h3>
       <Surface page={page} />
       {part.fields.length > 0 && (
-        <table aria-labelledby={id}>
+        <KitTable aria-labelledby={id}>
           <thead>
             <tr>
               <th scope="col">{part.element === 'type' ? 'Field' : 'Member'}</th>
@@ -54,7 +55,7 @@ function Table({ page }: { page: Page }) {
               <Row key={field.name} page={page} field={field} />
             ))}
           </tbody>
-        </table>
+        </KitTable>
       )}
     </section>
   )

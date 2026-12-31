@@ -9,6 +9,7 @@
     "./selection-group": "./components/selection-group/selection-group.tsx",
     "./crossfade": "./components/crossfade/crossfade.tsx",
     "./shimmer": "./components/shimmer/shimmer.tsx",
+    "./table": "./components/table/table.tsx",
     "./tabs": "./components/tabs/tabs.tsx",
     "./turn-trail": "./components/turn-trail/turn-trail.tsx",
     "./truncate": "./components/truncate/truncate.tsx",

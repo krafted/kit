@@ -41,6 +41,7 @@ const components = [
   'selection-group',
   'crossfade',
   'shimmer',
+  'table',
   'tabs',
 ]
 const items = await Promise.all(

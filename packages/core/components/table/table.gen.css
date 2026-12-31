@@ -1,0 +1,84 @@
+/* Generated from table.stylex.ts by bun styles */
+table[data-table] {
+  --table-x: 12px;
+  --table-y: 13px;
+  text-align: start;
+  font: var(--table-font, inherit);
+  color: var(--foreground);
+}
+table[data-table][data-density='compact'] {
+  --table-x: 9px;
+  --table-y: 8px;
+}
+table[data-table][data-density='spacious'] {
+  --table-x: 16px;
+  --table-y: 18px;
+}
+table[data-table] > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+  padding: var(--table-y) var(--table-x);
+  vertical-align: middle;
+}
+table[data-table] > :is(thead, tbody, tfoot) > tr > :first-child {
+  padding-inline-start: 0;
+}
+table[data-table] > :is(thead, tbody, tfoot) > tr > :last-child {
+  padding-inline-end: 0;
+}
+table[data-table] > thead > tr > th {
+  font: var(--table-heading-font, inherit);
+  font-weight: 600;
+  border-bottom: 1px solid var(--divider);
+}
+table[data-table] > tbody > tr + tr > * {
+  border-top: 1px solid color-mix(in srgb, var(--divider) 50%, transparent);
+}
+table[data-table] > tfoot > tr > * {
+  border-top: 1px solid var(--divider);
+}
+table[data-table] > tbody > tr > :not(:first-child) {
+  color: var(--muted-foreground);
+}
+table[data-table]::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-sm, 8px);
+  background: color-mix(in srgb, var(--control-fill) 78%, transparent);
+  opacity: 0;
+  width: var(--table-width, 0px);
+  height: var(--table-height, 0px);
+  transform: translate3d(var(--table-left, 0px), var(--table-top, 0px), 0);
+}
+table[data-table-active]::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  table[data-table]::before {
+    transition: opacity 100ms;
+  }
+  table[data-table-active]::before {
+    transition:
+      opacity 100ms,
+      transform 155ms var(--ease),
+      width 155ms var(--ease),
+      height 155ms var(--ease);
+  }
+}
+table[data-table] > :is(thead, tbody, tfoot) > tr > th:not([align]) {
+  text-align: inherit;
+}
+table[data-table] > tbody > tr > th {
+  font-weight: inherit;
+}
+kit-table {
+  display: block;
+  width: 100%;
+}
+.x1vathgz{border-collapse:separate}
+.x1gukg7c{border-spacing:0}
+.xc8icb0{isolation:isolate}
+.x1n2onr6{position:relative}
+.xh8yej3:not(#\#){width:100%}

@@ -29,6 +29,7 @@ const specs: Record<string, Record<string, Spec>> = {
     Action: ['button', 'Action label or icon.'],
   },
   crossfade: { Crossfade: ['span', 'The current text. Update it to start a crossfade.'] },
+  table: { Table: ['table', 'Native caption, header, body and footer with rows and cells.'] },
   shimmer: { Shimmer: ['span', 'Text or a Truncate child.'] },
   tabs: {
     Root: ['div', 'Tab controls and their panels.'],

@@ -69,6 +69,11 @@ async function text(change: (value: string) => void) {
   }
   const path = find('[data-truncate-variant=ellipsis][data-truncate-position=middle]')
   await until('middle ellipsis', () => path.textContent?.includes('…'))
+  find('table[data-table] td').dispatchEvent(
+    new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }),
+  )
+  await until('table row', () => !!document.querySelector('[data-table-active=row]'))
+  covered.add('table')
   covered.add('shimmer').add('truncate')
   change('Finished')
   await until('crossfade', () => find('[data-crossfade-current]').textContent === 'Finished')

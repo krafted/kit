@@ -1,3 +1,4 @@
+import { demos } from './demo-source'
 import { themeCommand, themeOverrides } from '../app/src/lib/theme-examples'
 import { routingExample, orderExample } from '../app/src/lib/tabs-routing'
 import { samples as examples, type Utility, utilityCommand } from '../app/src/lib/utilities'
@@ -5,7 +6,7 @@ import { manualSource } from './manual'
 import { fileIcons } from './file-icons'
 import { primitiveExample, type Primitive } from '../app/src/lib/primitives'
 import { preloadFile } from '@pierre/diffs/ssr'
-import { frameworks, type Framework } from '../app/src/lib/frameworks'
+import { composerSetup, frameworks, type Framework } from '../app/src/lib/frameworks'
 import { snippetFile, options, managers, imports, usage, installCommand } from '../app/src/lib/snippets'
 
 type Item = { name: string; dependencies: string[]; files: { path: string; content: string }[] }
@@ -44,6 +45,7 @@ export async function generateSnippets(items: Item[], utils: Item[]) {
   }
   blocks['WorkspaceTabs.tsx\n' + orderExample] = await render('WorkspaceTabs.tsx', orderExample)
   blocks['ReviewTabs.tsx\n' + routingExample] = await render('ReviewTabs.tsx', routingExample)
+  await demos(render)
   await renderTheme(blocks, render)
   await renderUtilities(utils, blocks, render)
   await Bun.write('app/generated/snippets.json', JSON.stringify({ styles, blocks, icons: fileIcons() }))
@@ -53,10 +55,10 @@ function samples(fw: Framework, item: Item) {
   const component = item.name.split('-').slice(0, -1).join('-')
   const command = installCommand(fw, component)
   const entries: [string, string, boolean?][] = [
-    [fw.filename, fw.example, true],
-    [fw.filename, fw.example.replace('true', 'false'), true],
-    [fw.filename, fw.example.replace('default', 'compact').replace('true', 'false'), true],
-    [fw.filename, fw.example.replace('default', 'compact'), true],
+    [fw.filename, composerSetup(fw, 'default', true), true],
+    [fw.filename, composerSetup(fw, 'default', false), true],
+    [fw.filename, composerSetup(fw, 'compact', true), true],
+    [fw.filename, composerSetup(fw, 'compact', false), true],
     [fw.filename, imports(fw)],
     [fw.filename, usage(fw)],
   ]

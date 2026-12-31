@@ -138,3 +138,9 @@ export const frameworks = [
   },
 ]
 export type Framework = (typeof frameworks)[number]
+
+export function composerSetup(fw: Framework, size: string, glow: boolean) {
+  return fw.example
+    .replace('size="default"', 'size="' + size + '"')
+    .replace(/(glow=["${]+)true/, (_, prefix) => prefix + String(glow))
+}

@@ -5,6 +5,7 @@ import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
+const Suggestion = createContext<string | undefined>(undefined)
 const Turn = createContext<(() => void) | undefined>(undefined)
 export type ComposerProps = ComponentProps<'form'> & {
   onStop?: () => void
@@ -16,16 +17,18 @@ export type ComposerProps = ComponentProps<'form'> & {
 function Root({ onStop, suggestion, typeToFocus, glow, size, className = '', ...form }: ComposerProps) {
   return (
     <Turn value={onStop}>
-      <form
-        aria-label="Composer"
-        {...form}
-        data-size={size}
-        data-working={!!onStop}
-        className={'ak-composer ' + className}
-        data-suggestion={suggestion}
-        data-type-to-focus={String(!!typeToFocus)}
-        data-glow={glow}
-      />
+      <Suggestion value={suggestion}>
+        <form
+          aria-label="Composer"
+          {...form}
+          data-size={size}
+          data-working={!!onStop}
+          className={'ak-composer ' + className}
+          data-suggestion={suggestion}
+          data-type-to-focus={String(!!typeToFocus)}
+          data-glow={glow}
+        />
+      </Suggestion>
     </Turn>
   )
 }
@@ -46,7 +49,7 @@ function Box({ className = '', children, ...props }: ComponentProps<'div'>) {
         </span>
       </span>
       <span className="ak-completion" aria-hidden="true">
-        <span></span>
+        <span data-initial={use(Suggestion)}></span>
         <Kbd keys={['Tab']} />
       </span>
       {children}

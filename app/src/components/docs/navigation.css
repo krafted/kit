@@ -147,7 +147,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: 100%;
+  width: calc(100% + 10px);
+  margin-inline: -5px;
+  padding-inline: 5px;
   overflow-y: auto;
   scrollbar-width: none;
   overscroll-behavior: contain;
@@ -176,7 +178,7 @@
   z-index: -1;
   pointer-events: none;
   top: 0;
-  left: 0;
+  left: 5px;
   height: 30px;
   width: 64px;
   background: color-mix(in srgb, var(--text) 9%, var(--soft));

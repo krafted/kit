@@ -14,6 +14,7 @@
     "./selection-group": "./components/selection-group/selection-group.ts",
     "./crossfade": "./components/crossfade/crossfade.ts",
     "./shimmer": "./components/shimmer/shimmer.ts",
+    "./table": "./components/table/table.ts",
     "./tabs": "./components/tabs/tabs.ts",
     "./turn-trail": "./components/turn-trail/turn-trail.ts",
     "./truncate": "./components/truncate/truncate.ts",

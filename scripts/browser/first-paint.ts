@@ -12,10 +12,13 @@ export function observeComposer(framework: string) {
     if (!form) return missing()
     if (!form.offsetHeight) return
     seen = true
+    completion(form)
     checkAddon(form)
-    grip(form)
   }
-  function grip(form: HTMLElement) {
+  function completion(form: HTMLElement) {
+    const hint = form.querySelector<HTMLElement>('.ak-completion [data-kbd]')
+    if (!hint!.offsetWidth) fail('Missing initial Tab hint')
+
     const handle = form.querySelector('[data-queue-handle]')
     if (handle) checkMask(handle)
   }

@@ -4,6 +4,7 @@ import '@kit/native/menu'
 import '@kit/native/selection-group'
 import '@kit/native/crossfade'
 import '@kit/native/shimmer'
+import '@kit/native/table'
 import '@kit/native/tabs'
 import '@kit/native/turn-trail'
 import '@kit/native/truncate'
@@ -106,6 +107,12 @@ function applyProps(el, props, signal) {
 }
 function view(node) {
   if (typeof node === 'string') return node
+  if (node.kind === 'Table')
+    return html`<kit-table ${configure(node)}
+      ><table>
+        ${list(node.children)}
+      </table></kit-table
+    >`
   const type = unsafeStatic(tag(node.kind))
   return html`<${type} ${configure(node)}>${list(node.children)}</${type}>`
 }

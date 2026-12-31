@@ -3,8 +3,9 @@ import { useDemo } from '../../lib/useDemo'
 import { Stage, ComposerControls, type Size } from '../Demo'
 import { Choice } from './PreviewControls'
 import { gallery } from './LightboxGuide'
+import { DemoSource } from './DemoSource'
 import { Code } from './Code'
-import type { Framework } from '../../lib/frameworks'
+import { composerSetup, type Framework } from '../../lib/frameworks'
 
 const sample = [{ id: 1, text: 'Run the tests before committing.' }]
 
@@ -30,7 +31,7 @@ export function Preview({ fw }: { fw: Framework }) {
   const d = useDemo(sample)
   const [size, select] = useState<Size>('default')
   const [glow, toggleGlow] = useState(true)
-  const source = fw.example.replace('true', String(glow)).replace('default', size)
+  const source = composerSetup(fw, size, glow)
   function reset() {
     d.reset()
     toggleGlow(true)
@@ -50,20 +51,10 @@ export function Preview({ fw }: { fw: Framework }) {
           }
         />
       </ComposerControls>
-      <Source value={source} name={fw.filename} />
+      <DemoSource name="composer">
+        <p>Basic {fw.name} setup with the selected size and glow</p>
+        <Code filename={fw.filename} value={source} numbered />
+      </DemoSource>
     </section>
-  )
-}
-function Source({ value, name }: { value: string; name: string }) {
-  const [open, toggle] = useState(false)
-  return (
-    <div className="source" data-open={open}>
-      <div id="example-code" inert={!open}>
-        <Code filename={name} value={value} numbered />
-      </div>
-      <button aria-expanded={open} aria-controls="example-code" onClick={() => toggle(!open)}>
-        {open ? 'Hide code' : 'View code'}
-      </button>
-    </div>
   )
 }

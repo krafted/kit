@@ -1,3 +1,4 @@
+import { Table as KitTable } from '@kit/react/table'
 import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { useState } from 'react'
@@ -64,7 +65,7 @@ export function TruncateGuide() {
 
 function FadeProperties() {
   return (
-    <table>
+    <KitTable>
       <thead>
         <tr>
           <th>Property</th>
@@ -91,6 +92,6 @@ function FadeProperties() {
           <td>40 pixels per second</td>
         </tr>
       </tbody>
-    </table>
+    </KitTable>
   )
 }

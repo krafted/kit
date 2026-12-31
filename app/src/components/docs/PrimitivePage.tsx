@@ -20,6 +20,7 @@ import { confirmAction } from '@kit/core/confirm-action'
 import { Link } from '@tanstack/react-router'
 import { CrossfadeGuide, CrossfadePreview } from './CrossfadeGuide'
 import { ShimmerGuide, ShimmerPreview } from './ShimmerGuide'
+import { TableGuide, TablePreview } from './TableGuide'
 import { TruncateGuide, TruncatePreview } from './TruncateGuide'
 import { useState } from 'react'
 import { Button } from '@kit/react/button'
@@ -27,6 +28,7 @@ import { Menu } from '@kit/react/menu'
 import { Check, ChevronDown, Copy, Plus, Send, Trash2 } from 'lucide-react'
 import { useFramework } from '../../lib/preferences'
 import { type Primitive, labels, primitiveExample } from '../../lib/primitives'
+import { DemoSource } from './DemoSource'
 import { Code } from './Code'
 import { Installation } from '../Install'
 import { Title, Library, Pagination, Contents } from './Navigation'
@@ -53,6 +55,7 @@ const previews = {
   menu: MenuPreview,
   crossfade: CrossfadePreview,
   shimmer: ShimmerPreview,
+  table: TablePreview,
   truncate: TruncatePreview,
 }
 const guides = {
@@ -76,6 +79,7 @@ const guides = {
   menu: MenuGuide,
   crossfade: CrossfadeGuide,
   shimmer: ShimmerGuide,
+  table: TableGuide,
   truncate: TruncateGuide,
 }
 const descriptions = {
@@ -97,6 +101,7 @@ const descriptions = {
   'turn-trail':
     'Navigate a conversation by turn. Scroll the chat to follow your position, or select a mark to jump.',
   crossfade: 'Fade between text values when a label changes.',
+  table: 'Compare data in rows and columns with a highlight that follows your pointer.',
   shimmer: 'Move a single highlight across text at a constant speed, whatever the length of the label.',
   truncate: 'Keep text on one line with a scrolling fade or a static ellipsis.',
   button: 'A button or link with five visual variants, five shapes and three sizes.',
@@ -118,6 +123,7 @@ export function PrimitivePage({ name }: { name: Primitive }) {
             <div className="primitive-demo">
               <Preview />
             </div>
+            <DemoSource name={name} />
           </section>
           <Installation fw={fw} component={name} />
           <h2 id="usage">Usage</h2>
