@@ -8,6 +8,7 @@ const usage = {
     { label: 'Files', tokens: 39 },
   ],
   capacity: 100,
+  totalTokens: 1234,
 }
 it('compares the full usage against the configured threshold', () => {
   expect(contextLabel(usage)).toContain('89%')
@@ -26,6 +27,13 @@ it('opens a glass breakdown and links focus to the corresponding segment', async
     const panel = form.querySelector('.kit-glass:popover-open')!
     expect(panel.textContent).toContain('89% full')
     const rows = panel.querySelectorAll<HTMLElement>('div[data-part]')
+    const divider = panel.querySelector('footer')!.getBoundingClientRect()
+    const bar = panel.querySelector('.ak-budget')!.getBoundingClientRect()
+    expect(divider.left).toBe(bar.left)
+    expect(divider.right).toBe(bar.right)
+    for (const value of panel.querySelectorAll('div > span:last-child')) {
+      expect(getComputedStyle(value).fontVariantNumeric).toBe('tabular-nums')
+    }
     rows[1].focus()
     expect(panel.querySelector('.ak-budget i[data-muted]')?.getAttribute('data-part')).toBe('0')
     await userEvent.keyboard('{Escape}')

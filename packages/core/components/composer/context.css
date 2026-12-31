@@ -82,8 +82,8 @@ kit-composer-context {
 }
 .ak-context-panel footer {
   border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
-  margin: 10px -14px -3px;
-  padding: 8px 14px 0;
+  margin: 10px 0 -3px;
+  padding: 8px 0 0;
 }
 .ak-context-panel [data-muted] {
   opacity: 0.36;
