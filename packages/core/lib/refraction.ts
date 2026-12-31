@@ -16,6 +16,7 @@ uniform float density;
 uniform float knob;
 uniform float frost;
 uniform float sheen;
+uniform bool composer;
 out vec4 color;
 
 vec4 sampleAt(vec2 p){
@@ -26,8 +27,18 @@ vec4 sampleAt(vec2 p){
     texture(backdrop,uv+d)+texture(backdrop,uv-d)+
     texture(backdrop,uv+vec2(d.x,-d.y))+texture(backdrop,uv+vec2(-d.x,d.y)));
 }
+// A broad overhead light reflected by the two long edges of the composer.
+float fieldLight(vec2 p,vec2 normal,float depth){
+  float x=2.*p.x/size.x;
+  float weight=(1.-.77*x*x)*abs(normal.y);
+  float line=.28*exp(-1.05*depth)*(1.-smoothstep(.84,1.16,depth));
+  float wash=.10*exp(-.61*depth);
+  return 2.*sheen*weight*(line+wash);
+}
 void main(){
-  vec2 p=gl_FragCoord.xy/density-size*.5;
+  // Keep opposite reflections symmetric after rounding the canvas to whole pixels.
+  vec2 scale=composer ? round(size*density)/size : vec2(density);
+  vec2 p=gl_FragCoord.xy/scale-size*.5;
   p.y=-p.y;
   vec2 corner=abs(p)-size*.5+radius;
   float depth=radius-length(max(corner,0.))-min(max(corner.x,corner.y),0.);
@@ -53,6 +64,10 @@ void main(){
   float shade=.20*rim*(1.-light)+.18*exp(-depth*.24)*max(0.,-normal.y);
   shade+=knob*.18*smoothstep(-.5, .55, -normal.y)*exp(-abs(edge-.52)*5.);
   shade+=knob*.15*exp(-edge*5.);
+  if(composer){
+    glint=fieldLight(p,normal,d);
+    shade=.045*rim;
+  }
   pixel.rgb*=1.-shade;
   pixel.rgb=mix(pixel.rgb,vec3(1.),glint*(1.-knob*.4)+.028);
   pixel.a=mix(pixel.a,1.,glint+.07*rim);
@@ -96,6 +111,7 @@ function init() {
     knob: uniform('knob'),
     frost: uniform('frost'),
     sheen: uniform('sheen'),
+    composer: uniform('composer'),
   }
 }
 // One GPU context for all instances. Each visible lens retains its own last frame.
@@ -165,6 +181,7 @@ function draw(ctx: CanvasRenderingContext2D, texture: HTMLCanvasElement, frame: 
   gl.uniform1f(pipeline.knob, Number(knob))
   gl.uniform1f(pipeline.frost, frost)
   gl.uniform1f(pipeline.sheen, frame.sheen)
+  gl.uniform1i(pipeline.composer, Number(frame.node.classList.contains('ak-box')))
   gl.uniform1f(pipeline.density, density)
   gl.uniform2f(pipeline.shift, frame.dx, frame.dy)
   if (!frame.reuse) upload(gl, texture, frost)
