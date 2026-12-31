@@ -197,3 +197,25 @@
     margin: 0;
   }
 }
+
+.framework-option:not([hidden]) {
+  display: contents;
+}
+html[data-initial-framework] .framework-option {
+  display: none;
+}
+html[data-initial-framework='vue'] .framework-option[data-id='vue'] {
+  display: contents;
+}
+html[data-initial-framework='svelte'] .framework-option[data-id='svelte'] {
+  display: contents;
+}
+html[data-initial-framework='solid'] .framework-option[data-id='solid'] {
+  display: contents;
+}
+html[data-initial-framework='remix'] .framework-option[data-id='remix'] {
+  display: contents;
+}
+html[data-initial-framework='lit'] .framework-option[data-id='lit'] {
+  display: contents;
+}

@@ -235,3 +235,17 @@
   border-radius: 5px;
   font: inherit;
 }
+
+/* The prerendered empty draft precedes the measured inline completion. */
+.stage .ak-composer[data-suggestion]:not([data-addon])::after {
+  content: attr(data-suggestion);
+  position: absolute;
+  grid-row: 2;
+  inset: 16px 20px auto;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  z-index: 1;
+}
+.stage .ak-composer[data-suggestion]:not([data-addon]) textarea::placeholder {
+  opacity: 0;
+}

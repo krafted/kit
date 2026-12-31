@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import { Menu } from '@kit/react/menu'
 import { Check, ChevronsUpDown } from 'lucide-react'
 import { frameworks } from '../../lib/frameworks'
@@ -9,11 +10,19 @@ function Logo({ icon }: { icon: string }) {
 
 export function FrameworkPicker() {
   const [current, select] = useFramework()
+  useLayoutEffect(() => {
+    if (document.documentElement.dataset.initialFramework === current.id)
+      delete document.documentElement.dataset.initialFramework
+  }, [current])
   return (
     <Menu.Root className="framework-picker">
       <Menu.Trigger variant="outline" aria-label={'Framework: ' + current.name}>
-        <Logo icon={current.icon} />
-        {current.name}
+        {frameworks.map((fw) => (
+          <span className="framework-option" key={fw.id} data-id={fw.id} hidden={fw.id !== current.id}>
+            <Logo icon={fw.icon} />
+            {fw.name}
+          </span>
+        ))}
         <ChevronsUpDown size={15} aria-hidden />
       </Menu.Trigger>
       <Menu.Content aria-label="Framework">

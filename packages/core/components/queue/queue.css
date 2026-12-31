@@ -38,7 +38,14 @@
   width: 14px;
   height: 14px;
   background: currentColor;
-  mask: var(--queue-icon, var(--queue-grip)) center / contain no-repeat;
+  mask: var(
+      --queue-icon,
+      var(
+        --queue-grip,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' stroke-width='4' stroke-linecap='round' d='M9 5h0m6 0h0M9 12h0m6 0h0M9 19h0m6 0h0'/%3E%3C/svg%3E")
+      )
+    )
+    center / contain no-repeat;
 }
 [data-queue-handle]:is(:hover, :focus-visible, [aria-pressed='true']) {
   color: var(--foreground);

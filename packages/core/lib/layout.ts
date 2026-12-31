@@ -83,11 +83,22 @@ function observeAddon(refresh: () => void) {
   }
 }
 function enableMotion(form: HTMLElement) {
+  // Portals can populate an initially empty add-on after the form connects.
+  const measure = () => measureAddon(form, form.querySelector(':scope > .ak-addon'))
+  const initial = new MutationObserver(measure)
+  initial.observe(form, { childList: true, subtree: true })
   let frame = requestAnimationFrame(() => {
-    frame = requestAnimationFrame(() => form.toggleAttribute('data-layout-ready', true))
+    frame = requestAnimationFrame(() => {
+      initial.disconnect()
+      measure()
+      // Commit initial dimensions before enabling transitions for subsequent changes.
+      void form.offsetHeight
+      form.toggleAttribute('data-layout-ready', true)
+    })
   })
   return () => {
     cancelAnimationFrame(frame)
+    initial.disconnect()
     form.removeAttribute('data-layout-ready')
   }
 }

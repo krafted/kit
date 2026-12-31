@@ -1,3 +1,4 @@
+import { observeComposer } from './first-paint'
 import { chromium, type Page } from 'playwright'
 import assert from 'node:assert/strict'
 
@@ -19,6 +20,14 @@ async function composer(page: Page) {
   const stage = page.locator('article .example .stage').first()
   await stage.locator('.ak-editor').waitFor()
   await stage.locator('.ak-completion [data-kbd] i[aria-label="tab"]').waitFor()
+  await stage.locator('[data-layout-ready]').waitFor()
+  assert.equal(
+    await page.evaluate(() => {
+      document.documentElement.setAttribute('data-paint-checked', '')
+      return document.documentElement.dataset.paintError
+    }),
+    undefined,
+  )
   await page.keyboard.type('Rev')
   await stage.locator('.ak-completion kbd').waitFor()
   await page.keyboard.press('Tab')
@@ -96,6 +105,7 @@ async function verify(framework: string) {
   let name = ''
   page.on('pageerror', (error) => failures.push(framework + '/' + name + ' ' + error.message))
   await page.addInitScript((value) => localStorage.setItem('kit.framework', value), framework)
+  await page.addInitScript(observeComposer, framework)
   for (name of pages) {
     try {
       await preview(page, framework, name)

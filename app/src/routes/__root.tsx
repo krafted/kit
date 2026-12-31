@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useLocation } from '@tanstack/react-router'
+import { frameworkScript } from '../lib/preferences'
 import { Theme, themeScript, useTheme } from '../lib/theme'
 import '../fonts.css'
 import '../site.css'
@@ -50,7 +51,7 @@ function Root() {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + ';' + frameworkScript }} />
         <HeadContent />
       </head>
       <body>

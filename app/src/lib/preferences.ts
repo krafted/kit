@@ -43,6 +43,12 @@ function createPreference<T>(key: string, choices: readonly T[], id: (choice: T)
   }
 }
 
+export const frameworkScript = `(() => {
+  try {
+    const saved = localStorage.getItem('kit.framework')
+    if (${JSON.stringify(frameworks.slice(1).map((f) => f.id))}.includes(saved)) document.documentElement.dataset.initialFramework = saved
+  } catch {}
+})()`
 export const useFramework = createPreference('kit.framework', frameworks, (fw) => fw.id)
 export const usePackageManager = createPreference('kit.packageManager', managers, (manager) => manager.name)
 
