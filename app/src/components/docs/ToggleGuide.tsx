@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Toggle } from '@kit/react/toggle'
 import { useState } from 'react'
@@ -30,7 +31,7 @@ export function ToggleGuide() {
         Wrap Toggle and its visible text in a label. Press and drag the thumb to preview a change. Release to
         commit it.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="toggle" />
       <p>
         Choose <code>sm</code> (50 × 22), <code>md</code> (64 × 28, default) or <code>lg</code> (76 × 34) with{' '}
         <code>size</code>. Set <code>--toggle-color</code> on a parent to change the on color.

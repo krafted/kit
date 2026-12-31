@@ -19,7 +19,7 @@ const failures: string[] = []
 async function composer(page: Page) {
   const stage = page.locator('article .example .stage').first()
   await stage.locator('.ak-editor').waitFor()
-  await stage.locator('.ak-completion [data-kbd] i[aria-label="tab"]').waitFor()
+  await stage.locator('.ak-box > .ak-completion [data-kbd] i[aria-label="tab"]').waitFor()
   await stage.locator('[data-layout-ready]').waitFor()
   assert.equal(
     await page.evaluate(() => {
@@ -73,6 +73,10 @@ async function preview(page: Page, framework: string, name: string) {
       .locator('[data-example-framework="' + framework + '"] > *')
       .first()
       .waitFor({ state: 'attached' })
+  await page
+    .locator('[data-api-framework="' + framework + '"] table')
+    .first()
+    .waitFor({ state: 'attached' })
   await checks[name]?.(page)
 }
 const checks: Record<string, (page: Page) => Promise<void>> = {

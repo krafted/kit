@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { PlacementControls } from './PreviewControls'
 import { segmentLength } from '@kit/core/turn-trail'
@@ -110,7 +111,7 @@ export function TrailGuide() {
         turns. On touch, slide in from outside the trail and move across segments to preview turns. Lift to
         dismiss, or start on the trail to scroll it.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="turn-trail" />
       <p>
         <code>side</code> defaults to left. Left and right stack marks vertically. Top and bottom run
         horizontally. Set <code>align</code> to start, center (default) or end to anchor the trail along that

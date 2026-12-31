@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { PlacementControls } from './PreviewControls'
 import type { Side, Align } from '@kit/core/selection-group'
@@ -55,7 +56,7 @@ export function SelectionGuide() {
         Each <code>SelectionGroup.Action</code> uses Kit Button. Add an icon alongside its label or supply an
         accessible name for an icon-only action.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="selection-group" />
       <p>
         Set <code>side</code> to top (default), bottom, left or right. Set <code>align</code> to start, center
         (default) or end. The toolbar opens toward the available space when the preferred side is too close to

@@ -1,0 +1,89 @@
+.docs .api-reference h3 {
+  margin: 2rem 0 0.4rem;
+  scroll-margin-top: 6rem;
+}
+.docs .api-reference h3 a {
+  text-decoration: none;
+  color: inherit;
+}
+.docs .api-reference h3 a:hover {
+  text-decoration: underline;
+}
+.api-element,
+.api-reference .api-note {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+.api-reference .api-note {
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 400;
+}
+.docs .api-reference table {
+  table-layout: fixed;
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+.docs .api-reference :is(th, td) {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  padding-inline-end: 10px;
+}
+.docs .api-reference th:first-child {
+  width: 28%;
+}
+.docs .api-reference th:last-child {
+  width: 22%;
+}
+.docs .api-reference tbody th {
+  color: inherit;
+  text-align: left;
+}
+.docs .api-reference code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: none;
+  padding: 0;
+}
+.docs .api-reference td code {
+  font-size: 0.82rem;
+}
+.api-reference {
+  container-type: inline-size;
+}
+@container (width < 480px) {
+  .docs .api-reference thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .docs .api-reference tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-bottom: 1px solid var(--line);
+    padding-block: 12px;
+    gap: 6px;
+  }
+  .docs .api-reference tr th:first-child,
+  .docs .api-reference tr td {
+    border: 0;
+    padding: 0;
+    width: auto;
+  }
+  .docs .api-reference tr td:first-of-type {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .docs .api-reference tr td:last-child {
+    max-width: 38cqi;
+    text-align: right;
+    color: var(--muted-foreground);
+  }
+  .docs .api-reference tr td[data-default]::before {
+    content: 'Default · ';
+    font-size: 0.75rem;
+  }
+}

@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Crossfade } from '@kit/react/crossfade'
 import { Button } from '@kit/react/button'
@@ -35,7 +36,7 @@ export function CrossfadeGuide() {
         blend between labels. Reserve enough width for the longest label to keep nearby controls still. See{' '}
         <Link to="/docs/shimmer">Shimmer</Link> for a rotating example.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="crossfade" />
       <p>
         Pass plain text as children. The first value appears immediately. Set <code>duration</code> in
         milliseconds to adjust the fade. It defaults to 220. Set it to zero for instant changes.

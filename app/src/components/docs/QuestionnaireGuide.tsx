@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { useState } from 'react'
 import { Questionnaire, type Answers, type Question } from '@kit/react/questionnaire'
@@ -148,7 +149,7 @@ export function QuestionnaireGuide() {
         <code>Composer.Addon</code> to share the composer’s surface. The freeform field handles Enter without
         sending the chat draft.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="questionnaire" />
       <p>
         Each entry in <code>questions</code> takes <code>id</code>, <code>prompt</code> and{' '}
         <code>options</code>. Add a <code>description</code> for an info tooltip, <code>recommended</code> for

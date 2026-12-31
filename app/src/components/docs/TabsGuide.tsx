@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Hint } from '../Hint'
 import { useHydrated, useSearch, useNavigate } from '@tanstack/react-router'
@@ -220,7 +221,7 @@ export function TabsGuide() {
       </p>
       <Reordering />
       <Routing />
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="tabs" />
       <p>
         Set <code>defaultValue</code> on the root for initial selection, or control it with <code>value</code>{' '}
         and <code>onValueChange</code> (<code>@value-change</code> in Vue and Lit, with the value in{' '}

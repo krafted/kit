@@ -15,7 +15,7 @@
     "test:visual:webkit": "KIT_BROWSER=webkit bun scripts/browser/visual.ts",
     "test:previews": "bun scripts/browser/docs-previews.ts",
     "styles": "bun scripts/styles.ts",
-    "registry": "bun styles && bun scripts/registry.ts",
+    "registry": "bun styles && bun scripts/registry.ts && bun scripts/reference/extract.ts",
     "previews": "bun scripts/previews.ts",
     "dev": "bun registry && bun run previews && cd app && vite",
     "build": "bun registry && bun run previews && cd app && vite build",

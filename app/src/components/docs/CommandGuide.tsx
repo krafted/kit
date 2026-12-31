@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Command, type CommandItem } from '@kit/react/command'
 import { Badge } from '@kit/react/badge'
@@ -127,7 +128,7 @@ export function CommandGuide() {
         simulates a workspace request. The list and search input share one glass surface. Selecting a result
         only reports its name.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="command" />
       <p>
         Give each entry a unique <code>id</code> and a <code>label</code>. Use <code>group</code> on adjacent
         items for a heading. Set <code>children</code> to open a submenu. Search flattens nested options,
@@ -188,7 +189,7 @@ export function BadgeGuide() {
     <>
       <h2 id="composition">Composition</h2>
       <p>Place a badge after a label to show a count or status. Numeric labels use tabular figures.</p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="badge" />
       <p>
         Choose <code>default</code>, <code>outline</code> or <code>accent</code> with the <code>variant</code>{' '}
         prop. Set <code>--badge-accent</code> to customize the accent fill.

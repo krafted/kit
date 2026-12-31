@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Composer } from '@kit/react/composer'
 import { DraftSuggestions } from '../DraftSuggestions'
@@ -40,7 +41,7 @@ export function SuggestionGuide() {
         the queue while you browse. The selected token replaces only the trigger and query at your cursor.
         Attached items disappear from their menu until you remove the last copy of the token from the draft.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="suggestion-menu" />
       <p>
         Give each item a <code>trigger</code>, a stable <code>id</code>, a searchable <code>label</code> and a
         short <code>value</code> for the token. Add a <code>group</code>, <code>detail</code>, Lucide{' '}

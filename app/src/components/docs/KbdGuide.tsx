@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Kbd } from '@kit/react/kbd'
 export function KbdPreview() {
@@ -25,7 +26,7 @@ export function KbdGuide() {
       <p>
         Put the shortcut next to its action label. Command uses Kbd for each item’s <code>shortcut</code>.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="kbd" />
       <p>
         Pass an ordered array of strings to <code>keys</code>. Command, Control, Shift, Option, Enter, arrows
         and other special keys use Lucide glyphs. Pass an <code>icons</code> map with lowercase names to

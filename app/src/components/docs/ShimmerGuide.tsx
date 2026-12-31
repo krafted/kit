@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { useShimmerWord } from '../../lib/use-shimmer-word'
 import { Hint } from '../Hint'
@@ -67,7 +68,7 @@ export function ShimmerGuide() {
           </Example>
         </div>
       </div>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="shimmer" />
       <p>
         <code>speed</code> sets the highlight’s speed in pixels per second. The default is 120. Set it to zero
         for static text. Longer labels take longer to cross. The highlight leaves the text completely before

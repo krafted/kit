@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Link } from '@tanstack/react-router'
 import { Highlight } from '@kit/react/highlight'
@@ -33,7 +34,7 @@ export function HighlightGuide() {
         Pass a string as <code>text</code> and the search term as <code>query</code>. Try “prj” to highlight
         letters across a word. Empty queries and missed matches leave the text intact.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="highlight" />
       <p>
         For lists, see <Link to="/docs/filter-and-sort">Filter and sort</Link>. You can also import{' '}
         <code>filterAndSort</code> from the same module. Call <code>filterAndSort(items, query)</code> with

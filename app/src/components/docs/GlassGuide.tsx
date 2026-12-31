@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { glassPattern } from '../../lib/glass-pattern'
 import { dragGlass } from '../../lib/glass-drag'
@@ -29,7 +30,7 @@ export function GlassGuide() {
         refraction. Kit uses this surface for menus, tooltips, Command, Composer.Box, selection actions and
         hover cards.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="glass" />
       <p>
         Glass renders nearby backgrounds, text and images into a WebGL texture. For a photo, place a
         same-origin image with <code>data-glass-source</code> beside Glass and size it with{' '}

@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Lightbox } from '@kit/react/lightbox'
 import { Play } from 'lucide-react'
@@ -37,7 +38,7 @@ export function LightboxGuide() {
         Wrap related thumbnails in one <code>Lightbox.Root</code>. Each <code>Lightbox.Trigger</code> opens
         its full-size source. Use a separate root per queued message to keep its attachments together.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="lightbox" />
       <p>
         Give the trigger a <code>src</code> and descriptive <code>alt</code>. For video, set{' '}
         <code>kind="video"</code> and optionally supply a <code>poster</code>. The trigger accepts your own

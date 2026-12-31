@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { attachment } from '../QueueAttachment'
 import { Queue } from '@kit/react/queue'
@@ -42,7 +43,7 @@ export function QueueGuide() {
         Group image and video triggers in a <a href="/docs/lightbox">Lightbox</a> inside each item to preview
         its media together.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="queue" />
       <p>
         <code>Queue.Root</code> calls <code>onReorder(from, to)</code> with zero-based positions. In Vue
         listen for <code>@reorder</code>. Lit sends <code>from</code> and <code>to</code> in the event detail.

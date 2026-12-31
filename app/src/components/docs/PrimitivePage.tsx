@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example, ExampleFramework } from './examples/Example'
 import { SuggestionPreview, SuggestionGuide } from './SuggestionGuide'
 import { LightboxPreview, LightboxGuide } from './LightboxGuide'
@@ -307,7 +308,7 @@ function ButtonGuide() {
 function ButtonReference() {
   return (
     <>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="button" />
       <p>
         <code>variant</code> defaults to <code>primary</code>. The other options are <code>secondary</code>,{' '}
         <code>outline</code>, <code>ghost</code> and <code>destructive</code>. The outline border matches the
@@ -349,7 +350,7 @@ function MenuGuide() {
         gesture. The trigger uses <Link to="/docs/button">Button</Link> and accepts its <code>variant</code>,{' '}
         <code>size</code> and <code>shape</code> options.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="menu" />
       <p>
         On touch, slide through the items and lift to choose, or release outside to cancel. In long menus,
         swipe to scroll or hold briefly before sliding to select. Move closer to either edge to speed up

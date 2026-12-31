@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { useState } from 'react'
 import { Heart, ThumbsUp, PartyPopper, Lightbulb, Smile } from 'lucide-react'
@@ -57,7 +58,7 @@ export function TooltipGuide() {
         <code>Tooltip.Content</code>. Text and icons sit together in the center of the glass. You can also
         pass a custom label or shortcut.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="tooltip" />
       <p>
         Set <code>side</code> to top, bottom, left or right and <code>align</code> to start, center or end on
         the content. The default is top center. Adjust the gap with <code>sideOffset</code> (6 by default) and

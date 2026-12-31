@@ -6,3 +6,8 @@ declare module '*generated/snippets.json' {
   }
   export default snippets
 }
+
+declare module '*generated/api.json' {
+  const catalog: Record<string, Record<string, import('../components/docs/components/api/fields').Part[]>>
+  export default catalog
+}

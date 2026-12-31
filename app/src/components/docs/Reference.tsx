@@ -1,48 +1,10 @@
+import { ApiReference } from './components/api/ApiReference'
 export function Reference() {
   return (
     <>
-      <h2 id="api-reference">API reference</h2>
-      <p>
-        Set these props on <code>Composer.Root</code>. In Lit, set <code>working</code> and listen for{' '}
-        <code>stop</code> on <code>kit-composer</code>.
-      </p>
-      <PropsTable />
+      <ApiReference component="composer" />
       <Details />
     </>
-  )
-}
-function PropsTable() {
-  return (
-    <table aria-label="Composer props">
-      <thead>
-        <tr>
-          <th>Prop</th>
-          <th>Type</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-        {[
-          ['size', '"default" | "compact"', '"default"'],
-          ['glow', 'boolean', 'true'],
-          ['onStop', '() => void', '—'],
-          ['suggestion', 'string', '—'],
-          ['typeToFocus', 'boolean', 'false'],
-        ].map(([name, type, initial]) => (
-          <tr key={name}>
-            <td>
-              <code>{name}</code>
-            </td>
-            <td>
-              <code>{type}</code>
-            </td>
-            <td>
-              <code>{initial}</code>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   )
 }
 function Details() {

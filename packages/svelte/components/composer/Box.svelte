@@ -7,8 +7,8 @@
 
 <div {...rest} class={[boxClass, rest.class]}>
   <span class="ak-halo" aria-hidden="true" {@attach observeLayout}>
-    <span><span class="ak-flare"></span></span><span class="ak-completion" aria-hidden="true"
-      ><span></span><Kbd keys={['Tab']} /></span
-    >
-  </span>{@render children?.()}
+    <span><span class="ak-flare"></span></span>
+  </span>
+  <span class="ak-completion" aria-hidden="true"><span></span><Kbd keys={['Tab']} /></span>
+  {@render children?.()}
 </div>

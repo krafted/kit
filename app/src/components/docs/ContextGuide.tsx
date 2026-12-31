@@ -1,3 +1,4 @@
+import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { ContextMenu } from '@kit/react/context-menu'
 import { Copy, Pencil, Trash2 } from 'lucide-react'
@@ -48,7 +49,7 @@ export function ContextGuide() {
         it inside the root. Right-click or press and hold for half a second. Lift to keep the menu open, or
         drag to a command. Releasing over an enabled item activates it.
       </p>
-      <h2 id="api-reference">API reference</h2>
+      <ApiReference component="context-menu" />
       <p>
         Context menu reuses Menu’s Item, RadioItem, Icon and Separator. Use <code>onClick</code> for actions,{' '}
         <code>disabled</code> for unavailable items and <code>intent="destructive"</code> for destructive
