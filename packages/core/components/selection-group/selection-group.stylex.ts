@@ -14,7 +14,6 @@ const s = stylex.create({
     borderWidth: 0,
     borderStyle: 'solid',
     userSelect: 'none',
-    overflowX: 'auto',
     scrollbarWidth: 'none',
     fontFamily: 'var(--font-sans)',
     fontSize: 'var(--text-sm)',

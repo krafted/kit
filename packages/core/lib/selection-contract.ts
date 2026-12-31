@@ -40,8 +40,8 @@ export function selectionTests(mount: Mount) {
       expect(toolbar.dataset.placement).toBe('top')
       expect(controls[0].dataset.slot).toBe('button')
       const touch = matchMedia('(pointer: coarse)').matches
-      expect(getComputedStyle(toolbar).padding).toBe(touch ? '5px' : '4px')
-      expect(controls[0].offsetHeight).toBe(touch ? 34 : 24)
+      expect(getComputedStyle(toolbar).padding).toBe(touch ? '4px' : '3px')
+      expect(controls[0].offsetHeight).toBe(touch ? 28 : 22)
       expect(getComputedStyle(toolbar).borderRadius).toBe('999px')
       expect(getComputedStyle(controls[0]).borderRadius).toBe('999px')
       expect(getComputedStyle(controls[1], '::before').width).toBe('1px')

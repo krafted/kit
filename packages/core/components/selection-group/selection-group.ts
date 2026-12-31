@@ -181,6 +181,7 @@ function navigate(event: KeyboardEvent, toolbar: HTMLElement) {
 function place(toolbar: HTMLElement, range: Range) {
   const rect = range.getBoundingClientRect()
   if (!visible(rect)) return false
+  toolbar.toggleAttribute('data-overflow', toolbar.scrollWidth > toolbar.clientWidth)
   position(toolbar, rect)
   return true
 }
