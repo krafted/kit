@@ -91,11 +91,24 @@ function checkSpeed(light: HTMLElement, motion: Animation) {
   motion.play()
 }
 
+function checkPromptCenter(box: HTMLElement) {
+  const field = box.querySelector('textarea')!
+  const action = box.querySelector('.ak-action')!.getBoundingClientRect()
+  const style = getComputedStyle(field)
+  const line =
+    field.getBoundingClientRect().top + parseFloat(style.paddingTop) + parseFloat(style.lineHeight) / 2
+  expect(Math.abs(line - action.top - action.height / 2)).toBeLessThan(1)
+}
+
 async function checkPill(root: HTMLElement) {
   const field = page.getByRole('textbox', { name: 'Prompt' })
   await expect.element(field).toBeVisible()
   const box = root.querySelector<HTMLElement>('.ak-box')!
   await vi.waitFor(() => expect(box.offsetHeight).toBe(48))
+  checkPromptCenter(box)
+  box.style.setProperty('--ak-font-size', '16px')
+  checkPromptCenter(box)
+  box.style.removeProperty('--ak-font-size')
   const prompt = getComputedStyle(box.querySelector('textarea')!, '::placeholder')
   expect(prompt.whiteSpace).toBe('nowrap')
   expect(prompt.textOverflow).toBe('ellipsis')

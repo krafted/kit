@@ -266,6 +266,12 @@
   margin-top: 4px;
   transition: margin-top var(--ak-motion);
 }
+/* Center the empty line in the 30px toolbar even at the larger touch font size. */
+.ak-composer[data-size='compact']:not([data-filled]) :is(textarea, .ak-editor) {
+  align-self: center;
+  margin-block: -6px;
+  padding-block: max(0px, calc(21px - 0.5lh));
+}
 .ak-composer[data-size='compact']:not([data-filled]) textarea {
   grid-column: 1;
   overflow: hidden;
