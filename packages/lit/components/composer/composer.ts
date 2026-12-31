@@ -1,18 +1,28 @@
 import { KitElement, LightElement, define } from '../../lib/element'
-import { html, nothing } from 'lit'
+import { html, nothing, svg } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout } from '@kit/core/layout'
 import '@kit/core/composer.css'
 
 export class KitComposer extends LightElement {
-  static properties = { size: {}, glow: { type: Boolean }, working: { type: Boolean } }
+  static properties = {
+    suggestion: {},
+    typeToFocus: { type: Boolean, attribute: 'type-to-focus' },
+    size: {},
+    glow: { type: Boolean },
+    working: { type: Boolean },
+  }
+  declare suggestion?: string
+  declare typeToFocus?: boolean
   declare size?: 'default' | 'compact'
   declare glow?: boolean
   declare working?: boolean
   protected render() {
     return html`<form
       class="ak-composer"
+      data-suggestion=${ifDefined(this.suggestion)}
+      data-type-to-focus=${String(!!this.typeToFocus)}
       data-size=${ifDefined(this.size)}
       data-glow=${ifDefined(this.glow)}
       data-working=${ifDefined(this.working)}
@@ -131,7 +141,7 @@ define('kit-composer-input', KitComposerInput)
 define('kit-composer-action', KitComposerAction)
 function glyph(stop: boolean) {
   return html`<svg aria-hidden="true" viewBox="0 0 16 16">
-    ${stop ? html`<rect x="2.5" y="2.5" width="11" height="11" rx="1.4" fill="currentColor" />` : html`<path d="M8 14V2m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />`}
+    ${stop ? svg`<rect x="2.5" y="2.5" width="11" height="11" rx="1.4" fill="currentColor" />` : svg`<path d="M8 14V2m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />`}
   </svg>`
 }
 

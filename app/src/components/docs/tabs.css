@@ -9,7 +9,7 @@
   flex-direction: column;
   container-type: inline-size;
 }
-.workspace-demo > [data-tabs] {
+.workspace-demo [data-tabs] {
   padding: 20px;
   flex: 1;
   justify-content: safe center;
@@ -50,7 +50,7 @@
   border-top: 1px solid var(--line);
 }
 @container (width < 480px) {
-  .workspace-demo > [data-tabs] {
+  .workspace-demo [data-tabs] {
     padding: 10px;
     gap: 6px;
   }

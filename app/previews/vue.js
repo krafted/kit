@@ -11,9 +11,12 @@ function componentNode(node) {
   const { renderIcon, ...attrs } = props
   const content = () => children.map(view)
   if (typeof type === 'string') return h(type, { ...attrs, key }, content())
-  const slots = { default: content }
+  return h(type, { ...attrs, key }, slotsFor(children, content, renderIcon))
+}
+function slotsFor(children, content, renderIcon) {
+  const slots = children.length ? { default: content } : {}
   if (renderIcon) slots.icon = ({ item }) => view(renderIcon(item))
-  return h(type, { ...attrs, key }, slots)
+  return slots
 }
 export function mount(host) {
   return {

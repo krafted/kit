@@ -154,6 +154,7 @@ function shared(component: string) {
   const dir = 'packages/core/components/' + component + '/'
   if (component === 'composer')
     return Promise.all([
+      read('lib/completion.ts', 'packages/core/lib/completion.ts'),
       read('lib/orbit.ts', 'packages/core/lib/orbit.ts'),
       read('lib/layout.ts', 'packages/core/lib/layout.ts'),
       read('lib/keyboard.ts', 'packages/core/lib/keyboard.ts'),
@@ -207,7 +208,7 @@ function iconMask(component: string) {
     : []
 }
 function edges(component: string) {
-  if (!['suggestion-menu', 'turn-trail', 'tabs', 'command', 'menu'].includes(component)) return []
+  if (!['suggestion-menu', 'turn-trail', 'tabs', 'command', 'menu', 'lightbox'].includes(component)) return []
   return edgeFiles(component)
 }
 function edgeFiles(component: string) {
@@ -225,6 +226,7 @@ async function read(path: string, source: string) {
       .replaceAll("'../components/highlight/highlight'", "'../../highlight/lib/highlight'")
       .replaceAll("'../highlight/highlight'", "'../../highlight/lib/highlight'")
       .replaceAll('../../lib/', './')
+      .replaceAll("'../components/kbd/kbd'", "'../../kbd/lib/kbd'")
       .replaceAll("'../components/glass/glass'", "'../../glass/lib/glass'")
       .replaceAll("'../tooltip/tooltip'", "'../../tooltip/lib/tooltip'")
       .replaceAll("'../glass/glass'", "'../../glass/lib/glass'"),

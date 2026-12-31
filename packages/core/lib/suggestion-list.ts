@@ -160,7 +160,7 @@ export class Suggestions {
     if (row && this.current) this.pick(row.item, this.current)
   }
   private complete() {
-    if (!this.current!.text || !this.entries[this.active]) return false
+    if (!this.entries[this.active]) return false
     this.accept()
     return true
   }

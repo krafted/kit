@@ -1,3 +1,4 @@
+import { connectCompletion } from './completion'
 import { observeOrbit } from './orbit'
 import { connectGlass, glassClass } from '../components/glass/glass'
 export const boxClass = 'ak-box ' + glassClass
@@ -18,6 +19,7 @@ function observeBox(form: HTMLElement) {
 // Observe the private halo node so consumer refs on the form and field stay untouched.
 export function observeLayout(anchor: Element) {
   const form = anchor.closest('form')!
+  const release = connectCompletion(form)
   const orbit = observeOrbit(form)
   const box = observeBox(form)
   const edges = observeEdges(form)
@@ -51,6 +53,7 @@ export function observeLayout(anchor: Element) {
   form.addEventListener('reset', reset)
   refresh()
   return () => {
+    release()
     orbit.disconnect()
     box.disconnect()
     edges.disconnect()

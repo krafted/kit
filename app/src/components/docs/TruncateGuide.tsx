@@ -1,12 +1,10 @@
-import { Example, ExampleFramework } from './examples/Example'
-import { useState, useContext } from 'react'
+import { Example } from './examples/Example'
+import { useState } from 'react'
 import { Truncate } from '@kit/react/truncate'
 import { FileCode } from 'lucide-react'
 import { Choice, PreviewControls } from './PreviewControls'
 
 export function TruncatePreview() {
-  const framework = useContext(ExampleFramework)
-  const extension = ['react', 'solid', 'remix'].includes(framework) ? 'tsx' : 'ts'
   const [variant, setVariant] = useState<'fade' | 'ellipsis'>('fade')
   const [position, setPosition] = useState<'start' | 'middle' | 'end'>('end')
   return (
@@ -15,7 +13,7 @@ export function TruncatePreview() {
         <FileCode size={16} aria-hidden />
         <Example>
           <Truncate variant={variant} position={position}>
-            {`~/Code/web/kit/packages/${framework}/components/truncate/truncate.browser.test.${extension}`}
+            ~/Projects/Atlas/design/illustrations/landscapes/mountain-lake-at-sunset.jpg
           </Truncate>
         </Example>
       </div>

@@ -235,14 +235,18 @@ export function connectQueue(root: HTMLElement, move: Move) {
     },
     { signal, capture: true },
   )
-  const files = new MutationObserver(() => loadFiles(root))
-  files.observe(root, { childList: true, subtree: true, attributeFilter: ['data-queue-file'] })
-  loadFiles(root)
+  const files = observeFiles(root)
   return () => {
     session?.finish()
     controller.abort()
-    files.disconnect()
+    files()
   }
+}
+export function observeFiles(root: HTMLElement) {
+  const files = new MutationObserver(() => loadFiles(root))
+  files.observe(root, { childList: true, subtree: true, attributeFilter: ['data-queue-file'] })
+  loadFiles(root)
+  return () => files.disconnect()
 }
 function escapeKey(node: Window | HTMLElement, cancel: () => void, signal: AbortSignal) {
   node.addEventListener(

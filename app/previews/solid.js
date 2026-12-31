@@ -14,10 +14,11 @@ function list(nodes) {
   })
 }
 function element(entry) {
+  const hasChildren = entry().children.length > 0
   const props = {
     component: component(entry().kind),
     get children() {
-      return list(() => entry().children)
+      return hasChildren ? list(() => entry().children) : undefined
     },
   }
   const attrs = entry().props

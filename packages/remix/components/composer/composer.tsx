@@ -5,18 +5,22 @@ import '@kit/core/composer.css'
 export type ComposerProps = Props<'form'> & {
   onStop?: () => void
   size?: 'default' | 'compact'
+  suggestion?: string
+  typeToFocus?: boolean
   glow?: boolean
 }
 function Root(h: Handle<ComposerProps, () => ComposerProps>) {
   h.context.set(() => h.props)
   return () => {
-    const { size, glow, onStop, ...p } = h.props
+    const { size, glow, suggestion, typeToFocus, onStop, ...p } = h.props
     return (
       <form
         aria-label="Composer"
         {...p}
         class={['ak-composer', p.class].join(' ')}
         data-size={size}
+        data-suggestion={suggestion}
+        data-type-to-focus={String(!!typeToFocus)}
         data-glow={glow}
         data-working={String(!!onStop)}
       />

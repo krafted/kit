@@ -312,7 +312,14 @@
   text-overflow: inherit;
 }
 
+.ak-box .ak-attachments:dir(rtl) {
+  --axis: to left;
+}
 .ak-box .ak-attachments {
+  --axis: to right;
+  scrollbar-width: none;
+  max-width: 100%;
+  box-sizing: border-box;
   display: flex;
   grid-area: 1 / 1 / 2 / -1;
   min-width: 0;
@@ -325,6 +332,8 @@
 .ak-attachments :is([data-lightbox-trigger], [data-queue-thumbnail], img, video) {
   display: block;
   flex: none;
+  min-width: 52px;
+  min-height: 52px;
   width: 52px;
   height: 52px;
   border-radius: 12px;
@@ -333,9 +342,27 @@
   border: none;
   overflow: hidden;
 }
+.ak-attachments [data-queue-file] {
+  padding: 12px;
+}
 .ak-composer > .ak-box:has(.ak-attachments) :is(textarea, .ak-editor) {
   grid-row: 2;
 }
 .ak-composer[data-size='compact'] > .ak-box:has(.ak-attachments) .ak-bar {
   grid-row: 3;
+}
+.ak-completion {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  z-index: 1;
+}
+.ak-completion kbd {
+  margin-inline-start: 6px;
+  vertical-align: middle;
+}
+.ak-box:has(.ak-completion) textarea::placeholder {
+  opacity: 0;
 }

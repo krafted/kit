@@ -52,7 +52,11 @@ const events = {
 }
 const setters = {
   class: (el, value) => el.classList.add(...value.split(/\s+/).filter(Boolean)),
-  style: (el, value) => (el.style.cssText = value),
+  style: (el, value) => {
+    const transparent = el.style.display === 'contents'
+    el.style.cssText = value
+    if (transparent && !el.style.display) el.style.display = 'contents'
+  },
   'aria-label': (el, value) => {
     el.label = value
     el.setAttribute('aria-label', value)

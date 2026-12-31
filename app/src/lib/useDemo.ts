@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import type { DraftFile } from '../components/QueueAttachment'
 import type { Entry } from '../components/Queue'
 
 const initial: Entry[] = [
@@ -95,7 +96,7 @@ export function moveItem<T>(items: T[], from: number, to: number) {
   return next
 }
 function useDraft() {
-  const [files, attach] = useState<File[]>([])
+  const [files, attach] = useState<DraftFile[]>([])
   const [draft, write] = useState('')
   function clear() {
     attach([])

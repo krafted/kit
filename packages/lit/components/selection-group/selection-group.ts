@@ -4,6 +4,7 @@ import { classes, connectSelection, performAction, type Placement } from '@kit/c
 
 export class KitSelectionGroup extends KitElement {
   protected firstUpdated() {
+    this.style.display ||= 'block'
     this.setAttribute('data-selection-group', '')
   }
 }

@@ -6,13 +6,23 @@ import '@kit/core/composer.css'
 const Turn = createContext<() => ComposerProps['onStop']>(() => undefined)
 export type ComposerProps = JSX.FormHTMLAttributes<HTMLFormElement> & {
   onStop?: () => void
+  suggestion?: string
+  typeToFocus?: boolean
   glow?: boolean
   size?: 'default' | 'compact'
 }
 type Layer = JSX.HTMLAttributes<HTMLDivElement>
 
 function Root(props: ComposerProps) {
-  const [p, form] = splitProps(props, ['size', 'onStop', 'glow', 'class', 'children'])
+  const [p, form] = splitProps(props, [
+    'size',
+    'onStop',
+    'glow',
+    'suggestion',
+    'typeToFocus',
+    'class',
+    'children',
+  ])
   return (
     <Turn.Provider value={() => p.onStop}>
       <form
@@ -21,6 +31,8 @@ function Root(props: ComposerProps) {
         data-size={p.size}
         data-working={!!p.onStop}
         class={'ak-composer ' + (p.class ?? '')}
+        data-suggestion={p.suggestion}
+        data-type-to-focus={String(!!p.typeToFocus)}
         data-glow={p.glow}
       >
         {p.children}

@@ -59,8 +59,8 @@ export function SuggestionGuide() {
       <h2 id="accessibility">Accessibility</h2>
       <p>
         Label the input and use <code>label</code> to name the list. Up and Down cycle through options while
-        focus stays in the editor. Enter inserts the highlighted token. After typing a search, Tab also
-        completes the highlighted item. Escape dismisses the menu. Use Shift+Enter for a new line.
+        focus stays in the editor. Enter or Tab inserts the highlighted token, even before you filter the
+        menu. Escape dismisses the menu. Use Shift+Enter for a new line.
       </p>
     </>
   )

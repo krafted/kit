@@ -93,6 +93,9 @@ html:has([data-queue-dragging]) * {
   cursor: grabbing !important;
 }
 [data-queue-item]
+  :is(kit-queue-attachment, kit-lightbox-trigger):has(+ :is(kit-queue-attachment, kit-lightbox-trigger))
+  > :is([data-queue-thumbnail], [data-lightbox-trigger]),
+[data-queue-item]
   :is([data-queue-thumbnail], [data-lightbox-trigger]):has(
     + :is([data-queue-thumbnail], [data-lightbox-trigger])
   ) {

@@ -1,11 +1,28 @@
 import { useState } from 'react'
 import { useDemo } from '../../lib/useDemo'
 import { Stage, ComposerControls, type Size } from '../Demo'
+import { Choice } from './PreviewControls'
+import { gallery } from './LightboxGuide'
 import { Code } from './Code'
 import type { Framework } from '../../lib/frameworks'
 
 const sample = [{ id: 1, text: 'Run the tests before committing.' }]
 
+const samples = [
+  gallery[0],
+  { name: 'Brief.md' },
+  { name: 'Plan.pdf' },
+  gallery[1],
+  { name: 'theme.css' },
+  { name: 'index.html' },
+  gallery[2],
+  { name: 'Map.tsx' },
+  { name: 'Data.json' },
+  { name: 'Logo.svg' },
+  { name: 'build.sh' },
+  { name: 'Notes.txt' },
+  { name: 'archive.zip' },
+]
 export function Preview({ fw }: { fw: Framework }) {
   const d = useDemo(sample)
   const [size, select] = useState<Size>('default')
@@ -18,8 +35,21 @@ export function Preview({ fw }: { fw: Framework }) {
   }
   return (
     <section aria-label="Composer preview" className="example">
-      <Stage d={d} selected={size} glow={glow} />
-      <ComposerControls value={size} select={select} glow={glow} toggle={toggleGlow} reset={reset} />
+      <Stage assist d={d} selected={size} glow={glow} />
+      <ComposerControls value={size} select={select} glow={glow} toggle={toggleGlow} reset={reset}>
+        <Choice
+          label="Attachments"
+          options={['off', 'on'] as const}
+          value={d.files.includes(samples[0]) ? 'on' : 'off'}
+          change={(v) =>
+            d.attach(
+              v === 'on'
+                ? [...samples, ...d.files]
+                : d.files.filter((file) => !samples.includes(file as (typeof samples)[number])),
+            )
+          }
+        />
+      </ComposerControls>
       <Source value={source} name={fw.filename} />
     </section>
   )

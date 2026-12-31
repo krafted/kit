@@ -1,3 +1,4 @@
+import { scrollEdges } from '../../lib/scroll-edges'
 import { swipe } from '../../lib/lightbox-swipe'
 import '../../theme.css'
 import { ChevronLeft, ChevronRight, Minus, Plus, Play, X, type IconNode } from 'lucide'
@@ -335,7 +336,24 @@ function thumb(source: HTMLElement, i: number, select: (index: number) => void) 
 function valid(button: HTMLElement | null, belongs: (node: HTMLElement) => boolean): button is HTMLElement {
   return !!button && belongs(button)
 }
+function observeStrip(root: HTMLElement) {
+  if (!root.classList.contains('ak-attachments')) return () => {}
+  root.dataset.axis = 'horizontal'
+  const events = new AbortController()
+  const fade = scrollEdges(root, events.signal)
+  const resize = new ResizeObserver(fade)
+  const changes = new MutationObserver(fade)
+  resize.observe(root)
+  changes.observe(root, { childList: true, subtree: true })
+  fade()
+  return () => {
+    resize.disconnect()
+    changes.disconnect()
+    events.abort()
+  }
+}
 export function connectLightbox(root: HTMLElement) {
+  const release = observeStrip(root)
   let dispose = () => {}
   const label = () => root.getAttribute('aria-label') ?? 'Media viewer'
   root.setAttribute('data-lightbox', '')
@@ -351,6 +369,7 @@ export function connectLightbox(root: HTMLElement) {
   root.addEventListener('click', open)
   return () => {
     dispose()
+    release()
     root.removeEventListener('click', open)
   }
 }

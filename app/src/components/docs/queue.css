@@ -8,7 +8,7 @@
 .queue-preview [data-queue-item] {
   min-height: 46px;
 }
-.queue-preview [data-queue-item] > span:first-of-type {
+.queue-preview [data-queue-item] > :is(span:first-of-type:not([data-lightbox]), kit-truncate) {
   flex: 1;
   min-width: 0;
 }

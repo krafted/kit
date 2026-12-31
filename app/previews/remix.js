@@ -15,11 +15,14 @@ function componentNode(node) {
   const { kind, props, key, children } = node
   const attrs = attributes(kind, props)
   if (props.renderIcon) attrs.renderIcon = (item) => view(props.renderIcon(item))
+  return renderNode(kind, attrs, children, key)
+}
+function renderNode(kind, attrs, children, key) {
   if (kind === 'Tabs.Close') {
-    attrs.mix = on('click', props.onClick)
+    attrs.mix = on('click', attrs.onClick)
     delete attrs.onClick
   }
-  return jsx(component(kind), { ...attrs, children: children.map(view) }, key)
+  return jsx(component(kind), { ...attrs, children: children.length ? children.map(view) : undefined }, key)
 }
 export function mount(host) {
   const root = createRoot(host)

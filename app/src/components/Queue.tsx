@@ -1,12 +1,12 @@
 import { Example } from './docs/examples/Example'
-import { Files } from './QueueAttachment'
+import { Files, type DraftFile } from './QueueAttachment'
 import { Queue as List } from '@kit/react/queue'
 import { Menu } from '@kit/react/menu'
 import { Hint } from './Hint'
 import { Truncate } from '@kit/react/truncate'
 import { useState, useLayoutEffect } from 'react'
 import { CornerDownRight, Ellipsis, Pencil, Trash2 } from 'lucide-react'
-export type Entry = { id: number; text: string; files?: File[] }
+export type Entry = { id: number; text: string; files?: DraftFile[] }
 type Props = {
   editingId?: number
   entries: Entry[]

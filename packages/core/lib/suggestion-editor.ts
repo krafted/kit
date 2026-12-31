@@ -178,7 +178,7 @@ export function editor(field: HTMLTextAreaElement, root: HTMLElement, options: O
     },
     signal,
   )
-  view.dom.dataset.scrollMode = 'buttons'
+  listenForInsert(view, signal)
   const fade = scrollEdges(view.dom, signal)
   const resize = new ResizeObserver(fade)
   resize.observe(view.dom)
@@ -202,4 +202,15 @@ export function syncValue(field: HTMLTextAreaElement, view: EditorView, options:
   const next = state(field.value, options)
   view.updateState(next.apply(next.tr.setSelection(TextSelection.atEnd(next.doc))))
   view.dispatch(view.state.tr)
+}
+
+function listenForInsert(view: EditorView, signal: AbortSignal) {
+  view.dom.dataset.scrollMode = 'buttons'
+  view.dom.addEventListener(
+    'kit-insert',
+    (event) => {
+      view.dispatch(view.state.tr.insertText((event as CustomEvent<string>).detail).scrollIntoView())
+    },
+    { signal },
+  )
 }

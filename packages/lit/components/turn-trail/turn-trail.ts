@@ -13,10 +13,11 @@ export class KitTurnTrail extends KitElement {
   }
   protected updated() {
     const { side, align } = placement(this)
+    if (this.dataset.viewport !== this.viewportId) this.attrs({ 'data-viewport': this.viewportId })
     this.attrs({
       'aria-label': this.label ?? 'Chat turns',
       'aria-describedby': this.descriptionId,
-      'data-viewport': this.viewportId,
+
       'data-side': side,
       'data-align': align,
     })

@@ -17,7 +17,23 @@ const browser = await chromium.launch()
 const failures: string[] = []
 async function composer(page: Page) {
   const stage = page.locator('article .example .stage').first()
-  await stage.locator('.ak-editor').click()
+  await stage.locator('.ak-editor').waitFor()
+  await page.keyboard.type('Rev')
+  await stage.locator('.ak-completion kbd').waitFor()
+  await page.keyboard.press('Tab')
+  assert.equal(
+    await stage.locator('textarea').inputValue(),
+    'Review the latest changes and summarize the results.',
+  )
+  for (const sigil of ['@', '/', '$']) {
+    await page.keyboard.press('ControlOrMeta+a')
+    await page.keyboard.type(sigil)
+    await stage.locator('[data-suggestions] [role=option]').first().waitFor()
+    await page.keyboard.press('Tab')
+    await stage.locator('[data-suggestion-token]').waitFor()
+    assert.match(await stage.locator('textarea').inputValue(), /^\[.+\]\(kit:/)
+  }
+  await page.keyboard.press('ControlOrMeta+a')
   await page.keyboard.type('@map')
   await stage.locator('[data-suggestions] [role=option]').first().waitFor()
   await page.keyboard.press('ArrowDown')

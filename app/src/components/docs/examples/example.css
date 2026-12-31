@@ -3,3 +3,29 @@
 kit-example-root {
   display: contents;
 }
+[data-tabs-item] > [data-example-content]:has(> svg) {
+  position: absolute;
+  inset-inline-start: 10px;
+  display: flex;
+  pointer-events: none;
+}
+[data-tabs-item] > [data-example-content] > svg {
+  width: 16px;
+  height: 16px;
+}
+[data-tabs-item]:has(> [data-example-content] > svg) [role='tab'] {
+  padding-inline-start: 33px !important;
+}
+[data-tabs-close] [data-example-content] > svg {
+  width: 14px;
+  height: 14px;
+}
+[data-tabs-variant='underline'] [data-tabs-item] > [data-example-content]:has(> svg) {
+  inset-inline-start: 0;
+}
+[data-tabs-variant='underline']
+  [data-tabs-list]
+  [data-tabs-item]:has(> [data-example-content] > svg)
+  [role='tab'] {
+  padding-inline-start: 23px !important;
+}

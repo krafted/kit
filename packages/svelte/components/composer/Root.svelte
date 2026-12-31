@@ -5,11 +5,15 @@
   let {
     children,
     onStop,
+    suggestion,
+    typeToFocus,
     size,
     glow,
     ...rest
   }: SvelteHTMLElements['form'] & {
     onStop?: () => void
+    suggestion?: string
+    typeToFocus?: boolean
     size?: 'default' | 'compact'
     glow?: boolean
   } = $props()
@@ -20,6 +24,8 @@
   {...rest}
   aria-label={rest['aria-label'] ?? 'Composer'}
   class={['ak-composer', rest.class]}
+  data-suggestion={suggestion}
+  data-type-to-focus={String(!!typeToFocus)}
   data-size={size}
   data-working={!!onStop}
   data-glow={glow}

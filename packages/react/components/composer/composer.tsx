@@ -7,10 +7,12 @@ import '@kit/core/composer.css'
 const Turn = createContext<(() => void) | undefined>(undefined)
 export type ComposerProps = ComponentProps<'form'> & {
   onStop?: () => void
+  suggestion?: string
+  typeToFocus?: boolean
   glow?: boolean
   size?: 'default' | 'compact'
 }
-function Root({ onStop, glow, size, className = '', ...form }: ComposerProps) {
+function Root({ onStop, suggestion, typeToFocus, glow, size, className = '', ...form }: ComposerProps) {
   return (
     <Turn value={onStop}>
       <form
@@ -19,6 +21,8 @@ function Root({ onStop, glow, size, className = '', ...form }: ComposerProps) {
         data-size={size}
         data-working={!!onStop}
         className={'ak-composer ' + className}
+        data-suggestion={suggestion}
+        data-type-to-focus={String(!!typeToFocus)}
         data-glow={glow}
       />
     </Turn>

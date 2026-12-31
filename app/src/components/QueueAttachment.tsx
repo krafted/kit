@@ -1,3 +1,4 @@
+import { observeFiles } from '@kit/core/queue'
 import { useEffect, useState } from 'react'
 import { Example } from './docs/examples/Example'
 import { Queue } from '@kit/react/queue'
@@ -23,8 +24,13 @@ export function attachment(file: { name: string; src?: string; kind?: 'image' | 
   )
 }
 
-type Thumbnail = { name: string; src?: string; kind: 'image' | 'video' }
-function thumbnail(file: File): Thumbnail {
+type Thumbnail = { name: string; src?: string; kind?: 'image' | 'video' }
+export type DraftFile = File | Thumbnail
+function thumbnail(file: DraftFile): Thumbnail {
+  if (!(file instanceof File)) return file
+  return localFile(file)
+}
+function localFile(file: File): Thumbnail {
   const media = /^(image|video)\//.test(file.type)
   return {
     name: file.name,
@@ -32,23 +38,25 @@ function thumbnail(file: File): Thumbnail {
     kind: file.type.startsWith('video/') ? 'video' : 'image',
   }
 }
-export function Files({ files, draft }: { files?: File[]; draft?: boolean }) {
+export function Files({ files, draft }: { files?: DraftFile[]; draft?: boolean }) {
   const [items, set] = useState<Thumbnail[]>([])
   useEffect(() => {
     const next = files?.map(thumbnail) ?? []
     set(next)
     return () =>
       next.forEach((file) => {
-        if (file.src) URL.revokeObjectURL(file.src)
+        if (file.src?.startsWith('blob:')) URL.revokeObjectURL(file.src)
       })
   }, [files])
   if (!items.length) return null
   return (
-    <Example>
-      <Lightbox.Root {...groupProps(draft)}>
-        {items.map((file, i) => attachment(file, file.name + i))}
-      </Lightbox.Root>
-    </Example>
+    <span style={{ display: 'contents' }} ref={draft ? observeFiles : undefined}>
+      <Example>
+        <Lightbox.Root {...groupProps(draft)}>
+          {items.map((file, i) => attachment(file, file.name + i))}
+        </Lightbox.Root>
+      </Example>
+    </span>
   )
 }
 function groupProps(draft?: boolean) {

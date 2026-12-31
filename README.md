@@ -38,6 +38,7 @@ bun dev
 | `bun run fuzz`          | Exercise native framework fixtures in headless Chromium with Bombadil                    |
 | `bun registry`          | Generate shadcn items in app/public/r                                                    |
 | `bun run previews`      | Refresh the framework preview modules after editing component sources during development |
+| `bun run test:visual`   | Compare six built previews against React at desktop and mobile widths                    |
 | `bun run test:previews` | Check the built docs examples in Chromium across all six frameworks                      |
 | `bun run build`         | Generate registry and prerender TanStack Start into app/dist/client                      |
 
@@ -107,3 +108,12 @@ See [AGENTS.md](AGENTS.md). Pre-commit runs `bun fmt`, `bun lint` and `bun check
 The [Vercel skills](https://github.com/vercel-labs/agent-skills) are managed by skills.sh. Codex and Cursor read `.agents/skills/` directly. Claude Code uses per-skill symlinks in `.claude/skills/`. Restore them from `skills-lock.json` with `bunx skills install --frozen-lockfile -a codex claude-code cursor`.
 
 The hook configuration lives in `prek.toml`. Run `bun run prek validate-config prek.toml` to validate it or `bun run prepare` to reinstall the hooks.
+
+### Visual parity
+
+After `bun run build`, run `bun run test:visual` or specify components such as
+`bun run test:visual composer tabs`. Chromium compares each framework with React
+in the same run, with motion disabled, at 1440px (dark) and 390px (light).
+The suite covers each default preview, individual settings and selected interactions.
+It writes mismatches and diff images to `.tools/visual/`. Shared regressions that
+affect React and all other frameworks equally require separate behavior tests.

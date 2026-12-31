@@ -66,13 +66,14 @@ function Details() {
         toolbar for up to eight lines before scrolling. Clear the text to collapse it. In both sizes, a fade
         at the top or bottom indicates more text in that direction.
       </p>
+      <Completions />
       <h3>Attachments</h3>
       <p>
         To preview attachments, install <a href="/docs/lightbox">Lightbox</a> and put a{' '}
         <code>Lightbox.Root</code> with the class <code>ak-attachments</code> before{' '}
         <code>Composer.Input</code> inside <code>Composer.Box</code>. Add one <code>Lightbox.Trigger</code>{' '}
-        per image or video, with a thumbnail inside. Omit the group when the draft has no attachments. Try the
-        plus button above to select local files.
+        per image or video, with a thumbnail inside. Omit the group when the draft has no attachments. Set
+        Attachments to On to try the scrolling strip or use the plus button to select local files.
       </p>
       <h3>Suggestions</h3>
       <p>
@@ -112,10 +113,28 @@ function Accessibility() {
           <kbd>Shift</kbd> + <kbd>Enter</kbd> inserts a line break.
         </li>
         <li>
-          <kbd>Tab</kbd> completes a highlighted suggestion after a shortcut and search text. Otherwise it
-          moves between controls.
+          <kbd>Tab</kbd> accepts the highlighted menu item or inline suggestion. Otherwise it moves between
+          controls.
         </li>
       </ul>
+    </>
+  )
+}
+
+function Completions() {
+  return (
+    <>
+      <h3>Inline suggestions and typing</h3>
+      <p>
+        Try typing “Rev” on this page, then press <kbd>Tab</kbd>. Set <code>suggestion</code> on{' '}
+        <code>Composer.Root</code> to the remaining text, such as “iew the latest changes”. Update it with the
+        draft and clear it when there is no match. Suggestions appear at the end of the focused input. An open
+        suggestion menu takes priority.
+      </p>
+      <p>
+        Enable <code>typeToFocus</code> (<code>type-to-focus</code> in Lit) on one composer to start a draft
+        when typing on the page. It defaults to off and leaves other controls and keyboard shortcuts alone.
+      </p>
     </>
   )
 }

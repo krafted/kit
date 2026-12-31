@@ -49,22 +49,30 @@ function editSettings(editing: DemoState['editing'], selected: Size) {
     onKeyDown: (e: React.KeyboardEvent) => cancelOnEscape(e, editing),
   }
 }
-export function Stage({
-  d,
-  addon,
-  selected,
-  glow,
-}: {
+function complete(text: string, assist?: boolean) {
+  if (!assist) return
+  return exampleSuffix(text)
+}
+function exampleSuffix(text: string) {
+  const sentence = 'Review the latest changes and summarize the results.'
+  if (!text || !sentence.toLowerCase().startsWith(text.toLowerCase())) return
+  return sentence.slice(text.length)
+}
+type StageProps = {
+  assist?: boolean
   addon?: ReactNode
   d: ReturnType<typeof useDemo>
   selected: Size
   glow?: boolean
-}) {
+}
+export function Stage({ d, addon, assist, selected, glow }: StageProps) {
   const settings = editSettings(d.editing, selected)
   return (
     <div className="stage">
       <Example>
         <Composer.Root
+          typeToFocus={assist}
+          suggestion={complete(d.draft, assist)}
           size={settings.size}
           glow={glow}
           onStop={d.busy ? d.stop : undefined}
@@ -172,13 +180,14 @@ function draftActions({ d }: { d: DemoState }) {
   )
 }
 type ControlProps = {
+  children?: ReactNode
   value: Size
   select: (v: Size) => void
   glow: boolean
   toggle: (v: boolean) => void
   reset: () => void
 }
-export function ComposerControls({ value, select, glow, toggle, reset }: ControlProps) {
+export function ComposerControls({ children, value, select, glow, toggle, reset }: ControlProps) {
   return (
     <PreviewControls>
       <Choice label="Size" options={['default', 'compact'] as const} value={value} change={select} />
@@ -188,6 +197,7 @@ export function ComposerControls({ value, select, glow, toggle, reset }: Control
         value={glow ? 'on' : 'off'}
         change={(v) => toggle(v === 'on')}
       />
+      {children}
       <Hint label="Reset example">
         <Button variant="outline" size="sm" shape="square" aria-label="Reset example" onClick={reset}>
           <RotateCcw size={14} aria-hidden />
