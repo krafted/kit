@@ -22,9 +22,7 @@ export function companion(component: string) {
 }
 export async function manualSource(item: Item, items: Item[]) {
   const component = item.name.split('-').slice(0, -1).join('-')
-  const manual = ['composer', 'context-menu'].includes(component)
-    ? { files: item.files, dependencies: [] }
-    : await primitive(item, component)
+  const manual = await editable(item, component)
   const source = await withDependency(component, companion(component), item, items, manual)
   source.files.push({ path: 'theme.css', content: await Bun.file('packages/core/theme.css').text() })
   const entries = source.files.map((file) => [file.path, strToU8(file.content)])
@@ -32,6 +30,23 @@ export async function manualSource(item: Item, items: Item[]) {
   return { name: item.name, ...source }
 }
 
+async function editable(item: Item, component: string) {
+  if (component === 'context-menu') return { files: item.files, dependencies: [] }
+  if (component !== 'composer') return primitive(item, component)
+  const files = item.files.filter((file) => !file.path.includes('kbd.gen')).map(editCompletion)
+  files.push({
+    path: 'lib/kbd.stylex.ts',
+    content: await Bun.file('packages/core/components/kbd/kbd.stylex.ts').text(),
+  })
+  return { files, dependencies: ['@stylexjs/stylex'] }
+}
+function editCompletion(file: Source) {
+  if (file.path !== 'lib/completion.ts') return file
+  return {
+    ...file,
+    content: file.content.replace("'./kbd.gen'", "'./kbd.stylex'").replace("import './kbd.gen.css'\n", ''),
+  }
+}
 async function primitive(item: Item, component: string) {
   const [wrapper, helper] = item.files
   const base = 'packages/core/components/' + component + '/' + component
@@ -62,8 +77,7 @@ async function withDependency(
   const dependencies = new Set(source.dependencies)
   for (const dep of deps) {
     const dependency = items.find((other) => other.name === item.name.replace(component + '-', dep + '-'))!
-    const extra =
-      dep === 'composer' ? { files: dependency.files, dependencies: [] } : await primitive(dependency, dep)
+    const extra = await editable(dependency, dep)
     files.push(...folder(dep, extra.files))
     extra.dependencies.forEach((d) => dependencies.add(d))
   }

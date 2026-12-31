@@ -107,7 +107,9 @@ function PreferredInstructions() {
 
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
-  expect(files).toHaveLength(15)
+  expect(files).toHaveLength(17)
+  expect(host.textContent).toContain('composer/lib/completion.ts')
+  expect(host.textContent).toContain('composer/lib/kbd.stylex.ts')
   expect(host.textContent).toContain('glass/lib/refraction.ts')
   for (const file of files) {
     const icon = file.querySelector('use')!
