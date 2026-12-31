@@ -3,9 +3,8 @@
   background: var(--popover);
   box-shadow: var(--glass-shadow);
 }
-/* Embedded fields need less reflected light than floating surfaces. */
+/* Embedded fields sit closer to the page than floating panels. */
 .kit-glass:is(.ak-box, [data-command]) {
-  --glass-sheen: 0.5;
   box-shadow: 0 3px 10px -5px #0003;
 }
 @media (forced-colors: active) {

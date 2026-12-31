@@ -76,3 +76,23 @@ it('renders the menu lens below the highlight on its first frame and on reopen',
     host.remove()
   }
 })
+
+it('tapers the glass reflection toward the corners without an inset ring', async () => {
+  const { glass, release, scope } = fixture()
+  try {
+    glass.style.borderRadius = '16px'
+    await expect.poll(() => pixel(glass)[0]).toBeGreaterThan(230)
+    const canvas = glass.querySelector('canvas')!
+    const ctx = canvas.getContext('2d')!
+    const green = (x: number, y: number) => ctx.getImageData(x, y, 1, 1).data[1]
+    const middle = canvas.width / 2
+    const top = green(middle, 0)
+    expect(top).toBeGreaterThan(green(canvas.width * 0.15, 0))
+    expect(top).toBeGreaterThan(green(middle, canvas.height / 2))
+    expect(Math.abs(top - green(middle, canvas.height - 1))).toBeLessThan(3)
+    expect(getComputedStyle(glass).boxShadow).not.toContain('inset')
+  } finally {
+    release()
+    scope.remove()
+  }
+})

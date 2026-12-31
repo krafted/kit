@@ -16,7 +16,6 @@ uniform float density;
 uniform float knob;
 uniform float frost;
 uniform float sheen;
-uniform bool composer;
 out vec4 color;
 
 vec4 sampleAt(vec2 p){
@@ -27,17 +26,17 @@ vec4 sampleAt(vec2 p){
     texture(backdrop,uv+d)+texture(backdrop,uv-d)+
     texture(backdrop,uv+vec2(d.x,-d.y))+texture(backdrop,uv+vec2(-d.x,d.y)));
 }
-// A broad overhead light reflected by the two long edges of the composer.
-float fieldLight(vec2 p,vec2 normal,float depth){
+// A broad overhead light reflected by the top and bottom edges of the glass.
+float surfaceLight(vec2 p,vec2 normal,float depth){
   float x=2.*p.x/size.x;
   float weight=(1.-.77*x*x)*abs(normal.y);
   float line=.28*exp(-1.05*depth)*(1.-smoothstep(.84,1.16,depth));
   float wash=.10*exp(-.61*depth);
-  return 2.*sheen*weight*(line+wash);
+  return sheen*weight*(line+wash);
 }
 void main(){
   // Keep opposite reflections symmetric after rounding the canvas to whole pixels.
-  vec2 scale=composer ? round(size*density)/size : vec2(density);
+  vec2 scale=knob==0. ? round(size*density)/size : vec2(density);
   vec2 p=gl_FragCoord.xy/scale-size*.5;
   p.y=-p.y;
   vec2 corner=abs(p)-size*.5+radius;
@@ -53,20 +52,16 @@ void main(){
   vec2 track=p*vec2(1.035,1.31)+normal*bend*lip;
   vec2 at=mix(p+normal*bend*curve,track,knob);
   vec4 pixel=sampleAt(at);
-  float light=abs(dot(normal,vec2(-.35,-.937)));
-  float distanceToRim=abs(depth-1.);
-  float highlight=exp(-1.9*distanceToRim);
-  // Feather the reflection inward from the boundary without drawing an inset ring.
-  float d=max(depth,0.);
-  float beam=.24*exp(-1.6*d)+.10*exp(-.42*d);
-  float reflection=mix(beam,.32*exp(-distanceToRim*distanceToRim*1.75),smoothstep(.5,1.,sheen));
-  float glint=sheen*pow(light,6.)*mix(reflection,.50*highlight,knob);
-  float shade=.20*rim*(1.-light)+.18*exp(-depth*.24)*max(0.,-normal.y);
-  shade+=knob*.18*smoothstep(-.5, .55, -normal.y)*exp(-abs(edge-.52)*5.);
-  shade+=knob*.15*exp(-edge*5.);
-  if(composer){
-    glint=fieldLight(p,normal,d);
+  float glint,shade;
+  if(knob==0.){
+    glint=surfaceLight(p,normal,max(depth,0.));
     shade=.045*rim;
+  }else{
+    float light=abs(dot(normal,vec2(-.35,-.937)));
+    glint=.50*sheen*pow(light,6.)*exp(-1.9*abs(depth-1.));
+    shade=.20*rim*(1.-light)+.18*exp(-depth*.24)*max(0.,-normal.y);
+    shade+=.18*smoothstep(-.5, .55, -normal.y)*exp(-abs(edge-.52)*5.);
+    shade+=.15*exp(-edge*5.);
   }
   pixel.rgb*=1.-shade;
   pixel.rgb=mix(pixel.rgb,vec3(1.),glint*(1.-knob*.4)+.028);
@@ -111,7 +106,6 @@ function init() {
     knob: uniform('knob'),
     frost: uniform('frost'),
     sheen: uniform('sheen'),
-    composer: uniform('composer'),
   }
 }
 // One GPU context for all instances. Each visible lens retains its own last frame.
@@ -181,7 +175,6 @@ function draw(ctx: CanvasRenderingContext2D, texture: HTMLCanvasElement, frame: 
   gl.uniform1f(pipeline.knob, Number(knob))
   gl.uniform1f(pipeline.frost, frost)
   gl.uniform1f(pipeline.sheen, frame.sheen)
-  gl.uniform1i(pipeline.composer, Number(frame.node.classList.contains('ak-box')))
   gl.uniform1f(pipeline.density, density)
   gl.uniform2f(pipeline.shift, frame.dx, frame.dy)
   if (!frame.reuse) upload(gl, texture, frost)
