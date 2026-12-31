@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { observeFiles } from '@kit/core/queue'
 import { useEffect, useState } from 'react'
 import { Example } from './docs/examples/Example'
@@ -38,7 +39,24 @@ function localFile(file: File): Thumbnail {
     kind: file.type.startsWith('video/') ? 'video' : 'image',
   }
 }
-export function Files({ files, draft }: { files?: DraftFile[]; draft?: boolean }) {
+type Remove = (index: number) => void
+function RemoveButton({ name, onRemove }: { name: string; onRemove: () => void }) {
+  return (
+    <button className="ak-remove" type="button" aria-label={'Remove ' + name} onClick={onRemove}>
+      <X size={12} strokeWidth={2.5} aria-hidden />
+    </button>
+  )
+}
+function draftItem(file: Thumbnail, index: number, remove: Remove) {
+  return (
+    <span className="ak-attachment" key={file.name + index}>
+      {attachment(file, file.name)}
+      <RemoveButton name={file.name} onRemove={() => remove(index)} />
+    </span>
+  )
+}
+export function Files({ files, remove }: { files?: DraftFile[]; remove?: Remove }) {
+  const draft = !!remove
   const [items, set] = useState<Thumbnail[]>([])
   useEffect(() => {
     const next = files?.map(thumbnail) ?? []
@@ -53,7 +71,7 @@ export function Files({ files, draft }: { files?: DraftFile[]; draft?: boolean }
     <span style={{ display: 'contents' }} ref={draft ? observeFiles : undefined}>
       <Example>
         <Lightbox.Root {...groupProps(draft)}>
-          {items.map((file, i) => attachment(file, file.name + i))}
+          {items.map((file, i) => (remove ? draftItem(file, i, remove) : attachment(file, file.name + i)))}
         </Lightbox.Root>
       </Example>
     </span>

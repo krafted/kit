@@ -12,6 +12,12 @@ export class KitSelectionToolbar extends KitElement {
   static properties = { side: {}, align: {} }
   declare side: Placement['side']
   declare align: Placement['align']
+  protected createRenderRoot() {
+    return this
+  }
+  protected render() {
+    return null
+  }
   protected firstUpdated() {
     this.classes(classes.toolbar)
     this.attrs({

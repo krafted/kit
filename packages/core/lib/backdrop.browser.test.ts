@@ -96,3 +96,17 @@ it('tapers the glass reflection toward the corners without an inset ring', async
     scope.remove()
   }
 })
+
+it('samples visible children of display contents wrappers', async () => {
+  const { glass, rows, release, scope } = fixture()
+  try {
+    const wrapper = document.createElement('span')
+    wrapper.style.display = 'contents'
+    rows.before(wrapper)
+    wrapper.append(rows)
+    await expect.poll(() => pixel(glass)[1]).toBeLessThan(30)
+  } finally {
+    release()
+    scope.remove()
+  }
+})

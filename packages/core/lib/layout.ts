@@ -20,10 +20,11 @@ function observeBox(form: HTMLElement) {
 export function observeLayout(anchor: Element) {
   const form = anchor.closest('form')!
   const release = connectCompletion(form)
+  const cancel = enableMotion(form)
   const orbit = observeOrbit(form)
   const box = observeBox(form)
   const edges = observeEdges(form)
-  const resize = new ResizeObserver(refresh)
+  const resize = observeAddon(refresh)
   let addon: HTMLElement | null = null
   let width = 0
   function refresh() {
@@ -54,6 +55,7 @@ export function observeLayout(anchor: Element) {
   refresh()
   return () => {
     release()
+    cancel()
     orbit.disconnect()
     box.disconnect()
     edges.disconnect()
@@ -62,6 +64,31 @@ export function observeLayout(anchor: Element) {
     bounds.disconnect()
     form.removeEventListener('input', input)
     form.removeEventListener('reset', reset)
+  }
+}
+
+// Changing the parent grid inside ResizeObserver can invalidate its own measurements in WebKit.
+function observeAddon(refresh: () => void) {
+  let frame = 0
+  const resize = new ResizeObserver(() => {
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(refresh)
+  })
+  return {
+    observe: (el: HTMLElement) => resize.observe(el),
+    disconnect() {
+      resize.disconnect()
+      cancelAnimationFrame(frame)
+    },
+  }
+}
+function enableMotion(form: HTMLElement) {
+  let frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => form.toggleAttribute('data-layout-ready', true))
+  })
+  return () => {
+    cancelAnimationFrame(frame)
+    form.removeAttribute('data-layout-ready')
   }
 }
 

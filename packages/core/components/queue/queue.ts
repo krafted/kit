@@ -59,8 +59,11 @@ function commit(root: HTMLElement, move: Move, from: number, to: number) {
   move(from, to)
   const status = root.querySelector('[data-queue-status]')!
   status.textContent = 'Moved to position ' + (to + 1) + ' of ' + items.length
+  // The host can batch its update into the next animation frame.
   requestAnimationFrame(() =>
-    rows(root)[to]?.querySelector<HTMLButtonElement>('[data-queue-handle]')?.focus(),
+    requestAnimationFrame(() =>
+      rows(root)[to]?.querySelector<HTMLButtonElement>('[data-queue-handle]')?.focus(),
+    ),
   )
 }
 function controls(root: HTMLElement, move: Move, signal: AbortSignal) {

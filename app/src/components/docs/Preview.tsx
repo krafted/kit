@@ -23,6 +23,9 @@ const samples = [
   { name: 'Notes.txt' },
   { name: 'archive.zip' },
 ]
+function isSample(file: { name: string }) {
+  return samples.some((sample) => sample === file)
+}
 export function Preview({ fw }: { fw: Framework }) {
   const d = useDemo(sample)
   const [size, select] = useState<Size>('default')
@@ -36,17 +39,16 @@ export function Preview({ fw }: { fw: Framework }) {
   return (
     <section aria-label="Composer preview" className="example">
       <Stage assist d={d} selected={size} glow={glow} />
+      <div className="completion-hint">
+        Focus the message field and press <kbd>Tab</kbd> to try a suggestion.
+      </div>
       <ComposerControls value={size} select={select} glow={glow} toggle={toggleGlow} reset={reset}>
         <Choice
           label="Attachments"
           options={['off', 'on'] as const}
-          value={d.files.includes(samples[0]) ? 'on' : 'off'}
+          value={d.files.some(isSample) ? 'on' : 'off'}
           change={(v) =>
-            d.attach(
-              v === 'on'
-                ? [...samples, ...d.files]
-                : d.files.filter((file) => !samples.includes(file as (typeof samples)[number])),
-            )
+            d.attach(v === 'on' ? [...samples, ...d.files] : d.files.filter((file) => !isSample(file)))
           }
         />
       </ComposerControls>

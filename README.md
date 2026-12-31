@@ -24,23 +24,24 @@ Use Bun 1.5 and Node 22.12 or newer. Run `bun fmt`, `bun lint` and `bun check` d
 
 ```sh
 bun install --frozen-lockfile
-bunx playwright install chromium
+bunx playwright install chromium webkit
 bun dev
 ```
 
-| Command                 | Purpose                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------------- |
-| `bun fmt`               | Format authored files                                                                    |
-| `bun lint`              | Check complexity and size limits with Bun                                                |
-| `bun check`             | Type-check TypeScript sources and the docs                                               |
-| `bun run check:svelte`  | Type-check Svelte templates and scripts                                                  |
-| `bun run test`          | Run Vitest and Chromium interaction and axe checks                                       |
-| `bun run fuzz`          | Exercise native framework fixtures in headless Chromium with Bombadil                    |
-| `bun registry`          | Generate shadcn items in app/public/r                                                    |
-| `bun run previews`      | Refresh the framework preview modules after editing component sources during development |
-| `bun run test:visual`   | Compare six built previews against React at desktop and mobile widths                    |
-| `bun run test:previews` | Check the built docs examples in Chromium across all six frameworks                      |
-| `bun run build`         | Generate registry and prerender TanStack Start into app/dist/client                      |
+| Command                      | Purpose                                                                                  |
+| ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `bun fmt`                    | Format authored files                                                                    |
+| `bun lint`                   | Check complexity and size limits with Bun                                                |
+| `bun check`                  | Type-check TypeScript sources and the docs                                               |
+| `bun run check:svelte`       | Type-check Svelte templates and scripts                                                  |
+| `bun run test`               | Run Vitest and Chromium interaction and axe checks                                       |
+| `bun run fuzz`               | Exercise native framework fixtures in headless Chromium with Bombadil                    |
+| `bun registry`               | Generate shadcn items in app/public/r                                                    |
+| `bun run previews`           | Refresh the framework preview modules after editing component sources during development |
+| `bun run test:visual`        | Compare all six built previews in Chromium                                               |
+| `bun run test:visual:webkit` | Run the same visual comparisons in WebKit                                                |
+| `bun run test:previews`      | Check the built docs examples in Chromium across all six frameworks                      |
+| `bun run build`              | Generate registry and prerender TanStack Start into app/dist/client                      |
 
 ## Browser checks
 
@@ -111,9 +112,14 @@ The hook configuration lives in `prek.toml`. Run `bun run prek validate-config p
 
 ### Visual parity
 
-After `bun run build`, run `bun run test:visual` or specify components such as
-`bun run test:visual composer tabs`. Chromium compares each framework with React
-in the same run, with motion disabled, at 1440px (dark) and 390px (light).
-The suite covers each default preview, individual settings and selected interactions.
-It writes mismatches and diff images to `.tools/visual/`. Shared regressions that
-affect React and all other frameworks equally require separate behavior tests.
+After `bun run build`, run `bun run test:visual` and `bun run test:visual:webkit`.
+Pass component names to either command to narrow the run, for example
+`bun run test:visual:webkit composer tabs`. Both compare each framework with React
+in the same browser, with motion disabled, at 1440px (dark) and 390px (light).
+
+The suite covers all 22 default previews and individual settings, including disabled
+and loading states. It also exercises keyboard focus, hover, open overlays, selection,
+editing, filtering, reordering, and attachment removal where applicable. Badge and
+Kbd are static. Open panels get a separate capture to include content outside the
+example. The runner writes mismatches to `.tools/visual/<browser>/`. These checks
+do not catch shared regressions that affect all frameworks equally.

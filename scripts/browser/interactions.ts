@@ -1,0 +1,109 @@
+import type { Page, Locator } from 'playwright'
+import assert from 'node:assert/strict'
+
+type Action = (target: Locator, page: Page) => Promise<void>
+type Step = [string, string, Action, string?]
+const click: Action = async (target) => target.click()
+const hover: Action = async (target) => target.hover()
+const focus: Action = async (target, page) => {
+  await page.keyboard.press('Tab')
+  await target.focus()
+  assert.ok(await target.evaluate((el) => el.matches(':focus-visible')))
+}
+const press =
+  (key: string): Action =>
+  async (target) =>
+    target.press(key)
+const open = ':popover-open'
+const scenarios: Record<string, Step[]> = {
+  button: [
+    ['hover', 'button', hover],
+    ['focus', 'button', focus],
+  ],
+  menu: [
+    ['open', 'button', click, '[role=menu]:popover-open'],
+    ['next', '[role=menuitem]', press('ArrowDown'), '[role=menu]:popover-open'],
+  ],
+  'context-menu': [
+    [
+      'open',
+      '[role=button]',
+      async (el) => el.click({ button: 'right', position: { x: 24, y: 16 } }),
+      '[role=menu]:popover-open',
+    ],
+  ],
+  'selection-group': [['selected', 'button:has-text("Select text")', click, open]],
+  crossfade: [['changed', '.publish-state', click, '[role=status]:has-text("Published")']],
+  shimmer: [['paused', 'button[aria-label="Pause shimmer"]', click, 'button[aria-label="Play shimmer"]']],
+  tabs: [
+    ['preview', '[role=tab]', hover, open],
+    ['selected', '[role=tab]', click, '[role=tabpanel]:visible:has-text("README.md")'],
+  ],
+  'turn-trail': [['preview', 'button[data-value="12"]', hover, open]],
+  truncate: [['hover', '.truncate-preview [tabindex]', hover]],
+  questionnaire: [
+    ['hover', 'button[aria-label="1. Dark"]', hover],
+    ['next', 'button[aria-label="Next question"]', click, '[aria-label^="2 of"]'],
+  ],
+  queue: [
+    [
+      'reordered',
+      'button[aria-label^="Move"]',
+      press('ArrowDown'),
+      '[data-queue-status]:has-text("Moved to position 2")',
+    ],
+  ],
+  lightbox: [
+    ['open', '[data-lightbox-trigger]', click, 'dialog[open]'],
+    ['next', '[data-lightbox-trigger]', async (_, page) => page.keyboard.press('ArrowRight'), 'dialog[open]'],
+  ],
+  highlight: [['filtered', 'input', async (el) => el.fill('note'), 'mark']],
+  toggle: [
+    ['focus', 'input', focus],
+    ['off', 'label', click, 'input:not(:checked)'],
+  ],
+  'suggestion-menu': [
+    [
+      'filtered',
+      '.ak-editor',
+      async (el, page) => {
+        await el.click()
+        await el.press('End')
+        await page.keyboard.type(' @map')
+      },
+      '[role=option]',
+    ],
+  ],
+  glass: [['moved', 'button', press('ArrowRight')]],
+  tooltip: [['open', 'button', hover, '[role=tooltip]:popover-open']],
+  'segmented-control': [
+    ['hover', '[role=radio]:has-text("Grid")', hover],
+    ['selected', '[role=radio]:has-text("Grid")', click, '[role=radio][aria-checked=true]:has-text("Grid")'],
+  ],
+  command: [
+    ['next', 'input', press('ArrowDown'), '[aria-selected=true]:has-text("Delete thread")'],
+    ['filtered', 'input', async (el) => el.fill('dsys'), '[role=option]:has-text("Search workspace")'],
+  ],
+}
+function panel(result: string | undefined) {
+  if (/:popover-open|dialog\[open\]/.test(String(result))) return result
+}
+export async function interactions(
+  name: string,
+  pages: Page[],
+  snapshot: (name: string, overlay?: string) => Promise<void>,
+) {
+  // Badge and Kbd render static content. Composer has its own multi-step flow.
+  if (['composer', 'badge', 'kbd'].includes(name)) return
+  for (const [state, selector, action, result] of scenarios[name]) {
+    const overlay = panel(result)
+    await Promise.all(
+      pages.map(async (page) => {
+        const stage = page.locator('article .example').first()
+        await action(stage.locator(selector).first(), page)
+        if (result) await page.locator(result).first().waitFor({ state: 'attached' })
+      }),
+    )
+    await snapshot(name + '-' + state, overlay)
+  }
+}

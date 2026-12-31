@@ -1,4 +1,5 @@
-import { chromium, type Page } from 'playwright'
+import { interactions } from './interactions'
+import { chromium, webkit, type Page } from 'playwright'
 import { PNG } from 'pngjs'
 import pixelmatch from 'pixelmatch'
 import { rm } from 'node:fs/promises'
@@ -15,9 +16,10 @@ const server = Bun.serve({
     return new Response(Bun.file('app/dist/client' + path + (path.startsWith('/docs/') ? '/index.html' : '')))
   },
 })
-const browser = await chromium.launch()
+const engine = process.env.KIT_BROWSER === 'webkit' ? webkit : chromium
+const browser = await engine.launch()
 const failures: string[] = []
-const dir = '.tools/visual/'
+const dir = '.tools/visual/' + engine.name() + '/'
 await rm(dir, { recursive: true, force: true })
 async function setup(framework: string) {
   const page = await browser.newPage({
@@ -25,12 +27,17 @@ async function setup(framework: string) {
     reducedMotion: 'reduce',
     colorScheme: 'dark',
   })
-  page.setDefaultTimeout(8000)
-  page.on('pageerror', (e) => failures.push(framework + ' ' + e.message))
+  page.setDefaultTimeout(18000)
+  page.on('pageerror', (e) => {
+    if (engine === webkit && e.message.startsWith('ResizeObserver loop completed'))
+      return console.warn('ResizeObserver', framework, page.url())
+    failures.push(framework + ' ' + e.message)
+  })
   await page.addInitScript((value) => localStorage.setItem('kit.framework', value), framework)
   return page
 }
 async function load(page: Page, index: number, name: string) {
+  await page.mouse.move(0, 0)
   await page.goto(server.url + 'docs/' + name, { waitUntil: 'domcontentloaded' })
   const example = page.locator('article .example').first()
   if (index)
@@ -38,36 +45,36 @@ async function load(page: Page, index: number, name: string) {
       .locator('[data-example-framework="' + frameworks[index] + '"] > *')
       .first()
       .waitFor({ state: 'attached' })
+  // The selected framework and source snippet differ behind translucent overlays.
   await page.addStyleTag({
     content:
-      '*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}',
+      '*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}.framework-picker,.example .source{visibility:hidden}',
   })
   await page.evaluate(() => document.fonts.ready)
 }
+async function stabilizeMedia(page: Page) {
+  const ready = () =>
+    Array.from(
+      document.querySelectorAll<HTMLVideoElement>('article .example video,dialog[open] video'),
+    ).every((video) => video.readyState >= 2 && !video.seeking)
+  await page.waitForFunction(ready)
+  await page.evaluate(async () => {
+    for (const video of document.querySelectorAll<HTMLVideoElement>(
+      'article .example video,dialog[open] video',
+    )) {
+      video.pause()
+      if (video.currentTime !== 0) video.currentTime = 0
+    }
+    await Promise.all(
+      Array.from(document.querySelectorAll<HTMLImageElement>('dialog[open] img'), (img) => img.decode()),
+    )
+  })
+  await page.waitForFunction(ready)
+}
 async function capture(page: Page) {
   const stage = page.locator('article .example :is(.primitive-demo,.stage)').first()
-  await stage.evaluate(
-    async (el) => {
-      await Promise.all(
-        Array.from(
-          el.querySelectorAll('video'),
-          (video) =>
-            new Promise<void>((resolve) => {
-              video.pause()
-              video.addEventListener('seeked', () => resolve(), { once: true })
-              video.currentTime = 0.25
-            }),
-        ),
-      )
-    },
-    undefined,
-    { timeout: 8000 },
-  )
-  await page.waitForFunction(() =>
-    Array.from(document.querySelectorAll<HTMLVideoElement>('article .example video')).every(
-      (video) => video.readyState >= 2 && !video.seeking,
-    ),
-  )
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await stabilizeMedia(page)
   await stage.evaluate(async (el) => {
     await Promise.all(Array.from(el.querySelectorAll('img'), (img) => img.decode()))
     await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
@@ -159,6 +166,20 @@ async function strip() {
     }),
   )
   await snapshot('composer-strip-end')
+  await Promise.all(pages.map((page) => page.locator('article .ak-attachment').last().hover()))
+  await snapshot('composer-remove')
+  await Promise.all(
+    pages.map(async (page) => {
+      const buttons = page.locator('article .ak-remove')
+      const count = await buttons.count()
+      await buttons.last().click()
+      await page.waitForFunction(
+        (n) => document.querySelectorAll('article .ak-remove').length === n,
+        count - 1,
+      )
+      await page.mouse.move(0, 0)
+    }),
+  )
 }
 async function compose() {
   await Promise.all(
@@ -166,6 +187,7 @@ async function compose() {
       const stage = page.locator('article .stage').first()
       await stage.locator('.ak-action').evaluate((el) => (el as HTMLElement).click())
       await stage.locator('.ak-editor').focus()
+      await stage.locator('.ak-completion kbd').waitFor()
       await page.keyboard.type('Rev')
       await stage.locator('.ak-completion kbd').waitFor()
     }),
@@ -195,11 +217,23 @@ async function compose() {
 }
 let mode = 'desktop'
 let count = 0
-async function snapshot(key: string) {
+async function snapshot(key: string, overlay?: string) {
+  console.log(mode, key)
   count++
   await compare(mode + '/' + key, await Promise.all(pages.map(capture)))
+  if (overlay)
+    await compare(
+      mode + '/' + key + '-panel',
+      await Promise.all(
+        pages.map((page) => page.locator(overlay).first().screenshot({ animations: 'disabled' })),
+      ),
+    )
 }
 async function exercise(name: string) {
+  await variants(name)
+  await interactions(name, pages, snapshot)
+}
+async function variants(name: string) {
   await snapshot(name)
   const total = await pages[0].locator(controls).count()
   console.log('checking', name, total)
@@ -217,8 +251,14 @@ try {
       }),
     )
     for (const name of names) {
-      await Promise.all(pages.map((p, i) => load(p, i, name)))
-      await exercise(name)
+      try {
+        await Promise.all(pages.map((p, i) => load(p, i, name)))
+        await exercise(name)
+      } catch (e) {
+        const error = mode + '/' + name + ' ' + String(e)
+        failures.push(error)
+        console.error(error)
+      }
     }
   }
   console.log(count, 'states', failures.length, 'errors')

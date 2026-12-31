@@ -29,3 +29,7 @@ kit-example-root {
   [role='tab'] {
   padding-inline-start: 23px !important;
 }
+[data-kit-menu] [data-menu-icon] > [data-example-content] > svg {
+  width: 14px;
+  height: 14px;
+}

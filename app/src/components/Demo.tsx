@@ -55,7 +55,7 @@ function complete(text: string, assist?: boolean) {
 }
 function exampleSuffix(text: string) {
   const sentence = 'Review the latest changes and summarize the results.'
-  if (!text || !sentence.toLowerCase().startsWith(text.toLowerCase())) return
+  if (!sentence.toLowerCase().startsWith(text.toLowerCase())) return
   return sentence.slice(text.length)
 }
 type StageProps = {
@@ -87,7 +87,7 @@ export function Stage({ d, addon, assist, selected, glow }: StageProps) {
             {addon ?? <Queue {...d.queue} />}
           </Composer.Addon>
           <Composer.Box>
-            <Files draft files={d.files} />
+            <Files files={d.files} remove={(index) => d.attach(d.files.filter((_, i) => i !== index))} />
             <Composer.Input
               {...settings.input}
               ref={d.field}

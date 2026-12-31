@@ -95,7 +95,14 @@ function check(scene: Scene, el: Element) {
 function visit(scene: Scene, el: Element) {
   if (check(scene, el)) return
   const r = el.getBoundingClientRect()
-  if (visible(scene, el, r)) paint(scene, el, r, getComputedStyle(el))
+  if (visible(scene, el, r)) return paint(scene, el, r, getComputedStyle(el))
+  visitBoxless(scene, el)
+}
+// Slot and framework wrappers can have visible children without a box of their own.
+function visitBoxless(scene: Scene, el: Element) {
+  if (el.getClientRects().length) return
+  const style = getComputedStyle(el)
+  if (style.display === 'contents') children(scene, el, style)
 }
 function paint(scene: Scene, el: Element, r: DOMRect, s: CSSStyleDeclaration) {
   if (s.visibility !== 'visible') return

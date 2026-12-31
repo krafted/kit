@@ -22,37 +22,25 @@ function PropsTable() {
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>
-            <code>size</code>
-          </td>
-          <td>
-            <code>"default" | "compact"</code>
-          </td>
-          <td>
-            <code>"default"</code>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <code>glow</code>
-          </td>
-          <td>
-            <code>boolean</code>
-          </td>
-          <td>
-            <code>true</code>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <code>onStop</code>
-          </td>
-          <td>
-            <code>() =&gt; void</code>
-          </td>
-          <td>—</td>
-        </tr>
+        {[
+          ['size', '"default" | "compact"', '"default"'],
+          ['glow', 'boolean', 'true'],
+          ['onStop', '() => void', '—'],
+          ['suggestion', 'string', '—'],
+          ['typeToFocus', 'boolean', 'false'],
+        ].map(([name, type, initial]) => (
+          <tr key={name}>
+            <td>
+              <code>{name}</code>
+            </td>
+            <td>
+              <code>{type}</code>
+            </td>
+            <td>
+              <code>{initial}</code>
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
   )
@@ -73,7 +61,10 @@ function Details() {
         <code>Lightbox.Root</code> with the class <code>ak-attachments</code> before{' '}
         <code>Composer.Input</code> inside <code>Composer.Box</code>. Add one <code>Lightbox.Trigger</code>{' '}
         per image or video, with a thumbnail inside. Omit the group when the draft has no attachments. Set
-        Attachments to On to try the scrolling strip or use the plus button to select local files.
+        Attachments to On to try the scrolling strip or use the plus button to select local files. For
+        removal, wrap each thumbnail in <code>span.ak-attachment</code> and put a named
+        <code> button.ak-remove</code> beside the trigger. Use <code>type="button"</code> and remove the item
+        from your draft on click.
       </p>
       <h3>Suggestions</h3>
       <p>
@@ -126,7 +117,7 @@ function Completions() {
     <>
       <h3>Inline suggestions and typing</h3>
       <p>
-        Try typing “Rev” on this page, then press <kbd>Tab</kbd>. Set <code>suggestion</code> on{' '}
+        Focus the empty example or type “Rev”, then press <kbd>Tab</kbd>. Set <code>suggestion</code> on{' '}
         <code>Composer.Root</code> to the remaining text, such as “iew the latest changes”. Update it with the
         draft and clear it when there is no match. Suggestions appear at the end of the focused input. An open
         suggestion menu takes priority.

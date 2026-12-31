@@ -65,15 +65,10 @@
   transform: scaleY(0);
   opacity: 0;
 }
-@starting-style {
-  .ak-addon:not(:empty) {
-    transform: scaleY(0);
-    opacity: 0;
-  }
-  .ak-composer:is([data-addon='open'], :not([data-addon]):has(> .ak-addon:not(:empty)))::before {
-    transform: scaleY(0);
-    opacity: 0;
-  }
+.ak-composer:not([data-layout-ready]),
+.ak-composer:not([data-layout-ready])::before,
+.ak-composer:not([data-layout-ready]) > .ak-addon {
+  transition: none;
 }
 .ak-box {
   grid-row: 2;
@@ -365,4 +360,33 @@
 }
 .ak-box:has(.ak-completion) textarea::placeholder {
   opacity: 0;
+}
+.ak-attachment {
+  position: relative;
+  flex: none;
+}
+.ak-attachment .ak-remove {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  padding: 0;
+  background: var(--foreground);
+  color: var(--background);
+  cursor: pointer;
+  box-shadow: 0 1px 4px #0003;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ak-attachment:not(:hover, :focus-within) .ak-remove {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.ak-box:has(.ak-completion) .ak-prompt {
+  visibility: hidden;
 }

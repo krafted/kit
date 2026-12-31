@@ -40,6 +40,9 @@ export class KitToggle extends LightElement {
       <span class=${thumbClass} aria-hidden="true"></span
     ></span>`
   }
+  protected firstUpdated() {
+    this.transparent()
+  }
   protected connect() {
     return connectToggle(this.querySelector('span')!)
   }

@@ -223,3 +223,15 @@
     gap: 3px;
   }
 }
+.completion-hint {
+  padding: 0 16px 14px;
+  text-align: center;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+}
+.completion-hint kbd {
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: inherit;
+}

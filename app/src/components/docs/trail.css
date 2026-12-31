@@ -37,11 +37,11 @@
   flex: none;
 }
 /* Match the final scroll offset and selection until the trail measures the chat. */
-.trail-frame [data-turn-trail]:not(:has(> [aria-current])) {
+.trail-frame [data-turn-trail]:not(:has(button[aria-current])) {
   justify-content: flex-end;
   --start: var(--edge);
 }
-.trail-frame [data-turn-trail]:not(:has(> [aria-current])) > button:last-child {
+.trail-frame [data-turn-trail]:not(:has(button[aria-current])) > button:last-child {
   --current-ink: var(--trail-active);
 }
 .trail-chat:focus-visible {

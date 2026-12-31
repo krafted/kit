@@ -48,6 +48,11 @@ async function composer(page: Page) {
   assert.equal(await triggers.count(), 2)
   await page.locator('dialog[open]').first().waitFor()
   await page.keyboard.press('Escape')
+  await stage.locator('.ak-attachment').first().hover()
+  await stage.getByRole('button', { name: 'Remove lake.jpg' }).click()
+  await stage.locator('[data-lightbox-trigger][aria-label="lake.jpg"]').waitFor({ state: 'detached' })
+  assert.equal(await triggers.count(), 1)
+  assert.equal(await page.locator('dialog[open]').count(), 0)
 }
 async function preview(page: Page, framework: string, name: string) {
   await page.goto(server.url + 'docs/' + name, { waitUntil: 'domcontentloaded' })

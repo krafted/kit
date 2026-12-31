@@ -12,6 +12,7 @@
     "test": "bun registry && vitest run",
     "fuzz": "bun scripts/browser/fuzz.ts",
     "test:visual": "bun scripts/browser/visual.ts",
+    "test:visual:webkit": "KIT_BROWSER=webkit bun scripts/browser/visual.ts",
     "test:previews": "bun scripts/browser/docs-previews.ts",
     "styles": "bun scripts/styles.ts",
     "registry": "bun styles && bun scripts/registry.ts",
