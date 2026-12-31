@@ -45,8 +45,11 @@ void main(){
   float light=abs(dot(normal,vec2(-.35,-.937)));
   float distanceToRim=abs(depth-1.);
   float highlight=exp(-1.9*distanceToRim);
-  float soft=exp(-distanceToRim*distanceToRim*1.75);
-  float glint=sheen*pow(light,6.)*mix(.32*soft,.50*highlight,knob);
+  // Feather the reflection inward from the boundary without drawing an inset ring.
+  float d=max(depth,0.);
+  float beam=.24*exp(-1.6*d)+.10*exp(-.42*d);
+  float reflection=mix(beam,.32*exp(-distanceToRim*distanceToRim*1.75),smoothstep(.5,1.,sheen));
+  float glint=sheen*pow(light,6.)*mix(reflection,.50*highlight,knob);
   float shade=.20*rim*(1.-light)+.18*exp(-depth*.24)*max(0.,-normal.y);
   shade+=knob*.18*smoothstep(-.5, .55, -normal.y)*exp(-abs(edge-.52)*5.);
   shade+=knob*.15*exp(-edge*5.);
