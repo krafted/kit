@@ -19,6 +19,12 @@ it('renders the track through a pressed lens and releases the drawing surface', 
       .getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data
     expect(green).toBeGreaterThan(red)
     expect(alpha).toBeGreaterThan(240)
+    // The rim catches the track again beyond the clear part of the lens.
+    const ctx = canvas.getContext('2d')!
+    const rim = ctx.getImageData(canvas.width / 2, 0, 1, 1).data
+    const gap = ctx.getImageData(canvas.width / 2, canvas.height / 8, 1, 1).data
+    expect(rim[1]).toBeGreaterThan(rim[0])
+    expect(rim[3]).toBeGreaterThan(gap[3] + 80)
     delete root.dataset.pressed
     await expect.poll(() => knob.querySelector('canvas')).toBeNull()
   } finally {

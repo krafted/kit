@@ -111,11 +111,9 @@
   --toggle-x: calc((var(--toggle-progress, 0) - .5) * var(--toggle-travel) * var(--toggle-expansion));
 }
 .kit-toggle[data-pressed]::before {
-  mask:
-    linear-gradient(black, black),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40' preserveAspectRatio='none'%3E%3Crect width='64' height='40' rx='20'/%3E%3C/svg%3E")
-      calc(50% + var(--toggle-x)) center/92% var(--lens-height) no-repeat;
-  mask-composite: exclude;
+  /* A single inverse mask avoids compositing the antialiased track edge twice. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 40' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H180V40H0ZM80 0a20 20 0 0 0 0 40h20a20 20 0 0 0 0-40Z'/%3E%3C/svg%3E")
+    calc(50% + var(--toggle-x)) center/276% var(--lens-height) no-repeat;
 }
 .kit-toggle[data-pressed] .kit-toggle-thumb {
   scale: 1;

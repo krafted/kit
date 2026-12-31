@@ -31,16 +31,22 @@ void main(){
   float rim=1.-smoothstep(0.,min(11.,radius*.5),depth);
   float bend=radius*mix(.39,.57,knob);
   float curve=sin(3.14159*rim)*.6-rim*rim;
-  float lip=.23*sin(3.14159*rim)-1.18*exp(-max(0.,depth)*1.45);
-  vec2 at=p*(1.+knob*vec2(.035,.31))+normal*bend*mix(curve,lip,knob);
+  // Bend the track along the capsule normals. The outer lip reflects a thin
+  // strip of the track back around the perimeter, including both end caps.
+  float edge=max(0.,depth)/radius;
+  float lip=.20*sin(3.14159*rim)-1.68*exp(-edge*19.);
+  vec2 track=p*vec2(1.035,1.31)+normal*bend*lip;
+  vec2 at=mix(p+normal*bend*curve,track,knob);
   vec4 pixel=sampleAt(at);
   float light=abs(dot(normal,vec2(-.35,-.937)));
   float glint=pow(light,6.)*exp(-abs(depth-1.)*1.9)*.50;
   float shade=.20*rim*(1.-light)+.18*exp(-depth*.24)*max(0.,-normal.y);
-  shade+=knob*.17*max(0.,-normal.y)*exp(-abs(depth-9.)*.31);
+  shade+=knob*.18*smoothstep(-.5, .55, -normal.y)*exp(-abs(edge-.52)*5.);
+  shade+=knob*.15*exp(-edge*5.);
   pixel.rgb*=1.-shade;
   pixel.rgb=mix(pixel.rgb,vec3(1.),glint*(1.-knob*.4)+.028);
   pixel.a=mix(pixel.a,1.,glint+.07*rim);
+  pixel.a*=1.-knob*.36*exp(-edge*18.);
   color=pixel;
 }`
 
