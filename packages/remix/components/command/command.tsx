@@ -16,7 +16,14 @@ import {
 import { Kbd } from '../kbd/kbd'
 import { Badge } from '../badge/badge'
 export type { CommandItem, CommandOptions, CommandSearch } from '@kit/core/command'
-type Props = CommandOptions & { className?: string; renderIcon?: (item: CommandItem) => RemixNode }
+type Props = CommandOptions & {
+  class?: string
+  className?: string
+  renderIcon?: (item: CommandItem) => RemixNode
+}
+function rootClass(props: Props) {
+  return commandClass(props.class ?? props.className)
+}
 export function Command(h: Handle<Props>) {
   const model = new CommandModel(h.props)
   const mount = ref((node, signal) =>
@@ -32,16 +39,16 @@ export function Command(h: Handle<Props>) {
     model.configure(props)
     const view = model.view
     return (
-      <div data-command="" className={commandClass(props.className)} mix={mount}>
+      <div data-command="" class={rootClass(props)} mix={mount}>
         <div data-command-bar="">
           {view.parent && <button type="button" data-command-back="" aria-label={backLabel(props)}></button>}
-          <input autoComplete="off" {...fieldProps(props, view)} />
+          <input autocomplete="off" {...fieldProps(props, view)} />
           {view.loading && <span aria-hidden data-command-spinner="" />}
         </div>
         <div
           data-command-list=""
           data-scroll-mode="buttons"
-          className={classes.list}
+          class={classes.list}
           role="listbox"
           aria-label={commandLabel(props)}
           aria-busy={view.loading}
@@ -66,7 +73,7 @@ function Option(h: Handle<{ row: Row; index: number; icon: RemixNode }>) {
             {heading}
           </div>
         )}
-        <div role="option" aria-selected={false} className={classes.row} {...rowProps(item, index)}>
+        <div role="option" aria-selected={false} class={classes.row} {...rowProps(item, index)}>
           {icon && (
             <span data-command-icon="" aria-hidden>
               {icon}

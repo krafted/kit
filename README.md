@@ -10,7 +10,7 @@ Run this command in a project with shadcn configured.
 bunx shadcn@latest add https://kit.krafted.dev/r/all-react.json
 ```
 
-Replace `react` with `vue`, `solid`, `lit`, `svelte` or `remix`. This installs all 19 components for that framework. Utilities are available separately.
+Replace `react` with `vue`, `solid`, `lit`, `svelte` or `remix`. This installs all components for that framework. Utilities are available separately.
 
 ## Theme
 
@@ -28,15 +28,26 @@ bunx playwright install chromium
 bun dev
 ```
 
-| Command                | Purpose                                                             |
-| ---------------------- | ------------------------------------------------------------------- |
-| `bun fmt`              | Format authored files                                               |
-| `bun lint`             | Check complexity and size limits with Bun                           |
-| `bun check`            | Type-check TypeScript sources and the docs                          |
-| `bun run check:svelte` | Type-check Svelte templates and scripts                             |
-| `bun run test`         | Run Vitest and Chromium interaction and axe checks                  |
-| `bun registry`         | Generate shadcn items in app/public/r                               |
-| `bun run build`        | Generate registry and prerender TanStack Start into app/dist/client |
+| Command                | Purpose                                                               |
+| ---------------------- | --------------------------------------------------------------------- |
+| `bun fmt`              | Format authored files                                                 |
+| `bun lint`             | Check complexity and size limits with Bun                             |
+| `bun check`            | Type-check TypeScript sources and the docs                            |
+| `bun run check:svelte` | Type-check Svelte templates and scripts                               |
+| `bun run test`         | Run Vitest and Chromium interaction and axe checks                    |
+| `bun run fuzz`         | Exercise native framework fixtures in headless Chromium with Bombadil |
+| `bun registry`         | Generate shadcn items in app/public/r                                 |
+| `bun run build`        | Generate registry and prerender TanStack Start into app/dist/client   |
+
+## Browser checks
+
+Run `bun run test` for the shared component contracts and registry checks. Each adapter mounts real components using its own runtime. The registry checks compare component inventories and resolve imports against each install and its declared dependencies.
+
+Run `bun run fuzz` to exercise all 22 components in React, Vue, Solid, Lit, Svelte and Remix. Install Chromium with `bunx playwright install chromium` if needed. The runner builds each framework’s native fixtures and serves them on a temporary loopback server.
+
+Each browser run starts with a guided pass that opens the menus and lightbox, inserts a suggestion token, navigates controls, and checks rendered text and accessibility state. Bombadil then explores random interactions and checks for browser errors, disabled selections, mismatched tabs and panels, and other invalid states. The runner compares coverage with each framework’s component directories and fails if any component was skipped. When adding a component, mount it in the framework fixtures and verify its behavior in `scripts/browser/exercise.ts` before marking it covered.
+
+The default is 30 seconds per framework. Set `FUZZ_SECONDS=120 bun run fuzz` for a longer pass. A failure exits nonzero after the remaining frameworks run. Inspect a retained trace with `bunx bombadil browser inspect .tools/bombadil/<run>/<framework>/run-0.bin`, substituting the failing trace path. Successful traces are removed.
 
 ## Primitives
 
@@ -85,7 +96,7 @@ With a configured components.json, run the following command in a React app.
 bunx shadcn@latest add https://kit.krafted.dev/r/composer-react.json
 ```
 
-Replace `composer` with `button`, `menu`, `selection-group`, `shimmer`, `tabs`, `truncate` or `turn-trail` to install a primitive. Replace react with vue, solid, lit, svelte or remix to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory. The registry endpoints are public even though the development repository is private.
+Replace `composer` with `button`, `menu`, `selection-group`, `shimmer`, `tabs`, `truncate` or `turn-trail` to install a primitive. Replace react with vue, solid, lit, svelte or remix to select a different implementation. The item copies source, CSS, keyboard handling and layout helpers into your configured components directory.
 
 ## Contributing
 

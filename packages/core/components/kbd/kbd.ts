@@ -61,3 +61,7 @@ export function keycaps(props: KbdOptions) {
     return { text, label: node ? name : text, mask: node ? mask(node) : undefined }
   })
 }
+
+export function shortcutLabel({ keys, label }: KbdOptions) {
+  return label ?? keys.join(' + ')
+}

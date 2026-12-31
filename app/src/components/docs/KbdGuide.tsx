@@ -31,8 +31,9 @@ export function KbdGuide() {
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>
-        Each icon has a spoken key name. Use <code>label</code> to name the group. Register the shortcut
-        separately and set <code>aria-keyshortcuts</code> on its control.
+        Each icon has a spoken key name. The group name joins the keys with a plus sign. Use{' '}
+        <code>label</code> to override it. Register the shortcut separately and set{' '}
+        <code>aria-keyshortcuts</code> on its control.
       </p>
     </>
   )

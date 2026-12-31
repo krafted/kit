@@ -1,4 +1,4 @@
-import { classes, keycaps, type KbdOptions } from '@kit/core/kbd'
+import { classes, keycaps, shortcutLabel, type KbdOptions } from '@kit/core/kbd'
 import { splitProps, For, type JSX } from 'solid-js'
 export function Kbd(props: KbdOptions & JSX.HTMLAttributes<HTMLSpanElement>) {
   const [local, rest] = splitProps(props, ['keys', 'icons', 'label', 'class'])
@@ -6,7 +6,7 @@ export function Kbd(props: KbdOptions & JSX.HTMLAttributes<HTMLSpanElement>) {
     <span
       data-kbd=""
       role="group"
-      aria-label={local.label}
+      aria-label={shortcutLabel(local)}
       {...rest}
       class={classes.group + ' ' + (local.class ?? '')}
     >

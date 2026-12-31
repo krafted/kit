@@ -1,4 +1,4 @@
-import { classes, keycaps, type KbdOptions } from '@kit/core/kbd'
+import { classes, keycaps, shortcutLabel, type KbdOptions } from '@kit/core/kbd'
 import { defineComponent, h, type PropType } from 'vue'
 export const Kbd = defineComponent({
   props: {
@@ -10,7 +10,7 @@ export const Kbd = defineComponent({
     return () =>
       h(
         'span',
-        { 'data-kbd': '', class: classes.group, role: 'group', 'aria-label': props.label },
+        { 'data-kbd': '', class: classes.group, role: 'group', 'aria-label': shortcutLabel(props) },
         keycaps(props).map((cap) =>
           h(
             'kbd',

@@ -1,5 +1,5 @@
 import { LightElement, define } from '../../lib/element'
-import { classes, keycaps, type KbdOptions } from '@kit/core/kbd'
+import { classes, keycaps, shortcutLabel, type KbdOptions } from '@kit/core/kbd'
 import { html } from 'lit'
 import { styleMap } from 'lit/directives/style-map.js'
 
@@ -13,7 +13,7 @@ export class KitKbd extends LightElement {
   }
   protected updated() {
     this.classes(classes.group)
-    this.attrs({ 'data-kbd': '', role: 'group', 'aria-label': this.label ?? this.keys.join(' + ') })
+    this.attrs({ 'data-kbd': '', role: 'group', 'aria-label': shortcutLabel(this) })
   }
   protected render() {
     return keycaps(this).map(

@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="/style.css" />
+<style>
+  body {
+    margin: 12px;
+    font: 15px system-ui;
+  }
+  main {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #workbench {
+    display: contents;
+  }
+  section,
+  #gallery {
+    min-width: 0;
+    position: relative;
+    padding: 10px;
+  }
+  #gallery > .kit-glass,
+  #text {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+  }
+  #controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 8px;
+  }
+  #text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #text [data-truncate-variant='ellipsis'] {
+    width: 144px;
+  }
+  #history {
+    height: 132px;
+    overflow: auto;
+    padding-inline: 54px;
+  }
+  #history > div {
+    height: 132px;
+  }
+  @media (max-width: 720px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<main>
+  <div id="workbench"></div>
+  <div id="gallery"></div>
+</main>
+<script type="module">
+  import { mountGallery } from '/gallery.js'
+  import { mountWorkbench } from '/workbench.js'
+  import { exercise } from '/exercise.js'
+  mountGallery(document.querySelector('#gallery'), (from, to) => {
+    if (Math.abs(from - to) !== 1) throw Error('Invalid queue move')
+  })
+  const change = mountWorkbench(document.querySelector('#workbench'))
+  change('Ready')
+  exercise(change).catch((error) => {
+    fetch('/failure', { method: 'POST', body: String(error) })
+    throw error
+  })
+</script>

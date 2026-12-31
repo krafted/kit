@@ -13,7 +13,7 @@ import {
 import { Button } from '../button/button'
 import { Tooltip } from '../tooltip/tooltip'
 export type { Question, Choice, Answers, QuestionnaireOptions } from '@kit/core/questionnaire'
-type Props = QuestionnaireOptions & { className?: string }
+type Props = QuestionnaireOptions & { class?: string; className?: string }
 export function Questionnaire(handle: Handle<Props>) {
   const attach = ref((el, signal) =>
     signal.addEventListener(
@@ -22,7 +22,11 @@ export function Questionnaire(handle: Handle<Props>) {
     ),
   )
   return () => (
-    <div mix={attach} data-questionnaire="" class={[classes.root, handle.props.className].join(' ')}>
+    <div
+      mix={attach}
+      data-questionnaire=""
+      class={[classes.root, handle.props.class ?? handle.props.className].join(' ')}
+    >
       {handle.props.questions.map((_, i) => page(handle.props, i))}
     </div>
   )

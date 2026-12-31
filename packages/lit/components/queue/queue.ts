@@ -46,6 +46,7 @@ export class KitQueueAttachment extends LightElement {
     const image = thumbnail(this)
     return html`<img
       alt=${image.alt}
+      .draggable=${image.draggable}
       src=${ifDefined(this.src)}
       class=${image.class}
       data-queue-thumbnail

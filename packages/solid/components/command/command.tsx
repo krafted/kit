@@ -1,5 +1,5 @@
 import { Highlight } from '../highlight/highlight'
-import { createEffect, createSignal, onMount, onCleanup, type JSX } from 'solid-js'
+import { For, createEffect, createSignal, onMount, onCleanup, type JSX } from 'solid-js'
 import {
   CommandModel,
   commandClass,
@@ -44,15 +44,15 @@ export function Command(props: Props) {
         aria-label={commandLabel(props)}
         aria-busy={view().loading}
       >
-        {view().rows.map((row, index) => (
-          <Option row={row} index={index} icon={props.renderIcon?.(row.item)} />
-        ))}
+        <For each={view().rows}>
+          {(row, index) => <Option row={row} index={index} icon={props.renderIcon?.(row.item)} />}
+        </For>
       </div>
       <div role="status">{view().message}</div>
     </div>
   )
 }
-function Option({ row, index, icon }: { row: Row; index: number; icon: JSX.Element }) {
+function Option({ row, index, icon }: { row: Row; index: () => number; icon: JSX.Element }) {
   const { item, heading, parts } = row
   return (
     <>
@@ -61,7 +61,7 @@ function Option({ row, index, icon }: { row: Row; index: number; icon: JSX.Eleme
           {heading}
         </div>
       )}
-      <div role="option" aria-selected={false} class={classes.row} {...rowProps(item, index)}>
+      <div role="option" aria-selected={false} class={classes.row} {...rowProps(item, index())}>
         {icon && (
           <span data-command-icon="" aria-hidden>
             {icon}
