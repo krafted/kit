@@ -1,3 +1,4 @@
+import '../kbd/kbd'
 import { KitElement, LightElement, define } from '../../lib/element'
 import { html, nothing, svg } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
@@ -54,8 +55,10 @@ export class KitComposerBox extends KitElement {
   }
   protected render() {
     return html`<span class="ak-halo" aria-hidden="true"
-      ><span><span class="ak-flare"></span></span
-    ></span>`
+        ><span><span class="ak-flare"></span></span></span
+      ><span class="ak-completion" aria-hidden="true"
+        ><span></span><kit-kbd .keys=${['Tab']}></kit-kbd
+      ></span>`
   }
   protected firstUpdated() {
     this.classes(boxClass)

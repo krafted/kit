@@ -119,8 +119,8 @@ function Completions() {
       <p>
         Focus the empty example or type “Rev”, then press <kbd>Tab</kbd>. Set <code>suggestion</code> on{' '}
         <code>Composer.Root</code> to the remaining text, such as “iew the latest changes”. Update it with the
-        draft and clear it when there is no match. Suggestions appear at the end of the focused input. An open
-        suggestion menu takes priority.
+        draft and clear it when there is no match. Suggestions appear even before focus. Focus the input with
+        the caret at the end to accept one. An open suggestion menu takes priority.
       </p>
       <p>
         Enable <code>typeToFocus</code> (<code>type-to-focus</code> in Lit) on one composer to start a draft

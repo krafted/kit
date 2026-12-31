@@ -1,3 +1,4 @@
+import { Kbd } from '../kbd/kbd'
 import {
   onUpdated,
   onMounted,
@@ -69,6 +70,7 @@ const Box = defineComponent({
           { 'aria-hidden': 'true', ref: halo, class: 'ak-halo' },
           h('span', h('span', { class: 'ak-flare' })),
         ),
+        h('span', { class: 'ak-completion', 'aria-hidden': 'true' }, [h('span'), h(Kbd, { keys: ['Tab'] })]),
         slots.default?.(),
       ])
   },

@@ -1,3 +1,4 @@
+import { Kbd } from '../kbd/kbd'
 import { ref, on, type Handle, type Props } from 'remix/component'
 import { submitOnEnter, actionAttributes } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout } from '@kit/core/layout'
@@ -38,6 +39,10 @@ function Box(h: Handle<Props<'div'>>) {
         <span>
           <span class="ak-flare" />
         </span>
+      </span>
+      <span class="ak-completion" aria-hidden="true">
+        <span></span>
+        <Kbd keys={['Tab']} />
       </span>
       {h.props.children}
     </div>

@@ -1,4 +1,5 @@
 'use client'
+import { Kbd } from '../kbd/kbd'
 import { createContext, use, useLayoutEffect, useRef, type ComponentProps } from 'react'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
@@ -43,6 +44,10 @@ function Box({ className = '', children, ...props }: ComponentProps<'div'>) {
         <span>
           <span className="ak-flare" />
         </span>
+      </span>
+      <span className="ak-completion" aria-hidden="true">
+        <span></span>
+        <Kbd keys={['Tab']} />
       </span>
       {children}
     </div>

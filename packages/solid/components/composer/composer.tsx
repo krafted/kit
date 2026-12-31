@@ -1,3 +1,4 @@
+import { Kbd } from '../kbd/kbd'
 import { createEffect, onMount, onCleanup, createContext, useContext, splitProps, type JSX } from 'solid-js'
 import { actionAttributes, submitOnEnter } from '@kit/core/keyboard'
 import { composerPrompt, boxClass, observeLayout, measureField } from '@kit/core/layout'
@@ -59,6 +60,10 @@ function Box(props: Layer) {
         <span>
           <span class="ak-flare" />
         </span>
+      </span>
+      <span class="ak-completion" aria-hidden="true">
+        <span></span>
+        <Kbd keys={['Tab']} />
       </span>
       {p.children}
     </div>

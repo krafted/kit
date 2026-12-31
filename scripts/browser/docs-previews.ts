@@ -18,6 +18,7 @@ const failures: string[] = []
 async function composer(page: Page) {
   const stage = page.locator('article .example .stage').first()
   await stage.locator('.ak-editor').waitFor()
+  await stage.locator('.ak-completion [data-kbd] i[aria-label="tab"]').waitFor()
   await page.keyboard.type('Rev')
   await stage.locator('.ak-completion kbd').waitFor()
   await page.keyboard.press('Tab')

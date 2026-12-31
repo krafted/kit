@@ -5,7 +5,8 @@ import { connectCompletion } from './completion'
 let cleanup: () => void
 function setup() {
   const form = document.body.appendChild(document.createElement('form'))
-  form.innerHTML = '<div class="ak-box"><textarea name="message"></textarea></div><input>'
+  form.innerHTML =
+    '<div class="ak-box"><span class="ak-completion"><span></span><kbd>Tab</kbd></span><textarea name="message"></textarea></div><input>'
   const field = form.querySelector('textarea')!
   const release = connectCompletion(form)
   cleanup = () => {
@@ -22,9 +23,12 @@ it('accepts only at the end and preserves native form values', async () => {
   form.dataset.suggestion = 'iew the report'
   field.focus()
   field.setSelectionRange(1, 1)
-  await expect.poll(() => form.querySelector('kbd')).toBeNull()
+  await expect.poll(() => form.querySelector('[data-visible] kbd')).toBeNull()
   await userEvent.keyboard('{End}')
-  await expect.poll(() => form.querySelector('kbd')?.textContent).toBe('Tab')
+  await expect.poll(() => form.querySelector('[data-visible] kbd')?.textContent).toBe('Tab')
+  field.blur()
+  await expect.poll(() => form.querySelector('[data-visible]')?.textContent).toContain('iew the report')
+  field.focus()
   await userEvent.keyboard('{Tab}')
   expect(new FormData(form).get('message')).toBe('Review the report')
   expect(document.activeElement).toBe(field)

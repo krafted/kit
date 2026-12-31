@@ -39,9 +39,7 @@ export function Preview({ fw }: { fw: Framework }) {
   return (
     <section aria-label="Composer preview" className="example">
       <Stage assist d={d} selected={size} glow={glow} />
-      <div className="completion-hint">
-        Focus the message field and press <kbd>Tab</kbd> to try a suggestion.
-      </div>
+      <div className="completion-hint">Press Tab in the message field to accept the suggestion.</div>
       <ComposerControls value={size} select={select} glow={glow} toggle={toggleGlow} reset={reset}>
         <Choice
           label="Attachments"

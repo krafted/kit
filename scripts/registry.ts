@@ -154,9 +154,6 @@ function shared(component: string) {
   const dir = 'packages/core/components/' + component + '/'
   if (component === 'composer')
     return Promise.all([
-      ...['.ts', '.css'].map((ext) =>
-        read('lib/kbd.gen' + ext, 'packages/core/components/kbd/kbd.gen' + ext),
-      ),
       read('lib/completion.ts', 'packages/core/lib/completion.ts'),
       read('lib/orbit.ts', 'packages/core/lib/orbit.ts'),
       read('lib/layout.ts', 'packages/core/lib/layout.ts'),
@@ -229,7 +226,6 @@ async function read(path: string, source: string) {
       .replaceAll("'../components/highlight/highlight'", "'../../highlight/lib/highlight'")
       .replaceAll("'../highlight/highlight'", "'../../highlight/lib/highlight'")
       .replaceAll('../../lib/', './')
-      .replaceAll("'../components/kbd/kbd.gen", "'./kbd.gen")
       .replaceAll("'../components/glass/glass'", "'../../glass/lib/glass'")
       .replaceAll("'../tooltip/tooltip'", "'../../tooltip/lib/tooltip'")
       .replaceAll("'../glass/glass'", "'../../glass/lib/glass'"),

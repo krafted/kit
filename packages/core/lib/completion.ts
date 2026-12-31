@@ -1,6 +1,3 @@
-import { classes } from '../components/kbd/kbd.gen'
-import '../components/kbd/kbd.gen.css'
-
 const editorSelector = '.ak-editor, textarea:not([aria-hidden="true"],[inert],:disabled,[readonly])'
 function plainKey(event: KeyboardEvent) {
   return !event.isComposing && !event.defaultPrevented
@@ -68,12 +65,6 @@ function accept(event: KeyboardEvent) {
 function unmodified(event: KeyboardEvent) {
   return plainKey(event) && !modified(event)
 }
-function keycap() {
-  const key = document.createElement('kbd')
-  key.className = classes.key
-  key.textContent = 'Tab'
-  return key
-}
 function mirror(input: HTMLElement, layer: HTMLElement) {
   const css = getComputedStyle(input)
   Object.assign(layer.style, {
@@ -109,8 +100,9 @@ function draw(layer: HTMLElement, input: HTMLElement, value: string) {
   const prefix = mirror(input, layer)
   const suffix = document.createElement('span')
   suffix.textContent = value
-  const hint = keycap()
-  layer.replaceChildren(prefix, suffix, hint)
+  const hint = layer.lastElementChild as HTMLElement
+  layer.firstElementChild!.replaceChildren(prefix, suffix)
+  layer.toggleAttribute('data-visible', true)
   if (layer.scrollHeight > layer.clientHeight) fit(layer, prefix, suffix, hint)
   layer.scrollTop = input.scrollTop
   layer.scrollLeft = input.scrollLeft
@@ -138,31 +130,40 @@ function listenForTyping(form: HTMLElement, signal: AbortSignal) {
   )
 }
 function render(form: HTMLElement, layer: HTMLElement, text: string) {
-  const input = completion(form)
-  if (!input) return layer.remove()
-  if (!layer.isConnected) input.closest('.ak-box')!.append(layer)
+  const input = form.querySelector<HTMLElement>('.ak-box :is(' + editorSelector + ')')
+  if (!input || !canPreview(input, form)) return hide(layer)
   draw(layer, input, text)
 }
-function createLayer() {
-  const layer = document.createElement('span')
-  layer.className = 'ak-completion'
-  layer.ariaHidden = 'true'
-  layer.inert = true
-  return layer
+function canPreview(input: HTMLElement, form: HTMLElement) {
+  if (form.querySelector('[data-suggestions]:not([hidden])')) return false
+  return input !== form.ownerDocument.activeElement || atEnd(input)
+}
+function hide(layer: HTMLElement) {
+  layer.removeAttribute('data-visible')
+  layer.firstElementChild?.replaceChildren()
 }
 export function connectCompletion(form: HTMLElement) {
   const controller = new AbortController()
   const { signal } = controller
-  const layer = createLayer()
+  function mount() {
+    const layer = form.querySelector<HTMLElement>('.ak-completion')
+    if (!layer || signal.aborted) return false
+    bindCompletion(form, layer, signal)
+    return true
+  }
+  if (!mount()) queueMicrotask(mount)
+  return () => controller.abort()
+}
+function bindCompletion(form: HTMLElement, layer: HTMLElement, signal: AbortSignal) {
   let accepted: string | undefined
   let composing = false
   function refresh() {
     const text = form.dataset.suggestion
-    if (!text || composing) return layer.remove()
+    if (!text || composing) return hide(layer)
     show(text)
   }
   function show(text: string) {
-    if (text === accepted) return layer.remove()
+    if (text === accepted) return hide(layer)
     accepted = undefined
     render(form, layer, text)
   }
@@ -178,7 +179,7 @@ export function connectCompletion(form: HTMLElement) {
     () => accepted,
     (text) => {
       accepted = text
-      layer.remove()
+      hide(layer)
     },
   )
   form.addEventListener('keydown', key, { signal })
@@ -188,10 +189,8 @@ export function connectCompletion(form: HTMLElement) {
   })
   listenForTyping(form, signal)
   watch(form, refresh, signal)
-  return () => {
-    controller.abort()
-    layer.remove()
-  }
+  refresh()
+  signal.addEventListener('abort', () => hide(layer))
 }
 function composition(form: HTMLElement, signal: AbortSignal, update: (active: boolean) => void) {
   form.addEventListener(

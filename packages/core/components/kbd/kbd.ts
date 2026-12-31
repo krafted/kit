@@ -12,7 +12,7 @@ import {
   CornerDownLeft,
   Delete,
   Space,
-  MoveRight,
+  ArrowRightToLine,
   type IconNode,
 } from 'lucide'
 import { classes } from './kbd.gen'
@@ -31,7 +31,7 @@ const icons: Record<string, IconNode> = {
   arrowdown: ArrowDown,
   arrowleft: ArrowLeft,
   arrowright: ArrowRight,
-  tab: MoveRight,
+  tab: ArrowRightToLine,
 }
 const aliases: Record<string, string> = {
   cmd: 'command',

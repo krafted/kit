@@ -5,9 +5,9 @@ type Item = { name: string; files: Source[]; dependencies: string[] }
 
 export function companion(component: string) {
   const companions: Record<string, string[]> = {
-    'suggestion-menu': ['composer', 'glass', 'highlight'],
+    'suggestion-menu': ['composer', 'glass', 'kbd', 'highlight'],
     command: ['badge', 'kbd', 'glass', 'highlight'],
-    composer: ['glass'],
+    composer: ['glass', 'kbd'],
     toggle: ['glass'],
     tabs: ['truncate', 'tooltip', 'glass'],
     truncate: ['tooltip', 'glass'],
@@ -31,22 +31,10 @@ export async function manualSource(item: Item, items: Item[]) {
 }
 
 async function editable(item: Item, component: string) {
-  if (component === 'context-menu') return { files: item.files, dependencies: [] }
-  if (component !== 'composer') return primitive(item, component)
-  const files = item.files.filter((file) => !file.path.includes('kbd.gen')).map(editCompletion)
-  files.push({
-    path: 'lib/kbd.stylex.ts',
-    content: await Bun.file('packages/core/components/kbd/kbd.stylex.ts').text(),
-  })
-  return { files, dependencies: ['@stylexjs/stylex'] }
+  if (['context-menu', 'composer'].includes(component)) return { files: item.files, dependencies: [] }
+  return primitive(item, component)
 }
-function editCompletion(file: Source) {
-  if (file.path !== 'lib/completion.ts') return file
-  return {
-    ...file,
-    content: file.content.replace("'./kbd.gen'", "'./kbd.stylex'").replace("import './kbd.gen.css'\n", ''),
-  }
-}
+
 async function primitive(item: Item, component: string) {
   const [wrapper, helper] = item.files
   const base = 'packages/core/components/' + component + '/' + component

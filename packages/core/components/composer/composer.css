@@ -354,11 +354,14 @@
   color: var(--muted-foreground);
   z-index: 1;
 }
-.ak-completion kbd {
+.ak-completion:not([data-visible]) {
+  display: none;
+}
+.ak-completion [data-kbd] {
   margin-inline-start: 6px;
   vertical-align: middle;
 }
-.ak-box:has(.ak-completion) textarea::placeholder {
+.ak-box:has(.ak-completion[data-visible]) textarea::placeholder {
   opacity: 0;
 }
 .ak-attachment {
@@ -387,6 +390,6 @@
     pointer-events: none;
   }
 }
-.ak-box:has(.ak-completion) .ak-prompt {
+.ak-box:has(.ak-completion[data-visible]) .ak-prompt {
   visibility: hidden;
 }

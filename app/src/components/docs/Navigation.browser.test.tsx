@@ -78,7 +78,7 @@ it('switches installation instructions without losing the active framework', asy
     await expect
       .poll(() => host.querySelector('ol a[download]')?.getAttribute('href'))
       .toBe('/r/composer-vue.zip')
-    expect(command()).toBe('bun add @stylexjs/stylex')
+    expect(command()).toBe('bun add @stylexjs/stylex lucide@^1.97.0')
     expect(host.querySelectorAll('.steps > li')).toHaveLength(2)
     expect(host.querySelector<HTMLElement>('.manual-file .snippet')?.dataset.source).toContain("from 'vue'")
     await checkLine(button('Manual'))
@@ -107,9 +107,9 @@ function PreferredInstructions() {
 
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
-  expect(files).toHaveLength(17)
+  expect(files).toHaveLength(21)
   expect(host.textContent).toContain('composer/lib/completion.ts')
-  expect(host.textContent).toContain('composer/lib/kbd.stylex.ts')
+  expect(host.textContent).toContain('kbd/lib/kbd.stylex.ts')
   expect(host.textContent).toContain('glass/lib/refraction.ts')
   for (const file of files) {
     const icon = file.querySelector('use')!
