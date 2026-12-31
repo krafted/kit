@@ -21,7 +21,7 @@
   position: relative;
   height: 284px;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: none;
   scrollbar-width: none;
   padding: 0 24px;
   mask-image: linear-gradient(transparent, black 18px, black calc(100% - 18px), transparent);

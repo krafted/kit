@@ -5,7 +5,7 @@ const s = stylex.create({
     display: 'flex',
     overflow: 'auto',
     scrollbarWidth: 'none',
-    overscrollBehavior: 'contain',
+    overscrollBehavior: 'none',
     zIndex: 1,
     direction: 'ltr',
     boxSizing: 'border-box',
