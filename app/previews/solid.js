@@ -13,12 +13,21 @@ function list(nodes) {
     },
   })
 }
-function element(entry) {
+function childAccessor(entry) {
   const hasChildren = entry().children.length > 0
+  const build = () => (hasChildren ? list(() => entry().children) : undefined)
+  // Keep toolbar actions and their tooltip triggers mounted across changes to zoom or pressed state.
+  const stable = ['Toolbar.Root', 'Toolbar.Group', 'Tooltip.Root'].includes(entry().kind)
+  if (!stable) return build
+  const children = build()
+  return () => children
+}
+function element(entry) {
+  const children = childAccessor(entry)
   const props = {
     component: component(entry().kind),
     get children() {
-      return hasChildren ? list(() => entry().children) : undefined
+      return children()
     },
   }
   const attrs = entry().props
