@@ -1,3 +1,4 @@
+import { useSetting } from './DemoSource'
 import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Link } from '@tanstack/react-router'
@@ -8,6 +9,7 @@ import './highlight-example.css'
 
 export function HighlightPreview() {
   const [query, set] = useState('prj')
+  useSetting('Query', query)
   return (
     <div className="highlight-example">
       <label>

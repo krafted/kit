@@ -1,7 +1,8 @@
+import { samples } from '../../lib/examples/samples'
 import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { useState } from 'react'
-import { Questionnaire, type Answers, type Question } from '@kit/react/questionnaire'
+import { Questionnaire, type Answers } from '@kit/react/questionnaire'
 import { Button } from '@kit/react/button'
 import { RotateCcw } from 'lucide-react'
 import { Stage } from '../Demo'
@@ -9,47 +10,6 @@ import { useDemo } from '../../lib/useDemo'
 import { Hint } from '../Hint'
 import { Choice, PreviewControls } from './PreviewControls'
 import './questionnaire.css'
-const theme: Question = {
-  id: 'theme',
-  prompt: 'Which theme should the screenshot preview use?',
-  options: [
-    { label: 'Dark', value: 'Dark', description: 'Use a dark background and light text.', recommended: true },
-    { label: 'Light', value: 'Light', description: 'Use a light background and dark text.' },
-  ],
-}
-const alerts: Question = {
-  id: 'channels',
-  prompt: 'Which surfaces should send notifications?',
-  multiple: true,
-  options: [
-    { label: 'Terminal', value: 'Terminal', description: 'Show updates in your terminal.' },
-    { label: 'Agent', value: 'Agent', description: 'Post a message in the conversation.' },
-    { label: 'Tray', value: 'Tray', description: 'Show desktop notifications.' },
-  ],
-}
-const detail: Question = {
-  id: 'time',
-  prompt:
-    'Imagine you unexpectedly have a month free from your usual responsibilities. How would you spend your days, and what would you like to remember or have made by the end of the month?',
-  options: [
-    {
-      label:
-        'Explore a place I’ve never visited, staying long enough to establish a daily routine and get to know the neighborhood.',
-      value: 'Explore',
-    },
-    {
-      label:
-        'Make something meaningful, like a collection of stories or the first version of an app I’ve wanted to build for years.',
-      value: 'Create',
-    },
-    {
-      label:
-        'Slow down and reconnect with people I care about, leaving plenty of unstructured time in each day.',
-      value: 'Reconnect',
-    },
-  ],
-}
-const samples = { steps: [theme, alerts], single: [theme], multiple: [alerts, theme], long: [detail] }
 function summary(answers: Answers) {
   const names = Object.values(answers)
     .flatMap((a) => [...a.values, a.text])

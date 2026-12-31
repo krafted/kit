@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const words = [
+export const words = [
   'Thinking',
   'Pondering',
   'Exploring',

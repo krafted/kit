@@ -6,20 +6,30 @@ import snippets from '../../generated/snippets.json'
 import { options, snippetFile } from '../lib/snippets'
 
 const blocks: Record<string, string> = snippets.blocks
-type Props = { name: string; contents: string; numbered?: boolean; markup?: string; wrap?: boolean }
+type Props = {
+  live?: boolean
+  name: string
+  contents: string
+  numbered?: boolean
+  markup?: string
+  wrap?: boolean
+}
 
-export function ReadableCode({ name, contents, numbered, markup, wrap = name === 'quick.sh' }: Props) {
+export function ReadableCode({ name, contents, numbered, markup, live, wrap = name === 'quick.sh' }: Props) {
   const theme = use(Theme)
-  const body = markup ?? example(name, contents)
+  const body = live ? undefined : rendered(name, contents, markup)
   return (
     <File
       file={snippetFile(name, contents)}
       options={{ ...options(numbered, wrap, theme), onPostRender: codeEdges }}
-      prerenderedHTML={snippets.styles + body}
+      prerenderedHTML={body}
     />
   )
 }
 
+function rendered(name: string, contents: string, markup?: string) {
+  return snippets.styles + (markup ?? example(name, contents))
+}
 function example(name: string, contents: string) {
   const body = blocks[name + '\n' + contents]
   assertRendered(body, name)

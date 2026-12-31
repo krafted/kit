@@ -1,40 +1,40 @@
-import { useState, type ReactNode } from 'react'
+import { createContext, useContext, useState, useLayoutEffect, useId, type ReactNode } from 'react'
 import { Code } from './Code'
-import type { Primitive } from '../../lib/primitives'
+import { source, type Demo } from '../../lib/examples/source'
+import type { Settings } from '../../lib/examples/native'
+import { useFramework } from '../../lib/preferences'
 
-type File = { file: string; code: string; markup: string }
-const demos = import.meta.glob<File>('../../../generated/demo-*.json', { import: 'default' })
-
-export function DemoSource({ name, children }: { name: Primitive | 'composer'; children?: ReactNode }) {
-  const [open, toggle] = useState(false)
-  const [source, show] = useState<File>()
-  const [error, fail] = useState(false)
-  function expand() {
-    toggle(!open)
-    if (source || open) return
-    fail(false)
-    demos['../../../generated/demo-' + name + '.json']().then(show, () => fail(true))
-  }
-  return (
-    <div className="demo-source">
-      <button type="button" aria-expanded={open} onClick={expand}>
-        {open ? 'Hide code' : 'View code'}
-      </button>
-      {open && (
-        <div>
-          <p>
-            The docs use a shared React example to render the selected framework’s components. This excerpt
-            includes the preview controls. See Usage for framework-specific syntax.
-          </p>
-          <Excerpt source={source} error={error} />
-          {children}
-        </div>
-      )}
-    </div>
-  )
+const SettingsContext = createContext<((update: (s: Settings) => Settings) => void) | null>(null)
+export function useSetting(key: string, value: string) {
+  const publish = useContext(SettingsContext)
+  useLayoutEffect(() => {
+    publish?.((s) => (s[key] === value ? s : { ...s, [key]: value }))
+  }, [key, value, publish])
 }
 
-function Excerpt({ source, error }: { source?: File; error: boolean }) {
-  if (!source) return <span role="status">{error ? 'Could not load the example.' : 'Loading…'}</span>
-  return <Code filename={source.file} value={source.code} markup={source.markup} numbered />
+export function DemoSource({ name, children }: { name: Demo; children: ReactNode }) {
+  const [settings, set] = useState<Settings>({})
+  const [fw] = useFramework()
+  return (
+    <SettingsContext value={set}>
+      {children}
+      <Disclosure value={source(name, fw.id, settings)} filename={fw.filename} />
+    </SettingsContext>
+  )
+}
+function Disclosure({ value, filename }: { value: string; filename: string }) {
+  const [open, toggle] = useState(false)
+  const id = useId()
+  return (
+    <div className="demo-source" data-open={open}>
+      <div className="demo-reveal" id={id} inert={!open}>
+        <div>
+          <Code filename={filename} value={value} numbered live />
+        </div>
+      </div>
+      <button type="button" aria-controls={id} aria-expanded={open} onClick={() => toggle(!open)}>
+        {open ? 'Hide code' : 'View code'}
+      </button>
+    </div>
+  )
 }

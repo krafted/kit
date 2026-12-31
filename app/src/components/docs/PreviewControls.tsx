@@ -1,3 +1,4 @@
+import { useSetting } from './DemoSource'
 import { createContext, useContext, type ReactNode } from 'react'
 import { Menu } from '@kit/react/menu'
 import { Check, ChevronDown } from 'lucide-react'
@@ -24,6 +25,7 @@ type ChoiceProps<T extends string> = {
   change: (v: T) => void
 }
 export function Choice<T extends string>({ label, options, value, change }: ChoiceProps<T>) {
+  useSetting(label, value)
   return (
     <Menu.Root>
       <Menu.Trigger variant="outline" size="sm" aria-label={label + ' ' + value}>

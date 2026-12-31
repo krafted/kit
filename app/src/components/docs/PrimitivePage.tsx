@@ -1,3 +1,4 @@
+import { projects } from '../../lib/examples/projects'
 import { ApiReference } from './components/api/ApiReference'
 import { Example, ExampleFramework } from './examples/Example'
 import { SuggestionPreview, SuggestionGuide } from './SuggestionGuide'
@@ -120,10 +121,11 @@ export function PrimitivePage({ name }: { name: Primitive }) {
           <Title name={labels[name]} />
           <p className="lead">{descriptions[name]}</p>
           <section className="example" aria-label={labels[name] + ' preview'}>
-            <div className="primitive-demo">
-              <Preview />
-            </div>
-            <DemoSource name={name} />
+            <DemoSource name={name} key={name}>
+              <div className="primitive-demo">
+                <Preview />
+              </div>
+            </DemoSource>
           </section>
           <Installation fw={fw} component={name} />
           <h2 id="usage">Usage</h2>
@@ -178,33 +180,6 @@ export function ButtonPreview() {
 function confirmDelete(node: HTMLButtonElement | null) {
   if (node) return confirmAction(node, { confirmText: 'Confirm delete' })
 }
-const projects = [
-  'Atlas',
-  'Beacon',
-  'Canopy',
-  'Daybreak',
-  'Ember',
-  'Field notes',
-  'Grove',
-  'Harbor',
-  'Iris',
-  'Juniper',
-  'Kite',
-  'Lighthouse',
-  'Meadow',
-  'North star',
-  'Orbit',
-  'Paper trail',
-  'Quartz',
-  'Ridgeline',
-  'Solstice',
-  'Timber',
-  'Union',
-  'Vista',
-  'Waypoint',
-  'Zenith',
-]
-
 export function MenuPreview() {
   const [length, setLength] = useState<'short' | 'long'>('short')
   return (

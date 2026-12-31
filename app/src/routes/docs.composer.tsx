@@ -18,7 +18,7 @@ function Docs() {
         <Title />
         <p className="lead">A message input with a toolbar, a send button and an optional queue.</p>
         <ExampleFramework value={fw.id}>
-          <Preview fw={fw} />
+          <Preview />
         </ExampleFramework>
         <Instructions fw={fw} />
         <Reference />

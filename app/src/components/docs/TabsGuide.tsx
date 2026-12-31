@@ -1,3 +1,4 @@
+import { workspace, type Entry, type Row } from '../../lib/examples/workspace'
 import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Hint } from '../Hint'
@@ -8,54 +9,9 @@ import { useRef, useState } from 'react'
 import { Tabs } from '@kit/react/tabs'
 import { Button } from '@kit/react/button'
 import { Truncate } from '@kit/react/truncate'
-import {
-  Folder,
-  GitPullRequest,
-  GitMerge,
-  GitPullRequestDraft,
-  FileText,
-  Plus,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+import { FileText, Plus, X, GitPullRequest } from 'lucide-react'
 import { Choice, PreviewControls } from './PreviewControls'
 import './tabs.css'
-type Row = { icon: LucideIcon; label: string; detail?: string }
-type Entry = { name: string; icon: LucideIcon; rows: Row[] }
-const workspace: Entry[] = [
-  {
-    name: 'Files',
-    icon: Folder,
-    rows: [
-      { icon: Folder, label: 'components', detail: '17 items' },
-      { icon: Folder, label: 'lib', detail: '8 items' },
-      { icon: FileText, label: 'README.md', detail: '3 KB' },
-    ],
-  },
-  {
-    name: 'Pull requests',
-    icon: GitPullRequest,
-    rows: [
-      { icon: GitPullRequest, label: 'Add keyboard shortcuts', detail: '#128' },
-      { icon: GitPullRequestDraft, label: 'Update the release notes', detail: '#127' },
-      { icon: GitMerge, label: 'Fix focus in menus', detail: '#126' },
-    ],
-  },
-  ...[
-    'Getting started with the workspace',
-    'Contributing',
-    'Changelog',
-    'Roadmap',
-    'Deployment checklist',
-    'Release notes',
-    'License',
-  ].map((name) => ({
-    name,
-    icon: FileText,
-    rows: [{ icon: FileText, label: name + '.md', detail: 'Yesterday' }],
-  })),
-]
-
 function workspaceTab({ entry, close }: { entry: Entry; close: () => void }) {
   return (
     <Tabs.Item key={entry.name}>

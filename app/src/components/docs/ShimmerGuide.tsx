@@ -1,3 +1,4 @@
+import { useSetting } from './DemoSource'
 import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { useShimmerWord } from '../../lib/use-shimmer-word'
@@ -15,6 +16,7 @@ import './shimmer.css'
 export function ShimmerPreview() {
   const [speed, setSpeed] = useState('120 px/s')
   const [paused, toggle] = useState(false)
+  useSetting('Paused', String(paused))
   const word = useShimmerWord(paused)
   const label = paused ? 'Play shimmer' : 'Pause shimmer'
   return (

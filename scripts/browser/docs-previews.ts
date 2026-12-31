@@ -79,7 +79,32 @@ async function preview(page: Page, framework: string, name: string) {
     .waitFor({ state: 'attached' })
   await checks[name]?.(page)
   await example.getByRole('button', { name: 'View code', exact: true }).click()
-  await example.locator('.demo-source .snippet').first().waitFor()
+  await verifyCode(page, framework, name)
+}
+async function verifyCode(page: Page, framework: string, name: string) {
+  const snippet = page.locator('.demo-source .snippet')
+  await snippet.locator('code').first().waitFor()
+  assert.equal(await snippet.count(), 1)
+  const source = await snippet.getAttribute('data-source')
+  const markers: Record<string, string> = {
+    lit: 'LitElement',
+    vue: '<template>',
+    svelte: '<script lang="ts">',
+    remix: 'handle: Handle',
+    react: 'export function Example()',
+    solid: 'export function Example()',
+  }
+  assert.ok(source?.includes(markers[framework]))
+  if (name === 'composer') await attachments(page)
+}
+async function attachments(page: Page) {
+  await page.getByRole('button', { name: 'Attachments off' }).click()
+  await page.getByRole('menuitemradio', { name: 'On', exact: true }).click()
+  const snippet = page.locator('.demo-source .snippet')
+  await page.locator('.demo-source [data-source*="lake.jpg"]').waitFor()
+  const value = (await snippet.getAttribute('data-source'))!
+  assert.equal(value.match(/https:\/\/kit.krafted.dev\/gallery\/\w+.jpg/g)?.length, 2)
+  assert.ok(value.includes('hills.jpg'))
 }
 const checks: Record<string, (page: Page) => Promise<void>> = {
   composer,
@@ -102,7 +127,7 @@ const checks: Record<string, (page: Page) => Promise<void>> = {
     const example = page.locator('article .example').first()
     await example.locator('button:has-text("Actions")').first().click()
     await example.locator('button:has-text("Copy")').first().click()
-    await example.getByText('Copy selected').waitFor()
+    await example.getByText('Copy selected', { exact: true }).waitFor()
   },
 }
 async function verify(framework: string) {

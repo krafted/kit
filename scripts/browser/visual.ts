@@ -145,9 +145,7 @@ async function settings(key: string, index: number) {
 async function ready(key: string, value: string) {
   if (key + '-' + value !== 'composer-On') return
   await Promise.all(
-    pages.map((p) =>
-      p.locator('article .ak-attachments[data-after] video').first().waitFor({ state: 'attached' }),
-    ),
+    pages.map((p) => p.locator('article .ak-attachments [data-lightbox-trigger]').nth(1).waitFor()),
   )
 }
 async function nested(key: string, value: string) {
@@ -155,8 +153,15 @@ async function nested(key: string, value: string) {
   if (key + '-' + value === 'composer-On') await strip()
 }
 async function strip() {
+  const buffer = Buffer.from(await Bun.file('app/public/gallery/hills.jpg').arrayBuffer())
   await Promise.all(
     pages.map(async (page) => {
+      const files = Array.from({ length: 14 }, (_, i) => ({
+        name: 'Photo-' + i + '.jpg',
+        mimeType: 'image/jpeg',
+        buffer,
+      }))
+      await page.locator('article .stage input[type=file]').setInputFiles(files)
       const row = page.locator('article .ak-attachments[data-after]').first()
       await row.waitFor()
       await row.evaluate((el) => (el.scrollLeft = el.scrollWidth))

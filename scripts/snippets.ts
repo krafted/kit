@@ -1,4 +1,3 @@
-import { demos } from './demo-source'
 import { themeCommand, themeOverrides } from '../app/src/lib/theme-examples'
 import { routingExample, orderExample } from '../app/src/lib/tabs-routing'
 import { samples as examples, type Utility, utilityCommand } from '../app/src/lib/utilities'
@@ -45,7 +44,6 @@ export async function generateSnippets(items: Item[], utils: Item[]) {
   }
   blocks['WorkspaceTabs.tsx\n' + orderExample] = await render('WorkspaceTabs.tsx', orderExample)
   blocks['ReviewTabs.tsx\n' + routingExample] = await render('ReviewTabs.tsx', routingExample)
-  await demos(render)
   await renderTheme(blocks, render)
   await renderUtilities(utils, blocks, render)
   await Bun.write('app/generated/snippets.json', JSON.stringify({ styles, blocks, icons: fileIcons() }))

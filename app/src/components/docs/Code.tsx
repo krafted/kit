@@ -11,11 +11,13 @@ export function Code({
   value,
   filename,
   numbered,
+  live,
   markup,
 }: {
   value: string
   filename?: string
   numbered?: boolean
+  live?: boolean
   markup?: string
 }) {
   const [wrap, toggle] = useCodeWrap(filename)
@@ -23,6 +25,7 @@ export function Code({
     <div data-numbered={numbered} data-source={value} className={filename ? 'snippet' : 'command'}>
       <Heading filename={filename} markup={markup} />
       <ReadableCode
+        live={live}
         wrap={wrap}
         key={value}
         name={filename ?? 'quick.sh'}

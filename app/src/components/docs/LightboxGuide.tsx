@@ -1,14 +1,10 @@
+export { gallery } from '../../lib/examples/gallery'
+import { gallery } from '../../lib/examples/gallery'
 import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Lightbox } from '@kit/react/lightbox'
 import { Play } from 'lucide-react'
 import './lightbox.css'
-
-export const gallery = [
-  { name: 'Lake.jpg', alt: 'Mountain lake at sunset', src: '/gallery/lake.jpg', kind: 'image' },
-  { name: 'Hills.jpg', alt: 'Road through a red rock canyon', src: '/gallery/hills.jpg', kind: 'image' },
-  { name: 'Flower.mp4', alt: 'Flower in bloom', src: '/gallery/flower.mp4', kind: 'video' },
-] as const
 
 export function LightboxPreview() {
   return (
