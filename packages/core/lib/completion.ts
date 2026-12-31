@@ -1,4 +1,5 @@
-import { classes } from '../components/kbd/kbd'
+import { classes } from '../components/kbd/kbd.gen'
+import '../components/kbd/kbd.gen.css'
 
 const editorSelector = '.ak-editor, textarea:not([aria-hidden="true"],[inert],:disabled,[readonly])'
 function plainKey(event: KeyboardEvent) {

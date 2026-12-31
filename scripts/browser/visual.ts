@@ -46,6 +46,23 @@ async function load(page: Page, index: number, name: string) {
 }
 async function capture(page: Page) {
   const stage = page.locator('article .example :is(.primitive-demo,.stage)').first()
+  await stage.evaluate(
+    async (el) => {
+      await Promise.all(
+        Array.from(
+          el.querySelectorAll('video'),
+          (video) =>
+            new Promise<void>((resolve) => {
+              video.pause()
+              video.addEventListener('seeked', () => resolve(), { once: true })
+              video.currentTime = 0.25
+            }),
+        ),
+      )
+    },
+    undefined,
+    { timeout: 8000 },
+  )
   await page.waitForFunction(() =>
     Array.from(document.querySelectorAll<HTMLVideoElement>('article .example video')).every(
       (video) => video.readyState >= 2 && !video.seeking,
@@ -114,10 +131,19 @@ async function settings(key: string, index: number) {
   for (const [i, value] of values.entries()) {
     if (i === initial) continue
     await choose(index, i)
+    await ready(key, value.name)
     await snapshot(key + '-' + index + '-' + value.name.replace(/\W+/g, '-'))
     await nested(key, value.name)
     await choose(index, initial)
   }
+}
+async function ready(key: string, value: string) {
+  if (key + '-' + value !== 'composer-On') return
+  await Promise.all(
+    pages.map((p) =>
+      p.locator('article .ak-attachments[data-after] video').first().waitFor({ state: 'attached' }),
+    ),
+  )
 }
 async function nested(key: string, value: string) {
   if (key === 'truncate') await settings('ellipsis', 1)

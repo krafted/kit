@@ -6,7 +6,7 @@ import '../badge/badge'
 import '../glass/glass'
 import '../kbd/kbd'
 
-it('upgrades plain HTML and preserves slotted children', async () => {
+it('upgrades plain HTML and preserves projected children', async () => {
   const host = document.body.appendChild(document.createElement('div'))
   try {
     host.innerHTML =
@@ -14,7 +14,7 @@ it('upgrades plain HTML and preserves slotted children', async () => {
     const glass = host.querySelector('kit-glass')!
     await glass.updateComplete
     const badge = host.querySelector('kit-badge')!
-    expect(glass.shadowRoot!.querySelector('slot')!.assignedElements()).toContain(badge)
+    expect(Array.from(glass.children)).toContain(badge)
     expect(badge.textContent).toBe('New')
     expect(host.querySelectorAll('kbd')).toHaveLength(2)
     const before = badge.className
