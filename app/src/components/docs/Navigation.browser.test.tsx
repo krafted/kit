@@ -107,7 +107,10 @@ function PreferredInstructions() {
 
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
-  expect(files).toHaveLength(21)
+  expect(files).toHaveLength(24)
+  expect(host.textContent).toContain('composer/lib/context.ts')
+  expect(host.textContent).toContain('composer/lib/anchor.ts')
+  expect(host.textContent).toContain('composer/context.css')
   expect(host.textContent).toContain('composer/lib/completion.ts')
   expect(host.textContent).toContain('kbd/lib/kbd.stylex.ts')
   expect(host.textContent).toContain('glass/lib/refraction.ts')
