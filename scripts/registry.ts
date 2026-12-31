@@ -166,7 +166,11 @@ function shared(component: string) {
   ])
 }
 function lensFiles(component: string) {
-  return component === 'glass' ? [read('lib/refraction.ts', 'packages/core/lib/refraction.ts')] : []
+  return component === 'glass'
+    ? ['refraction', 'backdrop'].map((name) =>
+        read('lib/' + name + '.ts', 'packages/core/lib/' + name + '.ts'),
+      )
+    : []
 }
 function anchorFiles(component: string) {
   if (!['menu', 'tabs', 'turn-trail', 'tooltip', 'selection-group'].includes(component)) return []

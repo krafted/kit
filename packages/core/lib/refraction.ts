@@ -1,3 +1,4 @@
+import { backdrop, observeBackdrop } from './backdrop'
 // Sample a local backdrop through a rounded lens. Distances are in CSS pixels.
 const vertex = `#version 300 es
 void main(){
@@ -9,6 +10,7 @@ const fragment = `#version 300 es
 precision highp float;
 uniform sampler2D backdrop;
 uniform vec2 size;
+uniform vec2 shift;
 uniform float radius;
 uniform float density;
 uniform float knob;
@@ -16,7 +18,8 @@ uniform float frost;
 out vec4 color;
 
 vec4 sampleAt(vec2 p){
-  vec2 uv=.5+p/(2.*size);
+  vec2 uv=.5+(p+shift)/(2.*size);
+  if(frost>=4.) return textureLod(backdrop,uv,log2(frost*float(textureSize(backdrop,0).x)/(2.*size.x)));
   vec2 d=vec2(.4*frost)/size;
   return texture(backdrop,uv)*.4+.15*(
     texture(backdrop,uv+d)+texture(backdrop,uv-d)+
@@ -67,6 +70,7 @@ function init() {
   gl.linkProgram(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
   surface.addEventListener('webglcontextlost', () => {
+    last = undefined
     renderer = undefined
   })
   gl.useProgram(program)
@@ -79,6 +83,7 @@ function init() {
     surface,
     gl,
     size: uniform('size'),
+    shift: uniform('shift'),
     radius: uniform('radius'),
     density: uniform('density'),
     knob: uniform('knob'),
@@ -93,19 +98,44 @@ type Frame = {
   height: number
   density: number
   radius: number
+  reuse: boolean
+  dx: number
+  dy: number
   knob: boolean
   frost: number
 }
-type Paint = (ctx: CanvasRenderingContext2D, frame: Frame) => void
+type Paint = ((ctx: CanvasRenderingContext2D, frame: Frame) => void) & { cache?: boolean }
+// Only the last uploaded texture is resident in the shared WebGL context.
+let last: { paint: Paint; rect: DOMRect; key: string } | undefined
+function reuse(frame: Frame, paint: Paint) {
+  if (last?.paint !== paint) return false
+  const r = frame.node.getBoundingClientRect()
+  frame.dx = r.x - last.rect.x
+  frame.dy = r.y - last.rect.y
+  return inside(frame, last.key)
+}
+function key(f: Frame) {
+  return [f.width, f.height, f.density, f.frost, getComputedStyle(f.node).backgroundColor].join('/')
+}
+function inside(f: Frame, previous: string) {
+  return previous === key(f) && Math.abs(f.dx) < f.width * 0.5 - 16 && Math.abs(f.dy) < f.height * 0.5 - 16
+}
+function invalidate(paint: Paint) {
+  if (last?.paint === paint) last = undefined
+}
+
 function gpu() {
   if (renderer === undefined) renderer = init()
   return renderer
 }
+function usable(pipeline: ReturnType<typeof gpu>): pipeline is NonNullable<ReturnType<typeof gpu>> {
+  return !!pipeline && !pipeline.gl.isContextLost()
+}
 function draw(ctx: CanvasRenderingContext2D, texture: HTMLCanvasElement, frame: Frame) {
   const pipeline = gpu()
-  if (!pipeline) return false
+  if (!usable(pipeline)) return false
   const { surface, gl } = pipeline
-  if (gl.isContextLost()) return false
+
   const { width, height, density, radius, knob, frost } = frame
   resize(surface, ctx.canvas.width, ctx.canvas.height)
   gl.viewport(0, 0, surface.width, surface.height)
@@ -114,15 +144,27 @@ function draw(ctx: CanvasRenderingContext2D, texture: HTMLCanvasElement, frame: 
   gl.uniform1f(pipeline.knob, Number(knob))
   gl.uniform1f(pipeline.frost, frost)
   gl.uniform1f(pipeline.density, density)
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texture)
+  gl.uniform2f(pipeline.shift, frame.dx, frame.dy)
+  if (!frame.reuse) upload(gl, texture, frost)
   gl.drawArrays(gl.TRIANGLES, 0, 3)
   ctx.globalCompositeOperation = 'copy'
   ctx.drawImage(surface, 0, 0)
   return true
 }
+function upload(gl: WebGL2RenderingContext, texture: HTMLCanvasElement, frost: number) {
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texture)
+  blur(gl, frost)
+}
+function blur(gl: WebGL2RenderingContext, frost: number) {
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, frost >= 4 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR)
+  if (frost >= 4) gl.generateMipmap(gl.TEXTURE_2D)
+}
 function resize(canvas: HTMLCanvasElement, width: number, height: number) {
   if (canvas.width !== width) canvas.width = width
   if (canvas.height !== height) canvas.height = height
+}
+function densityLimit(frost: number) {
+  return frost >= 4 ? 1 : 3
 }
 function dimensions(node: HTMLElement, knob: boolean) {
   const width = node.offsetWidth,
@@ -130,8 +172,8 @@ function dimensions(node: HTMLElement, knob: boolean) {
   const style = getComputedStyle(node)
   const radius = Math.min(parseFloat(style.borderTopLeftRadius), width / 2, height / 2)
   const frost = knob ? 0 : parseFloat(style.getPropertyValue('--glass-blur')) || 0
-  const density = Math.min(devicePixelRatio, 3, 1024 / Math.max(width, height))
-  return { node, width, height, radius, density, knob, frost }
+  const density = Math.min(devicePixelRatio, densityLimit(frost), 1024 / Math.max(width, height))
+  return { node, width, height, radius, density, knob, frost, reuse: false, dx: 0, dy: 0 }
 }
 function render(
   node: HTMLElement,
@@ -141,14 +183,31 @@ function render(
 ) {
   const frame = dimensions(node, paint === track)
   const { width, height, density } = frame
-  if (!width || !height) return false
+  if (width * height === 0) return false
+
   resize(ctx.canvas, Math.round(width * density), Math.round(height * density))
-  resize(scene.canvas, ctx.canvas.width * 2, ctx.canvas.height * 2)
+  frame.reuse = reuse(frame, paint)
+  if (!frame.reuse) prepare(ctx, scene, frame, paint)
+  return draw(ctx, scene.canvas, frame)
+}
+function prepare(ctx: CanvasRenderingContext2D, scene: CanvasRenderingContext2D, frame: Frame, paint: Paint) {
+  last = undefined
+  const { density } = frame
+  // Frosted panels discard fine detail. Rasterize fewer source pixels while
+  // retaining full output resolution for the specular edge.
+  const scale = frame.frost >= 6 ? 0.5 : 1
+  resize(scene.canvas, ctx.canvas.width * 2 * scale, ctx.canvas.height * 2 * scale)
   scene.resetTransform()
   scene.clearRect(0, 0, scene.canvas.width, scene.canvas.height)
-  scene.setTransform(density, 0, 0, density, ctx.canvas.width, ctx.canvas.height)
+  scene.setTransform(density * scale, 0, 0, density * scale, scene.canvas.width / 2, scene.canvas.height / 2)
   paint(scene, frame)
-  return draw(ctx, scene.canvas, frame)
+  tint(scene, frame)
+  if (paint.cache) last = { paint, rect: frame.node.getBoundingClientRect(), key: key(frame) }
+}
+function tint(ctx: CanvasRenderingContext2D, frame: Frame) {
+  if (frame.knob) return
+  ctx.fillStyle = getComputedStyle(frame.node).backgroundColor
+  ctx.fillRect(-frame.width, -frame.height, 2 * frame.width, 2 * frame.height)
 }
 function track(ctx: CanvasRenderingContext2D, { node: thumb }: Frame) {
   const root = thumb.parentElement!
@@ -180,19 +239,25 @@ function photo(node: HTMLElement, image: HTMLImageElement): Paint {
     )
   }
 }
-export function refraction(node: HTMLElement, image?: HTMLImageElement) {
+type Source = HTMLImageElement | 'dom' | undefined
+export function refraction(node: HTMLElement, image?: Source) {
   const ctx = document.createElement('canvas').getContext('2d')
   const scene = document.createElement('canvas').getContext('2d')
   if (!ctx || !scene) return () => {}
   return connect(node, image, ctx, scene)
 }
+function painter(node: HTMLElement, image: Source): Paint {
+  if (image === 'dom') return Object.assign(backdrop(node), { cache: true })
+  return image ? photo(node, image) : track
+}
 function connect(
   node: HTMLElement,
-  image: HTMLImageElement | undefined,
+  image: Source,
   ctx: CanvasRenderingContext2D,
   scene: CanvasRenderingContext2D,
 ) {
-  const paint = image ? photo(node, image) : track
+  const paint = painter(node, image)
+  let visible = !image
   const reduce = matchMedia('(forced-colors:active), (prefers-reduced-transparency:reduce)')
   const canvas = ctx.canvas
   canvas.ariaHidden = 'true'
@@ -205,21 +270,31 @@ function connect(
     if (moving(node, image)) request()
   }
   function request() {
-    if (!frame) frame = requestAnimationFrame(refresh)
+    if (visible && !frame) frame = requestAnimationFrame(refresh)
   }
-  const release = watch(node, image, request, reduce)
-  request()
+  const release = watch(node, image, request, reduce, () => {
+    invalidate(paint)
+    request()
+  })
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (visible) request()
+  })
+  if (image) visibility.observe(node)
+  else request()
   return () => {
+    invalidate(paint)
+    visibility.disconnect()
     release()
     cancelAnimationFrame(frame)
     canvas.remove()
   }
 }
-function enabled(node: HTMLElement, image: HTMLImageElement | undefined, reduce: MediaQueryList) {
-  return !reduce.matches && ready(node, image)
+function enabled(node: HTMLElement, image: Source, reduce: MediaQueryList) {
+  return !reduce.matches && ready(node, image) && !!gpu()
 }
-function moving(node: HTMLElement, image?: HTMLImageElement) {
-  if (image) return false
+function moving(node: HTMLElement, image?: Source) {
+  if (image) return node.getAnimations().some((a) => a.playState === 'running')
   return node
     .parentElement!.getAnimations({ subtree: true })
     .some((a) => a instanceof CSSTransition && a.playState === 'running')
@@ -237,24 +312,33 @@ function present(
     if (!render(node, ctx, scene, paint)) return ctx.canvas.remove()
     mountCanvas(node, ctx.canvas)
   } catch {
+    invalidate(paint)
+    scene.canvas.width = 0
     // Cross-origin images can prevent texture uploads. Leave native backdrop effects in place.
     ctx.canvas.remove()
   }
 }
+function sourceElement(node: HTMLElement, image: Source) {
+  return image ? node : node.parentElement!
+}
 function watch(
   node: HTMLElement,
-  image: HTMLImageElement | undefined,
+  image: Source,
   request: () => void,
   reduce: MediaQueryList,
+  repaint: () => void,
 ) {
-  const target = image ? node : node.parentElement!
+  const target = sourceElement(node, image)
   const events = new AbortController()
   const observer = new MutationObserver(request)
   observer.observe(target, { attributes: true, attributeFilter: ['style', 'data-pressed', 'data-dragging'] })
   const size = new ResizeObserver(request)
   size.observe(node)
   const options = { signal: events.signal }
-  if (image) {
+  node.addEventListener('transitionrun', request, options)
+  node.addEventListener('animationstart', request, options)
+  if (image === 'dom') observeBackdrop(node, repaint, events.signal)
+  else if (image) {
     size.observe(image)
     image.addEventListener('load', request, options)
   } else target.addEventListener('transitionend', request, options)
@@ -265,7 +349,8 @@ function watch(
     size.disconnect()
   }
 }
-function ready(node: HTMLElement, image?: HTMLImageElement) {
+function ready(node: HTMLElement, image?: Source) {
+  if (image === 'dom') return true
   if (image) return image.naturalWidth > 0
-  return node.parentElement?.hasAttribute('data-pressed')
+  return node.parentElement!.hasAttribute('data-pressed')
 }

@@ -1,0 +1,53 @@
+import { expect, it } from 'vitest'
+import { connectGlass, glassClass } from '../components/glass/glass'
+
+function fixture() {
+  const scope = document.body.appendChild(document.createElement('div'))
+  scope.dataset.glassScene = ''
+  scope.style.cssText = 'position:fixed;top:0;left:0;width:240px;height:140px;background:white'
+  const rows = scope.appendChild(document.createElement('div'))
+  rows.style.cssText = 'height:140px;overflow:auto'
+  rows.innerHTML =
+    '<div style="height:140px;background:red"></div><div style="height:140px;background:blue"></div>'
+  const glass = scope.appendChild(document.createElement('div'))
+  glass.className = glassClass
+  glass.style.cssText =
+    'position:absolute;top:20px;left:20px;width:200px;height:100px;--glass-tint:transparent;--glass-blur:8px'
+  const release = connectGlass(glass)
+  return { glass, rows, release, scope }
+}
+function pixel(node: HTMLElement) {
+  const canvas = node.querySelector('canvas')
+  if (!canvas) return []
+  return Array.from(canvas.getContext('2d')!.getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data)
+}
+it('samples the DOM under a panel and refreshes on nested scroll and color changes', async () => {
+  const { glass, rows, release, scope } = fixture()
+  try {
+    await expect.poll(() => pixel(glass)[0]).toBeGreaterThan(230)
+    expect(getComputedStyle(glass).backdropFilter).toBe('none')
+    rows.scrollTop = 140
+    await expect.poll(() => pixel(glass)[2]).toBeGreaterThan(230)
+    const row = rows.lastElementChild as HTMLElement
+    row.style.background = 'lime'
+    await expect.poll(() => pixel(glass)[1]).toBeGreaterThan(230)
+    expect(glass.querySelector('canvas')?.ariaHidden).toBe('true')
+    release()
+    expect(glass.querySelector('canvas')).toBeNull()
+  } finally {
+    release()
+    scope.remove()
+  }
+})
+it('restores the browser backdrop over unsupported media', async () => {
+  const { glass, rows, release, scope } = fixture()
+  try {
+    await expect.poll(() => pixel(glass)[0]).toBeGreaterThan(230)
+    rows.replaceChildren(document.createElement('video'))
+    await expect.poll(() => glass.querySelector('canvas')).toBeNull()
+    expect(getComputedStyle(glass).backdropFilter).toContain('blur')
+  } finally {
+    release()
+    scope.remove()
+  }
+})

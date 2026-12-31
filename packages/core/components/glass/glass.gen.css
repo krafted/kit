@@ -9,9 +9,10 @@
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
     backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
   }
-  .kit-glass[data-refract] {
-    /* Soften background text before the lens bends it near the rim. */
-    backdrop-filter: blur(var(--glass-blur)) saturate(1.35) var(--glass-filter);
+  .kit-glass:has(> .kit-refraction),
+  .kit-glass.kit-toggle-thumb {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -55,6 +56,5 @@
 }
 .kit-glass:not(.kit-toggle-thumb) > .kit-refraction {
   z-index: -1;
-  opacity: 0.64;
 }
 .x9f619{box-sizing:border-box}

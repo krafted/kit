@@ -283,14 +283,12 @@ function motion(tip: HTMLElement, trigger: HTMLElement) {
   let animation: Animation | undefined
   let target: Size | undefined
   let latest: Point | undefined
-  function resting() {
-    return !target && !latest
-  }
+
   function layout(point?: Point) {
     latest = point
     const size = target ?? { width: tip.offsetWidth, height: tip.offsetHeight }
     position(tip, trigger, size, point)
-    if (resting()) effect.apply()
+    effect.apply()
   }
   function enter(from: Handoff | undefined, point?: Point) {
     delete tip.dataset.follow

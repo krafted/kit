@@ -27,11 +27,20 @@ export function GlassGuide() {
       </p>
       <h2 id="api-reference">API reference</h2>
       <p>
-        Place a same-origin image with <code>data-glass-source</code> beside Glass and size it with{' '}
-        <code>object-fit: cover</code> for WebGL refraction. Without a source image, Glass uses the browser’s
-        backdrop effects. Style the surface with your own class. Use <code>--glass-tint</code> to set the
-        background color and <code>--glass-blur</code> to soften detail behind the content. Menu and Command
-        use translucent highlights. Text and icons keep their full opacity.
+        Glass renders nearby backgrounds, text and images into a WebGL texture. For a photo, place a
+        same-origin image with <code>data-glass-source</code> beside Glass and size it with{' '}
+        <code>object-fit: cover</code> for a precise crop. Use <code>data-glass-scene</code> on a common
+        ancestor to limit the area Kit inspects.
+      </p>
+      <p>
+        The reconstructed backdrop approximates page content. Complex stacking, gradients and custom graphics
+        can differ from the original. Glass falls back to native blur when WebGL is unavailable or it
+        encounters unsupported media such as video or iframes.
+      </p>
+      <p>
+        Style the surface with your own class. Use <code>--glass-tint</code> to set the background color and{' '}
+        <code>--glass-blur</code> to soften detail behind the content. Menu and Command use translucent
+        highlights. Text and icons keep their full opacity.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

@@ -107,7 +107,7 @@ function PreferredInstructions() {
 
 function checkHeaders(host: HTMLElement) {
   const files = host.querySelectorAll('.manual-file,.terminal,article > .snippet')
-  expect(files).toHaveLength(14)
+  expect(files).toHaveLength(15)
   expect(host.textContent).toContain('glass/lib/refraction.ts')
   for (const file of files) {
     const icon = file.querySelector('use')!
