@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { connectGlass, glassClass } from '../components/glass/glass'
+import { connectGlass, glassClass, glassPopovers } from '../components/glass/glass'
 
 function fixture() {
   const scope = document.body.appendChild(document.createElement('div'))
@@ -49,5 +49,30 @@ it('restores the browser backdrop over unsupported media', async () => {
   } finally {
     release()
     scope.remove()
+  }
+})
+
+it('renders the menu lens below the highlight on its first frame and on reopen', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const panel = host.appendChild(document.createElement('div'))
+  panel.className = glassClass + ' kit-glass-panel'
+  panel.style.cssText = 'width:184px;height:140px;border:0;padding:0;border-radius:26px'
+  panel.popover = 'manual'
+  const events = new AbortController()
+  glassPopovers(host, events.signal)
+  try {
+    for (let i = 0; i < 2; i++) {
+      panel.showPopover()
+      await new Promise(requestAnimationFrame)
+      const canvas = panel.querySelector('canvas')!
+      expect(canvas.width).toBe(Math.round(184 * Math.min(devicePixelRatio, 3)))
+      expect(Number(getComputedStyle(canvas).zIndex)).toBeLessThan(-1)
+      expect(getComputedStyle(panel).backdropFilter).toBe('none')
+      panel.hidePopover()
+      expect(panel.querySelector('canvas')).toBeNull()
+    }
+  } finally {
+    events.abort()
+    host.remove()
   }
 })

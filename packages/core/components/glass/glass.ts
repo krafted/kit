@@ -1,5 +1,5 @@
 import '../../theme.css'
-import { refraction } from '../../lib/refraction'
+import { refraction, warmGlass } from '../../lib/refraction'
 export { refraction as connectKnob } from '../../lib/refraction'
 import { classes } from './glass.gen'
 import './glass.gen.css'
@@ -19,18 +19,30 @@ export function connectGlass(node: HTMLElement) {
   const image = node.parentElement?.querySelector<HTMLImageElement>(':scope > img[data-glass-source]')
   return refraction(node, image ?? 'dom')
 }
+function isPanel(panel: EventTarget | null): panel is HTMLElement {
+  return panel instanceof HTMLElement && panel.matches('.kit-glass-panel')
+}
 export function glassPopovers(root: HTMLElement, signal: AbortSignal) {
+  warmGlass()
   const active = new Map<HTMLElement, () => void>()
-  function toggle(event: Event) {
+  function toggle(event: ToggleEvent) {
     const panel = event.target
-    if (!(panel instanceof HTMLElement) || !panel.matches('.kit-glass-panel')) return
-    refresh(panel)
+    if (!isPanel(panel)) return
+    release(panel)
+    if (event.newState === 'open') start(panel, event)
   }
-  function refresh(panel: HTMLElement) {
+  function release(panel: HTMLElement) {
     active.get(panel)?.()
     active.delete(panel)
-    if (panel.matches(':popover-open')) active.set(panel, connectGlass(panel))
   }
-  root.addEventListener('toggle', toggle, { capture: true, signal })
+  function start(panel: HTMLElement, event: ToggleEvent) {
+    // Schedule the first texture before paint, after the opener has positioned the panel.
+    const disconnect = connectGlass(panel)
+    active.set(panel, disconnect)
+    queueMicrotask(() => {
+      if (event.defaultPrevented && active.get(panel) === disconnect) release(panel)
+    })
+  }
+  root.addEventListener('beforetoggle', toggle, { capture: true, signal })
   signal.addEventListener('abort', () => active.forEach((release) => release()))
 }

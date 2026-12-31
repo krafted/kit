@@ -1,4 +1,4 @@
-import { backdrop, observeBackdrop } from './backdrop'
+import { backdrop, observeBackdrop, scrolling } from './backdrop'
 // Sample a local backdrop through a rounded lens. Distances are in CSS pixels.
 const vertex = `#version 300 es
 void main(){
@@ -31,18 +31,21 @@ void main(){
   vec2 corner=abs(p)-size*.5+radius;
   float depth=radius-length(max(corner,0.))-min(max(corner.x,corner.y),0.);
   vec2 normal=sign(p)*normalize(max(corner,vec2(.0001)));
-  float rim=1.-smoothstep(0.,min(11.,radius*.5),depth);
+  float rim=1.-smoothstep(0.,clamp(radius*.5,.001,11.),depth);
   float bend=radius*mix(.39,.57,knob);
   float curve=sin(3.14159*rim)*.6-rim*rim;
   // Bend the track along the capsule normals. The outer lip reflects a thin
   // strip of the track back around the perimeter, including both end caps.
-  float edge=max(0.,depth)/radius;
+  float edge=max(0.,depth)/max(.001,radius);
   float lip=.20*sin(3.14159*rim)-1.68*exp(-edge*19.);
   vec2 track=p*vec2(1.035,1.31)+normal*bend*lip;
   vec2 at=mix(p+normal*bend*curve,track,knob);
   vec4 pixel=sampleAt(at);
   float light=abs(dot(normal,vec2(-.35,-.937)));
-  float glint=pow(light,6.)*exp(-abs(depth-1.)*1.9)*.50;
+  float distanceToRim=abs(depth-1.);
+  float highlight=exp(-1.9*distanceToRim);
+  float soft=exp(-distanceToRim*distanceToRim*1.75);
+  float glint=pow(light,6.)*mix(.32*soft,.50*highlight,knob);
   float shade=.20*rim*(1.-light)+.18*exp(-depth*.24)*max(0.,-normal.y);
   shade+=knob*.18*smoothstep(-.5, .55, -normal.y)*exp(-abs(edge-.52)*5.);
   shade+=knob*.15*exp(-edge*5.);
@@ -128,6 +131,18 @@ function gpu() {
   if (renderer === undefined) renderer = init()
   return renderer
 }
+const reduced = '(forced-colors:active), (prefers-reduced-transparency:reduce)'
+let scheduled = false
+// Compile once outside the first pointer interaction when the browser has idle time.
+export function warmGlass() {
+  if (scheduled) return
+  if (!('requestIdleCallback' in window)) return
+  scheduled = true
+  requestIdleCallback(() => {
+    if (!matchMedia(reduced).matches) gpu()
+    scheduled = renderer !== undefined
+  })
+}
 function usable(pipeline: ReturnType<typeof gpu>): pipeline is NonNullable<ReturnType<typeof gpu>> {
   return !!pipeline && !pipeline.gl.isContextLost()
 }
@@ -163,8 +178,10 @@ function resize(canvas: HTMLCanvasElement, width: number, height: number) {
   if (canvas.width !== width) canvas.width = width
   if (canvas.height !== height) canvas.height = height
 }
-function densityLimit(frost: number) {
-  return frost >= 4 ? 1 : 3
+// Keep the curved rim sharp on high-DPI screens and bound large surfaces.
+function densityLimit(node: HTMLElement, width: number, height: number) {
+  if (scrolling.has(node)) return 1
+  return Math.min(3, Math.sqrt(262144 / (width * height)))
 }
 function dimensions(node: HTMLElement, knob: boolean) {
   const width = node.offsetWidth,
@@ -172,7 +189,11 @@ function dimensions(node: HTMLElement, knob: boolean) {
   const style = getComputedStyle(node)
   const radius = Math.min(parseFloat(style.borderTopLeftRadius), width / 2, height / 2)
   const frost = knob ? 0 : parseFloat(style.getPropertyValue('--glass-blur')) || 0
-  const density = Math.min(devicePixelRatio, densityLimit(frost), 1024 / Math.max(width, height))
+  const density = Math.min(
+    devicePixelRatio,
+    densityLimit(node, width, height),
+    1024 / Math.max(width, height),
+  )
   return { node, width, height, radius, density, knob, frost, reuse: false, dx: 0, dy: 0 }
 }
 function render(
@@ -195,7 +216,7 @@ function prepare(ctx: CanvasRenderingContext2D, scene: CanvasRenderingContext2D,
   const { density } = frame
   // Frosted panels discard fine detail. Rasterize fewer source pixels while
   // retaining full output resolution for the specular edge.
-  const scale = frame.frost >= 6 ? 0.5 : 1
+  const scale = frame.frost >= 6 ? Math.min(0.5 / density, 1) : 1
   resize(scene.canvas, ctx.canvas.width * 2 * scale, ctx.canvas.height * 2 * scale)
   scene.resetTransform()
   scene.clearRect(0, 0, scene.canvas.width, scene.canvas.height)
@@ -257,8 +278,8 @@ function connect(
   scene: CanvasRenderingContext2D,
 ) {
   const paint = painter(node, image)
-  let visible = !image
-  const reduce = matchMedia('(forced-colors:active), (prefers-reduced-transparency:reduce)')
+  let visible = !image || node.hasAttribute('popover')
+  const reduce = matchMedia(reduced)
   const canvas = ctx.canvas
   canvas.ariaHidden = 'true'
   canvas.className = 'kit-refraction'
@@ -281,7 +302,7 @@ function connect(
     if (visible) request()
   })
   if (image) visibility.observe(node)
-  else request()
+  request()
   return () => {
     invalidate(paint)
     visibility.disconnect()

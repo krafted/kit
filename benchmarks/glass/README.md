@@ -8,9 +8,9 @@ The test moves an 80-row list underneath a stationary panel, then moves the pane
 
 Two runs at 402 CSS pixels wide, 3×, with four measured passes per cell. Each cell gives mean frame rate, range of per-pass 95th percentile frame intervals, and total intervals above 25ms out of 480.
 
-| Scene        | Native backdrop filter | Shared WebGL lens     |
-| ------------ | ---------------------- | --------------------- |
-| Scrolling    | 59.8 fps, 17–18 ms, 2  | 60.0 fps, 18–20 ms, 0 |
-| Moving panel | 60.0 fps, 17–18 ms, 0  | 59.9 fps, 17–21 ms, 6 |
+| Scene        | Native backdrop filter | Shared WebGL lens      |
+| ------------ | ---------------------- | ---------------------- |
+| Scrolling    | 59.9 fps, 17–18 ms, 0  | 60.0 fps, 18–20 ms, 1  |
+| Moving panel | 60.0 fps, 17–18 ms, 0  | 59.4 fps, 25–26 ms, 32 |
 
-Both modes approached the 60 Hz ceiling. The WebGL lens had more long intervals during panel movement. These numbers measure animation callback pacing on a Mac running Simulator. They do not measure physical display updates, GPU load, power usage or sustained performance on an iPhone.
+Glass renders a high-density rim for stationary and moving panels. While the scene scrolls it uses one output pixel per CSS pixel and restores the higher density after 120 ms of quiet. Both modes approached the 60 Hz ceiling. The WebGL lens had more long intervals during panel movement. These numbers measure animation callback pacing on a Mac running Simulator. They do not measure physical display updates, GPU load, power usage or sustained performance on an iPhone.

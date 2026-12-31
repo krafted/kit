@@ -140,6 +140,28 @@ function internal(event: MutationRecord) {
     (n) => n instanceof Element && n.classList.contains('kit-refraction'),
   )
 }
+// Keep a smaller texture while the scene scrolls, then restore the crisp rim.
+export const scrolling = new WeakSet<HTMLElement>()
+function watchScroll(node: HTMLElement, request: () => void, signal: AbortSignal) {
+  let timer = 0
+  function stop() {
+    clearTimeout(timer)
+    scrolling.delete(node)
+  }
+  function settle() {
+    stop()
+    request()
+  }
+  function scroll(event: Event) {
+    if (node.contains(event.target as Node)) return
+    clearTimeout(timer)
+    scrolling.add(node)
+    request()
+    timer = window.setTimeout(settle, 120)
+  }
+  document.addEventListener('scroll', scroll, { capture: true, passive: true, signal })
+  signal.addEventListener('abort', stop)
+}
 export function observeBackdrop(node: HTMLElement, request: () => void, signal: AbortSignal) {
   const scope = node.closest('[data-glass-scene]') ?? document.documentElement
   const changes = new MutationObserver((events) => {
@@ -156,7 +178,8 @@ export function observeBackdrop(node: HTMLElement, request: () => void, signal: 
   function invalidate(e: Event) {
     if (!node.contains(e.target as Node)) request()
   }
-  for (const name of ['scroll', 'load', 'transitionend', 'animationend', 'slotchange'])
+  watchScroll(node, request, signal)
+  for (const name of ['load', 'transitionend', 'animationend', 'slotchange'])
     document.addEventListener(name, invalidate, options)
   window.addEventListener('resize', request, { signal })
   document.fonts.addEventListener('loadingdone', request, { signal })

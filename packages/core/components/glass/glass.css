@@ -54,5 +54,6 @@
   isolation: isolate;
 }
 .kit-glass:not(.kit-toggle-thumb) > .kit-refraction {
-  z-index: -1;
+  /* The moving menu highlight occupies -1 in this stacking context. */
+  z-index: -2;
 }
