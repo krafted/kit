@@ -89,5 +89,5 @@ export function touchList(
       },
     }
   }
-  touchDrag(root, signal, start, () => (root.scrollHeight > root.clientHeight ? 220 : 0))
+  touchDrag(root, signal, start, () => (root.scrollHeight > root.clientHeight ? 140 : 0))
 }

@@ -143,11 +143,7 @@ export class CommandModel {
     field.addEventListener('input', () => this.search(field.value), { signal })
     field.addEventListener('keydown', (e) => this.key(e), { signal })
     root.addEventListener('click', (e) => this.click(e), { signal })
-    list.addEventListener('pointermove', (e) => this.point(e), { signal })
-    list.addEventListener('mousedown', (e) => e.preventDefault(), { signal })
-    touchList(list, signal, '[data-command-index]', (row) =>
-      this.pointIndex(Number(row.dataset.commandIndex)),
-    )
+    this.bindPointer(list, signal)
     const releaseGlass = connectGlass(root)
     const fade = scrollEdges(list, signal)
     const resize = new ResizeObserver(() => {
@@ -259,6 +255,15 @@ export class CommandModel {
     highlightRow(list, active)
     this.input!.setAttribute('aria-activedescendant', active.id)
   }
+  private bindPointer(list: HTMLElement, signal: AbortSignal) {
+    // Paint the pressed row immediately, even while a swipe can still scroll natively.
+    list.addEventListener('pointerdown', (e) => this.pointIndex(eventIndex(e)), { signal })
+    list.addEventListener('pointermove', (e) => this.point(e), { signal })
+    list.addEventListener('mousedown', (e) => e.preventDefault(), { signal })
+    touchList(list, signal, '[data-command-index]', (row) =>
+      this.pointIndex(Number(row.dataset.commandIndex)),
+    )
+  }
   private point(event: PointerEvent) {
     if (event.pointerType === 'touch') return
     this.pointIndex(eventIndex(event))
@@ -269,7 +274,9 @@ export class CommandModel {
   private click(event: MouseEvent) {
     if ((event.target as Element).closest('[data-command-back]')) return this.back()
     const index = eventIndex(event)
-    if (this.available(index)) this.run(index)
+    if (!this.available(index)) return
+    this.move(index, false)
+    this.run(index)
   }
   private available(index: number) {
     const row = this.view.rows[index]

@@ -97,6 +97,7 @@ export function TabsPreview() {
   const { tabs, value, count, reset, select, add, close } = useWorkspace()
   const [orientation, orient] = useState<'horizontal' | 'vertical'>('horizontal')
   const [variant, style] = useState<'default' | 'underline'>('default')
+  const [reorder, setReorder] = useState<'on' | 'off'>('on')
   const [mode, scroll] = useState<'buttons' | 'hover'>('buttons')
   return (
     <div className="workspace-demo">
@@ -104,7 +105,7 @@ export function TabsPreview() {
         variant={variant}
         orientation={orientation}
         scrollMode={mode}
-        reorderable
+        reorderable={reorder === 'on'}
         value={value}
         onValueChange={select}
       >
@@ -118,13 +119,7 @@ export function TabsPreview() {
         </Tabs.Bar>
         {tabs.map((t) => (
           <Tabs.Content key={t.name} value={t.name} hidden={value !== t.name}>
-            {t.rows.map((row) => (
-              <div className="workspace-row" key={row.label}>
-                <row.icon aria-hidden size={16} />
-                <Truncate>{row.label}</Truncate>
-                {row.detail && <span className="row-detail">{row.detail}</span>}
-              </div>
-            ))}
+            <WorkspaceRows rows={t.rows} />
           </Tabs.Content>
         ))}
       </Tabs.Root>
@@ -138,9 +133,19 @@ export function TabsPreview() {
         />
         <Choice label="Scroll" options={['buttons', 'hover'] as const} value={mode} change={scroll} />
         <Choice label="Style" options={['default', 'underline'] as const} value={variant} change={style} />
+        <Choice label="Reorderable" options={['on', 'off'] as const} value={reorder} change={setReorder} />
       </PreviewControls>
     </div>
   )
+}
+function WorkspaceRows({ rows }: { rows: Row[] }) {
+  return rows.map((row) => (
+    <div className="workspace-row" key={row.label}>
+      <row.icon aria-hidden size={16} />
+      <Truncate>{row.label}</Truncate>
+      {row.detail && <span className="row-detail">{row.detail}</span>}
+    </div>
+  ))
 }
 function Reviews() {
   const search = useSearch({ from: '/docs/tabs' })
@@ -197,7 +202,8 @@ export function TabsGuide() {
       </p>
       <p>
         Wrap the list and a new-tab button in <code>Tabs.Bar</code> to keep the button visible while the list
-        scrolls. Your app owns the open tabs and handles close clicks.
+        scrolls. On touch, slide in from outside the tab list to preview a tab, then lift to dismiss. Your app
+        owns the open tabs and handles close clicks.
       </p>
       <h3>Underline</h3>
       <p>

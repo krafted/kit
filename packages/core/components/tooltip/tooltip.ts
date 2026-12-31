@@ -1,3 +1,4 @@
+import { watchTouch, type Point } from '../../lib/swipe-preview'
 import '../../theme.css'
 import { placePanel, releasePanel } from '../../lib/anchor'
 import { glassClass, glass } from '../glass/glass'
@@ -7,7 +8,6 @@ export const classes = { ...base, content: base.content + ' ' + glassClass }
 type Size = { width: number; height: number; radius?: number }
 type Side = 'top' | 'bottom' | 'left' | 'right'
 type Align = 'start' | 'center' | 'end'
-type Point = { x: number; y: number }
 export type TooltipOptions = { side?: Side; align?: Align; sideOffset?: number; alignOffset?: number }
 
 let serial = 0
@@ -54,50 +54,6 @@ function closest(target: EventTarget | null) {
   const el = target.closest('[data-kit-tip-trigger]')
   if (el) return triggers.get(el)
 }
-function watchTouch() {
-  const controller = new AbortController()
-  const options = { signal: controller.signal, passive: true }
-  let leave = 0
-  let armed = false,
-    frame = 0
-  function end() {
-    clearTimeout(leave)
-    cancelAnimationFrame(frame)
-    armed = false
-    current?.close()
-  }
-  function move(touch: Touch) {
-    const { clientX: x, clientY: y } = touch
-    const target = closest(document.elementFromPoint(x, y))
-    if (target) {
-      clearTimeout(leave)
-      leave = 0
-      target.open({ x, y })
-    } else if (!leave) leave = window.setTimeout(() => current?.close(), 100)
-  }
-  window.addEventListener(
-    'touchstart',
-    (e) => {
-      end()
-      armed = e.touches.length === 1 && !closest(e.target)
-    },
-    options,
-  )
-  window.addEventListener(
-    'touchmove',
-    (e) => {
-      if (!armed) return
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => move(e.touches[0]))
-    },
-    options,
-  )
-  window.addEventListener('touchend', end, options)
-  window.addEventListener('touchcancel', end, options)
-  controller.signal.addEventListener('abort', end)
-  return controller
-}
-
 function describe(trigger: HTMLElement, tip: HTMLElement) {
   tip.id ||= 'kit-tooltip-' + ++serial
   const ids = () => (trigger.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean)
@@ -132,7 +88,7 @@ function listen(trigger: HTMLElement, c: Control, signal: AbortSignal) {
   trigger.addEventListener('blur', c.close, { signal })
   if (trigger.matches('a')) trigger.addEventListener('pointerdown', c.close, { signal })
   triggers.set(trigger, c)
-  stop ??= watchTouch()
+  stop ??= watchTouch(closest, () => current?.close())
   signal.addEventListener('abort', () => {
     delete trigger.dataset.kitTipTrigger
     triggers.delete(trigger)

@@ -139,7 +139,7 @@ export function ButtonPreview() {
   const [sent, set] = useState(false)
   const { label, Icon } = sent ? { label: 'Sent', Icon: Check } : { label: 'Send', Icon: Send }
   return (
-    <div className="button-sample">
+    <div className="control-sample">
       <div className="samples">
         <Button
           variant={variant}
@@ -166,29 +166,81 @@ export function ButtonPreview() {
 function confirmDelete(node: HTMLButtonElement | null) {
   if (node) return confirmAction(node, { confirmText: 'Confirm delete' })
 }
+const projects = [
+  'Atlas',
+  'Beacon',
+  'Canopy',
+  'Daybreak',
+  'Ember',
+  'Field notes',
+  'Grove',
+  'Harbor',
+  'Iris',
+  'Juniper',
+  'Kite',
+  'Lighthouse',
+  'Meadow',
+  'North star',
+  'Orbit',
+  'Paper trail',
+  'Quartz',
+  'Ridgeline',
+  'Solstice',
+  'Timber',
+  'Union',
+  'Vista',
+  'Waypoint',
+  'Zenith',
+]
+
 export function MenuPreview() {
+  const [length, setLength] = useState<'short' | 'long'>('short')
+  return (
+    <div className="control-sample">
+      <div className="samples">
+        <ExampleMenu key={length} length={length} />
+      </div>
+      <PreviewControls>
+        <Choice label="List" options={['short', 'long'] as const} value={length} change={setLength} />
+      </PreviewControls>
+    </div>
+  )
+}
+
+function ExampleMenu({ length }: { length: 'short' | 'long' }) {
+  const long = length === 'long'
   const [message, set] = useState('')
   return (
     <div className="menu-example">
       <Menu.Root>
         <Menu.Trigger variant="outline">
-          Actions <ChevronDown size={16} />
+          {long ? 'Projects' : 'Actions'} <ChevronDown size={16} />
         </Menu.Trigger>
-        <Menu.Content>
-          <Menu.Item onClick={() => set('Copy selected')}>
-            <Menu.Icon>
-              <Copy size={16} />
-            </Menu.Icon>
-            Copy
-          </Menu.Item>
-          <Menu.Item onClick={() => set('Duplicate selected')}>Duplicate</Menu.Item>
-          <Menu.Separator />
-          <Menu.Item intent="destructive" ref={confirmDelete} onClick={() => set('Delete confirmed')}>
-            <Menu.Icon>
-              <Trash2 size={16} />
-            </Menu.Icon>
-            Delete
-          </Menu.Item>
+        <Menu.Content data-length={length}>
+          {long ? (
+            projects.map((project) => (
+              <Menu.Item key={project} onClick={() => set(project + ' selected')}>
+                {project}
+              </Menu.Item>
+            ))
+          ) : (
+            <>
+              <Menu.Item onClick={() => set('Copy selected')}>
+                <Menu.Icon>
+                  <Copy size={16} />
+                </Menu.Icon>
+                Copy
+              </Menu.Item>
+              <Menu.Item onClick={() => set('Duplicate selected')}>Duplicate</Menu.Item>
+              <Menu.Separator />
+              <Menu.Item intent="destructive" ref={confirmDelete} onClick={() => set('Delete confirmed')}>
+                <Menu.Icon>
+                  <Trash2 size={16} />
+                </Menu.Icon>
+                Delete
+              </Menu.Item>
+            </>
+          )}
         </Menu.Content>
       </Menu.Root>
       <span role="status">{message}</span>

@@ -38,14 +38,14 @@ article > .primitive-demo {
 .menu-example [role='status'] {
   white-space: nowrap;
 }
-.primitive-demo:has(> .button-sample) {
+.primitive-demo:has(> .control-sample) {
   padding: 0;
 }
-.button-sample {
+.control-sample {
   width: 100%;
   min-width: 0;
 }
-.button-sample > .samples {
+.control-sample > .samples {
   min-height: 164px;
 }
 .primitive-demo:has(> .truncate-demo) {
@@ -102,6 +102,9 @@ article > .primitive-demo {
 .docs article > p a {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.menu-example [data-length='long'] {
+  --menu-height: min(320px, 50dvh);
 }
 .menu-example [role='menu'] {
   min-width: 208px;

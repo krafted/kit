@@ -187,6 +187,8 @@ function searchFiles(component: string) {
   return parts.map((name) => read('lib/' + name + '.ts', 'packages/core/lib/' + name + '.ts'))
 }
 function swipeFiles(component: string) {
+  if (['tooltip', 'tabs'].includes(component))
+    return [read('lib/swipe-preview.ts', 'packages/core/lib/swipe-preview.ts')]
   if (component !== 'lightbox') return []
   return [read('lib/lightbox-swipe.ts', 'packages/core/lib/lightbox-swipe.ts')]
 }
@@ -208,7 +210,7 @@ function edges(component: string) {
 function edgeFiles(component: string) {
   const files = ['scroll-edges.ts', 'scroll-edges.css']
   if (['tabs', 'command', 'menu'].includes(component)) files.push('touch-drag.ts')
-  if (component === 'tabs') files.push('tab-order.ts')
+  if (component === 'tabs') files.push('tab-order.ts', 'tab-preview.ts')
   return files.map((name) => read('lib/' + name, 'packages/core/lib/' + name))
 }
 async function read(path: string, source: string) {

@@ -28,6 +28,7 @@ async function fixture(mount: Mount) {
   }
 }
 export function tabsTests(mount: Mount) {
+  swipeTest(mount)
   dragTest(mount)
   orderTests(mount)
   highlightTest(mount)
@@ -275,6 +276,31 @@ function dragTest(mount: Mount) {
       touch('cancel', list)
       expect(list.hasAttribute('data-dragging')).toBe(false)
       expect(root.dataset.localOrder).toBeUndefined()
+      expect(change).not.toHaveBeenCalled()
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function swipeTest(mount: Mount) {
+  it('shows the preview only when swiping into the list and closes it on release', async () => {
+    const { host, tabs, card, change, dispose } = await fixture(mount)
+    try {
+      host.style.width = '650px'
+      const open = () => card.matches(':popover-open')
+      const direct = finger(tabs[0])
+      direct('start', tabs[0])
+      direct('move', tabs[2])
+      await new Promise(requestAnimationFrame)
+      expect(open()).toBe(false)
+      direct('end', tabs[2])
+      const swipe = finger(host)
+      swipe('start', host)
+      expect(swipe('move', tabs[2])).toBe(false)
+      await expect.poll(open).toBe(true)
+      swipe('end', tabs[2])
+      expect(open()).toBe(false)
       expect(change).not.toHaveBeenCalled()
     } finally {
       dispose()

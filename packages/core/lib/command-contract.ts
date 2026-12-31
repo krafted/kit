@@ -68,6 +68,7 @@ function pointerTest(mount: Mount) {
 }
 export function commandTests(mount: Mount) {
   pointerTest(mount)
+  tapTest(mount)
   touchTests(mount)
   it('wraps around disabled choices and restores the parent selection', async () => {
     const { root, active, input, onSelect, dispose } = await fixture(mount)
@@ -173,6 +174,26 @@ function resetTest(mount: Mount) {
   })
 }
 
+function tapTest(mount: Mount) {
+  it('highlights a tap before release on a scrollable list without scrolling or running it early', async () => {
+    const items = Array.from({ length: 20 }, (_, i) => ({ id: String(i), label: 'Row ' + i }))
+    const { root, active, dispose, onSelect } = await fixture(mount, { items })
+    try {
+      const list = root.querySelector<HTMLElement>('[data-command-list]')!
+      list.style.maxHeight = '160px'
+      const row = list.querySelectorAll<HTMLElement>('[data-command-index]')[2]
+      row.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))
+      expect(active()).toBe('Row 2')
+      expect(onSelect).not.toHaveBeenCalled()
+      row.click()
+      expect(onSelect).toHaveBeenCalledOnce()
+      expect(active()).toBe('Row 2')
+      expect(list.scrollTop).toBe(0)
+    } finally {
+      dispose()
+    }
+  })
+}
 function touchTests(mount: Mount) {
   it('tracks a finger without selecting on cancellation or release outside', async () => {
     const { root, active, input, onSelect, dispose } = await fixture(mount)

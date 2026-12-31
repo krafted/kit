@@ -1,3 +1,4 @@
+import { swipePreviews } from '../../lib/tab-preview'
 import '../../theme.css'
 import { arrange, connectOrder, itemOf, triggers, type OrderChange } from '../../lib/tab-order'
 import { placePanel } from '../../lib/anchor'
@@ -93,6 +94,7 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
   let selected: Tab | undefined
   let index = 0
   const fade = scrollEdges(list, signal)
+  swipePreviews(list, signal)
   const dismiss = previews(list, signal)
   const highlight = trackHighlight(list, signal)
   function apply(next?: Tab) {
