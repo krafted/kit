@@ -35,8 +35,10 @@ it('follows a layout shift without a resize or scroll event and restores existin
 it('moves and releases the temporary anchor for a range or point', () => {
   const { panel, dispose } = fixture()
   const before = document.body.childElementCount
+  panel.style.setProperty('position-anchor', '--previous')
   try {
     placePanel(panel, new DOMRect(120, 150), { side: 'point' })
+    expect(panel.style.getPropertyValue('position-anchor')).toBe('--previous')
     expect(panel.offsetLeft).toBe(120)
     placePanel(panel, new DOMRect(145, 10), { side: 'point' })
     expect(panel.offsetLeft).toBe(145)
@@ -57,5 +59,29 @@ it('clamps an unanchored panel on older browsers', () => {
   } finally {
     support.mockRestore()
     dispose()
+  }
+})
+
+it('positions fixed popovers relative to a scrolled trigger and restores the panel anchor', () => {
+  const { trigger, panel, dispose } = fixture()
+  const scroller = document.body.appendChild(document.createElement('div'))
+  scroller.style.cssText = 'position:fixed;top:50px;left:0;width:240px;height:180px;overflow:auto'
+  const content = scroller.appendChild(document.createElement('div'))
+  content.style.cssText = 'position:relative;height:3000px'
+  content.append(trigger)
+  trigger.style.position = 'absolute'
+  trigger.style.top = '1450px'
+  panel.style.setProperty('position-anchor', '--previous')
+  try {
+    scroller.scrollTop = 1400
+    placePanel(panel, trigger, { side: 'center' })
+    expect(panel.getBoundingClientRect().top).toBeCloseTo(trigger.getBoundingClientRect().top, 0)
+    placePanel(panel, trigger, { side: 'top', gap: 6 })
+    expect(panel.getBoundingClientRect().bottom).toBeCloseTo(trigger.getBoundingClientRect().top - 6, 0)
+    panel.hidePopover()
+    expect(panel.style.getPropertyValue('position-anchor')).toBe('--previous')
+  } finally {
+    dispose()
+    scroller.remove()
   }
 })

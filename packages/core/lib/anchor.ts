@@ -39,9 +39,13 @@ function bind(panel: HTMLElement, target: Target) {
   const node = virtual ? proxy(panel) : target
   const name = '--kit-' + crypto.randomUUID()
   const restore = attach(node, name)
+  // Named anchor() coordinates alone don't apply the trigger's scroll offset in Chromium.
+  const priorAnchor = panel.style.getPropertyValue('position-anchor')
+  if (!virtual) panel.style.setProperty('position-anchor', name)
   function release() {
     panel.removeEventListener('beforetoggle', closing)
     restore()
+    if (!virtual) panel.style.setProperty('position-anchor', priorAnchor)
     if (virtual) node.remove()
     bindings.delete(panel)
   }
