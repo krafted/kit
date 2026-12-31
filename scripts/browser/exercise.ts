@@ -73,6 +73,7 @@ async function text(change: (value: string) => void) {
   change('Finished')
   await until('crossfade', () => find('[data-crossfade-current]').textContent === 'Finished')
   covered.add('crossfade')
+  find('#text p').scrollIntoView({ block: 'center', behavior: 'instant' })
   select()
   await present('[data-selection-toolbar]:popover-open')
   find('[data-selection-toolbar] button').click()

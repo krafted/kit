@@ -418,7 +418,10 @@ function previews(list: HTMLElement, signal: AbortSignal) {
   list.addEventListener(
     'focusin',
     (e) => {
-      if ((e.target as Element).matches('[role=tab]:focus-visible')) show(e)
+      // Focus may be restored while the browser is still dismissing a popover.
+      queueMicrotask(() => {
+        if (!signal.aborted && (e.target as Element).matches('[role=tab]:focus-visible')) show(e)
+      })
     },
     { signal },
   )

@@ -326,7 +326,11 @@ function previews(root: HTMLElement, signal: AbortSignal) {
   root.addEventListener(
     'focusin',
     (e) => {
-      if (target(e)?.matches(':focus-visible')) show(e)
+      // Focus may be restored while the browser is still dismissing a popover.
+      queueMicrotask(() => {
+        if (!signal.aborted && (e.target as Element).matches('button[data-value]:enabled:focus-visible'))
+          show(e)
+      })
     },
     { signal },
   )
