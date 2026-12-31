@@ -27,6 +27,8 @@ const components = [
   'questionnaire',
   'queue',
   'lightbox',
+  'highlight',
+  'toggle',
   'suggestion-menu',
   'tooltip',
   'segmented-control',
@@ -117,7 +119,7 @@ function suggestionDependencies(name: string, dependencies: string[]) {
       'prosemirror-state@^1.4.4',
       'prosemirror-view@^1.46.0',
     )
-  if (/^(command|suggestion-menu)-/.test(name)) dependencies.push('fuzzysort@^3.1.0')
+  if (/^highlight-/.test(name)) dependencies.push('fuzzysort@^3.1.0')
 }
 function runtime(framework: string) {
   return (
@@ -162,8 +164,8 @@ function shared(component: string) {
   ])
 }
 function searchFiles(component: string) {
-  if (!['command', 'suggestion-menu'].includes(component)) return []
-  const parts = component === 'command' ? ['fuzzy'] : ['fuzzy', 'suggestion-editor', 'suggestion-list']
+  if (!['highlight', 'suggestion-menu'].includes(component)) return []
+  const parts = component === 'highlight' ? ['fuzzy'] : ['suggestion-editor', 'suggestion-list']
   return parts.map((name) => read('lib/' + name + '.ts', 'packages/core/lib/' + name + '.ts'))
 }
 function swipeFiles(component: string) {
@@ -193,6 +195,8 @@ async function read(path: string, source: string) {
     content: (await Bun.file(source).text())
       .replace("@import '../../theme.css'", "@import '../theme.css'")
       .replaceAll("'../components/suggestion-menu/suggestion-menu'", "'./suggestion-menu'")
+      .replaceAll("'../components/highlight/highlight'", "'../../highlight/lib/highlight'")
+      .replaceAll("'../highlight/highlight'", "'../../highlight/lib/highlight'")
       .replaceAll('../../lib/', './')
       .replaceAll("'../components/glass/glass'", "'../../glass/lib/glass'")
       .replaceAll("'../tooltip/tooltip'", "'../../tooltip/lib/tooltip'")

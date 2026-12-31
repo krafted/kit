@@ -1,0 +1,125 @@
+.kit-toggle {
+  --toggle-width: 64px;
+  --toggle-height: 28px;
+  --toggle-distance: 21px;
+  --toggle-inset: 2px;
+  --toggle-off: light-dark(#78788029,#78788038);
+  --toggle-travel: var(--toggle-distance);
+  --toggle-spring: cubic-bezier(.22,1.44,.38,1);
+  background-color: var(--toggle-off);
+  transition: background-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.kit-toggle[data-size='sm'] {
+  --toggle-width: 50px;
+  --toggle-height: 22px;
+  --toggle-distance: 16px;
+}
+.kit-toggle[data-size='lg'] {
+  --toggle-width: 76px;
+  --toggle-height: 34px;
+  --toggle-distance: 24px;
+  --toggle-inset: 3px;
+}
+.kit-toggle:dir(rtl) {
+  --toggle-travel: calc(-1 * var(--toggle-distance));
+}
+.kit-toggle:has(:checked),
+.kit-toggle[data-dragging='on'] {
+  --toggle-progress: 1;
+  background-color: var(--toggle-color, #34c759);
+}
+.kit-toggle[data-dragging='off'] {
+  background-color: var(--toggle-off);
+}
+.kit-toggle > input[role='switch'] {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  inset: -8px 0;
+  opacity: 0;
+  width: 100%;
+  height: calc(100% + 16px);
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.kit-toggle:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.kit-toggle:has(:disabled) {
+  opacity: var(--disabled);
+}
+.kit-toggle > input:disabled {
+  cursor: not-allowed;
+}
+.kit-toggle .kit-toggle-thumb {
+  --glass-blur: 1px;
+  position: absolute;
+  pointer-events: none;
+  inset-block: var(--toggle-inset);
+  inset-inline-start: var(--toggle-inset);
+  width: calc(100% - 2 * var(--toggle-inset) - var(--toggle-distance));
+  border-radius: calc(var(--toggle-height) / 2 - var(--toggle-inset));
+  background: linear-gradient(165deg, #fff9, transparent 45%, #fff5);
+  box-shadow:
+    inset 0 0 0 1px #fff9,
+    inset 0 -1px 3px #0002,
+    0 2px 5px #0002;
+  translate: calc(var(--toggle-progress, 0) * var(--toggle-travel)) 0;
+  transition:
+    translate 320ms var(--toggle-spring),
+    scale 230ms var(--toggle-spring),
+    box-shadow 180ms;
+}
+.kit-toggle-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: white;
+  transition: opacity 140ms ease;
+}
+.kit-toggle:is([data-pressed], :has(input:active:not(:disabled))) .kit-toggle-thumb {
+  scale: 1.22 1.4;
+  box-shadow:
+    inset 0 0 0 1px #fffc,
+    inset 1px 2px 3px #fff9,
+    inset 0 -2px 4px #fff7,
+    0 3px 9px #0003;
+}
+.kit-toggle:is([data-pressed], :has(input:active:not(:disabled))) .kit-toggle-thumb::before {
+  opacity: 0.16;
+}
+.kit-toggle[data-dragging] .kit-toggle-thumb {
+  transition-property: scale, box-shadow;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kit-toggle,
+  .kit-toggle .kit-toggle-thumb,
+  .kit-toggle-thumb::before {
+    transition: none;
+  }
+  .kit-toggle .kit-toggle-thumb {
+    scale: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .kit-toggle .kit-toggle-thumb::before {
+    opacity: 1 !important;
+  }
+}
+@media (forced-colors: active) {
+  .kit-toggle {
+    outline: 1px solid ButtonText;
+  }
+  .kit-toggle .kit-toggle-thumb::before {
+    background: ButtonText;
+    opacity: 1 !important;
+  }
+  .kit-toggle:has(:checked) .kit-toggle-thumb::before {
+    background: Highlight;
+  }
+}

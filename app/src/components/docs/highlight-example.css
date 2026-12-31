@@ -1,0 +1,30 @@
+.highlight-example {
+  display: grid;
+  gap: 16px;
+  text-align: center;
+  font-size: var(--text-md);
+  width: min(236px, 100%);
+}
+.highlight-example label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: var(--muted-foreground);
+}
+.highlight-example input {
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  border: none;
+  outline: none;
+  min-width: 0;
+  width: 100%;
+}
+.highlight-example label:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

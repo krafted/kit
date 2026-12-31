@@ -1,7 +1,8 @@
 import '../../theme.css'
 import { ArrowLeft, ChevronRight, Search } from 'lucide'
 import { mask } from '../../lib/icon-mask'
-import { fuzzy } from '../../lib/fuzzy'
+import { filterAndSort, type Part } from '../highlight/highlight'
+export { type Part } from '../highlight/highlight'
 import { highlightRow } from '../../lib/row-highlight'
 import { scrollEdges } from '../../lib/scroll-edges'
 import { connectGlass, glassClass } from '../glass/glass'
@@ -40,7 +41,7 @@ export type CommandOptions = {
   errorText?: string
   backLabel?: string
 }
-export type Part = { text: string; match: boolean }
+
 export type Row = { item: CommandItem; heading?: string; parts: Part[] }
 export type CommandView = {
   rows: Row[]
@@ -85,7 +86,7 @@ function searchItems(query: string, items: readonly CommandItem[]) {
   return query ? flatten(items) : items
 }
 function matches(items: CommandItem[], query: string, remote: readonly CommandItem[]) {
-  const rows = fuzzy(items, query)
+  const rows = filterAndSort(items, query)
   const found = new Set(rows.map((row) => row.item.id))
   return rows.concat(remote.filter((item) => !found.has(item.id)).map((item) => plain(item)))
 }

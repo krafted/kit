@@ -1,7 +1,7 @@
 /* Generated from button.stylex.ts by bun styles */
 export const classes = {
   base: {
-    className: "x1g9sefl xjyslct x1n8eb1p x9f619 x3nfvp2 x6s0dn4 xl56j7k x2lah0s xxymvpz xuxw1ft x17d4w8g x1ghz6dp x1hl2dhg xhtk421 x1fxxpgq xk50ysn x37zpob x1ypdohk x1mke3xh xt970qd x1e5eiij xu3wco6 xb6kogm x1a2a7pz x11afq78 x1hl8ikr"
+    className: "x1g9sefl xjyslct x1n8eb1p x9f619 x3nfvp2 x6s0dn4 xl56j7k x2lah0s xxymvpz xuxw1ft x17d4w8g x1ghz6dp x1hl2dhg xhtk421 xk50ysn x37zpob x1ypdohk x1mke3xh xt970qd x1e5eiij xu3wco6 xb6kogm x1a2a7pz x11afq78 x1hl8ikr"
   }.className,
   ghost: {
     className: "x1k3a5os xtjkiou xce5fd7 xc342km"
@@ -19,13 +19,13 @@ export const classes = {
     className: "x170gm3j x1aravyi x4bsu16 xc342km"
   }.className,
   sm: {
-    className: "xgnhtlv xzswi0f"
+    className: "xmvlgol xgnhtlv xzswi0f"
   }.className,
   md: {
-    className: "x1lxlbij x8j18ib"
+    className: "x1fxxpgq x1lxlbij x8j18ib"
   }.className,
   lg: {
-    className: "xv5krid x97ncio"
+    className: "x1xaff6i xv5krid x97ncio"
   }.className,
   rectangle: {
     className: "xhe58dl xwsphwj"

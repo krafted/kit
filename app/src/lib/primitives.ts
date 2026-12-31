@@ -10,6 +10,8 @@ export const primitives = [
   'queue',
   'suggestion-menu',
   'lightbox',
+  'highlight',
+  'toggle',
   'tooltip',
   'segmented-control',
   'command',
@@ -32,6 +34,8 @@ const symbols = {
   queue: 'Queue',
   'suggestion-menu': 'SuggestionMenu',
   lightbox: 'Lightbox',
+  highlight: 'Highlight',
+  toggle: 'Toggle',
   kbd: 'Kbd',
   badge: 'Badge',
   command: 'Command',
@@ -54,6 +58,8 @@ export const labels = {
   'turn-trail': 'Turn trail',
 }
 const examples = {
+  highlight: '<Highlight text="Project notes" query="prj" />',
+  toggle: '<Toggle size="md" name="alerts" aria-label="Notifications" />',
   'suggestion-menu': `<Composer.Root>
   <Composer.Addon><SuggestionMenu items={items} /></Composer.Addon>
   <Composer.Box>
@@ -140,6 +146,8 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  highlight: '<kit-highlight text="Project notes" query="prj"></kit-highlight>',
+  toggle: '<kit-toggle size="md" name="alerts" label="Notifications"></kit-toggle>',
   'suggestion-menu': `<kit-composer>
   <kit-composer-addon><kit-suggestion-menu .items=\${items}></kit-suggestion-menu></kit-composer-addon>
   <kit-composer-box>

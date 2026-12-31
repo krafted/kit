@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Highlight } from '../highlight/highlight'
   import { untrack, type Snippet } from 'svelte'
   import {
     CommandModel,
@@ -48,9 +49,7 @@
       {#if heading}<div data-command-heading="" role="presentation">{heading}</div>{/if}
       <div role="option" aria-selected="false" class={classes.row} {...rowProps(item, i)}>
         {#if props.icon}<span data-command-icon="" aria-hidden="true">{@render props.icon(item)}</span>{/if}
-        <span data-command-label=""
-          >{#each parts as part}{#if part.match}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span
-        >
+        <span data-command-label=""><Highlight {parts} /></span>
         {#if item.badge != null}<Badge variant={badgeVariant(item)}>{item.badge}</Badge>{/if}
         {#if item.detail}<span data-command-detail="">{item.detail}</span>{/if}
         {#if item.shortcut}<Kbd keys={item.shortcut} />{/if}

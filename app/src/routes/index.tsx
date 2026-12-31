@@ -1,3 +1,5 @@
+import { HighlightPreview } from '../components/docs/HighlightGuide'
+import { TogglePreview } from '../components/docs/ToggleGuide'
 import { LightboxPreview } from '../components/docs/LightboxGuide'
 import { QueuePreview } from '../components/docs/QueueGuide'
 import { ContextPreview } from '../components/docs/ContextGuide'
@@ -29,7 +31,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>20</small>
+        Components <small>22</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -49,6 +51,8 @@ function Home() {
           </section>
           <SelectionCard />
           <ShimmerCard />
+          <ToggleCard />
+          <HighlightCard />
           <TooltipCard />
           <TabsCard />
           <TrailCard />
@@ -352,5 +356,35 @@ function ComposerCard() {
         Suggestion menu <ArrowUpRight size={17} />
       </Link>
     </Demo>
+  )
+}
+
+function ToggleCard() {
+  return (
+    <section className="panel toggle-card">
+      <div className="panelhead">
+        <Link to="/docs/toggle">
+          Toggle <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <TogglePreview />
+      </div>
+    </section>
+  )
+}
+
+function HighlightCard() {
+  return (
+    <section className="panel highlight-card">
+      <div className="panelhead">
+        <Link to="/docs/highlight">
+          Highlight <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <HighlightPreview />
+      </div>
+    </section>
   )
 }

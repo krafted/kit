@@ -4,7 +4,7 @@ import { PreviewControls, Choice } from './docs/PreviewControls'
 import { Button } from '@kit/react/button'
 import { Composer } from '@kit/react/composer'
 import { ModelPicker } from './model-picker/ModelPicker'
-import { Plus, RotateCcw } from 'lucide-react'
+import { Pencil, Plus, RotateCcw } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { useDemo } from '../lib/useDemo'
 import { Queue } from './Queue'
@@ -39,6 +39,22 @@ export function Demo({ children, onReset, glow, size, onSize }: Props) {
     </section>
   )
 }
+function EditHeader({ d, addon }: { d: DemoState; addon?: ReactNode }) {
+  if (!d.editing.active) return addon ?? <Queue {...d.queue} />
+  return (
+    <div className="editing-message" role="status">
+      <Pencil size={14} aria-hidden /> Editing message {d.editing.position} of {d.queue.entries.length}
+    </div>
+  )
+}
+function editSettings(editing: DemoState['editing'], selected: Size) {
+  if (!editing.active) return { size: selected, input: {} }
+  return {
+    size: 'default' as const,
+    input: { placeholder: 'Edit queued message…' },
+    onKeyDown: (e: React.KeyboardEvent) => cancelOnEscape(e, editing),
+  }
+}
 export function Stage({
   d,
   addon,
@@ -50,13 +66,14 @@ export function Stage({
   selected: Size
   glow?: boolean
 }) {
-  const mode = demoMode(d.busy, d.stop)
+  const settings = editSettings(d.editing, selected)
   return (
     <div className="stage">
       <Composer.Root
-        size={selected}
+        size={settings.size}
         glow={glow}
-        onStop={mode.stop}
+        onStop={d.busy ? d.stop : undefined}
+        onKeyDownCapture={settings.onKeyDown}
         onSubmit={(e) => {
           e.preventDefault()
           d.send()
@@ -64,14 +81,18 @@ export function Stage({
       >
         <Composer.Addon>
           <DraftSuggestions />
-          {addon === undefined ? <Queue {...d.queue} /> : addon}
+          <EditHeader d={d} addon={addon} />
         </Composer.Addon>
         <Composer.Box>
-          <Composer.Input ref={d.field} value={d.draft} onChange={(e) => d.write(e.target.value)} />
+          <Composer.Input
+            {...settings.input}
+            ref={d.field}
+            value={d.draft}
+            onChange={(e) => d.write(e.target.value)}
+          />
           <Composer.Toolbar>
             <Tools say={d.say} attach={d.attach} />
-            <span className="meter" role="img" aria-label={mode.status} />
-            <Composer.Action />
+            <DraftActions d={d} />
           </Composer.Toolbar>
         </Composer.Box>
       </Composer.Root>
@@ -115,10 +136,35 @@ function Tools({ say, attach }: { attach: (files: File[]) => void; say: (text: s
     </>
   )
 }
-function demoMode(busy: boolean, stop: () => void) {
-  return busy ? { stop, status: 'Generating' } : { status: 'Idle' }
+type DemoState = ReturnType<typeof useDemo>
+function cancelOnEscape(e: React.KeyboardEvent, editing: DemoState['editing']) {
+  if (e.key !== 'Escape' || e.nativeEvent.isComposing) return
+  cancelEdit(e, editing)
 }
-
+function cancelEdit(e: React.KeyboardEvent, editing: DemoState['editing']) {
+  if (e.currentTarget.querySelector('[data-suggestions]:not([hidden]), :popover-open')) return
+  e.preventDefault()
+  editing.cancel()
+}
+function DraftActions({ d }: { d: DemoState }) {
+  if (!d.editing.active)
+    return (
+      <>
+        <span className="meter" role="img" aria-label={d.busy ? 'Generating' : 'Idle'} />
+        <Composer.Action />
+      </>
+    )
+  return (
+    <span className="edit-actions">
+      <Button size="sm" variant="ghost" shape="pill" onClick={d.editing.cancel}>
+        Cancel
+      </Button>
+      <Button size="sm" variant="primary" shape="pill" type="submit" disabled={!d.draft.trim()}>
+        Save
+      </Button>
+    </span>
+  )
+}
 type ControlProps = {
   value: Size
   select: (v: Size) => void

@@ -1,5 +1,6 @@
 'use client'
-import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Highlight } from '../highlight/highlight'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   CommandModel,
   commandClass,
@@ -62,9 +63,7 @@ function Option({ row, index, icon }: { row: Row; index: number; icon: ReactNode
           </span>
         )}
         <span data-command-label="">
-          {parts.map((part, i) =>
-            part.match ? <mark key={i}>{part.text}</mark> : <Fragment key={i}>{part.text}</Fragment>,
-          )}
+          <Highlight parts={parts} />
         </span>
         <Metadata item={item} />
       </div>

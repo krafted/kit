@@ -46,12 +46,6 @@
   padding: 0;
   flex-shrink: 4;
 }
-[data-suggestions] mark {
-  color: var(--foreground);
-  font-weight: 650;
-  background: var(--control-fill);
-  border-radius: 3px;
-}
 :is([data-suggestions], [data-suggestion-token]) i {
   width: 15px;
   height: 15px;

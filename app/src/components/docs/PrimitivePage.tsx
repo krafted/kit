@@ -1,5 +1,7 @@
 import { SuggestionPreview, SuggestionGuide } from './SuggestionGuide'
 import { LightboxPreview, LightboxGuide } from './LightboxGuide'
+import { HighlightPreview, HighlightGuide } from './HighlightGuide'
+import { TogglePreview, ToggleGuide } from './ToggleGuide'
 import { QueueGuide, QueuePreview } from './QueueGuide'
 import { SegmentedPreview, SegmentedGuide } from './SegmentedGuide'
 import { KbdPreview, KbdGuide } from './KbdGuide'
@@ -36,6 +38,8 @@ const previews = {
   tooltip: TooltipPreview,
   'suggestion-menu': SuggestionPreview,
   lightbox: LightboxPreview,
+  highlight: HighlightPreview,
+  toggle: TogglePreview,
   queue: QueuePreview,
   questionnaire: QuestionnairePreview,
   glass: GlassPreview,
@@ -57,6 +61,8 @@ const guides = {
   tooltip: TooltipGuide,
   'suggestion-menu': SuggestionGuide,
   lightbox: LightboxGuide,
+  highlight: HighlightGuide,
+  toggle: ToggleGuide,
   queue: QueueGuide,
   questionnaire: QuestionnaireGuide,
   glass: GlassGuide,
@@ -74,6 +80,8 @@ const descriptions = {
   'context-menu': 'Right-click or long-press to open actions at the pointer.',
   glass: 'Layer content over a translucent surface that refracts the background.',
   'suggestion-menu': 'Insert context, commands and skills as inline tokens.',
+  toggle: 'Switch a setting on or off with a tap, a drag or the Space key.',
+  highlight: 'Emphasize the characters that match a search query.',
   lightbox: 'Open images and videos in a gallery with zoom, pan and thumbnail navigation.',
   queue: 'Reorder pending messages and preview attached files and images.',
   questionnaire: 'Collect answers one question at a time with choices, shortcuts and freeform responses.',
@@ -242,8 +250,8 @@ function ButtonReference() {
         rectangle’s 8px radius. Squircle uses <code>corner-shape: squircle</code> with a rounded fallback.
       </p>
       <p>
-        <code>size</code> sets the height. Choose <code>sm</code> (30px), <code>md</code> (36px, default) or{' '}
-        <code>lg</code> (44px).
+        <code>size</code> sets height and font size together. Choose <code>sm</code> (30px with 12px text),{' '}
+        <code>md</code> (36px with 14px text, the default) or <code>lg</code> (44px with 16px text).
       </p>
       <p>
         Use <code>destructive</code> for actions like deleting a project. Set <code>loading</code> while an

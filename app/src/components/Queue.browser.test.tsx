@@ -1,3 +1,4 @@
+import { userEvent } from 'vitest/browser'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
 import { Demo } from './Demo'
@@ -54,11 +55,45 @@ it('edits a queued message from the compact actions menu', async () => {
   try {
     root.render(<Demo>Composer</Demo>)
     await expect.poll(() => host.querySelectorAll('.queue-more').length).toBe(2)
+    const editor = host.querySelector<HTMLElement>('.ak-editor')!
+    editor.focus()
+    await userEvent.keyboard('Prior draft')
     const menu = host.querySelector('.queue-more')!
     menu.querySelector('button')!.click()
     await expect.poll(() => menu.querySelector(':popover-open')).toBeTruthy()
     menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')[1].click()
     await expect.poll(() => host.querySelector('textarea')?.value).toMatch(/changelog/i)
+    expect(host.querySelector('.ak-action')).toBeNull()
+    expect(host.querySelector('.edit-actions')?.textContent).toContain('Save')
+    editor.focus()
+    await userEvent.keyboard('{End} revised')
+    host.querySelector<HTMLButtonElement>('.edit-actions [type=submit]')!.click()
+    await expect.poll(() => host.querySelector('[data-queue-item]')?.textContent).toContain('revised')
+    expect(editor.textContent).toBe('Prior draft')
+    expect(host.querySelector('.ak-composer')?.getAttribute('data-working')).toBe('true')
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})
+
+it('dismisses suggestions before cancelling an edit and restores the draft', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  try {
+    root.render(<Demo>Composer</Demo>)
+    await expect.poll(() => host.querySelector('.ak-editor')).toBeTruthy()
+    const editor = host.querySelector<HTMLElement>('.ak-editor')!
+    editor.focus()
+    await userEvent.keyboard('Prior draft')
+    host.querySelector<HTMLButtonElement>('[aria-label="Edit message 2"]')!.click()
+    await expect.poll(() => editor.textContent).toMatch(/committing/)
+    editor.focus()
+    await userEvent.keyboard('{End} @{Escape}')
+    expect(host.querySelector('.edit-actions')).toBeTruthy()
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => editor.textContent).toBe('Prior draft')
+    expect(host.querySelectorAll('[data-queue-item]')).toHaveLength(2)
   } finally {
     root.unmount()
     host.remove()

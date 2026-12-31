@@ -19,6 +19,7 @@ import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-act
 import { Route as DocsContextMenuRouteImport } from './routes/docs.context-menu'
 import { Route as DocsCrossfadeRouteImport } from './routes/docs.crossfade'
 import { Route as DocsGlassRouteImport } from './routes/docs.glass'
+import { Route as DocsHighlightRouteImport } from './routes/docs.highlight'
 import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
 import { Route as DocsLightboxRouteImport } from './routes/docs.lightbox'
 import { Route as DocsMenuRouteImport } from './routes/docs.menu'
@@ -30,6 +31,7 @@ import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
 import { Route as DocsSuggestionMenuRouteImport } from './routes/docs.suggestion-menu'
 import { Route as DocsTabsRouteImport } from './routes/docs.tabs'
 import { Route as DocsThemeRouteImport } from './routes/docs.theme'
+import { Route as DocsToggleRouteImport } from './routes/docs.toggle'
 import { Route as DocsTooltipRouteImport } from './routes/docs.tooltip'
 import { Route as DocsTruncateRouteImport } from './routes/docs.truncate'
 import { Route as DocsTurnTrailRouteImport } from './routes/docs.turn-trail'
@@ -82,6 +84,11 @@ const DocsCrossfadeRoute = DocsCrossfadeRouteImport.update({
 const DocsGlassRoute = DocsGlassRouteImport.update({
   id: '/docs/glass',
   path: '/docs/glass',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsHighlightRoute = DocsHighlightRouteImport.update({
+  id: '/docs/highlight',
+  path: '/docs/highlight',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsKbdRoute = DocsKbdRouteImport.update({
@@ -139,6 +146,11 @@ const DocsThemeRoute = DocsThemeRouteImport.update({
   path: '/docs/theme',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsToggleRoute = DocsToggleRouteImport.update({
+  id: '/docs/toggle',
+  path: '/docs/toggle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsTooltipRoute = DocsTooltipRouteImport.update({
   id: '/docs/tooltip',
   path: '/docs/tooltip',
@@ -166,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
+  '/docs/highlight': typeof DocsHighlightRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
@@ -177,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
+  '/docs/toggle': typeof DocsToggleRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -192,6 +206,7 @@ export interface FileRoutesByTo {
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
+  '/docs/highlight': typeof DocsHighlightRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
@@ -203,6 +218,7 @@ export interface FileRoutesByTo {
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
+  '/docs/toggle': typeof DocsToggleRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -219,6 +235,7 @@ export interface FileRoutesById {
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/glass': typeof DocsGlassRoute
+  '/docs/highlight': typeof DocsHighlightRoute
   '/docs/kbd': typeof DocsKbdRoute
   '/docs/lightbox': typeof DocsLightboxRoute
   '/docs/menu': typeof DocsMenuRoute
@@ -230,6 +247,7 @@ export interface FileRoutesById {
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/tabs': typeof DocsTabsRoute
   '/docs/theme': typeof DocsThemeRoute
+  '/docs/toggle': typeof DocsToggleRoute
   '/docs/tooltip': typeof DocsTooltipRoute
   '/docs/truncate': typeof DocsTruncateRoute
   '/docs/turn-trail': typeof DocsTurnTrailRoute
@@ -247,6 +265,7 @@ export interface FileRouteTypes {
     | '/docs/context-menu'
     | '/docs/crossfade'
     | '/docs/glass'
+    | '/docs/highlight'
     | '/docs/kbd'
     | '/docs/lightbox'
     | '/docs/menu'
@@ -258,6 +277,7 @@ export interface FileRouteTypes {
     | '/docs/suggestion-menu'
     | '/docs/tabs'
     | '/docs/theme'
+    | '/docs/toggle'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -273,6 +293,7 @@ export interface FileRouteTypes {
     | '/docs/context-menu'
     | '/docs/crossfade'
     | '/docs/glass'
+    | '/docs/highlight'
     | '/docs/kbd'
     | '/docs/lightbox'
     | '/docs/menu'
@@ -284,6 +305,7 @@ export interface FileRouteTypes {
     | '/docs/suggestion-menu'
     | '/docs/tabs'
     | '/docs/theme'
+    | '/docs/toggle'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -299,6 +321,7 @@ export interface FileRouteTypes {
     | '/docs/context-menu'
     | '/docs/crossfade'
     | '/docs/glass'
+    | '/docs/highlight'
     | '/docs/kbd'
     | '/docs/lightbox'
     | '/docs/menu'
@@ -310,6 +333,7 @@ export interface FileRouteTypes {
     | '/docs/suggestion-menu'
     | '/docs/tabs'
     | '/docs/theme'
+    | '/docs/toggle'
     | '/docs/tooltip'
     | '/docs/truncate'
     | '/docs/turn-trail'
@@ -326,6 +350,7 @@ export interface RootRouteChildren {
   DocsContextMenuRoute: typeof DocsContextMenuRoute
   DocsCrossfadeRoute: typeof DocsCrossfadeRoute
   DocsGlassRoute: typeof DocsGlassRoute
+  DocsHighlightRoute: typeof DocsHighlightRoute
   DocsKbdRoute: typeof DocsKbdRoute
   DocsLightboxRoute: typeof DocsLightboxRoute
   DocsMenuRoute: typeof DocsMenuRoute
@@ -337,6 +362,7 @@ export interface RootRouteChildren {
   DocsSuggestionMenuRoute: typeof DocsSuggestionMenuRoute
   DocsTabsRoute: typeof DocsTabsRoute
   DocsThemeRoute: typeof DocsThemeRoute
+  DocsToggleRoute: typeof DocsToggleRoute
   DocsTooltipRoute: typeof DocsTooltipRoute
   DocsTruncateRoute: typeof DocsTruncateRoute
   DocsTurnTrailRoute: typeof DocsTurnTrailRoute
@@ -412,6 +438,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/glass'
       fullPath: '/docs/glass'
       preLoaderRoute: typeof DocsGlassRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/highlight': {
+      id: '/docs/highlight'
+      path: '/docs/highlight'
+      fullPath: '/docs/highlight'
+      preLoaderRoute: typeof DocsHighlightRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/kbd': {
@@ -491,6 +524,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsThemeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/toggle': {
+      id: '/docs/toggle'
+      path: '/docs/toggle'
+      fullPath: '/docs/toggle'
+      preLoaderRoute: typeof DocsToggleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/tooltip': {
       id: '/docs/tooltip'
       path: '/docs/tooltip'
@@ -526,6 +566,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsContextMenuRoute: DocsContextMenuRoute,
   DocsCrossfadeRoute: DocsCrossfadeRoute,
   DocsGlassRoute: DocsGlassRoute,
+  DocsHighlightRoute: DocsHighlightRoute,
   DocsKbdRoute: DocsKbdRoute,
   DocsLightboxRoute: DocsLightboxRoute,
   DocsMenuRoute: DocsMenuRoute,
@@ -537,6 +578,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsSuggestionMenuRoute: DocsSuggestionMenuRoute,
   DocsTabsRoute: DocsTabsRoute,
   DocsThemeRoute: DocsThemeRoute,
+  DocsToggleRoute: DocsToggleRoute,
   DocsTooltipRoute: DocsTooltipRoute,
   DocsTruncateRoute: DocsTruncateRoute,
   DocsTurnTrailRoute: DocsTurnTrailRoute,

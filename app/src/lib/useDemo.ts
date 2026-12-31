@@ -1,27 +1,22 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { Entry } from '../components/Queue'
+
 const initial: Entry[] = [
   { id: 1, text: 'Update the changelog with the new features.' },
   { id: 2, text: 'Run the tests before committing.' },
 ]
 export function useDemo(seed = initial) {
-  const { files, attach, draft, write, clear } = useDraft()
+  const compose = useDraft()
   const [entries, set] = useState(seed)
   const [busy, run] = useState(true)
   const [notice, say] = useState('')
+  const editing = useEdit(entries, set, say)
   const field = useRef<HTMLTextAreaElement>(null)
-  const next = useRef(3)
+  const send = useSend(compose, busy, run, set, say)
   const reorder = (from: number, to: number) => set((list) => moveItem(list, from, to))
   function remove(id: number) {
     set((list) => list.filter((entry) => entry.id !== id))
     say('Message removed')
-  }
-  function edit(entry: Entry) {
-    remove(entry.id)
-    attach(entry.files ?? [])
-    write(entry.text)
-    field.current?.focus()
-    say('Editing message')
   }
   function steer(entry: Entry) {
     remove(entry.id)
@@ -32,27 +27,71 @@ export function useDemo(seed = initial) {
     run(false)
     say('Generation stopped')
   }
-  function send() {
-    const text = draft.trim()
+  function reset() {
+    set(seed)
+    run(true)
+    editing.cancel()
+    say('')
+    compose.clear()
+  }
+  useLayoutEffect(() => {
+    if (editing.active) field.current?.focus()
+  }, [editing.active])
+  const queue = { entries, remove, edit: editing.start, steer, reorder }
+  const active = editing.active ? { ...editing, send: editing.save } : { ...compose, send }
+  return { ...active, queue, busy, stop, field, reset, notice, say, editing }
+}
+function useSend(
+  compose: ReturnType<typeof useDraft>,
+  busy: boolean,
+  run: (v: boolean) => void,
+  set: React.Dispatch<React.SetStateAction<Entry[]>>,
+  say: (v: string) => void,
+) {
+  const next = useRef(3)
+  return function send() {
+    const text = compose.draft.trim()
     if (!text) return
     if (busy) {
       const id = next.current++
-      set((list) => [...list, { id, text, files }])
+      set((list) => [...list, { id, text, files: compose.files }])
       say('Message queued')
     } else {
       run(true)
       say('Message sent')
     }
-    clear()
+    compose.clear()
   }
-  function reset() {
-    set(seed)
-    run(true)
+}
+
+function useEdit(
+  entries: Entry[],
+  set: React.Dispatch<React.SetStateAction<Entry[]>>,
+  say: (message: string) => void,
+) {
+  const [id, select] = useState<number>()
+  const edit = useDraft()
+  function start(entry: Entry) {
+    select(entry.id)
+    edit.attach(entry.files ?? [])
+    edit.write(entry.text)
     say('')
-    clear()
   }
-  const queue = { entries, remove, edit, steer, reorder }
-  return { queue, attach, busy, stop, draft, write, field, send, reset, notice, say }
+  function cancel() {
+    select(undefined)
+    edit.clear()
+    say('Edit cancelled')
+  }
+  function save() {
+    const text = edit.draft.trim()
+    if (!text) return
+    set((list) => list.map((entry) => (entry.id === id ? { ...entry, text, files: edit.files } : entry)))
+    select(undefined)
+    edit.clear()
+    say('Message saved')
+  }
+  const position = entries.findIndex((entry) => entry.id === id) + 1
+  return { ...edit, active: id !== undefined, start, cancel, save, position }
 }
 
 export function moveItem<T>(items: T[], from: number, to: number) {

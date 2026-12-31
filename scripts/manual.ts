@@ -5,9 +5,10 @@ type Item = { name: string; files: Source[]; dependencies: string[] }
 
 export function companion(component: string) {
   const companions: Record<string, string[]> = {
-    'suggestion-menu': ['composer', 'glass'],
-    command: ['badge', 'kbd', 'glass'],
+    'suggestion-menu': ['composer', 'glass', 'highlight'],
+    command: ['badge', 'kbd', 'glass', 'highlight'],
     composer: ['glass'],
+    toggle: ['glass'],
     tabs: ['truncate', 'tooltip', 'glass'],
     truncate: ['tooltip', 'glass'],
     menu: ['button', 'glass'],

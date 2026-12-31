@@ -126,13 +126,6 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-[data-command-label] mark {
-  background: transparent;
-  color: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 [data-command-detail] {
   font-size: var(--text-xs);
   color: var(--command-muted);

@@ -1,3 +1,4 @@
+import { Highlight } from '../highlight/highlight'
 import { createEffect, createSignal, onMount, onCleanup, type JSX } from 'solid-js'
 import {
   CommandModel,
@@ -67,7 +68,7 @@ function Option({ row, index, icon }: { row: Row; index: number; icon: JSX.Eleme
           </span>
         )}
         <span data-command-label="">
-          {parts.map((part) => (part.match ? <mark>{part.text}</mark> : part.text))}
+          <Highlight parts={parts} />
         </span>
         <Metadata item={item} />
       </div>

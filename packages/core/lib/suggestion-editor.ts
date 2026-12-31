@@ -76,6 +76,14 @@ export function queryAt(state: EditorState, items: readonly Suggestion[]): Query
   const prefix = state.doc.textBetween(0, to, '', '\uFFFC')
   return matchQuery(prefix, to, items)
 }
+function available(state: EditorState, items: readonly Suggestion[], trigger: string) {
+  const attached = new Set<string>()
+  state.doc.forEach((node) => {
+    const item: Suggestion | undefined = node.attrs.item
+    if (item?.trigger === trigger) attached.add(item.id)
+  })
+  return items.filter((item) => item.trigger === trigger && !attached.has(item.id))
+}
 function matchQuery(prefix: string, to: number, items: readonly Suggestion[]) {
   const [word] = prefix.match(/\S+$/u) ?? ['']
 
@@ -154,7 +162,10 @@ export function editor(field: HTMLTextAreaElement, root: HTMLElement, options: O
     },
   })
   function refresh() {
-    list.show(view.hasFocus() ? queryAt(view.state, options().items) : undefined)
+    const items = options().items
+    const query = view.hasFocus() ? queryAt(view.state, items) : undefined
+    if (query) list.show(query, available(view.state, items, query.trigger))
+    else list.hide()
     fade()
   }
   const list: Suggestions = new Suggestions(
@@ -171,7 +182,7 @@ export function editor(field: HTMLTextAreaElement, root: HTMLElement, options: O
   const fade = scrollEdges(view.dom, signal)
   const resize = new ResizeObserver(fade)
   resize.observe(view.dom)
-  view.dom.addEventListener('blur', () => list.show(), { signal })
+  view.dom.addEventListener('blur', () => list.hide(), { signal })
   view.dom.addEventListener('focus', refresh, { signal })
   view.dom.addEventListener('compositionend', () => queueMicrotask(refresh), { signal })
   signal.addEventListener('abort', () => {

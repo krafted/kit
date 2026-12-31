@@ -8,6 +8,8 @@ for (const component of [
   'questionnaire',
   'queue',
   'lightbox',
+  'highlight',
+  'toggle',
   'suggestion-menu',
   'tooltip',
   'segmented-control',

@@ -1,3 +1,4 @@
+import { Highlight } from '../highlight/highlight'
 import {
   h,
   defineComponent,
@@ -81,11 +82,7 @@ function option({ item, parts, heading }: Row, index: number, icon: VNodeChild) 
       { class: classes.row, role: 'option', key: item.id, 'aria-selected': false, ...rowProps(item, index) },
       [
         icon && h('span', { 'data-command-icon': '', 'aria-hidden': true }, [icon]),
-        h(
-          'span',
-          { 'data-command-label': '' },
-          parts.map((part) => (part.match ? h('mark', part.text) : part.text)),
-        ),
+        h('span', { 'data-command-label': '' }, [h(Highlight, { parts })]),
         ...metadata(item),
       ],
     ),

@@ -34,6 +34,7 @@ export function SuggestionGuide() {
       <p>
         Place a single <code>SuggestionMenu</code> inside <code>Composer.Addon</code>. It temporarily replaces
         the queue while you browse. The selected token replaces only the trigger and query at your cursor.
+        Attached items disappear from their menu until you remove the last copy of the token from the draft.
       </p>
       <h2 id="api-reference">API reference</h2>
       <p>

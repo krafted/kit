@@ -1,3 +1,4 @@
+import '../highlight/highlight'
 import { html, nothing } from 'lit'
 import { LightElement, define } from '../../lib/element'
 import { ifDefined } from 'lit/directives/if-defined.js'
@@ -108,11 +109,8 @@ function option({ heading, item, parts }: Row, index: number, icon: unknown) {
       data-submenu=${ifDefined(attrs['data-submenu'])}
     >
       ${icon ? html`<span data-command-icon aria-hidden="true">${icon}</span>` : nothing}
-      <span data-command-label>${parts.map(highlight)}</span>${metadata(item)}
+      <span data-command-label><kit-highlight .parts=${parts}></kit-highlight></span>${metadata(item)}
     </div>`
-}
-function highlight(part: { text: string; match: boolean }) {
-  return part.match ? html`<mark>${part.text}</mark>` : part.text
 }
 function metadata(item: CommandItem) {
   return html`${item.badge != null ? html`<kit-badge variant=${badgeVariant(item)}>${item.badge}</kit-badge>` : nothing}

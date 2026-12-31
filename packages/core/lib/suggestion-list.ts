@@ -1,15 +1,14 @@
 import { highlightRow } from './row-highlight'
 import { scrollEdges } from './scroll-edges'
-import { fuzzy } from './fuzzy'
+import { filterAndSort, highlightClass, type Part } from '../components/highlight/highlight'
 import { mask } from './icon-mask'
 import type { Suggestion, SuggestionOptions } from '../components/suggestion-menu/suggestion-menu'
 
 export type Query = { from: number; to: number; trigger: string; text: string }
-type Part = { text: string; match: boolean }
+
 type Row = { item: Suggestion; parts: Part[]; heading?: string }
-function rows(items: readonly Suggestion[], query: Query): Row[] {
-  const group = items.filter((item) => item.trigger === query.trigger)
-  if (query.text) return fuzzy(group, query.text)
+function rows(group: readonly Suggestion[], query: Query): Row[] {
+  if (query.text) return filterAndSort(group, query.text)
   return group.map((item, i) => ({
     item,
     heading: group[i - 1]?.group === item.group ? undefined : item.group,
@@ -44,7 +43,10 @@ function option(row: Row, id: string) {
 }
 function labelFor(row: Row) {
   const label = element('span')
-  for (const part of row.parts) label.append(part.match ? element('mark', part.text) : part.text)
+  for (const part of row.parts)
+    label.append(
+      part.match ? Object.assign(element('mark', part.text), { className: highlightClass }) : part.text,
+    )
   return label
 }
 let serial = 0
@@ -87,7 +89,7 @@ export class Suggestions {
     )
     input.setAttribute('aria-autocomplete', 'list')
     input.setAttribute('aria-controls', list.id)
-    this.show()
+    this.hide()
   }
   private point(e: MouseEvent) {
     const row = (e.target as Element).closest('[role=option]')
@@ -110,13 +112,20 @@ export class Suggestions {
     if (target) this.input.setAttribute('aria-activedescendant', target.id)
     else this.input.removeAttribute('aria-activedescendant')
   }
-  show(query?: Query) {
+  hide() {
+    this.current = undefined
+    this.list.hidden = true
+    this.entries = []
+    this.list.replaceChildren()
+    this.input.removeAttribute('aria-activedescendant')
+  }
+  show(query: Query, items: readonly Suggestion[]) {
     this.current = query
     this.active = 0
-    this.list.hidden = !query
+    this.list.hidden = false
     const opts = this.options()
     this.list.ariaLabel = opts.label ?? 'Suggestions'
-    this.entries = query ? rows(opts.items, query) : []
+    this.entries = rows(items, query)
     this.render()
     this.list.scrollTop = 0
     this.sync()
@@ -156,7 +165,7 @@ export class Suggestions {
       ArrowUp: () => this.move(-1),
       ArrowDown: () => this.move(1),
       Enter: () => this.accept(),
-      Escape: () => this.show(),
+      Escape: () => this.hide(),
     }
     const action = actions[key]
     action?.()

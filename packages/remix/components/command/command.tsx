@@ -1,3 +1,4 @@
+import { Highlight } from '../highlight/highlight'
 import { type Handle, type RemixNode, ref } from 'remix/component'
 import {
   CommandModel,
@@ -72,7 +73,7 @@ function Option(h: Handle<{ row: Row; index: number; icon: RemixNode }>) {
             </span>
           )}
           <span data-command-label="">
-            {parts.map((part, i) => (part.match ? <mark key={i}>{part.text}</mark> : part.text))}
+            <Highlight parts={parts} />
           </span>
           <Metadata item={item} />
         </div>

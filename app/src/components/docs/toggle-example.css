@@ -1,0 +1,17 @@
+.primitive-demo:has(.toggle-example) {
+  padding: 0;
+}
+.toggle-example {
+  width: 100%;
+}
+.toggle-example label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: min(260px, 90%);
+  margin: auto;
+  min-height: 164px;
+  font-weight: 500;
+  font-size: var(--text-md);
+}

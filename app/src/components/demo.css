@@ -190,3 +190,28 @@
     font-size: var(--body);
   }
 }
+
+.editing-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding-inline: 17px;
+  font-size: var(--text-sm);
+  color: var(--subtle-foreground);
+}
+.edit-actions {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: 4px;
+}
+@container (max-width: 380px) {
+  .ak-bar:has(.edit-actions) .model > span {
+    display: none;
+  }
+  .ak-bar:has(.edit-actions) .model {
+    padding-inline: 5px;
+    gap: 3px;
+  }
+}
