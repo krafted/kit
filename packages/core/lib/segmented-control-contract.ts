@@ -66,11 +66,11 @@ export function segmentTests(mount: Mount) {
     }
   })
 }
-function finger(item: HTMLElement, type: string) {
+function pointer(item: HTMLElement, type: string, pointerType = 'touch') {
   const { left, width } = item.getBoundingClientRect()
   item.dispatchEvent(
     new PointerEvent(type, {
-      pointerType: 'touch',
+      pointerType,
       isPrimary: true,
       clientX: left + width / 2,
       bubbles: true,
@@ -78,41 +78,45 @@ function finger(item: HTMLElement, type: string) {
   )
 }
 function slideTests(mount: Mount) {
-  it('lifts, slides across disabled choices and commits once on release', async () => {
-    const { root, items, change, active, dispose } = await fixture(mount)
-    try {
-      finger(items[1], 'pointerdown')
-      expect(root.hasAttribute('data-lifted')).toBe(false)
-      finger(items[0], 'pointerdown')
-      const x = () => root.style.getPropertyValue('--slide-x')
-      const start = x()
-      expect(start).toBeTruthy()
-      finger(items[1], 'pointermove')
-      expect(x()).not.toBe(start)
-      finger(items[2], 'pointermove')
-      expect(active()).toBe('a')
-      expect(change).not.toHaveBeenCalled()
-      finger(items[2], 'pointerup')
-      expect(active()).toBe('c')
-      expect(change).toHaveBeenCalledExactlyOnceWith('c')
-      expect(root.hasAttribute('data-lifted')).toBe(false)
-    } finally {
-      dispose()
-    }
-  })
+  it.each(['mouse', 'touch'])(
+    '%s slides across disabled choices and commits once on release',
+    async (kind) => {
+      const send = (item: HTMLElement, type: string) => pointer(item, type, kind)
+      const { root, items, change, active, dispose } = await fixture(mount)
+      try {
+        send(items[1], 'pointerdown')
+        expect(root.hasAttribute('data-lifted')).toBe(false)
+        send(items[0], 'pointerdown')
+        const x = () => root.style.getPropertyValue('--slide-x')
+        const start = x()
+        expect(start).toBeTruthy()
+        send(items[1], 'pointermove')
+        expect(x()).not.toBe(start)
+        send(items[2], 'pointermove')
+        expect(active()).toBe('a')
+        expect(change).not.toHaveBeenCalled()
+        send(items[2], 'pointerup')
+        expect(active()).toBe('c')
+        expect(change).toHaveBeenCalledExactlyOnceWith('c')
+        expect(root.hasAttribute('data-lifted')).toBe(false)
+      } finally {
+        dispose()
+      }
+    },
+  )
   it('restores selection on cancellation and preserves scrolling on narrow tracks', async () => {
     const { root, items, change, active, dispose } = await fixture(mount)
     try {
       root.dir = 'rtl'
-      finger(items[0], 'pointerdown')
-      finger(items[2], 'pointermove')
-      finger(items[2], 'pointercancel')
+      pointer(items[0], 'pointerdown')
+      pointer(items[2], 'pointermove')
+      pointer(items[2], 'pointercancel')
       expect(root.hasAttribute('data-lifted')).toBe(false)
       expect(active()).toBe('a')
       expect(change).not.toHaveBeenCalled()
       root.style.width = '42px'
       await expect.poll(() => getComputedStyle(root).overflowX).toBe('auto')
-      finger(items[0], 'pointerdown')
+      pointer(items[0], 'pointerdown')
       expect(root.hasAttribute('data-lifted')).toBe(false)
     } finally {
       dispose()

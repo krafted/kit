@@ -23,8 +23,15 @@ function glyph(e: Example, key: string) {
     e.tag('path', { d: paths[key] }),
   )
 }
+function controls(e: Example): Example['tag'] {
+  return (name, props, ...children) => {
+    const control = e.tag(name, props, ...children)
+    if (!['Button', 'input', 'select'].includes(name)) return control
+    return e.tag('Tooltip.Root', {}, control, e.tag('Tooltip.Content', {}, String(props?.['aria-label'])))
+  }
+}
 function zoom(e: Example) {
-  const t = e.tag
+  const t = controls(e)
   const zoom = e.state('zoom', '100')
   const grid = e.state('grid', 'false')
   const button = (label: string, text: string, update: string, attrs = {}) =>
@@ -59,7 +66,7 @@ function zoom(e: Example) {
   ]
 }
 function capture(e: Example) {
-  const t = e.tag
+  const t = controls(e)
   const record = e.state('record', 'false')
   const shots = e.state('shots', '0')
   return [
@@ -101,7 +108,8 @@ function capture(e: Example) {
     ),
   ]
 }
-function playback({ tag: t }: Example) {
+function playback(e: Example) {
+  const t = controls(e)
   return [
     t('input', { type: 'range', 'aria-label': 'Playback position' }),
     t('Toolbar.Separator'),

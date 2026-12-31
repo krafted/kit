@@ -95,12 +95,13 @@ function preview(root: HTMLElement, signal: AbortSignal) {
     'pointerover',
     (event) => {
       if (event.pointerType === 'touch') return
-      if (event.target === root) return
+      if (root.hasAttribute('data-lifted')) return
       hovered = target(event)
       refresh()
     },
     { signal },
   )
+  root.addEventListener('pointerdown', clear, { signal })
   root.addEventListener('pointerleave', clear, { signal })
   root.addEventListener('pointercancel', clear, { signal })
   return refresh
@@ -138,6 +139,8 @@ function slide(root: HTMLElement, start: PointerEvent, choose: (item: Item) => v
   const track = stops(root)
   const first = track.find((stop) => stop.item === target(start))
   if (!first) return
+  // Keep native clicks on the button until horizontal movement transfers capture to the track.
+  if (start.isTrusted) (start.target as Element).setPointerCapture(start.pointerId)
   const listeners = new AbortController()
   const options = { signal: listeners.signal }
   const cleanup = () => {
@@ -175,23 +178,28 @@ function slide(root: HTMLElement, start: PointerEvent, choose: (item: Item) => v
   root.addEventListener(
     'lostpointercapture',
     (event) => {
-      if (event.target === root) cancel(event)
+      if (event.target === root || !root.hasAttribute('data-sliding')) cancel(event)
     },
     options,
   )
 }
+function hit(track: Stop[], x: number) {
+  return track.find((stop) => x >= stop.left && x <= stop.left + stop.width) ?? nearest(track, x)
+}
 function commitSlide(root: HTMLElement, track: Stop[], x: number, choose: (item: Item) => void) {
-  const { item } = track.find((stop) => x >= stop.left && x <= stop.left + stop.width) ?? nearest(track, x)
-  if (enabled(root).includes(item)) choose(item)
+  const { item } = hit(track, x)
+  if (!enabled(root).includes(item)) return
+  if (root.contains(document.activeElement)) item.focus({ preventScroll: true })
+  choose(item)
 }
-function primaryTouch(event: PointerEvent) {
-  return event.pointerType === 'touch' && event.isPrimary
+function primaryPress(event: PointerEvent) {
+  return event.isPrimary && event.button === 0 && !event.defaultPrevented
 }
-function touch(root: HTMLElement, choose: (item: Item) => void, signal: AbortSignal) {
+function connectSlide(root: HTMLElement, choose: (item: Item) => void, signal: AbortSignal) {
   root.addEventListener(
     'pointerdown',
     (event) => {
-      if (!primaryTouch(event)) return
+      if (!primaryPress(event)) return
       if (!root.hasAttribute('data-slideable')) return
       slide(root, event, choose, signal)
     },
@@ -237,7 +245,7 @@ export function connectSegments(root: HTMLElement, change: (value: string) => vo
     },
     { signal },
   )
-  touch(root, choose, signal)
+  connectSlide(root, choose, signal)
   const release = observe(root, refresh)
   return () => {
     events.abort()

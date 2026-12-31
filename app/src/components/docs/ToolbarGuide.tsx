@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { Tooltip } from '@kit/react/tooltip'
+import { useState, type ReactElement } from 'react'
 import { Toolbar } from '@kit/react/toolbar'
 import { Button } from '@kit/react/button'
 import { SegmentedControl } from '@kit/react/segmented-control'
@@ -7,6 +8,14 @@ import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Choice, PreviewControls } from './PreviewControls'
 
+function hint(control: ReactElement<{ 'aria-label'?: string }>) {
+  return (
+    <Tooltip.Root>
+      {control}
+      <Tooltip.Content>{control.props['aria-label']}</Tooltip.Content>
+    </Tooltip.Root>
+  )
+}
 const icon = { type: 'button', variant: 'ghost', shape: 'square', size: 'sm' } as const
 function useZoom() {
   const [zoom, set] = useState(100)
@@ -14,24 +23,34 @@ function useZoom() {
   const actions = (
     <>
       <Toolbar.Group aria-label="Zoom">
-        <Button {...icon} aria-label="Zoom out" disabled={zoom <= 25} onClick={() => set(zoom - 25)}>
-          <Minus size={16} />
-        </Button>
-        <Button type="button" aria-label="Reset zoom" variant="ghost" size="sm" onClick={() => set(100)}>
-          {zoom}%
-        </Button>
-        <Button {...icon} aria-label="Zoom in" disabled={zoom >= 200} onClick={() => set(zoom + 25)}>
-          <Plus size={16} />
-        </Button>
+        {hint(
+          <Button {...icon} aria-label="Zoom out" disabled={zoom <= 25} onClick={() => set(zoom - 25)}>
+            <Minus size={16} />
+          </Button>,
+        )}
+        {hint(
+          <Button type="button" aria-label="Reset zoom" variant="ghost" size="sm" onClick={() => set(100)}>
+            {zoom}%
+          </Button>,
+        )}
+        {hint(
+          <Button {...icon} aria-label="Zoom in" disabled={zoom >= 200} onClick={() => set(zoom + 25)}>
+            <Plus size={16} />
+          </Button>,
+        )}
       </Toolbar.Group>
       <Toolbar.Separator />
       <Toolbar.Group aria-label="Canvas">
-        <Button {...icon} aria-label="Fit to canvas" onClick={() => set(75)}>
-          <Maximize size={16} />
-        </Button>
-        <Button {...icon} aria-label="Grid" aria-pressed={grid} onClick={() => toggle(!grid)}>
-          <Grid2x2 size={16} />
-        </Button>
+        {hint(
+          <Button {...icon} aria-label="Fit to canvas" onClick={() => set(75)}>
+            <Maximize size={16} />
+          </Button>,
+        )}
+        {hint(
+          <Button {...icon} aria-label="Grid" aria-pressed={grid} onClick={() => toggle(!grid)}>
+            <Grid2x2 size={16} />
+          </Button>,
+        )}
       </Toolbar.Group>
     </>
   )
@@ -48,31 +67,37 @@ function useCapture() {
       </SegmentedControl.Root>
       <Toolbar.Separator />
       <Toolbar.Group aria-label="Capture">
-        <Button
-          {...icon}
-          shape={shots ? 'rectangle' : 'square'}
-          aria-label={'Take snapshot, ' + shots + ' saved'}
-          onClick={() => snap(shots + 1)}
-        >
-          <Camera size={16} />
-          {shots > 0 && shots}
-        </Button>
-        <Button {...icon} aria-label="Record" aria-pressed={record} onClick={() => set(!record)}>
-          <Video size={16} />
-        </Button>
+        {hint(
+          <Button
+            {...icon}
+            shape={shots ? 'rectangle' : 'square'}
+            aria-label={'Take snapshot, ' + shots + ' saved'}
+            onClick={() => snap(shots + 1)}
+          >
+            <Camera size={16} />
+            {shots > 0 && shots}
+          </Button>,
+        )}
+        {hint(
+          <Button {...icon} aria-label="Record" aria-pressed={record} onClick={() => set(!record)}>
+            <Video size={16} />
+          </Button>,
+        )}
       </Toolbar.Group>
     </>
   )
 }
 const playback = (
   <>
-    <input type="range" aria-label="Playback position" min="0" max="100" />
+    {hint(<input type="range" aria-label="Playback position" min="0" max="100" />)}
     <Toolbar.Separator />
-    <select aria-label="Playback speed">
-      <option>1×</option>
-      <option>1.5×</option>
-      <option>2×</option>
-    </select>
+    {hint(
+      <select aria-label="Playback speed">
+        <option>1×</option>
+        <option>1.5×</option>
+        <option>2×</option>
+      </select>,
+    )}
   </>
 )
 export function ToolbarPreview() {
@@ -136,8 +161,9 @@ export function ToolbarGuide() {
       <ApiReference component="toolbar" />
       <h2 id="accessibility">Accessibility</h2>
       <p>
-        Name the toolbar and each icon button. Use Left and Right to move between actions, or Up and Down in a
-        vertical toolbar. Home and End move to the first and last available action. Tab reaches embedded
+        Name the toolbar and each icon button. Wrap individual actions in <code>Tooltip.Root</code> to show
+        their labels on hover and keyboard focus. Use Left and Right to move between actions, or Up and Down
+        in a vertical toolbar. Home and End move to the first and last available action. Tab reaches embedded
         fields and segmented controls, which keep their own arrow keys.
       </p>
     </>

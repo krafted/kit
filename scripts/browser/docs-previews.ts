@@ -133,6 +133,8 @@ async function toolbar(page: Page) {
   const plus = bar.getByRole('button', { name: 'Zoom in' })
   // React may have painted the server markup before keyboard behavior is attached.
   await bar.locator('button[tabindex="-1"]').first().waitFor()
+  await plus.hover()
+  await bar.locator('[data-kit-tip]:popover-open').filter({ hasText: 'Zoom in' }).waitFor()
   await plus.press('ArrowRight')
   assert.ok(await bar.getByRole('button', { name: 'Fit to canvas' }).evaluate((el) => el.matches(':focus')))
   const grid = bar.getByRole('button', { name: 'Grid' })
@@ -141,7 +143,15 @@ async function toolbar(page: Page) {
   await page.getByRole('button', { name: 'Example zoom' }).click()
   await page.getByRole('menuitemradio', { name: 'Capture' }).click()
   await bar.getByRole('radio', { name: 'Front' }).press('ArrowRight')
-  await bar.locator('[role=radio][aria-checked=true]:has-text("3D")').waitFor()
+  const selected = bar.locator('[role=radio][aria-checked=true]')
+  await selected.filter({ hasText: '3D' }).waitFor()
+  await selected.hover()
+  await page.mouse.down()
+  await bar.locator('[data-lifted]').waitFor()
+  await bar.getByRole('radio', { name: 'Front' }).hover()
+  await bar.locator('[data-sliding]').waitFor()
+  await page.mouse.up()
+  await selected.filter({ hasText: 'Front' }).waitFor()
 }
 async function touchToolbar() {
   const page = await browser.newPage({
