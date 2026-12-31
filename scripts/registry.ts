@@ -202,10 +202,14 @@ function iconMask(component: string) {
     : []
 }
 function edges(component: string) {
-  if (!['suggestion-menu', 'turn-trail', 'tabs', 'command'].includes(component)) return []
-  return ['scroll-edges.ts', 'scroll-edges.css'].map((name) =>
-    read('lib/' + name, 'packages/core/lib/' + name),
-  )
+  if (!['suggestion-menu', 'turn-trail', 'tabs', 'command', 'menu'].includes(component)) return []
+  return edgeFiles(component)
+}
+function edgeFiles(component: string) {
+  const files = ['scroll-edges.ts', 'scroll-edges.css']
+  if (['tabs', 'command', 'menu'].includes(component)) files.push('touch-drag.ts')
+  if (component === 'tabs') files.push('tab-order.ts')
+  return files.map((name) => read('lib/' + name, 'packages/core/lib/' + name))
 }
 async function read(path: string, source: string) {
   return {

@@ -1,4 +1,5 @@
 import '../../theme.css'
+import { arrange, connectOrder, itemOf, triggers, type OrderChange } from '../../lib/tab-order'
 import { placePanel } from '../../lib/anchor'
 import { axis, edge, fadeLength, horizontal, scrollEdges, setOffset, wheel } from '../../lib/scroll-edges'
 import { glassClass, glassPopovers } from '../glass/glass'
@@ -8,6 +9,10 @@ export const classes = { ...base, preview: base.preview + ' ' + glassClass + ' k
 export type TabsOptions = {
   value?: string
   defaultValue?: string
+  reorderable?: boolean
+  order?: readonly string[]
+  defaultOrder?: readonly string[]
+  onOrderChange?: OrderChange
   onValueChange?: (value: string) => void
   variant?: 'default' | 'underline'
   orientation?: 'horizontal' | 'vertical'
@@ -18,10 +23,7 @@ type Tab = HTMLButtonElement
 type Change = (value: string) => void
 const getTab = (item: Element) =>
   item.querySelector<Tab>(':scope > [role=tab], :scope > kit-tabs-trigger > [role=tab]')
-const itemOf = (tab: Tab) => tab.closest<HTMLElement>('[data-tabs-item]') ?? tab
 const enabled = (tab: Tab) => !tab.matches(':disabled,[aria-disabled=true]')
-const triggers = (list: HTMLElement) =>
-  Array.from(list.querySelectorAll<Tab>(':scope > [role=tab], :scope > [data-tabs-item] [role=tab]'))
 let serial = 0
 function identify(el: HTMLElement) {
   if (!el.id) el.id = 'kit-tab-' + ++serial
@@ -66,19 +68,25 @@ function select(root: HTMLElement, list: HTMLElement, selected?: Tab) {
     panel.hidden = panel.dataset.value !== selected?.dataset.value
   })
 }
-export function connectTabs(root: HTMLElement, change: Change) {
+export function connectTabs(root: HTMLElement, change: Change, reorder: OrderChange = () => {}) {
   const events = new AbortController()
   glassPopovers(root, events.signal)
   let release = () => {}
   queueMicrotask(() => {
     if (events.signal.aborted) return
     const list = root.querySelector<HTMLElement>('[data-tabs-list]')
-    if (list) release = setup(root, list, change, events.signal)
+    if (!list) return
+    connectOrder(root, list, events.signal, reorder)
+    release = setup(root, list, change, events.signal)
   })
   return () => {
     events.abort()
     release()
   }
+}
+function shouldReveal(tab: Tab | undefined, changed: boolean): tab is Tab {
+  if (!tab) return false
+  return changed || tab.matches(':focus-visible')
 }
 function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: AbortSignal) {
   let value = initialValue(root, list)
@@ -89,10 +97,11 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
   const highlight = trackHighlight(list, signal)
   function apply(next?: Tab) {
     list.toggleAttribute('data-slide', canSlide(list, selected, next))
+    const changed = selected !== next
     selected = next
     value = next?.dataset.value
     select(root, list, next)
-    if (next) reveal(list, itemOf(next))
+    if (shouldReveal(next, changed)) reveal(list, itemOf(next))
     layout()
   }
   function layout() {
@@ -116,17 +125,26 @@ function setup(root: HTMLElement, list: HTMLElement, change: Change, signal: Abo
     if (root.dataset.value === undefined) apply(tab)
     change(tab.dataset.value!)
   }
-  list.addEventListener('click', (e) => click(e, choose), { signal })
-  list.addEventListener('keydown', (e) => keys(e, list, choose), { signal })
-  list.addEventListener('wheel', (e) => wheel(list, e), { signal, passive: false })
-  list.parentElement!.addEventListener('click', (e) => page(e, list), { signal })
-  list.addEventListener('transitionend', fade, { signal })
-  list.addEventListener('transitioncancel', fade, { signal })
+  listen(list, signal, choose, fade)
   const cleanup = observe(root, list, refresh, layout)
   return () => {
     cleanup()
     dismiss()
   }
+}
+function listen(list: HTMLElement, signal: AbortSignal, choose: (tab: Tab) => void, fade: () => void) {
+  list.addEventListener('click', (e) => click(e, choose), { signal })
+  list.addEventListener(
+    'keydown',
+    (e) => {
+      if (!e.defaultPrevented) keys(e, list, choose)
+    },
+    { signal },
+  )
+  list.addEventListener('wheel', (e) => wheel(list, e), { signal, passive: false })
+  list.parentElement!.addEventListener('click', (e) => page(e, list), { signal })
+  list.addEventListener('transitionend', fade, { signal })
+  list.addEventListener('transitioncancel', fade, { signal })
 }
 function highlightedTab(list: HTMLElement, hovered?: Tab) {
   if (hovered && list.contains(hovered)) return enabledHover(hovered)
@@ -218,6 +236,7 @@ function controlled(root: HTMLElement, value?: string) {
   return root.dataset.value ?? value
 }
 function sync(root: HTMLElement, list: HTMLElement) {
+  arrange(root, list)
   // Only triggers belong to the tablist. Close buttons and previews stay siblings.
   const owner = list.querySelector<HTMLElement>(':scope > [role=tablist]')!
   owner.setAttribute('aria-owns', triggers(list).map(identify).join(' '))
@@ -250,6 +269,8 @@ function observe(root: HTMLElement, list: HTMLElement, refresh: () => void, fade
       'data-tabs-variant',
       'data-orientation',
       'data-scroll-mode',
+      'data-order',
+      'data-local-order',
       'data-value',
       'disabled',
       'aria-disabled',
@@ -368,7 +389,7 @@ function previews(list: HTMLElement, signal: AbortSignal) {
     if (next === card) return
     close()
     timer = window.setTimeout(() => {
-      if (!next.isConnected) return
+      if (!next.isConnected || list.hasAttribute('data-dragging')) return
       card = next
       card.showPopover()
       position(list, item, card)

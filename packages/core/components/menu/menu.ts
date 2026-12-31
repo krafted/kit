@@ -1,4 +1,6 @@
 import '../../theme.css'
+import { touchList } from '../../lib/touch-drag'
+import { edgeMotion, type Point as ClientPoint } from '../../lib/scroll-edges'
 import { placePanel, releasePanel } from '../../lib/anchor'
 import { trackMenuFocus } from '../../lib/row-highlight'
 import { glassClass, glassPopovers } from '../glass/glass'
@@ -13,6 +15,7 @@ export function connectMenu(root: HTMLElement) {
   glassPopovers(root, events.signal)
   const { signal } = events
   trackMenuFocus(panel, signal)
+  touchList(panel, signal, '[role^="menuitem"]:enabled:not([aria-disabled=true])', focusItem)
   label(trigger, panel)
   const context = trigger.hasAttribute('data-context-trigger')
   let point: Point | undefined
@@ -23,8 +26,7 @@ export function connectMenu(root: HTMLElement) {
     panel.showPopover()
     if (!panel.matches(':popover-open')) return
     place()
-    const target = items(panel).at(index) ?? panel
-    target.focus({ preventScroll: true })
+    focusEdge(panel, index)
   }
   function close() {
     panel.hidePopover()
@@ -55,6 +57,10 @@ export function connectMenu(root: HTMLElement) {
   signal.addEventListener('abort', () => releasePanel(panel))
   return () => events.abort()
 }
+function focusEdge(panel: HTMLElement, index: number) {
+  panel.scrollTop = index < 0 ? panel.scrollHeight : 0
+  focusItem(items(panel).at(index) ?? panel)
+}
 function primaryTrigger(
   trigger: HTMLButtonElement,
   panel: HTMLElement,
@@ -77,7 +83,7 @@ function primaryTrigger(
 }
 type Point = { x: number; y: number }
 function atPoint(point: Point, panel: HTMLElement) {
-  panel.style.maxHeight = 'calc(100dvh - 16px)'
+  panel.style.maxHeight = 'min(var(--menu-height, 100dvh), 100dvh - 16px)'
   placePanel(panel, new DOMRect(point.x, point.y), { side: 'point' })
 }
 function keyboardPoint(trigger: HTMLElement) {
@@ -182,7 +188,7 @@ function search(event: KeyboardEvent, list: HTMLElement[], index: number) {
 }
 function position(trigger: HTMLElement, panel: HTMLElement) {
   if (!panel.dataset.side || panel.dataset.side === 'center') {
-    panel.style.maxHeight = 'calc(100dvh - 16px)'
+    panel.style.maxHeight = 'min(var(--menu-height, 100dvh), 100dvh - 16px)'
     return placePanel(panel, trigger, { side: 'center' })
   }
   offset(trigger, panel)
@@ -192,7 +198,7 @@ function offset(trigger: HTMLElement, panel: HTMLElement) {
   const above = box.top - 14
   const below = innerHeight - box.bottom - 14
   const up = preferTop(panel, above, below)
-  panel.style.maxHeight = Math.max(0, up ? above : below) + 'px'
+  panel.style.maxHeight = 'min(var(--menu-height, 100dvh), ' + Math.max(0, up ? above : below) + 'px)'
   placePanel(panel, trigger, { side: up ? 'top' : 'bottom', align: 0, gap: 6 })
 }
 function preferTop(panel: HTMLElement, above: number, below: number) {
@@ -212,7 +218,7 @@ function ensureId(panel: HTMLElement) {
   panel.id ||= 'kit-' + crypto.randomUUID()
 }
 
-function hit(panel: HTMLElement, event: PointerEvent) {
+function hit(panel: HTMLElement, event: ClientPoint) {
   const target = document.elementFromPoint(event.clientX, event.clientY)
   return items(panel).find((item) => item.contains(target))
 }
@@ -234,6 +240,7 @@ function dragSelect(
   signal: AbortSignal,
   context: boolean,
 ) {
+  const motion = edgeMotion(panel, signal, (p) => focusItem(hit(panel, p)))
   const button = context ? 2 : 0
   let start: PointerEvent | undefined
   const state = { dragging: false }
@@ -252,19 +259,18 @@ function dragSelect(
     if (Math.hypot(e.clientX - first.clientX, e.clientY - first.clientY) < 5) return
     if (needsOpen(state.dragging, context)) open(first)
     state.dragging = true
+    motion.move(e)
     focusItem(hit(panel, e))
   }
   function end(e: PointerEvent) {
     if (e.pointerId !== start?.pointerId) return
+    motion.stop()
     restore(panel, open, start!, context)
     start = undefined
-    select(e)
-  }
-  function select(e: PointerEvent) {
-    if (!state.dragging) return
-    hit(panel, e)?.click()
+    chooseAt(panel, e, state.dragging)
   }
   function cancel() {
+    motion.stop()
     start = undefined
     if (state.dragging) panel.hidePopover()
     state.dragging = false
@@ -288,6 +294,10 @@ function swallowClick(trigger: HTMLElement, signal: AbortSignal, state: { draggi
   )
 }
 
+function chooseAt(panel: HTMLElement, e: PointerEvent, dragging: boolean) {
+  if (!dragging) return
+  hit(panel, e)?.click()
+}
 function focusItem(item?: HTMLElement) {
   item?.focus({ preventScroll: true })
 }
@@ -299,11 +309,16 @@ function longPress(
   signal: AbortSignal,
 ) {
   let start: PointerEvent | undefined
+  const motion = edgeMotion(panel, signal, (p) => focusItem(hit(panel, p)))
   const state = { held: false, dragged: false }
   let timer = 0
-  function reset() {
+  function stop() {
+    motion.stop()
     clearTimeout(timer)
     start = undefined
+  }
+  function reset() {
+    stop()
     state.held = state.dragged = false
   }
   function begin(event: PointerEvent) {
@@ -322,17 +337,22 @@ function longPress(
     if (Math.hypot(event.clientX - first.clientX, event.clientY - first.clientY) < 10) return
     if (!state.held) return reset()
     state.dragged = true
+    motion.move(event)
     focusItem(hit(panel, event))
   }
   function end(event: PointerEvent) {
     if (state.held && start) finish(event, start)
-    clearTimeout(timer)
-    start = undefined
+    stop()
   }
   function finish(event: PointerEvent, first: PointerEvent) {
     restore(panel, open, first, true)
     if (state.dragged) hit(panel, event)?.click()
   }
+  listenHold(trigger, signal, { reset, begin, move, end })
+  suppressTouch(trigger, () => state.held, signal)
+}
+type Handlers = Record<'begin' | 'move' | 'end', (e: PointerEvent) => void> & { reset: () => void }
+function listenHold(trigger: HTMLElement, signal: AbortSignal, { reset, begin, move, end }: Handlers) {
   document.addEventListener('pointerdown', reset, { capture: true, signal })
   trigger.addEventListener('pointerdown', begin, { signal })
   trigger.addEventListener('pointermove', move, { signal })
@@ -340,7 +360,6 @@ function longPress(
   trigger.addEventListener('pointercancel', reset, { signal })
   window.addEventListener('blur', reset, { signal })
   signal.addEventListener('abort', reset)
-  suppressTouch(trigger, () => state.held, signal)
 }
 
 function suppressTouch(trigger: HTMLElement, held: () => boolean, signal: AbortSignal) {

@@ -1,4 +1,4 @@
-import { verifyDrag } from './drag-contract'
+import { verifyDrag, finger } from './drag-contract'
 import { it, expect, afterEach, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import axe from 'axe-core'
@@ -30,6 +30,8 @@ export function primitiveTests(mount: Mount) {
     await checkAppearance(el)
   })
   nativeTest(setup)
+  touchTest(setup)
+  scrollTest(setup)
   it('selects on primary drag release', async () => {
     const { el, choose } = setup()
     await verifyDrag(el, choose, 0)
@@ -127,5 +129,47 @@ function nativeTest(setup: () => ReturnType<typeof fixture>) {
     button.focus()
     expect(getComputedStyle(button).backgroundColor).toBe('rgb(229, 229, 229)')
     expect((await axe.run(el)).violations.map((v) => v.id)).toEqual([])
+  })
+}
+
+function touchTest(setup: () => ReturnType<typeof fixture>) {
+  it('slides across enabled menu rows and commits only the release target', async () => {
+    const { el, choose } = setup()
+    await expect.poll(() => el.querySelector('[data-kit-menu-trigger]')).toBeTruthy()
+    const trigger = el.querySelector<HTMLElement>('[data-kit-menu-trigger]')!
+    trigger.click()
+    const rows = el.querySelectorAll<HTMLElement>('[role^=menuitem]')
+    const touch = finger(rows[0])
+    touch('start', rows[0])
+    touch('move', rows[1])
+    expect(document.activeElement).not.toBe(rows[1])
+    touch('move', rows[2])
+    expect(document.activeElement).toBe(rows[2])
+    expect(choose).not.toHaveBeenCalled()
+    expect(touch('end', rows[2])).toBe(true)
+    expect(choose).toHaveBeenCalledOnce()
+  })
+}
+
+function scrollTest(setup: () => ReturnType<typeof fixture>) {
+  it('scrolls long menus and reveals keyboard focus', async () => {
+    const { el } = setup()
+    await expect.poll(() => el.querySelector('[data-kit-menu-trigger]')).toBeTruthy()
+    const panel = el.querySelector<HTMLElement>('[role=menu]')!
+    panel.style.setProperty('--menu-height', '82px')
+    el.querySelector<HTMLElement>('[data-kit-menu-trigger]')!.click()
+    const rows = panel.querySelectorAll<HTMLElement>('[role^=menuitem]')
+    expect(panel.clientHeight).toBeLessThan(panel.scrollHeight)
+    const touch = finger(rows[0])
+    touch('start', rows[0])
+    await new Promise((resolve) => setTimeout(resolve, 260))
+    touch('move', panel, panel.clientHeight - 2)
+    await expect.poll(() => panel.scrollTop).toBeGreaterThan(5)
+    touch('cancel', panel)
+    await userEvent.keyboard('{Home}{End}')
+    expect(document.activeElement).toBe(rows[2])
+    expect(rows[2].getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      panel.getBoundingClientRect().bottom + 1,
+    )
   })
 }

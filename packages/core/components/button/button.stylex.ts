@@ -22,8 +22,9 @@ const s = stylex.create({
     paddingBlock: 0,
     backgroundColor: {
       default: 'var(--kit-fill)',
-      ':hover': 'var(--kit-active)',
-      ':focus': 'var(--kit-active)',
+      ':hover': { default: null, '@media (hover: hover)': 'var(--kit-active)' },
+      ':active': 'var(--kit-active)',
+      ':focus-visible': 'var(--kit-active)',
     },
     outline: { default: 'none', ':focus-visible': '2px solid var(--kit-active)' },
     outlineOffset: 2,

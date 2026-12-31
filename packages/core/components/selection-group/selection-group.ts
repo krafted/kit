@@ -82,7 +82,7 @@ export function connectSelection(toolbar: HTMLElement) {
     rove(toolbar)
     layout()
   }
-  doc.addEventListener('selectionchange', update, { signal })
+  watchSelection(toolbar, update, signal)
   doc.addEventListener('scroll', schedule, { signal, capture: true, passive: true })
   window.addEventListener('resize', schedule, { signal })
   const resize = new ResizeObserver(schedule)
@@ -100,6 +100,31 @@ export function connectSelection(toolbar: HTMLElement) {
     attrs.disconnect()
     close()
   }
+}
+
+// Let the native text magnifier finish before placing actions by the selection.
+function watchSelection(toolbar: HTMLElement, update: () => void, signal: AbortSignal) {
+  const group = toolbar.closest<HTMLElement>('[data-selection-group]')!
+  let touching = false
+  let pending = false
+  function change() {
+    if (touching) pending = true
+    else update()
+  }
+  function begin(event: TouchEvent) {
+    touching = !toolbar.contains(event.target as Node)
+  }
+  function finish(event: TouchEvent) {
+    if (event.touches.length) return
+    touching = false
+    if (pending) update()
+    pending = false
+  }
+  const options = { passive: true, signal }
+  group.addEventListener('touchstart', begin, options)
+  group.addEventListener('touchend', finish, options)
+  group.addEventListener('touchcancel', finish, options)
+  toolbar.ownerDocument.addEventListener('selectionchange', change, { signal })
 }
 
 function open(toolbar: HTMLElement) {

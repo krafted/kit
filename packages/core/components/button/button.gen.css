@@ -30,6 +30,12 @@
     transform: rotate(1turn);
   }
 }
+[data-slot='button'] {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .xkfrgpp{--kit-active:var(--active)}
 .x1aravyi{--kit-active:var(--destructive-hover)}
 .xtjkiou{--kit-active:var(--kit-secondary)}
@@ -86,7 +92,8 @@
 .x47corl:not(#\#):not(#\#):not(#\#){pointer-events:none}
 .xxymvpz:not(#\#):not(#\#):not(#\#){vertical-align:middle}
 .xuxw1ft:not(#\#):not(#\#):not(#\#){white-space:nowrap}
-.xu3wco6:hover:not(#\#):not(#\#):not(#\#){background-color:var(--kit-active)}
-.xb6kogm:focus:not(#\#):not(#\#):not(#\#){background-color:var(--kit-active)}
+.xlchplu:focus-visible:not(#\#):not(#\#):not(#\#){background-color:var(--kit-active)}
+.x1811mh:active:not(#\#):not(#\#):not(#\#){background-color:var(--kit-active)}
+@media (hover: hover){.x1uhfkpc.x1uhfkpc:hover:not(#\#):not(#\#):not(#\#){background-color:var(--kit-active)}}
 .x1mke3xh:not(#\#):not(#\#):not(#\#):not(#\#){height:var(--kit-height)}
 .x2z7ifz:not(#\#):not(#\#):not(#\#):not(#\#){width:var(--kit-height)}

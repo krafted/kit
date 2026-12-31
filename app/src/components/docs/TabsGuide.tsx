@@ -1,6 +1,6 @@
 import { Hint } from '../Hint'
 import { useHydrated, useSearch, useNavigate } from '@tanstack/react-router'
-import { routingExample } from '../../lib/tabs-routing'
+import { routingExample, orderExample } from '../../lib/tabs-routing'
 import { Code } from './Code'
 import { useRef, useState } from 'react'
 import { Tabs } from '@kit/react/tabs'
@@ -104,6 +104,7 @@ export function TabsPreview() {
         variant={variant}
         orientation={orientation}
         scrollMode={mode}
+        reorderable
         value={value}
         onValueChange={select}
       >
@@ -206,6 +207,7 @@ export function TabsGuide() {
         the label scrolls. An optional leading SVG goes before the trigger. The line follows the side of a
         vertical list and moves instantly when reduced motion is enabled.
       </p>
+      <Reordering />
       <Routing />
       <h2 id="api-reference">API reference</h2>
       <p>
@@ -228,6 +230,32 @@ export function TabsGuide() {
   )
 }
 
+function Reordering() {
+  return (
+    <>
+      <h3>Reordering tabs</h3>
+      <p>
+        Set <code>reorderable</code> on the root. Try dragging a tab in the workspace above, or hold it
+        briefly on touch before moving. Drag toward either edge to scroll faster. A quick swipe scrolls
+        without moving a tab. With keyboard focus on a tab, press Alt + Shift and an arrow along the list.
+      </p>
+      <p>
+        Use <code>defaultOrder</code> for an initial array of tab values. To own the order, pass{' '}
+        <code>order</code> and update it from <code>onOrderChange</code>. Vue emits <code>@order-change</code>
+        . In Lit, bind <code>.order</code> and read <code>event.detail</code> from <code>order-change</code>.
+        Missing tabs are ignored and new ones appear at the end. Selection stays independent.
+      </p>
+      <p>
+        Kit never writes to storage. Save the array in your app’s settings, a URL or local storage. Use stable
+        values so the order survives label changes.
+      </p>
+      <details>
+        <summary>Remember tab order in local storage with React</summary>
+        <Code filename="WorkspaceTabs.tsx" value={orderExample} />
+      </details>
+    </>
+  )
+}
 function Routing() {
   return (
     <>

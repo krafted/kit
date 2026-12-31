@@ -1,3 +1,8 @@
+[data-command-list] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 [data-command] {
   --command-muted: var(--subtle-foreground);
   container-type: inline-size;

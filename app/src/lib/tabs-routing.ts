@@ -36,3 +36,39 @@ export function ReviewTabs() {
     </Tabs.Root>
   )
 }`
+
+export const orderExample = `import { useEffect, useState } from "react"
+import { Tabs } from "@/components/tabs/tabs"
+
+const ids = ["files", "reviews", "activity"]
+
+export function WorkspaceTabs() {
+  const [order, setOrder] = useState(ids)
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("workspace.tabs") ?? "null")
+      if (Array.isArray(saved)) setOrder(saved.filter(id => ids.includes(id)))
+    } catch {
+      // Keep the initial order if storage is unavailable.
+    }
+  }, [])
+
+  function save(next: string[]) {
+    setOrder(next)
+    try {
+      localStorage.setItem("workspace.tabs", JSON.stringify(next))
+    } catch {
+      // The new order still works for this session.
+    }
+  }
+
+  return (
+    <Tabs.Root reorderable order={order} onOrderChange={save}>
+      <Tabs.List aria-label="Workspace">
+        {ids.map(id => <Tabs.Trigger key={id} value={id}>{id}</Tabs.Trigger>)}
+      </Tabs.List>
+      {ids.map(id => <Tabs.Content key={id} value={id}>{id}</Tabs.Content>)}
+    </Tabs.Root>
+  )
+}`

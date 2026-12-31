@@ -1,6 +1,10 @@
 /* Generated from menu.stylex.ts by bun styles */
 [data-kit-menu] {
   --kit-menu-inset: 12px;
+  overscroll-behavior: contain;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 /* The moving row highlight already indicates keyboard focus. */
 [data-kit-menu] [role^='menuitem']:focus {

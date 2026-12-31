@@ -27,6 +27,7 @@ async function fixture(mount: Mount) {
   return { host, action, toolbar, passage, controls, open, dispose }
 }
 export function selectionTests(mount: Mount) {
+  magnifierTest(mount)
   it('scopes selections and preserves the selected text for a Button action', async () => {
     const { host, action, toolbar, passage, controls, open, dispose } = await fixture(mount)
     try {
@@ -37,6 +38,8 @@ export function selectionTests(mount: Mount) {
       expect(open()).toBe(false)
       select(passage)
       await expect.poll(open).toBe(true)
+      expect(toolbar.classList.contains('kit-glass-panel')).toBe(true)
+      expect(getComputedStyle(toolbar).boxShadow).not.toContain('inset')
       expect(toolbar.dataset.placement).toBe('top')
       expect(controls[0].dataset.slot).toBe('button')
       const touch = matchMedia('(pointer: coarse)').matches
@@ -54,25 +57,7 @@ export function selectionTests(mount: Mount) {
       dispose()
     }
   })
-  it('uses arrow keys, skips disabled buttons and dismisses on Escape', async () => {
-    const { controls, passage, open, dispose } = await fixture(mount)
-    try {
-      select(passage)
-      await expect.poll(open).toBe(true)
-      await userEvent.keyboard('{Alt>}{F10}{/Alt}')
-      expect(document.activeElement).toBe(controls[0])
-      await userEvent.keyboard('{ArrowRight}')
-      expect(document.activeElement).toBe(controls[2])
-      await userEvent.keyboard('{Home}')
-      expect(document.activeElement).toBe(controls[0])
-      await userEvent.keyboard('{Escape}')
-      expect(open()).toBe(false)
-    } finally {
-      dispose()
-    }
-  })
-  placementTests(mount)
-  rowTests(mount)
+  keyboardTest(mount)
 }
 function placementTests(mount: Mount) {
   it('tracks side and align changes and closes on a collapsed selection', async () => {
@@ -121,4 +106,46 @@ function rowTests(mount: Mount) {
       dispose()
     }
   })
+}
+
+function magnifierTest(mount: Mount) {
+  it('waits for native touch selection to finish without intercepting it', async () => {
+    const { passage, open, dispose } = await fixture(mount)
+    try {
+      expect(getComputedStyle(passage).userSelect).not.toBe('none')
+      const touch = (type: string) =>
+        passage.dispatchEvent(
+          Object.assign(new Event(type, { bubbles: true, cancelable: true }), { touches: [] }),
+        )
+      expect(touch('touchstart')).toBe(true)
+      select(passage)
+      expect(open()).toBe(false)
+      expect(touch('touchend')).toBe(true)
+      expect(open()).toBe(true)
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function keyboardTest(mount: Mount) {
+  it('uses arrow keys, skips disabled buttons and dismisses on Escape', async () => {
+    const { controls, passage, open, dispose } = await fixture(mount)
+    try {
+      select(passage)
+      await expect.poll(open).toBe(true)
+      await userEvent.keyboard('{Alt>}{F10}{/Alt}')
+      expect(document.activeElement).toBe(controls[0])
+      await userEvent.keyboard('{ArrowRight}')
+      expect(document.activeElement).toBe(controls[2])
+      await userEvent.keyboard('{Home}')
+      expect(document.activeElement).toBe(controls[0])
+      await userEvent.keyboard('{Escape}')
+      expect(open()).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+  placementTests(mount)
+  rowTests(mount)
 }

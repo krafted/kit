@@ -1,3 +1,4 @@
+import { finger } from './drag-contract'
 import { it, expect, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 type Mount = (host: HTMLElement, change: (value: string) => void, close: () => void) => () => void
@@ -27,6 +28,8 @@ async function fixture(mount: Mount) {
   }
 }
 export function tabsTests(mount: Mount) {
+  dragTest(mount)
+  orderTests(mount)
   highlightTest(mount)
   removalTest(mount)
   singleTabTest(mount)
@@ -224,6 +227,55 @@ function highlightTest(mount: Mount) {
       point(tabs[0])
       list.dispatchEvent(new PointerEvent('pointerleave'))
       expect(strip.hasAttribute('data-highlight')).toBe(false)
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function orderTests(mount: Mount) {
+  it('orders tabs by value and keeps selection while reordering from the keyboard', async () => {
+    const { host, tabs, list, change, dispose } = await fixture(mount)
+    try {
+      const root = host.querySelector<HTMLElement>('[data-tabs]')!
+      const owner = list.querySelector('[role=tablist]')!
+      root.dataset.reorderable = 'true'
+      root.dataset.order = JSON.stringify(['missing', 'notes', 'files'])
+      const ids = () => owner.getAttribute('aria-owns')
+      await expect.poll(ids).toBe([tabs[2].id, tabs[0].id, tabs[1].id].join(' '))
+      tabs[0].focus()
+      await userEvent.keyboard('{Alt>}{Shift>}{ArrowLeft}{/Shift}{/Alt}')
+      expect(root.dataset.localOrder).toBeUndefined()
+      delete root.dataset.order
+      root.dataset.defaultOrder = JSON.stringify(['notes', 'files'])
+      await userEvent.keyboard('{Alt>}{Shift>}{ArrowLeft}{/Shift}{/Alt}')
+      await expect.poll(ids).toBe([tabs[0].id, tabs[2].id, tabs[1].id].join(' '))
+      expect(change).not.toHaveBeenCalled()
+      expect(tabs[0].getAttribute('aria-selected')).toBe('true')
+      await userEvent.keyboard('{ArrowRight}')
+      expect(document.activeElement).toBe(tabs[2])
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function dragTest(mount: Mount) {
+  it('scrolls on a held drag at the edge and restores the order on cancellation', async () => {
+    const { host, tabs, list, change, dispose } = await fixture(mount)
+    try {
+      const root = host.querySelector<HTMLElement>('[data-tabs]')!
+      root.dataset.reorderable = 'true'
+      await Promise.resolve()
+      const touch = finger(tabs[0])
+      touch('start', tabs[0])
+      await expect.poll(() => list.hasAttribute('data-dragging')).toBe(true)
+      expect(touch('move', list, 10, list.clientWidth - 2)).toBe(true)
+      await expect.poll(() => list.scrollLeft).toBeGreaterThan(20)
+      touch('cancel', list)
+      expect(list.hasAttribute('data-dragging')).toBe(false)
+      expect(root.dataset.localOrder).toBeUndefined()
+      expect(change).not.toHaveBeenCalled()
     } finally {
       dispose()
     }

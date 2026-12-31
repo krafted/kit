@@ -4,7 +4,19 @@ import { Truncate } from '../truncate/truncate'
 type Div = Props<'div'>
 function Root(h: Handle<Div & TabsOptions>) {
   return () => {
-    const { value, defaultValue, variant, orientation, scrollMode, onValueChange, ...p } = h.props
+    const {
+      value,
+      defaultValue,
+      variant,
+      orientation,
+      scrollMode,
+      order,
+      defaultOrder,
+      reorderable,
+      onOrderChange,
+      onValueChange,
+      ...p
+    } = h.props
     return (
       <div
         {...p}
@@ -14,13 +26,20 @@ function Root(h: Handle<Div & TabsOptions>) {
         data-tabs-variant={variant}
         data-orientation={orientation}
         data-scroll-mode={scrollMode}
+        data-reorderable={reorderable ? 'true' : undefined}
+        data-order={JSON.stringify(order)}
+        data-default-order={JSON.stringify(defaultOrder)}
         class={[classes.root, p.class].join(' ')}
         mix={[
           p.mix,
           ref((node, signal) =>
             signal.addEventListener(
               'abort',
-              connectTabs(node as HTMLElement, (v) => h.props.onValueChange?.(v)),
+              connectTabs(
+                node as HTMLElement,
+                (v) => h.props.onValueChange?.(v),
+                (ids) => h.props.onOrderChange?.(ids),
+              ),
             ),
           ),
         ]}

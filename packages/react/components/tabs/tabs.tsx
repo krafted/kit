@@ -10,16 +10,28 @@ function Root({
   variant,
   orientation,
   scrollMode,
+  order,
+  defaultOrder,
+  reorderable,
+  onOrderChange,
   onValueChange,
   className = '',
   ...props
 }: Omit<Div, 'defaultValue'> & TabsOptions) {
   const root = useRef<HTMLDivElement>(null)
-  const change = useRef(onValueChange)
+  const change = useRef({ onValueChange, onOrderChange })
   useLayoutEffect(() => {
-    change.current = onValueChange
+    change.current = { onValueChange, onOrderChange }
   })
-  useLayoutEffect(() => connectTabs(root.current!, (v) => change.current?.(v)), [])
+  useLayoutEffect(
+    () =>
+      connectTabs(
+        root.current!,
+        (v) => change.current.onValueChange?.(v),
+        (ids) => change.current.onOrderChange?.(ids),
+      ),
+    [],
+  )
   return (
     <div
       {...props}
@@ -30,6 +42,9 @@ function Root({
       data-tabs-variant={variant}
       data-orientation={orientation}
       data-scroll-mode={scrollMode}
+      data-reorderable={reorderable ? 'true' : undefined}
+      data-order={JSON.stringify(order)}
+      data-default-order={JSON.stringify(defaultOrder)}
       className={classes.root + ' ' + className}
     />
   )

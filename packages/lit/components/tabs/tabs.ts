@@ -7,12 +7,18 @@ export class KitTabs extends KitElement {
   static properties = {
     value: {},
     defaultValue: { attribute: 'default-value' },
+    reorderable: { type: Boolean },
+    order: { attribute: false },
+    defaultOrder: { attribute: false },
     orientation: {},
     variant: {},
     scrollMode: { attribute: 'scroll-mode' },
   }
   declare value?: string
   declare defaultValue?: string
+  declare order?: readonly string[]
+  declare defaultOrder?: readonly string[]
+  declare reorderable?: boolean
   declare orientation: TabsOptions['orientation']
   declare variant: TabsOptions['variant']
   declare scrollMode: TabsOptions['scrollMode']
@@ -27,10 +33,17 @@ export class KitTabs extends KitElement {
       'data-orientation': this.orientation,
       'data-tabs-variant': this.variant,
       'data-scroll-mode': this.scrollMode,
+      'data-reorderable': this.reorderable ? 'true' : undefined,
+      'data-order': JSON.stringify(this.order),
+      'data-default-order': JSON.stringify(this.defaultOrder),
     })
   }
   protected connect() {
-    return connectTabs(this, (v) => this.emit('value-change', v))
+    return connectTabs(
+      this,
+      (v) => this.emit('value-change', v),
+      (ids) => this.emit('order-change', ids),
+    )
   }
 }
 export class KitTabsList extends LightElement {

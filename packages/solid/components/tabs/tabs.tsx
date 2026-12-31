@@ -10,11 +10,23 @@ function Root(props: Div & TabsOptions) {
     'variant',
     'orientation',
     'scrollMode',
+    'order',
+    'defaultOrder',
+    'reorderable',
+    'onOrderChange',
     'onValueChange',
     'class',
   ])
   let root!: HTMLDivElement
-  onMount(() => onCleanup(connectTabs(root, (v) => p.onValueChange?.(v))))
+  onMount(() =>
+    onCleanup(
+      connectTabs(
+        root,
+        (v) => p.onValueChange?.(v),
+        (ids) => p.onOrderChange?.(ids),
+      ),
+    ),
+  )
   return (
     <div
       {...rest}
@@ -27,6 +39,9 @@ function Root(props: Div & TabsOptions) {
       data-tabs-variant={p.variant}
       data-orientation={p.orientation}
       data-scroll-mode={p.scrollMode}
+      data-reorderable={p.reorderable ? 'true' : undefined}
+      data-order={JSON.stringify(p.order)}
+      data-default-order={JSON.stringify(p.defaultOrder)}
       class={classes.root + ' ' + (p.class ?? '')}
     />
   )

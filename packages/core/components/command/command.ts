@@ -1,4 +1,5 @@
 import '../../theme.css'
+import { touchList } from '../../lib/touch-drag'
 import { ArrowLeft, ChevronRight, Search } from 'lucide'
 import { mask } from '../../lib/icon-mask'
 import { filterAndSort, type Part } from '../highlight/highlight'
@@ -144,6 +145,9 @@ export class CommandModel {
     root.addEventListener('click', (e) => this.click(e), { signal })
     list.addEventListener('pointermove', (e) => this.point(e), { signal })
     list.addEventListener('mousedown', (e) => e.preventDefault(), { signal })
+    touchList(list, signal, '[data-command-index]', (row) =>
+      this.pointIndex(Number(row.dataset.commandIndex)),
+    )
     const releaseGlass = connectGlass(root)
     const fade = scrollEdges(list, signal)
     const resize = new ResizeObserver(() => {
@@ -257,7 +261,9 @@ export class CommandModel {
   }
   private point(event: PointerEvent) {
     if (event.pointerType === 'touch') return
-    const index = eventIndex(event)
+    this.pointIndex(eventIndex(event))
+  }
+  private pointIndex(index: number) {
     if (this.available(index)) this.move(index, false)
   }
   private click(event: MouseEvent) {

@@ -8,11 +8,19 @@
     variant,
     orientation,
     scrollMode,
+    order,
+    defaultOrder,
+    reorderable,
+    onOrderChange,
     onValueChange,
     ...rest
   }: SvelteHTMLElements['div'] & TabsOptions = $props()
   function attach(node: HTMLDivElement) {
-    return connectTabs(node, (value) => onValueChange?.(value))
+    return connectTabs(
+      node,
+      (value) => onValueChange?.(value),
+      (ids) => onOrderChange?.(ids),
+    )
   }
 </script>
 
@@ -24,6 +32,9 @@
   data-tabs-variant={variant}
   data-orientation={orientation}
   data-scroll-mode={scrollMode}
+  data-reorderable={reorderable ? 'true' : undefined}
+  data-order={JSON.stringify(order)}
+  data-default-order={JSON.stringify(defaultOrder)}
   class={[classes.root, rest.class]}
   {@attach attach}
 >

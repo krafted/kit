@@ -29,3 +29,17 @@ export async function verifyDrag(host: HTMLElement, choose: ReturnType<typeof vi
     capture.mockRestore()
   }
 }
+
+export function finger(target: Element) {
+  return (type: string, over: Element, edge?: number, x?: number) => {
+    const rect = over.getBoundingClientRect()
+    const point = {
+      clientX: rect.left + (x ?? rect.width / 2),
+      clientY: rect.top + (edge ?? rect.height / 2),
+    }
+    const event = new Event('touch' + type, { bubbles: true, cancelable: true })
+    Object.assign(event, { touches: [point], changedTouches: [point] })
+    target.dispatchEvent(event)
+    return event.defaultPrevented
+  }
+}

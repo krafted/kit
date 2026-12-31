@@ -282,6 +282,11 @@ function MenuGuide() {
       </p>
       <h2 id="api-reference">API reference</h2>
       <p>
+        On touch, slide through the items and lift to choose, or release outside to cancel. In long menus,
+        swipe to scroll or hold briefly before sliding to select. Move closer to either edge to speed up
+        scrolling. Set <code>--menu-height</code> to limit the panel height.
+      </p>
+      <p>
         <code>Menu.Root</code> connects <code>Menu.Trigger</code> to <code>Menu.Content</code>. Set{' '}
         <code>side</code> to <code>top</code> or <code>bottom</code> to prefer an edge instead of the default{' '}
         <code>center</code>.

@@ -1,3 +1,4 @@
+import { finger } from './drag-contract'
 import { it, expect, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import axe from 'axe-core'
@@ -67,6 +68,7 @@ function pointerTest(mount: Mount) {
 }
 export function commandTests(mount: Mount) {
   pointerTest(mount)
+  touchTests(mount)
   it('wraps around disabled choices and restores the parent selection', async () => {
     const { root, active, input, onSelect, dispose } = await fixture(mount)
     try {
@@ -165,6 +167,52 @@ function resetTest(mount: Mount) {
       expect(active()).toBe('Search projects')
       fill(' ')
       await expect.poll(active).toBe('Toggle sidebar')
+    } finally {
+      dispose()
+    }
+  })
+}
+
+function touchTests(mount: Mount) {
+  it('tracks a finger without selecting on cancellation or release outside', async () => {
+    const { root, active, input, onSelect, dispose } = await fixture(mount)
+    try {
+      const rows = root.querySelectorAll<HTMLElement>('[data-command-index]')
+      const touch = finger(rows[0])
+      touch('start', rows[0])
+      touch('move', rows[2])
+      expect(active()).toBe('Search projects')
+      touch('end', input)
+      expect(onSelect).not.toHaveBeenCalled()
+      touch('start', rows[0])
+      touch('cancel', rows[0])
+      expect(onSelect).not.toHaveBeenCalled()
+      touch('start', rows[2])
+      touch('move', rows[0])
+      touch('end', rows[0])
+      expect(onSelect).toHaveBeenCalledOnce()
+    } finally {
+      dispose()
+    }
+  })
+  it('keeps native swipes and scrolls under a held finger', async () => {
+    const items = Array.from({ length: 30 }, (_, i) => ({ id: String(i), label: 'Row ' + i }))
+    const { root, dispose, onSelect } = await fixture(mount, { items })
+    try {
+      const list = root.querySelector<HTMLElement>('[data-command-list]')!
+      list.style.maxHeight = '160px'
+      const first = list.querySelector<HTMLElement>('[data-command-index]')!
+      const touch = finger(first)
+      touch('start', first)
+      expect(touch('move', list, 150)).toBe(false)
+      touch('end', list)
+      expect(onSelect).not.toHaveBeenCalled()
+      touch('start', first)
+      await new Promise((resolve) => setTimeout(resolve, 260))
+      expect(touch('move', list, 158)).toBe(true)
+      await expect.poll(() => list.scrollTop).toBeGreaterThan(45)
+      touch('cancel', list)
+      expect(onSelect).not.toHaveBeenCalled()
     } finally {
       dispose()
     }

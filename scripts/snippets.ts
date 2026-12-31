@@ -1,5 +1,5 @@
 import { themeCommand, themeOverrides } from '../app/src/lib/theme-examples'
-import { routingExample } from '../app/src/lib/tabs-routing'
+import { routingExample, orderExample } from '../app/src/lib/tabs-routing'
 import { samples as examples, type Utility, utilityCommand } from '../app/src/lib/utilities'
 import { manualSource } from './manual'
 import { fileIcons } from './file-icons'
@@ -42,6 +42,7 @@ export async function generateSnippets(items: Item[], utils: Item[]) {
       JSON.stringify({ files, dependencies: item.dependencies }),
     )
   }
+  blocks['WorkspaceTabs.tsx\n' + orderExample] = await render('WorkspaceTabs.tsx', orderExample)
   blocks['ReviewTabs.tsx\n' + routingExample] = await render('ReviewTabs.tsx', routingExample)
   await renderTheme(blocks, render)
   await renderUtilities(utils, blocks, render)

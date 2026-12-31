@@ -23,3 +23,34 @@ tabsTests((host, onValueChange, onClick) => {
   )
   return () => root.unmount()
 })
+
+import { expect, it, vi } from 'vitest'
+import { finger } from '../../../core/lib/drag-contract'
+
+it('reports a touch reorder without mutating the controlled order', async () => {
+  const host = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(host)
+  const change = vi.fn()
+  try {
+    root.render(
+      <Tabs.Root reorderable order={['second', 'first']} onOrderChange={change}>
+        <Tabs.List aria-label="Workspace">
+          <Tabs.Trigger value="first">First</Tabs.Trigger>
+          <Tabs.Trigger value="second">Second</Tabs.Trigger>
+        </Tabs.List>
+      </Tabs.Root>,
+    )
+    await expect.poll(() => host.querySelector('[role=tablist]')?.getAttribute('aria-owns')).toBeTruthy()
+    const [first, second] = host.querySelectorAll<HTMLElement>('[role=tab]')
+    const touch = finger(second)
+    touch('start', second)
+    await expect.poll(() => host.querySelector('[data-dragged]')).toBeTruthy()
+    touch('move', first)
+    touch('end', first)
+    expect(change).toHaveBeenCalledExactlyOnceWith(['first', 'second'])
+    expect(second.offsetLeft).toBeLessThan(first.offsetLeft)
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})

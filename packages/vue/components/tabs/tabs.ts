@@ -4,17 +4,24 @@ import { Truncate } from '../truncate/truncate'
 const Root = defineComponent({
   props: {
     value: String,
+    reorderable: Boolean,
+    order: Array as PropType<readonly string[]>,
+    defaultOrder: Array as PropType<readonly string[]>,
     defaultValue: String,
     variant: String as PropType<TabsOptions['variant']>,
     orientation: String as PropType<TabsOptions['orientation']>,
     scrollMode: String as PropType<TabsOptions['scrollMode']>,
   },
-  emits: ['valueChange'],
+  emits: ['valueChange', 'orderChange'],
   setup(p, { emit, slots }) {
     const root = ref<HTMLElement>()
     let dispose: () => void
     onMounted(() => {
-      dispose = connectTabs(root.value!, (v) => emit('valueChange', v))
+      dispose = connectTabs(
+        root.value!,
+        (v) => emit('valueChange', v),
+        (ids) => emit('orderChange', ids),
+      )
     })
     onBeforeUnmount(() => dispose())
     return () =>
@@ -29,6 +36,9 @@ const Root = defineComponent({
           'data-tabs-variant': p.variant,
           'data-orientation': p.orientation,
           'data-scroll-mode': p.scrollMode,
+          'data-reorderable': p.reorderable ? 'true' : undefined,
+          'data-order': JSON.stringify(p.order),
+          'data-default-order': JSON.stringify(p.defaultOrder),
         },
         slots.default?.(),
       )

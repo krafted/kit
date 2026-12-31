@@ -1,6 +1,8 @@
 [data-selection-toolbar] {
   --selection-inset: 3px;
   overflow: visible;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   --selection-radius: 999px;
 }
 [data-selection-toolbar][data-overflow] {

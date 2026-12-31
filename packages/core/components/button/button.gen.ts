@@ -1,7 +1,7 @@
 /* Generated from button.stylex.ts by bun styles */
 export const classes = {
   base: {
-    className: "x1g9sefl xjyslct x1n8eb1p x9f619 x3nfvp2 x6s0dn4 xl56j7k x2lah0s xxymvpz xuxw1ft x17d4w8g x1ghz6dp x1hl2dhg xhtk421 xk50ysn x37zpob x1ypdohk x1mke3xh xt970qd x1e5eiij xu3wco6 xb6kogm x1a2a7pz x11afq78 x1hl8ikr"
+    className: "x1g9sefl xjyslct x1n8eb1p x9f619 x3nfvp2 x6s0dn4 xl56j7k x2lah0s xxymvpz xuxw1ft x17d4w8g x1ghz6dp x1hl2dhg xhtk421 xk50ysn x37zpob x1ypdohk x1mke3xh xt970qd x1e5eiij x1uhfkpc x1811mh xlchplu x1a2a7pz x11afq78 x1hl8ikr"
   }.className,
   ghost: {
     className: "x1k3a5os xtjkiou xce5fd7 xc342km"

@@ -154,6 +154,10 @@ export function CommandGuide() {
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>
+        Tap an action or slide to it and lift to select. When the list overflows, swipe to scroll or hold
+        briefly before sliding. Moving closer to an edge scrolls faster. Lift outside the list to cancel.
+      </p>
+      <p>
         Give the field a <code>label</code>. Arrow keys cycle through enabled options. Enter chooses one.
         Escape clears the query, then returns to the parent. With an empty query, Right opens a submenu and
         Left or Backspace goes back. Focus stays in the search field.
