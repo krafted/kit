@@ -29,10 +29,13 @@
   z-index: -1;
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid var(--border);
+  /* End the add-on surface behind the glass, even when the draft grows. */
+  grid-row-end: 2;
+  inset: 0 0 calc(-2 * var(--ak-radius));
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
   background: var(--muted);
+  mask-image: linear-gradient(black calc(100% - 2 * var(--ak-radius)), transparent);
   pointer-events: none;
   transform-origin: bottom center;
   transform: scaleY(0.75);
@@ -76,23 +79,18 @@
   grid-row: 2;
   --glass-tint: var(--glass-field-tint);
   --glass-blur: var(--glass-panel-blur);
-  border: 1px solid var(--field-border);
   border-radius: var(--ak-radius);
-  padding: 8px;
+  padding: 9px;
   position: relative;
   isolation: isolate;
 }
 
-.ak-box:focus-within,
-.ak-box:has(> .ak-bar [aria-expanded='true']) {
-  border-color: var(--focus-border);
-}
 .ak-halo {
   display: none;
   position: absolute;
   /* Leave the filter room to spread beyond the border, including at the corners. */
   --ak-bleed: 24px;
-  inset: calc(-1px - var(--ak-bleed));
+  inset: calc(-1 * var(--ak-bleed));
   pointer-events: none;
   border-radius: inherit;
   filter: drop-shadow(0 0 2px var(--ak-glow)) drop-shadow(0 0 7px var(--ak-glow));

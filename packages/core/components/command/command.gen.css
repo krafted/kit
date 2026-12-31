@@ -4,9 +4,6 @@
   container-type: inline-size;
   overflow: clip;
 }
-[data-command]:focus-within {
-  border-color: var(--focus-border);
-}
 [data-command-bar] {
   display: flex;
   align-items: center;
@@ -162,14 +159,12 @@
 [data-command]:dir(rtl) [data-submenu]::after {
   transform: scaleX(-1);
 }
-.x9r1u3d{border-color:transparent}
 .x1jrw2wb{border-radius:calc(var(--command-radius,var(--radius-xl)) - 6px)}
 .x1jmr4u0{border-radius:var(--command-radius,var(--radius-xl))}
-.x1y0btm7{border-style:solid}
-.xmkeg23{border-width:1px}
 .x883omv{gap:10px}
 .xish69e{overscroll-behavior:contain}
 .xqin4a2{padding-inline:14px}
+.x1gbt3hs{padding-inline:1px}
 .x6s0dn4:not(#\#){align-items:center}
 .x9f619:not(#\#){box-sizing:border-box}
 .x154ywzv:not(#\#){color:var(--secondary-foreground)}
@@ -183,5 +178,6 @@
 .x141feeh:not(#\#):not(#\#){min-height:38px}
 .xeuugli:not(#\#):not(#\#){min-width:0}
 .x1odjw0f:not(#\#):not(#\#){overflow-y:auto}
-.x123j3cw:not(#\#):not(#\#){padding-top:5px}
+.x1j85h84:not(#\#):not(#\#){padding-bottom:1px}
+.x1yrsyyn:not(#\#):not(#\#){padding-top:6px}
 .xh8yej3:not(#\#):not(#\#){width:100%}

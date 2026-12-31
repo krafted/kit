@@ -3,9 +3,6 @@
   container-type: inline-size;
   overflow: clip;
 }
-[data-command]:focus-within {
-  border-color: var(--focus-border);
-}
 [data-command-bar] {
   display: flex;
   align-items: center;

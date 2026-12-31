@@ -6,7 +6,17 @@
 /* Embedded fields need less reflected light than floating surfaces. */
 .kit-glass:is(.ak-box, [data-command]) {
   --glass-sheen: 0.5;
-  box-shadow: 0 3px 10px -5px #0003;
+  --field-shadow: 0 3px 10px -5px #0003;
+  box-shadow: var(--field-shadow);
+}
+.kit-glass:is(.ak-box, [data-command]):focus-within,
+.kit-glass.ak-box:has(> .ak-bar [aria-expanded='true']) {
+  box-shadow: var(--field-focus-shadow), var(--field-shadow);
+}
+@media (forced-colors: active) {
+  .kit-glass[data-command]:focus-within {
+    outline: 2px solid Highlight;
+  }
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .kit-glass {

@@ -46,6 +46,9 @@ function pointerTest(mount: Mount) {
   it('moves the highlight with the pointer while keeping input focus', async () => {
     const { root, input, dispose } = await fixture(mount)
     try {
+      const surface = input.closest<HTMLElement>('[data-command]')!
+      expect(getComputedStyle(surface).borderTopWidth).toBe('0px')
+      expect(getComputedStyle(surface).boxShadow).toContain('8px')
       const list = root.querySelector<HTMLElement>('[data-command-list]')!
       const rows = list.querySelectorAll<HTMLElement>('[data-command-index]')
       const y = () => list.style.getPropertyValue('--kit-row-y')

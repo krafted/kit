@@ -101,11 +101,8 @@ async function checkPill(root: HTMLElement) {
   expect(prompt.textOverflow).toBe('ellipsis')
   const motion = await checkGlow(root)
   await field.fill('One')
-  box.style.colorScheme = 'light'
-  expect(getComputedStyle(box).borderColor).toBe('rgb(170, 170, 170)')
-  box.style.colorScheme = 'dark'
-  expect(getComputedStyle(box).borderColor).toBe('rgb(98, 98, 98)')
-  box.style.removeProperty('color-scheme')
+  expect(getComputedStyle(box).borderTopWidth).toBe('0px')
+  expect(getComputedStyle(box).boxShadow).toContain('8px')
   expect(getComputedStyle(root.querySelector('textarea')!).outlineStyle).toBe('none')
   await vi.waitFor(() => expect(box.offsetHeight).toBe(82))
   await field.fill('One\nTwo\nThree')

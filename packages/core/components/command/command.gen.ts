@@ -1,7 +1,7 @@
 /* Generated from command.stylex.ts by bun styles */
 export const classes = {
   root: {
-    className: "x9f619 xh8yej3 xeuugli x154ywzv xhtk421 x1fxxpgq x37zpob xmkeg23 x1y0btm7 x9r1u3d x1jmr4u0 x123j3cw"
+    className: "x9f619 xh8yej3 xeuugli x154ywzv xhtk421 x1fxxpgq x37zpob x1jmr4u0 x1yrsyyn x1gbt3hs x1j85h84"
   }.className,
   list: {
     className: "x1oxamwp x1odjw0f xish69e x1rohswg"
