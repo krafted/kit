@@ -29,8 +29,6 @@ async function setup(framework: string) {
   })
   page.setDefaultTimeout(18000)
   page.on('pageerror', (e) => {
-    if (engine === webkit && e.message.startsWith('ResizeObserver loop completed'))
-      return console.warn('ResizeObserver', framework, page.url())
     failures.push(framework + ' ' + e.message)
   })
   await page.addInitScript((value) => localStorage.setItem('kit.framework', value), framework)
