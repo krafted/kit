@@ -1,3 +1,4 @@
+import { placePanel, releasePanel } from '@kit/core/anchor'
 import { SuggestionMenu, type Suggestion } from '@kit/react/suggestion-menu'
 import { Glass } from '@kit/react/glass'
 import { useRef, useState, useLayoutEffect } from 'react'
@@ -24,18 +25,17 @@ function TokenPreview({ preview, close }: { preview: Preview; close: () => void 
     panel.showPopover()
     function position() {
       const rect = anchor.getBoundingClientRect()
-      const left = Math.min(
-        innerWidth - panel.offsetWidth - 12,
-        rect.left + rect.width / 2 - panel.offsetWidth / 2,
-      )
-      panel.style.left = Math.max(left, 12) + 'px'
-      const above = rect.top - panel.offsetHeight - 8
-      panel.style.top = (above < 8 ? rect.bottom + 8 : above) + 'px'
+      placePanel(panel, anchor, {
+        side: rect.top < panel.offsetHeight + 16 ? 'bottom' : 'top',
+        edge: 12,
+        gap: 8,
+      })
     }
     position()
     window.addEventListener('resize', position)
     window.addEventListener('scroll', position, true)
     return () => {
+      releasePanel(panel)
       window.removeEventListener('resize', position)
       window.removeEventListener('scroll', position, true)
     }

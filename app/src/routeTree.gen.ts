@@ -18,6 +18,7 @@ import { Route as DocsComposerRouteImport } from './routes/docs.composer'
 import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
 import { Route as DocsContextMenuRouteImport } from './routes/docs.context-menu'
 import { Route as DocsCrossfadeRouteImport } from './routes/docs.crossfade'
+import { Route as DocsFilterAndSortRouteImport } from './routes/docs.filter-and-sort'
 import { Route as DocsGlassRouteImport } from './routes/docs.glass'
 import { Route as DocsHighlightRouteImport } from './routes/docs.highlight'
 import { Route as DocsKbdRouteImport } from './routes/docs.kbd'
@@ -79,6 +80,11 @@ const DocsContextMenuRoute = DocsContextMenuRouteImport.update({
 const DocsCrossfadeRoute = DocsCrossfadeRouteImport.update({
   id: '/docs/crossfade',
   path: '/docs/crossfade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsFilterAndSortRoute = DocsFilterAndSortRouteImport.update({
+  id: '/docs/filter-and-sort',
+  path: '/docs/filter-and-sort',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsGlassRoute = DocsGlassRouteImport.update({
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
+  '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
   '/docs/kbd': typeof DocsKbdRoute
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
+  '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
   '/docs/kbd': typeof DocsKbdRoute
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
+  '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
   '/docs/kbd': typeof DocsKbdRoute
@@ -264,6 +273,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/context-menu'
     | '/docs/crossfade'
+    | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
     | '/docs/kbd'
@@ -292,6 +302,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/context-menu'
     | '/docs/crossfade'
+    | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
     | '/docs/kbd'
@@ -320,6 +331,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/context-menu'
     | '/docs/crossfade'
+    | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
     | '/docs/kbd'
@@ -349,6 +361,7 @@ export interface RootRouteChildren {
   DocsConfirmActionRoute: typeof DocsConfirmActionRoute
   DocsContextMenuRoute: typeof DocsContextMenuRoute
   DocsCrossfadeRoute: typeof DocsCrossfadeRoute
+  DocsFilterAndSortRoute: typeof DocsFilterAndSortRoute
   DocsGlassRoute: typeof DocsGlassRoute
   DocsHighlightRoute: typeof DocsHighlightRoute
   DocsKbdRoute: typeof DocsKbdRoute
@@ -431,6 +444,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/crossfade'
       fullPath: '/docs/crossfade'
       preLoaderRoute: typeof DocsCrossfadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/filter-and-sort': {
+      id: '/docs/filter-and-sort'
+      path: '/docs/filter-and-sort'
+      fullPath: '/docs/filter-and-sort'
+      preLoaderRoute: typeof DocsFilterAndSortRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/glass': {
@@ -565,6 +585,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsConfirmActionRoute: DocsConfirmActionRoute,
   DocsContextMenuRoute: DocsContextMenuRoute,
   DocsCrossfadeRoute: DocsCrossfadeRoute,
+  DocsFilterAndSortRoute: DocsFilterAndSortRoute,
   DocsGlassRoute: DocsGlassRoute,
   DocsHighlightRoute: DocsHighlightRoute,
   DocsKbdRoute: DocsKbdRoute,

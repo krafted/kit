@@ -28,3 +28,12 @@
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
+.filter-example [role='status'] {
+  display: grid;
+  align-content: start;
+  text-align: start;
+  gap: 6px;
+  min-height: 108px;
+  font-size: var(--text-sm);
+  padding-inline: 12px;
+}

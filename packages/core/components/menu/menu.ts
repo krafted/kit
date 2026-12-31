@@ -1,4 +1,5 @@
 import '../../theme.css'
+import { placePanel, releasePanel } from '../../lib/anchor'
 import { trackMenuFocus } from '../../lib/row-highlight'
 import { glassClass, glassPopovers } from '../glass/glass'
 import { classes as base } from './menu.gen'
@@ -51,6 +52,7 @@ export function connectMenu(root: HTMLElement) {
   }
   window.addEventListener('resize', follow, { signal })
   document.addEventListener('scroll', follow, { capture: true, signal })
+  signal.addEventListener('abort', () => releasePanel(panel))
   return () => events.abort()
 }
 function primaryTrigger(
@@ -76,8 +78,7 @@ function primaryTrigger(
 type Point = { x: number; y: number }
 function atPoint(point: Point, panel: HTMLElement) {
   panel.style.maxHeight = 'calc(100dvh - 16px)'
-  panel.style.left = Math.max(8, Math.min(point.x, innerWidth - panel.offsetWidth - 8)) + 'px'
-  panel.style.top = Math.max(8, Math.min(point.y, innerHeight - panel.offsetHeight - 8)) + 'px'
+  placePanel(panel, new DOMRect(point.x, point.y), { side: 'point' })
 }
 function keyboardPoint(trigger: HTMLElement) {
   const box = trigger.getBoundingClientRect()
@@ -180,17 +181,19 @@ function search(event: KeyboardEvent, list: HTMLElement[], index: number) {
   ordered.find((el) => el.innerText.trim().toLowerCase().startsWith(event.key.toLowerCase()))?.focus()
 }
 function position(trigger: HTMLElement, panel: HTMLElement) {
-  const box = trigger.getBoundingClientRect()
-  if (!panel.dataset.side || panel.dataset.side === 'center') return center(box, panel)
-  offset(box, panel)
+  if (!panel.dataset.side || panel.dataset.side === 'center') {
+    panel.style.maxHeight = 'calc(100dvh - 16px)'
+    return placePanel(panel, trigger, { side: 'center' })
+  }
+  offset(trigger, panel)
 }
-function offset(box: DOMRect, panel: HTMLElement) {
+function offset(trigger: HTMLElement, panel: HTMLElement) {
+  const box = trigger.getBoundingClientRect()
   const above = box.top - 14
   const below = innerHeight - box.bottom - 14
   const up = preferTop(panel, above, below)
   panel.style.maxHeight = Math.max(0, up ? above : below) + 'px'
-  panel.style.top = (up ? box.top - panel.offsetHeight - 6 : box.bottom + 6) + 'px'
-  panel.style.left = Math.max(8, Math.min(box.left, innerWidth - panel.offsetWidth - 8)) + 'px'
+  placePanel(panel, trigger, { side: up ? 'top' : 'bottom', align: 0, gap: 6 })
 }
 function preferTop(panel: HTMLElement, above: number, below: number) {
   const height = panel.scrollHeight + 2
@@ -209,13 +212,6 @@ function ensureId(panel: HTMLElement) {
   panel.id ||= 'kit-' + crypto.randomUUID()
 }
 
-function center(box: DOMRect, panel: HTMLElement) {
-  panel.style.maxHeight = 'calc(100dvh - 16px)'
-  const left = box.x + (box.width - panel.offsetWidth) / 2
-  const top = box.y + (box.height - panel.offsetHeight) / 2
-  panel.style.left = Math.max(8, Math.min(left, innerWidth - panel.offsetWidth - 8)) + 'px'
-  panel.style.top = Math.max(8, Math.min(top, innerHeight - panel.offsetHeight - 8)) + 'px'
-}
 function hit(panel: HTMLElement, event: PointerEvent) {
   const target = document.elementFromPoint(event.clientX, event.clientY)
   return items(panel).find((item) => item.contains(target))

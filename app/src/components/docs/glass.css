@@ -2,19 +2,9 @@
   padding: 0;
   align-items: stretch;
 }
-.home .grid > .panel.glass-card,
 .glass-demo {
-  background:
-    radial-gradient(ellipse 66% 34% at 48% 50%, #628cea55, transparent),
-    repeating-radial-gradient(
-      ellipse 135% 195% at 8% 160%,
-      #717a9600 0 7px,
-      #8491ab44 8px,
-      light-dark(#e9edf7, #12141a) 9px
-    ),
-    light-dark(#f4f6fb, #0b0c10);
-}
-.glass-demo {
+  position: relative;
+  overflow: hidden;
   display: grid;
   place-items: center;
   width: 100%;
@@ -24,7 +14,8 @@
   cursor: grab;
   touch-action: none;
   user-select: none;
-  color: var(--text);
+  color: inherit;
+  text-shadow: inherit;
   font: inherit;
   background: none;
   border: none;
@@ -41,6 +32,16 @@
   border-radius: 28px;
   font-weight: 500;
   font-size: var(--ui);
-  --glass-tint: light-dark(#ffffff88, #17192366);
+  color: white;
+  --glass-tint: #1319237a;
+  text-shadow: 0 1px 3px #0006;
   --glass-blur: 3px;
+}
+.glass-demo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }

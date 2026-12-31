@@ -78,11 +78,6 @@
 [data-turn-trail] button[aria-current] {
   --current-ink: var(--trail-active);
 }
-@media (pointer: coarse) {
-  [data-turn-trail] {
-    --pitch: 20px;
-  }
-}
 @media (forced-colors: active) {
   [data-turn-trail] button::before {
     background: ButtonText;

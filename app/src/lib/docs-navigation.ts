@@ -27,6 +27,7 @@ export const componentPages = [
 export const utilityPages = [
   { title: 'Action feedback', href: '/docs/action-feedback' },
   { title: 'Confirm action', href: '/docs/confirm-action' },
+  { title: 'Filter and sort', href: '/docs/filter-and-sort' },
 ] as const
 export const themePage = { title: 'Theme', href: '/docs/theme' } as const
 export const pages = [themePage, ...componentPages, ...utilityPages]

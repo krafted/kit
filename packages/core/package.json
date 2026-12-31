@@ -5,6 +5,8 @@
   "exports": {
     "./theme.css": "./theme.css",
     "./composer.css": "./components/composer/composer.css",
+    "./filter-and-sort": "./lib/filter-and-sort.ts",
+    "./anchor": "./lib/anchor.ts",
     "./layout": "./lib/layout.ts",
     "./keyboard": "./lib/keyboard.ts",
     "./button": "./components/button/button.ts",

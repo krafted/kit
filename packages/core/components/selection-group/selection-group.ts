@@ -1,4 +1,5 @@
 import '../../theme.css'
+import { placePanel, releasePanel } from '../../lib/anchor'
 import { glassClass, glassPopovers } from '../glass/glass'
 import { classes as base } from './selection-group.gen'
 import './selection-group.gen.css'
@@ -10,7 +11,6 @@ export type Placement = { side?: Side; align?: Align }
 export type ActionHandler = (text: string) => void
 const selections = new WeakMap<HTMLElement, { text: string; close: () => void }>()
 const opposite = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' } as const
-const clamp = (value: number, max: number) => Math.max(8, Math.min(value, max - 8))
 
 export function performAction(event: Pick<MouseEvent, 'currentTarget'>, action?: ActionHandler) {
   const toolbar = (event.currentTarget as Element).closest<HTMLElement>('[data-selection-toolbar]')!
@@ -62,6 +62,7 @@ export function connectSelection(toolbar: HTMLElement) {
     active = undefined
     selections.delete(toolbar)
     if (toolbar.matches(':popover-open')) toolbar.hidePopover()
+    releasePanel(toolbar)
   }
   function layout() {
     if (!active) return
@@ -190,19 +191,8 @@ function position(toolbar: HTMLElement, rect: DOMRect) {
   const align = toolbar.dataset.align as Align
   const gap = 10
   const cross = alignment(align, side, toolbar)
-  const x = { left: rect.left - width - gap, right: rect.right + gap }
-  const y = { top: rect.top - height - gap, bottom: rect.bottom + gap }
-  const left = clamp(
-    side in x ? x[side as keyof typeof x] : rect.left + (rect.width - width) * cross,
-    innerWidth - width,
-  )
-  const top = clamp(
-    side in y ? y[side as keyof typeof y] : rect.top + (rect.height - height) * cross,
-    innerHeight - height,
-  )
-  toolbar.style.left = left + 'px'
-  toolbar.style.top = top + 'px'
-  toolbar.style.transformOrigin = origin(rect, left, top, width, height)
+  placePanel(toolbar, rect, { side, gap, align: cross })
+  toolbar.style.transformOrigin = origin(rect, toolbar.offsetLeft, toolbar.offsetTop, width, height)
   toolbar.dataset.placement = side
 }
 function visible(r: DOMRect) {

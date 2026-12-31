@@ -1,4 +1,5 @@
 import '../../theme.css'
+import { placePanel } from '../../lib/anchor'
 import { axis, edge, fadeLength, horizontal, scrollEdges, setOffset, wheel } from '../../lib/scroll-edges'
 import { glassClass, glassPopovers } from '../glass/glass'
 import { classes as base } from './tabs.gen'
@@ -436,11 +437,18 @@ function position(list: HTMLElement, item: HTMLElement, card: HTMLElement) {
   const r = item.getBoundingClientRect()
   const w = card.offsetWidth,
     h = card.offsetHeight
-  const x = horizontal(list) ? r.left : beside(r.right, r.left, w, innerWidth)
-  const y = horizontal(list) ? beside(r.bottom, r.top, h, innerHeight) : r.top
-  card.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'
-  card.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px'
+  const below = horizontal(list)
+  const side = below
+    ? beside(r.bottom, h, innerHeight, 'bottom', 'top')
+    : beside(r.right, w, innerWidth, 'right', 'left')
+  placePanel(card, item, { side, align: 0, gap: 8 })
 }
-function beside(end: number, start: number, size: number, limit: number) {
-  return end + size + 16 <= limit ? end + 8 : start - size - 8
+function beside<T extends 'top' | 'bottom' | 'left' | 'right'>(
+  end: number,
+  size: number,
+  limit: number,
+  after: T,
+  before: T,
+) {
+  return end + size + 16 <= limit ? after : before
 }

@@ -1,4 +1,6 @@
 import '../../theme.css'
+import { refraction } from '../../lib/refraction'
+export { refraction as connectKnob } from '../../lib/refraction'
 import { classes } from './glass.gen'
 import './glass.gen.css'
 export const glassClass = classes.surface + ' kit-glass'
@@ -94,6 +96,8 @@ export function glass(tip: HTMLElement) {
 }
 
 export function connectGlass(node: HTMLElement) {
+  const image = node.parentElement?.querySelector<HTMLImageElement>(':scope > img[data-glass-source]')
+  if (image) return refraction(node, image)
   const surface = glass(node)
   const observer = new ResizeObserver(surface.apply)
   observer.observe(node)

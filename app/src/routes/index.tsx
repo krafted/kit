@@ -60,7 +60,7 @@ function Home() {
       </ShowControls>
       <h2 id="utils" className="section">
         <Wrench size={21} />
-        Utils <small>02</small>
+        Utils <small>{String(utilityPages.length).padStart(2, '0')}</small>
       </h2>
       <div className="utils-grid">
         {utilityPages.map((page) => (

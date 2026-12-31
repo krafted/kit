@@ -1,5 +1,4 @@
 [data-kit-tip] {
-  translate: var(--tip-x) var(--tip-y);
   transform-origin: var(--tip-origin);
   overflow: visible;
   opacity: 0;
@@ -30,7 +29,9 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-kit-tip][data-follow]:popover-open {
-    transition: translate 95ms ease-out;
+    transition:
+      left 95ms ease-out,
+      top 95ms ease-out;
   }
   [data-kit-tip][data-follow]:not(:popover-open) {
     transition:

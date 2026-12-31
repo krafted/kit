@@ -40,3 +40,19 @@
 .kit-glass-panel[data-kit-menu] {
   --kit-item-color: var(--foreground);
 }
+.kit-refraction {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+:where(.kit-glass:has(> .kit-refraction):not(.kit-toggle-thumb)) {
+  position: relative;
+  isolation: isolate;
+}
+.kit-glass:not(.kit-toggle-thumb) > .kit-refraction {
+  z-index: -1;
+  opacity: 0.64;
+}

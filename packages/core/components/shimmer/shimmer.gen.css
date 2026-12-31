@@ -8,8 +8,8 @@
 }
 [data-shimmer-running] > [data-shimmer-band] {
   /* Extend the mask in both directions without changing the text's layout width. */
-  margin-inline: calc(-50% - 48px);
-  padding-inline: calc(50% + 48px);
+  margin-inline: calc(-1 * var(--sweep-inset));
+  padding-inline: var(--sweep-inset);
   mask-image: linear-gradient(
     to right,
     rgb(0 0 0 / 62%) calc(50% - 48px),

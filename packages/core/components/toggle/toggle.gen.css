@@ -3,12 +3,12 @@
   --toggle-width: 64px;
   --toggle-height: 28px;
   --toggle-distance: 21px;
-  --toggle-inset: 2px;
   --toggle-off: light-dark(#78788029,#78788038);
   --toggle-travel: var(--toggle-distance);
   --toggle-spring: cubic-bezier(.22,1.44,.38,1);
-  background-color: var(--toggle-off);
-  transition: background-color 180ms ease;
+  --toggle-fill: var(--toggle-off);
+  --toggle-x: calc((var(--toggle-progress, 0) - .5) * var(--toggle-travel));
+  --lens-height: calc(var(--toggle-height) * 1.4);
   -webkit-tap-highlight-color: transparent;
 }
 .kit-toggle[data-size='sm'] {
@@ -20,7 +20,6 @@
   --toggle-width: 76px;
   --toggle-height: 34px;
   --toggle-distance: 24px;
-  --toggle-inset: 3px;
 }
 .kit-toggle:dir(rtl) {
   --toggle-travel: calc(-1 * var(--toggle-distance));
@@ -28,19 +27,20 @@
 .kit-toggle:has(:checked),
 .kit-toggle[data-dragging='on'] {
   --toggle-progress: 1;
-  background-color: var(--toggle-color, #34c759);
+  --toggle-fill: var(--toggle-color, #30d158);
 }
 .kit-toggle[data-dragging='off'] {
-  background-color: var(--toggle-off);
+  --toggle-fill: var(--toggle-off);
 }
 .kit-toggle > input[role='switch'] {
   display: block;
   position: absolute;
   z-index: 1;
-  inset: -8px 0;
+  inset: 50% 0 auto;
+  translate: 0 -50%;
   opacity: 0;
   width: 100%;
-  height: calc(100% + 16px);
+  height: 44px;
   margin: 0;
   padding: 0;
   cursor: pointer;
@@ -56,60 +56,102 @@
 .kit-toggle > input:disabled {
   cursor: not-allowed;
 }
-.kit-toggle .kit-toggle-thumb {
-  --glass-blur: 1px;
-  position: absolute;
-  pointer-events: none;
-  inset-block: var(--toggle-inset);
-  inset-inline-start: var(--toggle-inset);
-  width: calc(100% - 2 * var(--toggle-inset) - var(--toggle-distance));
-  border-radius: calc(var(--toggle-height) / 2 - var(--toggle-inset));
-  background: linear-gradient(165deg, #fff9, transparent 45%, #fff5);
-  box-shadow:
-    inset 0 0 0 1px #fff9,
-    inset 0 -1px 3px #0002,
-    0 2px 5px #0002;
-  translate: calc(var(--toggle-progress, 0) * var(--toggle-travel)) 0;
-  transition:
-    translate 320ms var(--toggle-spring),
-    scale 230ms var(--toggle-spring),
-    box-shadow 180ms;
-}
-.kit-toggle-thumb::before {
+/* Cut the track out under the lens and draw its compressed image inside.
+   This also works where SVG backdrop displacement is unavailable. */
+.kit-toggle::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: white;
-  transition: opacity 140ms ease;
+  background-color: var(--toggle-fill);
+  transition: background-color 150ms ease;
 }
-.kit-toggle:is([data-pressed], :has(input:active:not(:disabled))) .kit-toggle-thumb {
-  scale: 1.22 1.4;
+.kit-toggle .kit-toggle-thumb {
+  --glass-blur: .6px;
+  position: absolute;
+  pointer-events: none;
+  inset: 50% 0 auto;
+  height: var(--lens-height);
+  border-radius: 999px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 1px 4px #0003;
+  translate: var(--toggle-x) -50%;
+  scale: 0.6 0.61;
+  transition:
+    translate 310ms var(--toggle-spring),
+    scale 240ms var(--toggle-spring),
+    box-shadow 150ms;
+}
+.kit-toggle-thumb::before,
+.kit-toggle-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 145ms;
+}
+.kit-toggle-thumb::before {
+  background: white;
+  z-index: 1;
+}
+.kit-toggle-thumb::after {
+  inset: 22% 8%;
+  translate: calc(-0.8 * var(--toggle-x)) 0;
+  background-color: var(--toggle-fill);
   box-shadow:
-    inset 0 0 0 1px #fffc,
-    inset 1px 2px 3px #fff9,
-    inset 0 -2px 4px #fff7,
+    inset 0 4px 7px #0003,
+    inset 0 -3px 6px #fff2;
+  opacity: 0;
+  transition:
+    opacity 145ms,
+    background-color 150ms;
+}
+.kit-toggle[data-pressed]::before {
+  mask:
+    linear-gradient(black, black),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40' preserveAspectRatio='none'%3E%3Crect width='64' height='40' rx='20'/%3E%3C/svg%3E")
+      calc(50% + var(--toggle-x)) center/100% var(--lens-height) no-repeat;
+  mask-composite: exclude;
+}
+.kit-toggle[data-pressed] .kit-toggle-thumb {
+  scale: 1;
+  background: linear-gradient(170deg, #fff1, transparent 48%, #0001);
+  box-shadow:
+    inset 0 0 0 1px #0006,
+    inset 0 1.6px 1px #fff6,
+    inset 0 -1.5px 1px #fff5,
     0 3px 9px #0003;
 }
-.kit-toggle:is([data-pressed], :has(input:active:not(:disabled))) .kit-toggle-thumb::before {
-  opacity: 0.16;
+.kit-toggle[data-pressed] .kit-toggle-thumb::before {
+  opacity: 0;
+}
+.kit-toggle[data-pressed] .kit-toggle-thumb::after {
+  opacity: 1;
 }
 .kit-toggle[data-dragging] .kit-toggle-thumb {
   transition-property: scale, box-shadow;
 }
 @media (prefers-reduced-motion: reduce) {
-  .kit-toggle,
+  .kit-toggle::before,
   .kit-toggle .kit-toggle-thumb,
-  .kit-toggle-thumb::before {
+  .kit-toggle-thumb::before,
+  .kit-toggle-thumb::after {
     transition: none;
   }
-  .kit-toggle .kit-toggle-thumb {
-    scale: none !important;
-  }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .kit-toggle .kit-toggle-thumb::before {
-    opacity: 1 !important;
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .kit-toggle[data-pressed]::before {
+    mask: none;
+  }
+  .kit-toggle[data-pressed] .kit-toggle-thumb {
+    scale: 0.6 0.61;
+  }
+  .kit-toggle[data-pressed] .kit-toggle-thumb::before {
+    opacity: 1;
+  }
+  .kit-toggle[data-pressed] .kit-toggle-thumb::after {
+    opacity: 0;
   }
 }
 @media (forced-colors: active) {
@@ -123,6 +165,9 @@
   .kit-toggle:has(:checked) .kit-toggle-thumb::before {
     background: Highlight;
   }
+}
+.kit-toggle-thumb:has(> .kit-refraction)::after {
+  display: none;
 }
 .x1e6avla{border-radius:999px}
 .x1rg5ohu:not(#\#){display:inline-block}

@@ -1,3 +1,5 @@
+import { FilterPreview, FilterGuide } from './FilterGuide'
+import filterSource from '@kit/core/filter-and-sort?raw'
 import { PreviewControls, Choice } from './PreviewControls'
 import { useState } from 'react'
 import { Button } from '@kit/react/button'
@@ -13,6 +15,12 @@ import { InstallTabs } from '../Install'
 import './primitives.css'
 
 const docs = {
+  'filter-and-sort': {
+    source: filterSource,
+    preview: FilterPreview,
+    guide: FilterGuide,
+    description: 'Find fuzzy matches, rank them by relevance and keep the matched characters for display.',
+  },
   'confirm-action': {
     source: confirmSource,
     preview: ConfirmPreview,
@@ -37,9 +45,17 @@ export function UtilityPage({ name }: { name: Utility }) {
         <p className="lead">{description}</p>
         <Preview />
         <InstallTabs command={utilityCommand(name)}>
-          <p>
-            Copy this file to <code>lib/{name}.ts</code>. It works without a framework or additional packages.
-          </p>
+          {name === 'filter-and-sort' ? (
+            <p>
+              Install <code>fuzzysort</code> with your package manager, then copy this file to{' '}
+              <code>lib/filter-and-sort.ts</code>.
+            </p>
+          ) : (
+            <p>
+              Copy this file to <code>lib/{name}.ts</code>. It works without a framework or additional
+              packages.
+            </p>
+          )}
           <Code filename={name + '.ts'} value={source} numbered />
         </InstallTabs>
         <h2 id="usage">Usage</h2>

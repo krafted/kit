@@ -5,6 +5,7 @@ import './glass.css'
 export function GlassPreview() {
   return (
     <div className="glass-demo" ref={dragGlass}>
+      <img data-glass-source="" src="/gallery/lake.jpg" alt="" draggable={false} />
       <Glass className="glass-example">
         <button type="button" aria-label="Glass. Drag or use arrow keys to move. Press Enter to center.">
           <Layers size={16} aria-hidden />
@@ -26,9 +27,11 @@ export function GlassGuide() {
       </p>
       <h2 id="api-reference">API reference</h2>
       <p>
-        Style the surface with your own class. Use <code>--glass-tint</code> to set the background color and{' '}
-        <code>--glass-blur</code> to soften detail behind the content. Menu and Command use translucent
-        highlights. Text and icons keep their full opacity.
+        Place a same-origin image with <code>data-glass-source</code> beside Glass and size it with{' '}
+        <code>object-fit: cover</code> for WebGL refraction. Without a source image, Glass uses the browser’s
+        backdrop effects. Style the surface with your own class. Use <code>--glass-tint</code> to set the
+        background color and <code>--glass-blur</code> to soften detail behind the content. Menu and Command
+        use translucent highlights. Text and icons keep their full opacity.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

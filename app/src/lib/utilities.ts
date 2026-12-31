@@ -1,9 +1,26 @@
-export const utilities = ['confirm-action', 'action-feedback'] as const
+export const utilities = ['confirm-action', 'action-feedback', 'filter-and-sort'] as const
 export type Utility = (typeof utilities)[number]
-export const titles = { 'confirm-action': 'Confirm action', 'action-feedback': 'Action feedback' }
+export const titles = {
+  'filter-and-sort': 'Filter and sort',
+  'confirm-action': 'Confirm action',
+  'action-feedback': 'Action feedback',
+}
 export const utilityCommand = (name: Utility) =>
   'bunx shadcn@latest add https://kit.krafted.dev/r/' + name + '.json'
 export const samples = {
+  'filter-and-sort': `import { filterAndSort } from "@/lib/filter-and-sort"
+
+const items = [
+  { id: 1, label: "Project notes" },
+  { id: 2, label: "New project" },
+  { id: 3, label: "Archive" },
+]
+
+const results = filterAndSort(items, "prj")
+for (const { item, parts } of results) {
+  console.log(item.id, parts)
+  // Pass parts to Highlight to render the matches.
+}`,
   'confirm-action': `import { confirmAction } from "@/lib/confirm-action"
 
 const remove = document.querySelector<HTMLButtonElement>("#delete")!

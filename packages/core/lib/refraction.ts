@@ -1,0 +1,264 @@
+// Sample a local backdrop through a rounded lens. Distances are in CSS pixels.
+const vertex = `#version 300 es
+void main(){
+  vec2 uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+  gl_Position=vec4(uv*2.-1.,0.,1.);
+}`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D backdrop;
+uniform vec2 size;
+uniform float radius;
+uniform float density;
+uniform float knob;
+uniform float frost;
+out vec4 color;
+
+vec4 sampleAt(vec2 p){
+  vec2 uv=.5+p/(2.*size);
+  vec2 d=vec2(.4*frost)/size;
+  return texture(backdrop,uv)*.4+.15*(
+    texture(backdrop,uv+d)+texture(backdrop,uv-d)+
+    texture(backdrop,uv+vec2(d.x,-d.y))+texture(backdrop,uv+vec2(-d.x,d.y)));
+}
+void main(){
+  vec2 p=gl_FragCoord.xy/density-size*.5;
+  p.y=-p.y;
+  vec2 corner=abs(p)-size*.5+radius;
+  float depth=radius-length(max(corner,0.))-min(max(corner.x,corner.y),0.);
+  vec2 normal=sign(p)*normalize(max(corner,vec2(.0001)));
+  float rim=1.-smoothstep(0.,min(11.,radius*.5),depth);
+  float bend=radius*mix(.39,.57,knob);
+  float curve=sin(3.14159*rim)*.6-rim*rim;
+  float lip=.29*sin(3.14159*rim)-1.12*exp(-max(0.,depth)*.87);
+  vec2 at=p*(1.+knob*.035)+normal*bend*mix(curve,lip,knob);
+  vec4 pixel=sampleAt(at);
+  float light=abs(dot(normal,vec2(-.35,-.937)));
+  float glint=pow(light,6.)*exp(-abs(depth-1.)*1.9)*.50;
+  float shade=.20*rim*(1.-light)+.18*exp(-depth*.24)*max(0.,-normal.y);
+  shade+=knob*.17*max(0.,-normal.y)*exp(-abs(depth-9.)*.31);
+  pixel.rgb*=1.-shade;
+  pixel.rgb=mix(pixel.rgb,vec3(1.),glint+.028);
+  pixel.a=mix(pixel.a,1.,glint+.07*rim);
+  color=pixel;
+}`
+
+function shader(gl: WebGL2RenderingContext, program: WebGLProgram, kind: number, source: string) {
+  const stage = gl.createShader(kind)!
+  gl.shaderSource(stage, source)
+  gl.compileShader(stage)
+  gl.attachShader(program, stage)
+  gl.deleteShader(stage)
+}
+function init() {
+  const surface = document.createElement('canvas')
+  const gl = surface.getContext('webgl2', { antialias: false, premultipliedAlpha: false, depth: false })
+  if (!gl) return null
+  const program = gl.createProgram()!
+  shader(gl, program, gl.VERTEX_SHADER, vertex)
+  shader(gl, program, gl.FRAGMENT_SHADER, fragment)
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
+  surface.addEventListener('webglcontextlost', () => {
+    renderer = undefined
+  })
+  gl.useProgram(program)
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  const uniform = (name: string) => gl.getUniformLocation(program, name)
+  return {
+    surface,
+    gl,
+    size: uniform('size'),
+    radius: uniform('radius'),
+    density: uniform('density'),
+    knob: uniform('knob'),
+    frost: uniform('frost'),
+  }
+}
+// One GPU context for all instances. Each visible lens retains its own last frame.
+let renderer: ReturnType<typeof init> | undefined
+type Frame = {
+  node: HTMLElement
+  width: number
+  height: number
+  density: number
+  radius: number
+  knob: boolean
+  frost: number
+}
+type Paint = (ctx: CanvasRenderingContext2D, frame: Frame) => void
+function gpu() {
+  if (renderer === undefined) renderer = init()
+  return renderer
+}
+function draw(ctx: CanvasRenderingContext2D, texture: HTMLCanvasElement, frame: Frame) {
+  const pipeline = gpu()
+  if (!pipeline) return false
+  const { surface, gl } = pipeline
+  if (gl.isContextLost()) return false
+  const { width, height, density, radius, knob, frost } = frame
+  resize(surface, ctx.canvas.width, ctx.canvas.height)
+  gl.viewport(0, 0, surface.width, surface.height)
+  gl.uniform2f(pipeline.size, width, height)
+  gl.uniform1f(pipeline.radius, radius)
+  gl.uniform1f(pipeline.knob, Number(knob))
+  gl.uniform1f(pipeline.frost, frost)
+  gl.uniform1f(pipeline.density, density)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texture)
+  gl.drawArrays(gl.TRIANGLES, 0, 3)
+  ctx.globalCompositeOperation = 'copy'
+  ctx.drawImage(surface, 0, 0)
+  return true
+}
+function resize(canvas: HTMLCanvasElement, width: number, height: number) {
+  if (canvas.width !== width) canvas.width = width
+  if (canvas.height !== height) canvas.height = height
+}
+function dimensions(node: HTMLElement, knob: boolean) {
+  const width = node.offsetWidth,
+    height = node.offsetHeight
+  const style = getComputedStyle(node)
+  const radius = Math.min(parseFloat(style.borderTopLeftRadius), width / 2, height / 2)
+  const frost = knob ? 0 : parseFloat(style.getPropertyValue('--glass-blur')) || 0
+  const density = Math.min(devicePixelRatio, 3, 1024 / Math.max(width, height))
+  return { node, width, height, radius, density, knob, frost }
+}
+function render(
+  node: HTMLElement,
+  ctx: CanvasRenderingContext2D,
+  scene: CanvasRenderingContext2D,
+  paint: Paint,
+) {
+  const frame = dimensions(node, paint === track)
+  const { width, height, density } = frame
+  if (!width || !height) return false
+  resize(ctx.canvas, Math.round(width * density), Math.round(height * density))
+  resize(scene.canvas, ctx.canvas.width * 2, ctx.canvas.height * 2)
+  scene.resetTransform()
+  scene.clearRect(0, 0, scene.canvas.width, scene.canvas.height)
+  scene.setTransform(density, 0, 0, density, ctx.canvas.width, ctx.canvas.height)
+  paint(scene, frame)
+  return draw(ctx, scene.canvas, frame)
+}
+function track(ctx: CanvasRenderingContext2D, { width, node: thumb }: Frame) {
+  const root = thumb.parentElement!
+  const rect = root.getBoundingClientRect(),
+    lens = thumb.getBoundingClientRect()
+  const dx = rect.left + rect.width / 2 - lens.left - lens.width / 2
+  const height = root.offsetHeight
+
+  ctx.fillStyle = getComputedStyle(root, '::before').backgroundColor
+  ctx.beginPath()
+  ctx.roundRect(dx - width / 2, -height / 2, width, height, height / 2)
+  ctx.fill()
+}
+
+function photo(node: HTMLElement, image: HTMLImageElement): Paint {
+  return (ctx) => {
+    const r = image.getBoundingClientRect()
+    const lens = node.getBoundingClientRect()
+    const zoom = Math.max(r.width / image.naturalWidth, r.height / image.naturalHeight)
+    const w = image.naturalWidth * zoom,
+      h = image.naturalHeight * zoom
+    ctx.drawImage(
+      image,
+      r.left - lens.left + (r.width - lens.width - w) / 2,
+      r.top - lens.top + (r.height - lens.height - h) / 2,
+      w,
+      h,
+    )
+  }
+}
+export function refraction(node: HTMLElement, image?: HTMLImageElement) {
+  const ctx = document.createElement('canvas').getContext('2d')
+  const scene = document.createElement('canvas').getContext('2d')
+  if (!ctx || !scene) return () => {}
+  return connect(node, image, ctx, scene)
+}
+function connect(
+  node: HTMLElement,
+  image: HTMLImageElement | undefined,
+  ctx: CanvasRenderingContext2D,
+  scene: CanvasRenderingContext2D,
+) {
+  const paint = image ? photo(node, image) : track
+  const reduce = matchMedia('(forced-colors:active), (prefers-reduced-transparency:reduce)')
+  const canvas = ctx.canvas
+  canvas.ariaHidden = 'true'
+  canvas.className = 'kit-refraction'
+  let frame = 0
+  function refresh() {
+    frame = 0
+    if (!enabled(node, image, reduce)) return canvas.remove()
+    present(node, ctx, scene, paint)
+    if (moving(node, image)) request()
+  }
+  function request() {
+    if (!frame) frame = requestAnimationFrame(refresh)
+  }
+  const release = watch(node, image, request, reduce)
+  request()
+  return () => {
+    release()
+    cancelAnimationFrame(frame)
+    canvas.remove()
+  }
+}
+function enabled(node: HTMLElement, image: HTMLImageElement | undefined, reduce: MediaQueryList) {
+  return !reduce.matches && ready(node, image)
+}
+function moving(node: HTMLElement, image?: HTMLImageElement) {
+  if (image) return false
+  return node
+    .parentElement!.getAnimations({ subtree: true })
+    .some((a) => a instanceof CSSTransition && a.playState === 'running')
+}
+function mountCanvas(node: HTMLElement, canvas: HTMLCanvasElement) {
+  if (!canvas.isConnected) node.prepend(canvas)
+}
+function present(
+  node: HTMLElement,
+  ctx: CanvasRenderingContext2D,
+  scene: CanvasRenderingContext2D,
+  paint: Paint,
+) {
+  try {
+    if (!render(node, ctx, scene, paint)) return ctx.canvas.remove()
+    mountCanvas(node, ctx.canvas)
+  } catch {
+    // Cross-origin images can prevent texture uploads. Leave native backdrop effects in place.
+    ctx.canvas.remove()
+  }
+}
+function watch(
+  node: HTMLElement,
+  image: HTMLImageElement | undefined,
+  request: () => void,
+  reduce: MediaQueryList,
+) {
+  const target = image ? node : node.parentElement!
+  const events = new AbortController()
+  const observer = new MutationObserver(request)
+  observer.observe(target, { attributes: true, attributeFilter: ['style', 'data-pressed', 'data-dragging'] })
+  const size = new ResizeObserver(request)
+  size.observe(node)
+  const options = { signal: events.signal }
+  if (image) {
+    size.observe(image)
+    image.addEventListener('load', request, options)
+  } else target.addEventListener('transitionend', request, options)
+  reduce.addEventListener('change', request, options)
+  return () => {
+    events.abort()
+    observer.disconnect()
+    size.disconnect()
+  }
+}
+function ready(node: HTMLElement, image?: HTMLImageElement) {
+  if (image) return image.naturalWidth > 0
+  return node.parentElement?.hasAttribute('data-pressed')
+}

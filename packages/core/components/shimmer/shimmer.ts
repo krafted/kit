@@ -22,6 +22,8 @@ function sweep(root: HTMLElement, width: number, speed: number) {
     easing: 'linear',
     direction: root.matches(':dir(rtl)') ? 'reverse' : 'normal',
   }
+  // Percentage padding changes WebKit's intrinsic width and retriggers ResizeObserver.
+  mask.style.setProperty('--sweep-inset', half + 'px')
   root.setAttribute('data-shimmer-running', '')
   // Both transforms share the document timeline. The text cancels the mask's motion.
   const frames = [-half, half].map((x) => ({ transform: `translate3d(${x}px, 0, 0)` }))
@@ -41,8 +43,8 @@ export function connectShimmer(root: HTMLElement) {
     stop()
     speed = speedOf(root)
     if (reduced.matches) return
-    const width = root.getBoundingClientRect().width
-    if (width * speed <= 0) return
+    const width = parseFloat(getComputedStyle(root).width)
+    if (!(width * speed > 0)) return
     animations = sweep(root, width, speed)
     animations.forEach((animation) => {
       animation.currentTime = (distance * 1000) / speed

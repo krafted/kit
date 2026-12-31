@@ -80,8 +80,11 @@ function placementTests(mount: Mount) {
       toolbar.dataset.side = 'bottom'
       toolbar.dataset.align = 'start'
       await expect.poll(() => toolbar.dataset.placement).toBe('bottom')
-      expect(parseFloat(toolbar.style.top)).toBeCloseTo(passage.getBoundingClientRect().bottom + 10, 0)
-      expect(parseFloat(toolbar.style.left)).toBeGreaterThanOrEqual(8)
+      expect(parseFloat(getComputedStyle(toolbar).top)).toBeCloseTo(
+        passage.getBoundingClientRect().bottom + 10,
+        0,
+      )
+      expect(parseFloat(getComputedStyle(toolbar).left)).toBeGreaterThanOrEqual(8)
       window.getSelection()?.collapse(passage, 0)
       await expect.poll(open).toBe(false)
     } finally {

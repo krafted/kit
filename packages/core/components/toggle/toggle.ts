@@ -1,5 +1,5 @@
 import '../../theme.css'
-import { connectGlass, glassClass } from '../glass/glass'
+import { connectKnob, glassClass } from '../glass/glass'
 import { classes } from './toggle.gen'
 import './toggle.gen.css'
 
@@ -49,7 +49,7 @@ export function connectToggle(root: HTMLElement) {
   const input = root.querySelector('input')!
   const events = new AbortController()
   const { signal } = events
-  const release = connectGlass(root.querySelector<HTMLElement>('.kit-toggle-thumb')!)
+  const release = connectKnob(root.querySelector<HTMLElement>('.kit-toggle-thumb')!)
   let drag: Drag | undefined
   let suppress = false
   function cancel() {

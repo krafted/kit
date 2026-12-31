@@ -24,7 +24,8 @@ it('moves between adjacent component pages and continues into Utils', () => {
   expect(neighbors('Truncate').next.href).toBe('/docs/turn-trail')
   expect(neighbors('Turn trail').next.href).toBe('/docs/action-feedback')
   expect(neighbors('Action feedback').next.href).toBe('/docs/confirm-action')
-  expect(neighbors('Confirm action').next).toBeUndefined()
+  expect(neighbors('Confirm action').next.href).toBe('/docs/filter-and-sort')
+  expect(neighbors('Filter and sort').next).toBeUndefined()
 })
 
 it('includes the shape, size and variant examples only on Button', () => {

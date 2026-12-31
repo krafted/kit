@@ -1,4 +1,5 @@
 import '../../theme.css'
+import { placePanel } from '../../lib/anchor'
 import {
   horizontal,
   clamp,
@@ -359,19 +360,6 @@ function dismiss(
   window.addEventListener('resize', close, { signal })
 }
 function position(card: HTMLElement, mark: Mark, side: string) {
-  const r = mark.getBoundingClientRect()
-  const w = card.offsetWidth,
-    h = card.offsetHeight
-  let x = r.left + (r.width - w) / 2,
-    y = r.top + (r.height - h) / 2
-  if (side === 'left') x = r.right + 4
-  if (side === 'right') x = r.left - w - 4
-  y = verticalPosition(side, y, r, h)
-  card.style.left = clamp(x, 8, innerWidth - w - 8) + 'px'
-  card.style.top = clamp(y, 8, innerHeight - h - 8) + 'px'
-}
-function verticalPosition(side: string, y: number, r: DOMRect, h: number) {
-  if (side === 'top') return r.bottom + 4
-  if (side === 'bottom') return r.top - h - 4
-  return y
+  const facing = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' } as const
+  placePanel(card, mark, { side: facing[side as keyof typeof facing] ?? 'left', gap: 4 })
 }

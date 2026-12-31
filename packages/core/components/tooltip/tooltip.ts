@@ -1,4 +1,5 @@
 import '../../theme.css'
+import { placePanel, releasePanel } from '../../lib/anchor'
 import { glassClass, glass } from '../glass/glass'
 import { classes as base } from './tooltip.gen'
 import './tooltip.gen.css'
@@ -11,9 +12,6 @@ export type TooltipOptions = { side?: Side; align?: Align; sideOffset?: number; 
 
 let serial = 0
 const reverse = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' } as const
-function limits(n: number, max: number) {
-  return Math.max(8, Math.min(n, max - 8))
-}
 function placement(side: Side, anchor: DOMRect, popup: Size, gap: number) {
   const space = {
     left: anchor.left,
@@ -26,18 +24,16 @@ function placement(side: Side, anchor: DOMRect, popup: Size, gap: number) {
   const other = reverse[side]
   return space[side] >= space[other] ? side : other
 }
-function locate(tip: HTMLElement, anchor: DOMRect, gap: number, align: Align, size: Size) {
-  const { width, height } = size
-  const side = placement((tip.dataset.side as Side) || 'top', anchor, { width, height }, gap)
+function locate(tip: HTMLElement, anchor: HTMLElement | DOMRect, gap: number, align: Align, size: Size) {
+  const rect = anchor instanceof HTMLElement ? anchor.getBoundingClientRect() : anchor
+  const side = placement(preferred(tip), rect, size, gap)
   const ratio = { start: 0, center: 0.5, end: 1 }[align]
   const offset = Number(tip.dataset.alignOffset || 0)
-  const x = anchor.left + (anchor.width - width) * ratio + offset
-  const y = anchor.top + (anchor.height - height) * ratio + offset
-  const horizontal = { left: anchor.left - width - gap, right: anchor.right + gap, top: x, bottom: x }
-  const vertical = { top: anchor.top - height - gap, bottom: anchor.bottom + gap, left: y, right: y }
-  tip.style.setProperty('--tip-x', limits(horizontal[side], innerWidth - width) + 'px')
-  tip.style.setProperty('--tip-y', limits(vertical[side], innerHeight - height) + 'px')
+  placePanel(tip, anchor, { side, align: ratio, gap, offset, size })
   tip.style.setProperty('--tip-origin', reverse[side])
+}
+function preferred(tip: HTMLElement) {
+  return (tip.dataset.side as Side) || 'top'
 }
 function alignment(tip: HTMLElement) {
   return (tip.dataset.align as Align) || 'center'
@@ -45,13 +41,7 @@ function alignment(tip: HTMLElement) {
 function position(tip: HTMLElement, trigger: HTMLElement, size: Size, point?: Point) {
   if (point) return locate(tip, new DOMRect(point.x, point.y, 0, 0), 28, 'center', size)
   const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
-  locate(
-    tip,
-    trigger.getBoundingClientRect(),
-    Number(tip.dataset.sideOffset ?? 6) * scale,
-    alignment(tip),
-    size,
-  )
+  locate(tip, trigger, Number(tip.dataset.sideOffset ?? 6) * scale, alignment(tip), size)
 }
 
 type Handoff = { rect: DOMRect; label: HTMLElement }
@@ -409,6 +399,7 @@ function bind(trigger: HTMLElement, tip: HTMLElement) {
     cleanup()
     transition.reset()
     if (tip.matches(':popover-open')) tip.hidePopover()
+    releasePanel(tip)
   }
   const control = { open, close, transfer }
   listen(trigger, control, controller.signal)

@@ -156,6 +156,8 @@ function shared(component: string) {
     ])
   return Promise.all([
     ...['.ts', '.gen.ts', '.gen.css'].map((ext) => read('lib/' + component + ext, dir + component + ext)),
+    ...lensFiles(component),
+    ...anchorFiles(component),
     ...swipeFiles(component),
     ...searchFiles(component),
     ...edges(component),
@@ -163,9 +165,16 @@ function shared(component: string) {
     ...iconMask(component),
   ])
 }
+function lensFiles(component: string) {
+  return component === 'glass' ? [read('lib/refraction.ts', 'packages/core/lib/refraction.ts')] : []
+}
+function anchorFiles(component: string) {
+  if (!['menu', 'tabs', 'turn-trail', 'tooltip', 'selection-group'].includes(component)) return []
+  return [read('lib/anchor.ts', 'packages/core/lib/anchor.ts')]
+}
 function searchFiles(component: string) {
   if (!['highlight', 'suggestion-menu'].includes(component)) return []
-  const parts = component === 'highlight' ? ['fuzzy'] : ['suggestion-editor', 'suggestion-list']
+  const parts = component === 'highlight' ? ['filter-and-sort'] : ['suggestion-editor', 'suggestion-list']
   return parts.map((name) => read('lib/' + name + '.ts', 'packages/core/lib/' + name + '.ts'))
 }
 function swipeFiles(component: string) {
@@ -211,7 +220,7 @@ async function makeUtility(name: Utility) {
     name,
     title: titles[name],
     type: 'registry:lib',
-    dependencies: [],
+    dependencies: name === 'filter-and-sort' ? ['fuzzysort@^3.1.0'] : [],
     files: [{ ...file, type: 'registry:lib', target: '@lib/' + file.path }],
   }
   await Bun.write('app/public/r/' + name + '.json', JSON.stringify(item))

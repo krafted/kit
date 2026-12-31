@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { Highlight } from '@kit/react/highlight'
 import { Search } from 'lucide-react'
 import { useState } from 'react'
@@ -31,10 +32,11 @@ export function HighlightGuide() {
       </p>
       <h2 id="api-reference">API reference</h2>
       <p>
-        For lists, import <code>filterAndSort</code> from the same module. Call{' '}
-        <code>filterAndSort(items, query)</code> with items that have a string <code>label</code>. Each ranked
-        result includes the original <code>item</code> and its <code>parts</code>. Pass those parts directly
-        to Highlight to skip a second search.
+        For lists, see <Link to="/docs/filter-and-sort">Filter and sort</Link>. You can also import{' '}
+        <code>filterAndSort</code> from the same module. Call <code>filterAndSort(items, query)</code> with
+        items that have a string <code>label</code>. Each ranked result includes the original{' '}
+        <code>item</code> and its <code>parts</code>. Pass those parts directly to Highlight to skip a second
+        search.
       </p>
       <h2 id="accessibility">Accessibility</h2>
       <p>

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { filterAndSort, highlightParts } from './fuzzy'
+import { filterAndSort, highlightParts } from './filter-and-sort'
 it('ranks, highlights and keeps the original items', () => {
   const items = [{ label: 'Project notes' }, { label: 'Design' }, { label: 'PRJ' }]
   const results = filterAndSort(items, 'prj')
