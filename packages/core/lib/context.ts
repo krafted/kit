@@ -32,7 +32,7 @@ export function contextRing(data: ContextUsage) {
     const start = end
     end = Math.min(360, start + (amount(s.tokens) / capacity) * 360)
     const gap = Math.min(5, (end - start) * 0.15)
-    const color = warning ? 'var(--destructive, #f54d52)' : paint(s, i)
+    const color = warning ? 'var(--context-warning)' : paint(s, i)
     return `${color} ${start}deg ${end - gap}deg, transparent ${end - gap}deg ${end}deg`
   })
   arcs.push('color-mix(in srgb,currentColor 18%,transparent) ' + end + 'deg 360deg')

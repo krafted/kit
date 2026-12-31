@@ -1,6 +1,10 @@
 kit-composer-context {
   display: contents;
 }
+.ak-context,
+.ak-context-panel {
+  --context-warning: light-dark(#be123c, #fb7185);
+}
 .ak-bar .ak-context {
   display: grid;
   place-items: center;
@@ -43,7 +47,7 @@ kit-composer-context {
   margin-inline-start: auto;
 }
 .ak-context-panel [data-warning] span:first-child {
-  color: var(--destructive, #f54d52);
+  color: var(--context-warning);
 }
 .ak-context-panel .ak-budget {
   padding: 0;

@@ -12,9 +12,9 @@ const usage = {
 }
 it('compares the full usage against the configured threshold', () => {
   expect(contextLabel(usage)).toContain('89%')
-  expect(contextRing(usage)).not.toContain('--destructive')
-  expect(contextRing({ ...usage, warningAt: 0.89 })).toContain('--destructive')
-  expect(contextRing({ ...usage, capacity: 90 })).toContain('--destructive')
+  expect(contextRing(usage)).not.toContain('--context-warning')
+  expect(contextRing({ ...usage, warningAt: 0.89 })).toContain('--context-warning')
+  expect(contextRing({ ...usage, capacity: 90 })).toContain('--context-warning')
 })
 it('opens a glass breakdown and links focus to the corresponding segment', async () => {
   const form = document.body.appendChild(document.createElement('form'))
