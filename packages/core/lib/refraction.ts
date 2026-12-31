@@ -15,6 +15,7 @@ uniform float radius;
 uniform float density;
 uniform float knob;
 uniform float frost;
+uniform float sheen;
 out vec4 color;
 
 vec4 sampleAt(vec2 p){
@@ -45,7 +46,7 @@ void main(){
   float distanceToRim=abs(depth-1.);
   float highlight=exp(-1.9*distanceToRim);
   float soft=exp(-distanceToRim*distanceToRim*1.75);
-  float glint=pow(light,6.)*mix(.32*soft,.50*highlight,knob);
+  float glint=sheen*pow(light,6.)*mix(.32*soft,.50*highlight,knob);
   float shade=.20*rim*(1.-light)+.18*exp(-depth*.24)*max(0.,-normal.y);
   shade+=knob*.18*smoothstep(-.5, .55, -normal.y)*exp(-abs(edge-.52)*5.);
   shade+=knob*.15*exp(-edge*5.);
@@ -91,6 +92,7 @@ function init() {
     density: uniform('density'),
     knob: uniform('knob'),
     frost: uniform('frost'),
+    sheen: uniform('sheen'),
   }
 }
 // One GPU context for all instances. Each visible lens retains its own last frame.
@@ -106,6 +108,7 @@ type Frame = {
   dy: number
   knob: boolean
   frost: number
+  sheen: number
 }
 type Paint = ((ctx: CanvasRenderingContext2D, frame: Frame) => void) & { cache?: boolean }
 // Only the last uploaded texture is resident in the shared WebGL context.
@@ -158,6 +161,7 @@ function draw(ctx: CanvasRenderingContext2D, texture: HTMLCanvasElement, frame: 
   gl.uniform1f(pipeline.radius, radius)
   gl.uniform1f(pipeline.knob, Number(knob))
   gl.uniform1f(pipeline.frost, frost)
+  gl.uniform1f(pipeline.sheen, frame.sheen)
   gl.uniform1f(pipeline.density, density)
   gl.uniform2f(pipeline.shift, frame.dx, frame.dy)
   if (!frame.reuse) upload(gl, texture, frost)
@@ -194,7 +198,8 @@ function dimensions(node: HTMLElement, knob: boolean) {
     densityLimit(node, width, height),
     1024 / Math.max(width, height),
   )
-  return { node, width, height, radius, density, knob, frost, reuse: false, dx: 0, dy: 0 }
+  const sheen = Number(style.getPropertyValue('--glass-sheen'))
+  return { node, width, height, radius, density, knob, frost, sheen, reuse: false, dx: 0, dy: 0 }
 }
 function render(
   node: HTMLElement,

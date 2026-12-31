@@ -1,7 +1,15 @@
 /* Generated from glass.stylex.ts by bun styles */
 .kit-glass {
+  --glass-sheen: 1;
   background: var(--popover);
   box-shadow: var(--glass-shadow);
+}
+/* Embedded fields need less reflected light than floating surfaces. */
+.kit-glass:is(.ak-box, [data-command]) {
+  --glass-sheen: 0.16;
+  box-shadow:
+    inset 0 0 0 1px light-dark(#0000000a, #ffffff0d),
+    0 3px 10px -5px #0003;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .kit-glass {

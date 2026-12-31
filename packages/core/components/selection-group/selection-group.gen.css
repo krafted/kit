@@ -1,9 +1,14 @@
 /* Generated from selection-group.stylex.ts by bun styles */
+[data-selection-toolbar] {
+  --selection-inset: 4px;
+  --selection-action-radius: calc(var(--radius-lg) + 2px);
+}
 [data-selection-toolbar]:popover-open {
   display: flex;
   align-items: stretch;
 }
 [data-selection-toolbar] button {
+  --radius-md: var(--selection-action-radius);
   position: relative;
   outline-offset: -3px !important;
 }
@@ -28,6 +33,9 @@
   flex: none;
 }
 @media (pointer: coarse) {
+  [data-selection-toolbar] {
+    --selection-action-radius: calc(var(--radius-lg) + 6px);
+  }
   [data-selection-toolbar] button {
     min-height: 40px;
   }
@@ -53,8 +61,8 @@
 }
 .x1anvkwx{inset:auto}
 .x1ghz6dp{margin:0}
-.xfawy5m{padding:4px}
-.x1xdc2u9:not(#\#){border-radius:calc(var(--radius-lg) + 1px)}
+.xu4yzhi{padding:var(--selection-inset)}
+.x5gjm7i:not(#\#){border-radius:calc(var(--selection-action-radius) + var(--selection-inset))}
 .x1y0btm7:not(#\#){border-style:solid}
 .xc342km:not(#\#){border-width:0}
 .x9f619:not(#\#):not(#\#){box-sizing:border-box}
