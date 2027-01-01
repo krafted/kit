@@ -8,7 +8,7 @@ export function companion(component: string) {
     'suggestion-menu': ['composer', 'glass', 'kbd', 'highlight', 'popover'],
     command: ['badge', 'kbd', 'glass', 'highlight'],
     composer: ['glass', 'kbd', 'popover'],
-    slider: ['glass'],
+    slider: ['tooltip', 'glass'],
     toggle: ['glass'],
     tabs: ['truncate', 'tooltip', 'glass'],
     truncate: ['tooltip', 'glass'],

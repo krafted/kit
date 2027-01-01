@@ -6,6 +6,7 @@ function modelValue(value: number | undefined, fallback: unknown) {
 export const Slider = defineComponent({
   inheritAttrs: false,
   props: {
+    tooltip: Boolean,
     variant: { type: String as PropType<'default' | 'scrubber'>, default: 'default' },
     size: { type: String as PropType<SliderSize>, default: 'md' },
     stops: Array as PropType<readonly number[]>,
@@ -28,6 +29,7 @@ export const Slider = defineComponent({
           ref: root,
           class: [sliderClass, cls],
           style,
+          'data-value-tooltip': String(props.tooltip),
           'data-variant': props.variant,
           'data-size': props.size,
           'data-stops': props.stops?.join(','),

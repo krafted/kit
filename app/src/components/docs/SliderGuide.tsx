@@ -9,12 +9,14 @@ export function SliderPreview() {
   const [variant, select] = useState<'default' | 'scrubber'>('default')
   const [size, resize] = useState<'sm' | 'md' | 'lg'>('md')
   const [state, change] = useState<'enabled' | 'disabled'>('enabled')
+  const [tooltip, hint] = useState<'on' | 'off'>('on')
   const [stops, mark] = useState<'on' | 'off'>('on')
   return (
     <div className="slider-example">
       <div className="slider-sample">
         <Example>
           <Slider
+            tooltip={tooltip === 'on'}
             variant={variant}
             aria-label="Playback position"
             size={size}
@@ -27,6 +29,7 @@ export function SliderPreview() {
         <Choice label="Variant" options={['default', 'scrubber'] as const} value={variant} change={select} />
         <Choice label="Size" options={['sm', 'md', 'lg'] as const} value={size} change={resize} />
         <Choice label="Stops" options={['on', 'off'] as const} value={stops} change={mark} />
+        <Choice label="Tooltip" options={['on', 'off'] as const} value={tooltip} change={hint} />
         <Choice label="State" options={['enabled', 'disabled'] as const} value={state} change={change} />
       </PreviewControls>
     </div>
@@ -45,6 +48,11 @@ export function SliderGuide() {
         Use <code>variant="scrubber"</code> for playback or volume. The rail expands while pressed and uses
         the surrounding text color. Use the default thumb for settings where the handle helps people discover
         the control.
+      </p>
+      <p>
+        Enable <code>tooltip</code> to follow the value while dragging or adjusting with the keyboard. It
+        shows the number or your live <code>aria-valuetext</code> for a formatted value like a timestamp.
+        Escape dismisses it.
       </p>
       <ApiReference component="slider" />
       <p>

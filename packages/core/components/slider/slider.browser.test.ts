@@ -72,3 +72,18 @@ it('scrubs without a thumb and retains native keyboard input and a stable hit ar
   root.dataset.variant = 'default'
   expect(thumb.offsetWidth).toBeGreaterThan(0)
 })
+it('opts into value hints and follows the accessible value until dismissed', async () => {
+  const { input, root } = mount()
+  const hint = () => document.querySelector('[data-value-tip]:popover-open')?.textContent
+  input.focus()
+  await userEvent.keyboard('{ArrowRight}')
+  expect(hint()).toBeUndefined()
+  root.dataset.valueTooltip = 'true'
+  await userEvent.keyboard('{ArrowRight}')
+  expect(hint()).toBe('30')
+  input.setAttribute('aria-valuetext', '0:30')
+  await expect.poll(hint).toBe('0:30')
+  await userEvent.keyboard('{Escape}')
+  expect(hint()).toBeUndefined()
+  expect(document.activeElement).toBe(input)
+})

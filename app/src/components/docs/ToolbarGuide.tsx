@@ -90,7 +90,7 @@ function useCapture() {
 }
 const playback = (
   <>
-    {hint(<Slider variant="scrubber" size="sm" aria-label="Playback position" />)}
+    <Slider tooltip variant="scrubber" size="sm" aria-label="Playback position" />
     <Toolbar.Separator />
     {hint(
       <select aria-label="Playback speed">
@@ -163,9 +163,10 @@ export function ToolbarGuide() {
       <h2 id="accessibility">Accessibility</h2>
       <p>
         Name the toolbar and each icon button. Wrap individual actions in <code>Tooltip.Root</code> to show
-        their labels on hover and keyboard focus. Use Left and Right to move between actions, or Up and Down
-        in a vertical toolbar. Home and End move to the first and last available action. Tab reaches embedded
-        fields and segmented controls, which keep their own arrow keys.
+        their labels on hover, keyboard focus or a touch hold. A short tap still activates the button. Use
+        Left and Right to move between actions, or Up and Down in a vertical toolbar. Home and End move to the
+        first and last available action. Tab reaches embedded fields and segmented controls, which keep their
+        own arrow keys.
       </p>
     </>
   )

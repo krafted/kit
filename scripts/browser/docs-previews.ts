@@ -216,6 +216,20 @@ async function pullDown(page: Page, y: number, dy: number, during?: () => Promis
   await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await session.detach()
 }
+async function holdZoom(page: Page) {
+  const zoom = page.getByRole('button', { name: 'Zoom in', exact: true })
+  const rect = await zoom.boundingBox()
+  assert.ok(rect)
+  const session = await page.context().newCDPSession(page)
+  const touchPoints = [{ x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }]
+  const tip = page.locator('[data-kit-tip]:popover-open').filter({ hasText: 'Zoom in' })
+  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints })
+  await tip.waitFor()
+  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await session.detach()
+  await tip.waitFor({ state: 'detached' })
+  assert.equal(await page.getByRole('button', { name: 'Reset zoom' }).textContent(), '100%')
+}
 async function touchToolbar() {
   const page = await browser.newPage({
     viewport: { width: 340, height: 700 },
@@ -227,6 +241,7 @@ async function touchToolbar() {
     await page.goto(server.url + 'docs/toolbar')
     const bar = page.getByRole('toolbar', { name: 'Canvas tools' })
     await page.locator('[data-api-framework=react] table').first().waitFor({ state: 'attached' })
+    await holdZoom(page)
     await bar.getByRole('button', { name: 'Zoom in' }).tap()
     await bar.getByText('125%').waitFor()
     assert.ok(await bar.evaluate((el) => el.scrollWidth <= el.clientWidth))
@@ -272,13 +287,27 @@ const checks: Record<string, (page: Page) => Promise<void>> = {
       await rail.evaluate((el) => getComputedStyle(el).getPropertyValue('--slider-progress')),
       '0.01',
     )
+    const tip = page.locator('[data-value-tip]:popover-open')
+    await tip.filter({ hasText: /^1$/ }).waitFor()
+    await input.press('Escape')
+    await tip.waitFor({ state: 'detached' })
     await page.getByRole('button', { name: 'Variant default' }).click()
     await page.getByRole('menuitemradio', { name: 'Scrubber' }).click()
     await rail.locator('.kit-slider-thumb').waitFor({ state: 'hidden' })
     await input.hover()
     await page.mouse.down()
     await page.locator('.kit-slider[data-pressed]').waitFor()
+    const rect = await input.boundingBox()
+    assert.ok(rect)
+    const x = rect.x + rect.width * 0.75
+    await page.mouse.move(x, rect.y + rect.height / 2)
+    await tip.filter({ hasText: /^75$/ }).waitFor()
+    await page.waitForFunction((x) => {
+      const box = document.querySelector('[data-value-tip]:popover-open')!.getBoundingClientRect()
+      return Math.abs(box.x + box.width / 2 - x) < 3
+    }, x)
     await page.mouse.up()
+    await tip.waitFor({ state: 'detached' })
     await input.press('End')
     assert.equal(await input.inputValue(), '100')
   },

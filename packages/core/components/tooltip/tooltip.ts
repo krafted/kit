@@ -45,7 +45,7 @@ function position(tip: HTMLElement, trigger: HTMLElement, size: Size, point?: Po
   locate(tip, trigger, Number(tip.dataset.sideOffset ?? 6) * scale, alignment(tip), size)
 }
 
-type Control = { transfer: () => Handoff; open: (point?: Point) => void; close: () => void }
+type Control = { manual?: boolean; transfer: () => Handoff; open: (point?: Point) => void; close: () => void }
 const triggers = new Map<Element, Control>()
 let current: Control | undefined
 let stop: AbortController | undefined
@@ -66,7 +66,56 @@ function describe(trigger: HTMLElement, tip: HTMLElement) {
     else trigger.removeAttribute('aria-describedby')
   }
 }
+function toolbarHold(trigger: HTMLElement, c: Control, signal: AbortSignal) {
+  if (!trigger.matches('.kit-toolbar button')) return
+  let timer = 0
+  let held = false
+  let start: PointerEvent
+  trigger.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!timer) return
+      if (Math.hypot(start.clientX - e.clientX, start.clientY - e.clientY) > 9) end()
+    },
+    { signal },
+  )
+  function end() {
+    clearTimeout(timer)
+    timer = 0
+    if (held) c.close()
+  }
+  trigger.addEventListener(
+    'pointerdown',
+    (e) => {
+      held = false
+      if (e.pointerType !== 'touch' || !e.isPrimary) return
+      start = e
+      timer = window.setTimeout(() => {
+        held = true
+        c.open({ x: e.clientX, y: e.clientY - 14 })
+      }, 420)
+    },
+    { signal },
+  )
+  trigger.addEventListener('pointerup', end, { signal })
+  trigger.addEventListener('pointercancel', end, { signal })
+  trigger.addEventListener(
+    'click',
+    (e) => {
+      if (!held || e.detail === 0) return
+      held = false
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    },
+    { capture: true, signal },
+  )
+  signal.addEventListener('abort', end)
+}
+function closeTouch() {
+  if (current && !current.manual) current.close()
+}
 function listen(trigger: HTMLElement, c: Control, signal: AbortSignal) {
+  toolbarHold(trigger, c, signal)
   trigger.dataset.kitTipTrigger = ''
   trigger.addEventListener(
     'pointerover',
@@ -88,7 +137,7 @@ function listen(trigger: HTMLElement, c: Control, signal: AbortSignal) {
   trigger.addEventListener('blur', c.close, { signal })
   if (trigger.matches('a')) trigger.addEventListener('pointerdown', c.close, { signal })
   triggers.set(trigger, c)
-  stop ??= watchTouch(closest, () => current?.close())
+  stop ??= watchTouch(closest, closeTouch)
   signal.addEventListener('abort', () => {
     delete trigger.dataset.kitTipTrigger
     triggers.delete(trigger)
@@ -135,7 +184,7 @@ function whileOpen(
 ) {
   const controller = new AbortController()
   const { signal } = controller
-  hoverBridge(trigger, tip, close, signal)
+  if (!tip.hasAttribute('data-value-tip')) hoverBridge(trigger, tip, close, signal)
   popover(trigger)?.addEventListener('beforetoggle', hold, { signal })
   const resize = new ResizeObserver(layout)
   resize.observe(trigger)
@@ -241,7 +290,7 @@ function popupGuard(trigger: HTMLElement, dismiss: () => void, signal: AbortSign
 function previousTip() {
   return current?.transfer()
 }
-function bind(trigger: HTMLElement, tip: HTMLElement) {
+function bind(trigger: HTMLElement, tip: HTMLElement, manual?: boolean) {
   const controller = new AbortController()
   const transition = motion(tip, trigger)
   const restore = tip.ariaHidden === 'true' ? () => {} : describe(trigger, tip)
@@ -281,13 +330,14 @@ function bind(trigger: HTMLElement, tip: HTMLElement) {
     if (tip.matches(':popover-open')) tip.hidePopover()
     releasePanel(tip)
   }
-  const control = { open, close, transfer }
-  listen(trigger, control, controller.signal)
-  return () => {
+  const control = { open, close, transfer, manual }
+  if (!manual) listen(trigger, control, controller.signal)
+  function release() {
     close()
     restore()
     controller.abort()
   }
+  return { open, close, release, isOpen: () => current === control }
 }
 function triggerFor(tip: HTMLElement) {
   const host = tip.previousElementSibling
@@ -306,7 +356,7 @@ export function connectTooltip(root: HTMLElement) {
     const tip = root.querySelector<HTMLElement>(':scope > [data-kit-tip]')
     if (!tip) return
     const trigger = triggerFor(tip)
-    if (trigger instanceof HTMLElement) release = bind(trigger, tip)
+    if (trigger instanceof HTMLElement) release = bind(trigger, tip).release
   }
   const observer = new MutationObserver(sync)
   observer.observe(root, { childList: true })
@@ -318,7 +368,7 @@ export function connectTooltip(root: HTMLElement) {
 }
 
 // The trigger already exposes the full text to assistive technology.
-export function textTooltip(trigger: HTMLElement, text: string) {
+export function textTooltip(trigger: HTMLElement, text: string, manual = false) {
   const tip = document.createElement('span')
   tip.className = classes.content
   tip.dataset.kitTip = ''
@@ -330,13 +380,17 @@ export function textTooltip(trigger: HTMLElement, text: string) {
   label.textContent = text
   tip.append(label)
   document.body.append(tip)
-  const release = bind(trigger, tip)
+  if (manual) tip.dataset.valueTip = ''
+  const control = bind(trigger, tip, manual)
   return {
+    isOpen: control.isOpen,
+    open: control.open,
+    close: control.close,
     update(value: string) {
       if (label.textContent !== value) label.textContent = value
     },
     release() {
-      release()
+      control.release()
       tip.remove()
     },
   }

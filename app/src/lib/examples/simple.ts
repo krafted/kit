@@ -80,6 +80,7 @@ function menuRoot(e: Example, type: string, root: string, status: string) {
 }
 function slider(e: Example) {
   return e.tag('Slider', {
+    tooltip: e.options.Tooltip !== 'off',
     variant: e.options.Variant,
     'aria-label': 'Playback position',
     size: e.options.Size,
