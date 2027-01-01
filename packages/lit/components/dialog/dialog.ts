@@ -40,7 +40,10 @@ export class KitDialogTrigger extends LightElement {
 }
 export class KitDialogContent extends LightElement {
   protected render() {
-    return html`<dialog data-dialog-content=""><div data-dialog-grip="" aria-hidden="true"></div></dialog>`
+    return html`<dialog data-dialog-content="">
+      <div data-dialog-grip="" aria-hidden="true"></div>
+      <div data-dialog-edge="" aria-hidden="true"></div>
+    </dialog>`
   }
   protected firstUpdated() {
     this.transparent()

@@ -27,6 +27,7 @@ const Content = defineComponent({
     return () =>
       h('dialog', { 'data-dialog-content': '' }, [
         h('div', { 'data-dialog-grip': '', 'aria-hidden': 'true' }),
+        h('div', { 'data-dialog-edge': '', 'aria-hidden': 'true' }),
         slots.default?.(),
       ])
   },

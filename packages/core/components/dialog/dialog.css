@@ -85,6 +85,19 @@ html:has([data-dialog-content]:modal) {
   margin: 6px 0 20px;
   color: var(--muted-foreground);
 }
+/* Safari samples fixed elements near the viewport edge. A hit on the native
+   dialog itself can sample its dimmed ::backdrop instead of the sheet. */
+[data-dialog-edge] {
+  display: none;
+  position: fixed;
+  inset: auto 0 0;
+  max-width: 40rem;
+  margin-inline: auto;
+  /* WebKit discounts borders and strips up to 10px high. */
+  height: 12px;
+  background-color: inherit;
+  z-index: 1;
+}
 [data-dialog-grip] {
   display: none;
   position: sticky;
@@ -146,6 +159,11 @@ html:has([data-dialog-content]:modal) {
 }
 /* Extend the surface behind Safari's toolbar without growing the scrollable dialog.
    Keep the resting sheet fixed to the viewport without a transformed layer. */
+[data-dialog][data-presentation='sheet'][data-size='full']
+  [data-dialog-content][open]:not([data-dragging])
+  > [data-dialog-edge] {
+  display: block;
+}
 [data-dialog][data-presentation='sheet'][data-size='full'] [data-dialog-content] {
   border-bottom: 0;
   box-shadow:
@@ -174,6 +192,11 @@ html:has([data-dialog-content]:modal) {
       var(--sheet-bottom-radius, var(--sheet-radius));
     padding-top: var(--dialog-pad);
     padding-bottom: max(var(--dialog-pad), env(safe-area-inset-bottom));
+  }
+  [data-dialog][data-presentation='auto'][data-size='full']
+    [data-dialog-content][open]:not([data-dragging])
+    > [data-dialog-edge] {
+    display: block;
   }
   [data-dialog][data-presentation='auto'][data-size='full'] [data-dialog-content] {
     border-bottom: 0;

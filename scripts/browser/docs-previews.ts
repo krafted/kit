@@ -218,6 +218,16 @@ async function fullSheet(page: Page) {
 }
 async function checkBottomEdge(page: Page) {
   const panel = page.locator('dialog:modal')
+  // WebKit samples the bottom midpoint 4px inside the viewport.
+  const sampled = await panel.evaluate((el) => {
+    const edge = document.elementFromPoint(innerWidth / 2, innerHeight - 4)!
+    return [
+      edge.matches('[data-dialog-edge]') && edge.clientHeight > 10,
+      getComputedStyle(edge).position,
+      getComputedStyle(edge).backgroundColor === getComputedStyle(el).backgroundColor,
+    ]
+  })
+  assert.deepEqual(sampled, [true, 'fixed', true])
   // Simulate browser chrome outside the visible area. Only the paint should extend below it.
   await panel.evaluate((el) => el.style.setProperty('--dialog-height', '760px'))
   const visible = await panel.boundingBox()
