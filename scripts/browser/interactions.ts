@@ -10,6 +10,12 @@ const focus: Action = async (target, page) => {
   await target.focus()
   assert.ok(await target.evaluate((el) => el.matches(':focus-visible')))
 }
+// Capture the changed toolbar value after the transient pointer tooltip closes.
+const toolbarAction: Action = async (target, page) => {
+  await target.click()
+  await page.mouse.move(0, 0)
+  await page.locator('[role=tooltip]:popover-open').first().waitFor({ state: 'hidden' })
+}
 const press =
   (key: string): Action =>
   async (target) =>
@@ -98,8 +104,13 @@ const scenarios: Record<string, Step[]> = {
   ],
   glass: [['moved', 'button', press('ArrowRight')]],
   toolbar: [
-    ['zoom', 'button[aria-label="Zoom in"]', click],
-    ['grid', 'button[aria-label=Grid]', click],
+    [
+      'zoom',
+      'button[aria-label="Zoom in"]',
+      toolbarAction,
+      'button[aria-label="Reset zoom"]:has-text("125%")',
+    ],
+    ['grid', 'button[aria-label=Grid]', toolbarAction, 'button[aria-label=Grid][aria-pressed=true]'],
   ],
   popover: [['open', 'button', click, '[data-kit-popover]:popover-open']],
   tooltip: [['open', 'button', hover, '[role=tooltip]:popover-open']],
