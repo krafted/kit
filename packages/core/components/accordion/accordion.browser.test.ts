@@ -47,3 +47,14 @@ it('can change modes and keep several sections open', async () => {
   root.dataset.accordion = 'single'
   await expect.poll(() => [a, c].filter((item) => item.open)).toHaveLength(1)
 })
+it('keeps the closing body visible during collapse and separates adjacent items only', async () => {
+  const [first, , last] = mount()
+  expect(getComputedStyle(first).borderBottomWidth).toBe('1px')
+  expect(getComputedStyle(last).borderBottomWidth).toBe('0px')
+  const expanded = first.offsetHeight
+  first.open = false
+  await expect.poll(() => first.offsetHeight, { interval: 10 }).toBeLessThan(expanded)
+  expect(first.offsetHeight).toBeGreaterThan(last.offsetHeight + 1)
+  expect(getComputedStyle(first.querySelector('[data-accordion-body]')!).visibility).toBe('visible')
+  await expect.poll(() => first.offsetHeight).toBe(last.offsetHeight + 1)
+})
