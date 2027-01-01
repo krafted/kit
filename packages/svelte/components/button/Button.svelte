@@ -3,8 +3,18 @@
   import { buttonVariants, variantOf, isBlocked, busyProps, type ButtonOptions } from '@kit/core/button'
   type Props = ButtonOptions &
     ((HTMLButtonAttributes & { href?: never }) | (HTMLAnchorAttributes & { href: string }))
-  let { variant, shape, size, loading, disabled, children, class: custom, ...rest }: Props = $props()
-  const options = $derived({ variant, shape, size, loading, disabled })
+  let {
+    material,
+    variant,
+    shape,
+    size,
+    loading,
+    disabled,
+    children,
+    class: custom,
+    ...rest
+  }: Props = $props()
+  const options = $derived({ material, variant, shape, size, loading, disabled })
   const blocked = $derived(isBlocked(options))
   const shared = $derived({
     'data-slot': 'button',

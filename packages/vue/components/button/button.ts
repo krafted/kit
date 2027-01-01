@@ -2,6 +2,7 @@ import { defineComponent, h, type PropType } from 'vue'
 import { variantOf, buttonVariants, isBlocked, busyProps, type ButtonOptions } from '@kit/core/button'
 export { buttonVariants }
 export const buttonProps = {
+  material: String as PropType<ButtonOptions['material']>,
   variant: String as PropType<ButtonOptions['variant']>,
   shape: String as PropType<ButtonOptions['shape']>,
   size: String as PropType<ButtonOptions['size']>,

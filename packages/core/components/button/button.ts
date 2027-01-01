@@ -2,6 +2,7 @@ import '../../theme.css'
 import { classes } from './button.gen'
 import './button.gen.css'
 export type ButtonOptions = {
+  material?: 'flat' | 'glass'
   variant?: 'ghost' | 'outline' | 'secondary' | 'primary' | 'destructive'
   shape?: 'circle' | 'squircle' | 'square' | 'rectangle' | 'pill'
   size?: 'sm' | 'md' | 'lg'
@@ -16,6 +17,7 @@ export function buttonVariants(props: ButtonOptions & { className?: string } = {
     classes[shapeOf(props)],
     classes[sizeOf(props)],
     disabled && classes.disabled,
+    materialClass(props),
     loadingClass(props),
     className,
   ]
@@ -27,6 +29,10 @@ export const variantOf = (p: ButtonOptions) => p.variant ?? 'primary'
 const sizeOf = (p: ButtonOptions) => p.size ?? 'md'
 const shapeOf = (p: ButtonOptions) => p.shape ?? 'rectangle'
 
+function materialClass(p: ButtonOptions) {
+  if (p.material !== 'glass') return
+  return 'kit-button-glass kit-button-glass-' + variantOf(p)
+}
 function loadingClass(props: ButtonOptions) {
   return props.loading && 'kit-button-loading'
 }

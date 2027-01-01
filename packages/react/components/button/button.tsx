@@ -9,6 +9,7 @@ export type ButtonProps = ButtonOptions & { asChild?: boolean } & (Native | Link
 
 export function Button({
   variant,
+  material,
   size,
   shape,
   disabled,
@@ -22,7 +23,7 @@ export function Button({
     ...busyProps(loading),
     'data-slot': 'button',
     'data-variant': variantOf({ variant }),
-    className: buttonVariants({ variant, size, shape, disabled, loading, className }),
+    className: buttonVariants({ material, variant, size, shape, disabled, loading, className }),
   }
   if (asChild) return buttonChild({ ...rest, ...attrs, inert: blocked, 'aria-disabled': blocked })
   return renderButton(rest, attrs, blocked)

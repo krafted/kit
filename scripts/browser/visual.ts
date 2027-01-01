@@ -154,12 +154,25 @@ async function ready(key: string, value: string) {
   )
 }
 async function nested(key: string, value: string) {
+  if (key + '-' + value === 'slider-Scrubber') return scrub()
   if (key === 'dialog') return openDialog(value)
   await nestedControls(key, value)
 }
 async function nestedControls(key: string, value: string) {
   if (key === 'truncate') await settings('ellipsis', 1)
   if (key + '-' + value === 'composer-On') await strip()
+}
+async function scrub() {
+  await Promise.all(
+    pages.map(async (page) => {
+      const range = page.locator('article .example input[type=range]').first()
+      await range.hover()
+      await page.mouse.down()
+      await page.locator('.kit-slider[data-variant="scrubber"][data-pressed]').waitFor()
+    }),
+  )
+  await snapshot('slider-scrubbing')
+  await Promise.all(pages.map((page) => page.mouse.up()))
 }
 async function openDialog(value: string) {
   const triggers = pages.map((p) => p.locator('article [data-dialog-trigger]').first())

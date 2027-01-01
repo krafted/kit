@@ -8,7 +8,16 @@ export type ButtonProps = ButtonOptions &
     | (JSX.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
   )
 export function Button(props: ButtonProps) {
-  const [p, rest] = splitProps(props, ['variant', 'shape', 'size', 'class', 'href', 'disabled', 'loading'])
+  const [p, rest] = splitProps(props, [
+    'material',
+    'variant',
+    'shape',
+    'size',
+    'class',
+    'href',
+    'disabled',
+    'loading',
+  ])
   const link = () => p.href !== undefined
   return (
     <Dynamic

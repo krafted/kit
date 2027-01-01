@@ -7,8 +7,8 @@ export type ButtonProps = ButtonOptions &
   }
 export function Button(h: Handle<ButtonProps>) {
   return () => {
-    const { class: cls, variant, shape, size, loading, disabled, onClick, ...props } = h.props
-    const options = { variant, shape, size, loading, disabled }
+    const { class: cls, material, variant, shape, size, loading, disabled, onClick, ...props } = h.props
+    const options = { material, variant, shape, size, loading, disabled }
     const blocked = isBlocked(options)
     const attrs = {
       'data-slot': 'button',

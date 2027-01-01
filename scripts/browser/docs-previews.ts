@@ -272,6 +272,15 @@ const checks: Record<string, (page: Page) => Promise<void>> = {
       await rail.evaluate((el) => getComputedStyle(el).getPropertyValue('--slider-progress')),
       '0.01',
     )
+    await page.getByRole('button', { name: 'Variant default' }).click()
+    await page.getByRole('menuitemradio', { name: 'Scrubber' }).click()
+    await rail.locator('.kit-slider-thumb').waitFor({ state: 'hidden' })
+    await input.hover()
+    await page.mouse.down()
+    await page.locator('.kit-slider[data-pressed]').waitFor()
+    await page.mouse.up()
+    await input.press('End')
+    assert.equal(await input.inputValue(), '100')
   },
   async toggle(page) {
     const sample = page.locator('article .example label').first()
@@ -281,6 +290,9 @@ const checks: Record<string, (page: Page) => Promise<void>> = {
     assert.ok(!(await input.isChecked()))
   },
   async button(page) {
+    await page.getByRole('button', { name: 'Material flat' }).click()
+    await page.getByRole('menuitemradio', { name: 'Glass' }).click()
+    await page.locator('article .example button.kit-button-glass').first().waitFor()
     await page.locator('article .example button:has-text("Send")').first().click()
     await page.locator('article .example button:has-text("Sent")').first().waitFor()
   },

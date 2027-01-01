@@ -5,6 +5,7 @@ import { connectSlider, sliderClass, thumbClass, type SliderSize } from '@kit/co
 export class KitSlider extends LightElement {
   static properties = {
     size: {},
+    variant: {},
     disabled: { type: Boolean },
     min: { type: Number },
     max: { type: Number },
@@ -16,6 +17,7 @@ export class KitSlider extends LightElement {
     value: { type: Number },
   }
   declare size?: SliderSize
+  declare variant?: 'default' | 'scrubber'
   declare disabled?: boolean
   declare min?: number
   declare max?: number
@@ -37,6 +39,7 @@ export class KitSlider extends LightElement {
       class=${sliderClass}
       data-stops=${ifDefined(this.stops?.join(','))}
       data-value=${ifDefined(this.value)}
+      data-variant=${ifDefined(this.variant)}
       data-size=${this.size ?? 'md'}
     >
       <input

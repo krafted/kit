@@ -41,17 +41,23 @@ function press(input: HTMLInputElement, root: HTMLElement, signal: AbortSignal) 
 }
 export function connectSlider(root: HTMLElement) {
   const input = root.querySelector('input')!
-  const release = connectKnob(root.querySelector<HTMLElement>('.kit-slider-thumb')!)
+  let release: (() => void) | undefined
   const events = new AbortController()
   const { signal } = events
   const update = () =>
     root.style.setProperty('--slider-progress', String(fraction(input, input.valueAsNumber)))
+  function clearLens() {
+    release?.()
+    release = undefined
+  }
   const refresh = () => {
     update()
+    if (root.dataset.variant === 'scrubber') clearLens()
+    else release ??= connectKnob(root.querySelector<HTMLElement>('.kit-slider-thumb')!)
     marks(root, input)
   }
   const observer = new MutationObserver(refresh)
-  observer.observe(root, { attributes: true, attributeFilter: ['data-stops'] })
+  observer.observe(root, { attributes: true, attributeFilter: ['data-stops', 'data-variant'] })
   observer.observe(input, { attributes: true, attributeFilter: ['min', 'max', 'step'] })
   const value = new MutationObserver(update)
   value.observe(root, { attributes: true, attributeFilter: ['data-value'] })
@@ -65,6 +71,6 @@ export function connectSlider(root: HTMLElement) {
     events.abort()
     observer.disconnect()
     value.disconnect()
-    release()
+    clearLens()
   }
 }

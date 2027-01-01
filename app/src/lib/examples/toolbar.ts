@@ -113,7 +113,7 @@ function playback(e: Example) {
   return [
     t('Slider', {
       size: 'sm',
-      stops: js('[25, 50, 75]'),
+      variant: 'scrubber',
       'aria-label': 'Playback position',
     }),
     t('Toolbar.Separator'),

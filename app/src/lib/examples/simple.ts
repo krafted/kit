@@ -26,6 +26,7 @@ function button(e: Example) {
   return e.tag(
     'Button',
     {
+      material: e.options.Material,
       variant,
       size,
       shape,
@@ -79,6 +80,7 @@ function menuRoot(e: Example, type: string, root: string, status: string) {
 }
 function slider(e: Example) {
   return e.tag('Slider', {
+    variant: e.options.Variant,
     'aria-label': 'Playback position',
     size: e.options.Size,
     stops: e.options.Stops === 'off' ? undefined : js('[20, 40, 60, 80]'),

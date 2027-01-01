@@ -90,7 +90,7 @@ function useCapture() {
 }
 const playback = (
   <>
-    {hint(<Slider size="sm" aria-label="Playback position" stops={[25, 50, 75]} />)}
+    {hint(<Slider variant="scrubber" size="sm" aria-label="Playback position" />)}
     <Toolbar.Separator />
     {hint(
       <select aria-label="Playback speed">

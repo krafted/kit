@@ -6,6 +6,7 @@ import { PreviewControls, Choice } from './PreviewControls'
 import './slider-example.css'
 
 export function SliderPreview() {
+  const [variant, select] = useState<'default' | 'scrubber'>('default')
   const [size, resize] = useState<'sm' | 'md' | 'lg'>('md')
   const [state, change] = useState<'enabled' | 'disabled'>('enabled')
   const [stops, mark] = useState<'on' | 'off'>('on')
@@ -14,6 +15,7 @@ export function SliderPreview() {
       <div className="slider-sample">
         <Example>
           <Slider
+            variant={variant}
             aria-label="Playback position"
             size={size}
             stops={stops === 'on' ? [20, 40, 60, 80] : undefined}
@@ -22,6 +24,7 @@ export function SliderPreview() {
         </Example>
       </div>
       <PreviewControls>
+        <Choice label="Variant" options={['default', 'scrubber'] as const} value={variant} change={select} />
         <Choice label="Size" options={['sm', 'md', 'lg'] as const} value={size} change={resize} />
         <Choice label="Stops" options={['on', 'off'] as const} value={stops} change={mark} />
         <Choice label="State" options={['enabled', 'disabled'] as const} value={state} change={change} />
@@ -37,6 +40,11 @@ export function SliderGuide() {
         Set <code>min</code> and <code>max</code> to the first and last frame. Use <code>stops</code> for
         chapter markers and <code>step</code> for the increment. For five evenly spaced positions from 0 to
         100, use a step of 25. Set <code>--slider-color</code> to theme the fill.
+      </p>
+      <p>
+        Use <code>variant="scrubber"</code> for playback or volume. The rail expands while pressed and uses
+        the surrounding text color. Use the default thumb for settings where the handle helps people discover
+        the control.
       </p>
       <ApiReference component="slider" />
       <p>

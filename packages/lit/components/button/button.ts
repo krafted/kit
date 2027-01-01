@@ -6,6 +6,7 @@ export { buttonVariants }
 
 export class KitButton extends LightElement {
   static properties = {
+    material: {},
     variant: {},
     shape: {},
     size: {},
@@ -20,6 +21,7 @@ export class KitButton extends LightElement {
     pressed: { attribute: 'aria-pressed' },
     hasPopup: { attribute: 'has-popup' },
   }
+  declare material: ButtonOptions['material']
   declare variant: ButtonOptions['variant']
   declare shape: ButtonOptions['shape']
   declare size: ButtonOptions['size']
@@ -55,8 +57,8 @@ export class KitButton extends LightElement {
     }
   }
   private get stylesForControl() {
-    const { variant, size, shape, disabled, loading } = this
-    return buttonVariants({ variant, size, shape, disabled, loading })
+    const { material, variant, size, shape, disabled, loading } = this
+    return buttonVariants({ material, variant, size, shape, disabled, loading })
   }
   protected render() {
     if (this.href != null) return this.link()

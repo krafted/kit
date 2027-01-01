@@ -57,3 +57,18 @@ it('raises the lens only while pressed', () => {
   window.dispatchEvent(new PointerEvent('pointercancel'))
   expect(root.hasAttribute('data-pressed')).toBe(false)
 })
+it('scrubs without a thumb and retains native keyboard input and a stable hit area', async () => {
+  const { root, input, progress } = mount()
+  const height = input.offsetHeight
+  root.dataset.variant = 'scrubber'
+  const thumb = root.querySelector<HTMLElement>('.kit-slider-thumb')!
+  expect(thumb.offsetWidth).toBe(0)
+  input.dispatchEvent(new PointerEvent('pointerdown'))
+  expect(input.offsetHeight).toBe(height)
+  window.dispatchEvent(new PointerEvent('pointerup'))
+  input.focus()
+  await userEvent.keyboard('{Home}')
+  expect(progress()).toBe('0')
+  root.dataset.variant = 'default'
+  expect(thumb.offsetWidth).toBeGreaterThan(0)
+})

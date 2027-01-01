@@ -2,6 +2,8 @@ export type Field = { name: string; type: string; required: boolean }
 export type Part = { name: string; id: string; element: string; content?: string; fields: Field[] }
 export type Page = { slug: string; framework: string; part: Part }
 const defaults: Record<string, string> = {
+  'slider.variant': 'default',
+  'button.material': 'flat',
   'slider.min': '0',
   'slider.max': '100',
   'slider.step': '1',

@@ -163,7 +163,12 @@ const variants = ['primary', 'secondary', 'outline', 'ghost', 'destructive'] as 
 const shapes = ['rectangle', 'pill', 'circle', 'squircle', 'square'] as const
 const sizes = ['sm', 'md', 'lg'] as const
 
+function OverlayBackground({ material }: { material: string }) {
+  return material === 'glass' ? <img src="/gallery/hills.jpg" alt="" /> : null
+}
+
 export function ButtonPreview() {
+  const [material, setMaterial] = useState<'flat' | 'glass'>('flat')
   const [variant, setVariant] = useState<(typeof variants)[number]>('primary')
   const [shape, setShape] = useState<(typeof shapes)[number]>('rectangle')
   const [size, setSize] = useState<(typeof sizes)[number]>('md')
@@ -172,9 +177,11 @@ export function ButtonPreview() {
   const { label, Icon } = sent ? { label: 'Sent', Icon: Check } : { label: 'Send', Icon: Send }
   return (
     <div className="control-sample">
-      <div className="samples">
+      <div className="samples button-scene">
+        <OverlayBackground material={material} />
         <Example>
           <Button
+            material={material}
             variant={variant}
             shape={shape}
             size={size}
@@ -190,6 +197,7 @@ export function ButtonPreview() {
       </div>
       <PreviewControls>
         <Choice label="Variant" options={variants} value={variant} change={setVariant} />
+        <Choice label="Material" options={['flat', 'glass'] as const} value={material} change={setMaterial} />
         <Choice label="Shape" options={shapes} value={shape} change={setShape} />
         <Choice label="Size" options={sizes} value={size} change={setSize} />
         <Choice label="State" options={['enabled', 'disabled', 'loading']} value={state} change={setState} />
@@ -309,6 +317,12 @@ function ButtonGuide() {
 function ButtonReference() {
   return (
     <>
+      <h3>Overlay controls</h3>
+      <p>
+        Use <code>material="glass"</code> for a standalone button over a photo or video. For a group of
+        controls, put flat ghost buttons inside one glass <Link to="/docs/toolbar">Toolbar</Link>. Keep
+        buttons in page content flat.
+      </p>
       <ApiReference component="button" />
       <p>
         <code>variant</code> defaults to <code>primary</code>. The other options are <code>secondary</code>,{' '}

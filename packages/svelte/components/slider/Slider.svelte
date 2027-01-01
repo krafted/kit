@@ -2,10 +2,11 @@
   import type { HTMLInputAttributes } from 'svelte/elements'
   import { connectSlider, sliderClass, thumbClass, type SliderSize } from '@kit/core/slider'
   type Props = Omit<HTMLInputAttributes, 'size' | 'role' | 'children' | 'type'> & {
+    variant?: 'default' | 'scrubber'
     size?: SliderSize
     stops?: readonly number[]
   }
-  let { size = 'md', stops, value = $bindable(), class: cls, style, ...input }: Props = $props()
+  let { size = 'md', variant, stops, value = $bindable(), class: cls, style, ...input }: Props = $props()
 </script>
 
 <span
@@ -13,6 +14,7 @@
   {style}
   data-stops={stops?.join(',')}
   data-value={value}
+  data-variant={variant}
   data-size={size}
   {@attach connectSlider}
 >

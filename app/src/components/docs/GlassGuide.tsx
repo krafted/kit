@@ -30,6 +30,20 @@ export function GlassGuide() {
         refraction. Kit uses this surface for menus, tooltips, Command, Composer.Box, selection actions and
         hover cards.
       </p>
+      <h3>Choosing a material</h3>
+      <p>
+        Keep controls flat in forms and lists. Over photos, video or a canvas, give a standalone Button or
+        Segmented control a glass material. For several actions, use a single glass Toolbar with flat controls
+        inside. A thumb-free Slider works well for playback on that shared surface.
+      </p>
+      <p>
+        Button uses the glass theme tokens and native backdrop blur. Use the Glass component for a refracting
+        surface. See{' '}
+        <a href="https://developer.apple.com/videos/play/wwdc2025/219/">
+          Apple’s Liquid Glass design guidance
+        </a>{' '}
+        for examples of how to separate controls from content.
+      </p>
       <ApiReference component="glass" />
       <p>
         Glass renders nearby backgrounds, text and images into a WebGL texture. For a photo, place a
