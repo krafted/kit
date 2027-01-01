@@ -17,7 +17,9 @@ const Item = defineComponent({
   setup(p, { slots }) {
     return () =>
       h('details', { 'data-accordion-item': '', 'data-default-open': String(p.defaultOpen) }, [
-        h('summary', { 'aria-disabled': p.disabled, tabindex: p.disabled ? -1 : 0 }, p.label),
+        h('summary', { 'aria-disabled': p.disabled, tabindex: p.disabled ? -1 : 0 }, [
+          h('span', { 'data-accordion-label': '' }, p.label),
+        ]),
         h('div', { 'data-accordion-body': '' }, slots.default?.()),
       ])
   },

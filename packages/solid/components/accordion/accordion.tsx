@@ -22,7 +22,7 @@ function Item(props: JSX.IntrinsicElements['details'] & ItemOptions) {
   return (
     <details {...rest} data-accordion-item="" data-default-open={String(p.defaultOpen ?? false)}>
       <summary aria-disabled={p.disabled} tabindex={p.disabled ? -1 : 0}>
-        {p.label}
+        <span data-accordion-label="">{p.label}</span>
       </summary>
       <div data-accordion-body="">{p.children}</div>
     </details>

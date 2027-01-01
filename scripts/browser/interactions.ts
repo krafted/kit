@@ -22,7 +22,10 @@ const press =
     target.press(key)
 const open = ':popover-open'
 const scenarios: Record<string, Step[]> = {
-  accordion: [['expanded', 'summary', click, '[data-accordion-item][open]']],
+  accordion: [
+    ['focus', 'summary', focus],
+    ['expanded', 'summary', click, '[data-accordion-item][open]'],
+  ],
   dialog: [['open', '[data-dialog-trigger]', press('Enter'), 'dialog[open]']],
   button: [
     ['hover', 'button', hover],

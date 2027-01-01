@@ -6,6 +6,8 @@
 </script>
 
 <details {...rest} data-accordion-item="" data-default-open={String(defaultOpen ?? false)}>
-  <summary aria-disabled={disabled} tabindex={disabled ? -1 : 0}>{label}</summary>
+  <summary aria-disabled={disabled} tabindex={disabled ? -1 : 0}
+    ><span data-accordion-label="">{label}</span></summary
+  >
   <div data-accordion-body="">{@render children?.()}</div>
 </details>

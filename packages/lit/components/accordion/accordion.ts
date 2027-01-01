@@ -22,7 +22,7 @@ export class KitAccordionItem extends LightElement {
   protected render() {
     return html`<details data-accordion-item="" data-default-open=${String(this.defaultOpen ?? false)}>
       <summary aria-disabled=${String(!!this.disabled)} tabindex=${this.disabled ? -1 : 0}>
-        ${this.label}
+        <span data-accordion-label="">${this.label}</span>
       </summary>
       <div data-accordion-body=""></div>
     </details>`

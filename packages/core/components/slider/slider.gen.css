@@ -44,7 +44,7 @@
 .kit-slider > input:disabled {
   cursor: not-allowed;
 }
-.kit-slider:has(:focus-visible) {
+.kit-slider:not([data-variant='scrubber']):has(:focus-visible) {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
@@ -144,6 +144,10 @@
     opacity: 1;
     appearance: auto;
   }
+  .kit-slider[data-variant='scrubber'] > input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
   .kit-slider > span {
     display: none;
   }
@@ -166,6 +170,13 @@
   background: none;
   color: inherit;
   scale: 0.95 1;
+}
+.kit-slider[data-variant='scrubber']:has(:focus-visible) .kit-slider-track {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.kit-slider[data-variant='scrubber'][data-pressed]:has(:focus-visible) .kit-slider-track {
+  outline-offset: calc(var(--rail) * 0.65 + 1px);
 }
 .kit-slider[data-variant='scrubber'] .kit-slider-track::before {
   --position: calc(100% * var(--slider-progress));

@@ -24,7 +24,7 @@ function Item(h: Handle<Props<'details'> & ItemOptions>) {
     return (
       <details {...rest} data-accordion-item="" data-default-open={String(defaultOpen ?? false)}>
         <summary aria-disabled={disabled} tabindex={disabled ? -1 : 0}>
-          {label}
+          <span data-accordion-label="">{label}</span>
         </summary>
         <div data-accordion-body="">{children}</div>
       </details>

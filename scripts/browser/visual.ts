@@ -164,6 +164,10 @@ async function nestedControls(key: string, value: string) {
 }
 async function scrub() {
   await Promise.all(
+    pages.map((page) => page.locator('article .example input[type=range]').first().press('ArrowLeft')),
+  )
+  await snapshot('slider-scrubber-focus')
+  await Promise.all(
     pages.map(async (page) => {
       const range = page.locator('article .example input[type=range]').first()
       await range.hover()

@@ -61,6 +61,8 @@ it('scrubs without a thumb and retains native keyboard input and a stable hit ar
   const { root, input, progress } = mount()
   const height = input.offsetHeight
   root.dataset.variant = 'scrubber'
+  const rail = root.querySelector<HTMLElement>('.kit-slider-track')!
+  expect(getComputedStyle(rail).outlineStyle).toBe('none')
   const thumb = root.querySelector<HTMLElement>('.kit-slider-thumb')!
   expect(thumb.offsetWidth).toBe(0)
   input.dispatchEvent(new PointerEvent('pointerdown'))
@@ -69,6 +71,10 @@ it('scrubs without a thumb and retains native keyboard input and a stable hit ar
   input.focus()
   await userEvent.keyboard('{Home}')
   expect(progress()).toBe('0')
+  expect(input.offsetHeight).toBe(44)
+  expect(getComputedStyle(root).outlineStyle).toBe('none')
+  expect(getComputedStyle(rail).outlineWidth).toBe('2px')
+  expect(rail.offsetHeight).toBeLessThan(height)
   root.dataset.variant = 'default'
   expect(thumb.offsetWidth).toBeGreaterThan(0)
 })

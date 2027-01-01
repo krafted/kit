@@ -38,7 +38,17 @@ kit-accordion-item:has(~ kit-accordion-item) > [data-accordion-item] {
   transform: rotate(225deg);
   translate: 0 3px;
 }
-[data-accordion-item] > summary:focus-visible {
+[data-accordion-label] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-accordion-item] > summary:focus-visible:has(> [data-accordion-label]) {
+  outline: none;
+}
+[data-accordion-item] > summary:focus-visible::after {
+  color: var(--foreground);
+}
+[data-accordion-item] > summary:focus-visible > [data-accordion-label] {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
@@ -50,6 +60,14 @@ kit-accordion-item:has(~ kit-accordion-item) > [data-accordion-item] {
 [data-accordion-body] {
   padding-bottom: 14px;
   color: var(--muted-foreground);
+}
+@media (forced-colors: active) {
+  [data-accordion-item] > summary:focus-visible > [data-accordion-label] {
+    outline-color: Highlight;
+  }
+  [data-accordion-item] > summary:focus-visible::after {
+    border-color: Highlight;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-accordion-item] > summary::after {

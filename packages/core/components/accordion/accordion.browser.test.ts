@@ -10,7 +10,7 @@ function mount() {
   root.innerHTML = ['Shipping', 'Returns', 'Payment']
     .map(
       (label, i) => `<details data-accordion-item data-default-open="${i === 0}">
- <summary aria-disabled="${i === 1}" tabindex="${i === 1 ? -1 : 0}">${label}</summary>
+ <summary aria-disabled="${i === 1}" tabindex="${i === 1 ? -1 : 0}"><span data-accordion-label="">${label}</span></summary>
  <div data-accordion-body>More information</div>
  </details>`,
     )
@@ -26,11 +26,15 @@ it('supports native disclosure keys, skips disabled items and groups by default'
   const [a, b, c] = mount()
   const [first, disabled, last] = root.querySelectorAll('summary')
   expect(a.open).toBe(true)
-  disabled.click()
+  disabled.querySelector('span')!.click()
   expect(b.open).toBe(false)
   first.focus()
   await userEvent.keyboard('{ArrowDown}')
   expect(document.activeElement).toBe(last)
+  const label = last.querySelector('span')!
+  expect(getComputedStyle(last).outlineStyle).toBe('none')
+  expect(getComputedStyle(label).outlineWidth).toBe('2px')
+  expect(label.offsetWidth).toBeLessThan(last.offsetWidth)
   await userEvent.keyboard('{Enter}')
   expect(c.open).toBe(true)
   expect(a.open).toBe(false)
