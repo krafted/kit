@@ -144,6 +144,18 @@ html:has([data-dialog-content]:modal) {
   padding-top: var(--dialog-pad);
   padding-bottom: max(var(--dialog-pad), env(safe-area-inset-bottom));
 }
+/* Extend the surface behind Safari's toolbar without growing the scrollable dialog.
+   Keep the resting sheet fixed to the viewport without a transformed layer. */
+[data-dialog][data-presentation='sheet'][data-size='full'] [data-dialog-content] {
+  border-bottom: 0;
+  box-shadow:
+    0 32svh 0 var(--popover),
+    var(--glass-shadow);
+}
+:where([data-dialog][data-presentation='sheet'][data-size='full'])
+  [data-dialog-content][open]:where(:not([data-dragging])) {
+  transform: none;
+}
 [data-dialog][data-presentation='sheet'] [data-dialog-grip] {
   display: flex;
 }
@@ -162,6 +174,16 @@ html:has([data-dialog-content]:modal) {
       var(--sheet-bottom-radius, var(--sheet-radius));
     padding-top: var(--dialog-pad);
     padding-bottom: max(var(--dialog-pad), env(safe-area-inset-bottom));
+  }
+  [data-dialog][data-presentation='auto'][data-size='full'] [data-dialog-content] {
+    border-bottom: 0;
+    box-shadow:
+      0 32svh 0 var(--popover),
+      var(--glass-shadow);
+  }
+  :where([data-dialog][data-presentation='auto'][data-size='full'])
+    [data-dialog-content][open]:where(:not([data-dragging])) {
+    transform: none;
   }
   [data-dialog][data-presentation='auto'] [data-dialog-grip] {
     display: flex;

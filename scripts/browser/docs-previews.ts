@@ -1,3 +1,4 @@
+import { PNG } from 'pngjs'
 import { observeComposer } from './first-paint'
 import { chromium, type Page } from 'playwright'
 import assert from 'node:assert/strict'
@@ -200,11 +201,30 @@ async function fullSheet(page: Page) {
   const start = await panel.boundingBox()
   assert.ok(start && start.y >= 12 && start.y + start.height === 844)
   assert.ok(await panel.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) > 0))
+  assert.ok(
+    await panel.evaluate((el) => {
+      const style = getComputedStyle(el)
+      return (
+        style.borderBottomWidth === '0px' && style.transform === 'none' && el.scrollHeight === el.clientHeight
+      )
+    }),
+  )
   await pullDown(page, start.y + 20, 20, async () => {
     const drag = await panel.boundingBox()
     assert.ok(drag && drag.y > start.y && drag.width < start.width)
   })
   assert.deepEqual(await panel.boundingBox(), start)
+  await checkBottomEdge(page)
+}
+async function checkBottomEdge(page: Page) {
+  const panel = page.locator('dialog:modal')
+  // Simulate browser chrome outside the visible area. Only the paint should extend below it.
+  await panel.evaluate((el) => el.style.setProperty('--dialog-height', '760px'))
+  const visible = await panel.boundingBox()
+  assert.ok(visible && visible.y + visible.height === 760)
+  const strip = await page.screenshot({ clip: { x: 195, y: 750, width: 1, height: 94 } })
+  const { data, height } = PNG.sync.read(strip)
+  for (let row = 1; row < height; row++) assert.equal(data.readUInt32BE(row * 4), data.readUInt32BE(0))
 }
 async function pullDown(page: Page, y: number, dy: number, during?: () => Promise<void>) {
   const session = await page.context().newCDPSession(page)
