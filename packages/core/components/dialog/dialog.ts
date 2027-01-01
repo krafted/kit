@@ -137,7 +137,37 @@ function reversePage(motion: Animation, panel: HTMLDialogElement) {
 function shouldScale(root: HTMLElement, grip: HTMLElement, reduce: MediaQueryList) {
   return root.dataset.scaleBackground === 'true' && !reduce.matches && grip.offsetHeight > 0
 }
+// A top-layer target stays at the viewport edge even when the dialog is
+// transformed or blurred. Full panels already supply their own surface color.
+function backdropEdge(panel: HTMLDialogElement, root: HTMLElement, signal: AbortSignal) {
+  const edge = panel.querySelector<HTMLElement>(':scope > [data-dialog-edge]')
+  if (!edge || !('showPopover' in edge)) return () => {}
+  return watchEdge(panel, root, edge, signal)
+}
+function watchEdge(panel: HTMLDialogElement, root: HTMLElement, edge: HTMLElement, signal: AbortSignal) {
+  const touch = matchMedia('(any-pointer: coarse)')
+  function canTint() {
+    return panel.open && touch.matches && root.dataset.size !== 'full'
+  }
+  function clear() {
+    if (edge.matches(':popover-open')) edge.hidePopover()
+    edge.removeAttribute('popover')
+  }
+  function sync() {
+    if (!canTint()) return clear()
+    if (!edge.matches(':popover-open')) show()
+  }
+  function show() {
+    edge.popover = 'manual'
+    edge.showPopover()
+  }
+  panel.addEventListener('close', clear, { signal })
+  touch.addEventListener('change', sync, { signal })
+  signal.addEventListener('abort', clear)
+  return sync
+}
 function watchPage(root: HTMLElement, panel: HTMLDialogElement, signal: AbortSignal) {
+  const tint = backdropEdge(panel, root, signal)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const grip = panel.querySelector<HTMLElement>('[data-dialog-grip]')!
   function surface() {
@@ -147,13 +177,14 @@ function watchPage(root: HTMLElement, panel: HTMLDialogElement, signal: AbortSig
   function sync() {
     if (!panel.open) return
     surface()
+    tint()
     if (shouldScale(root, grip, reduce)) recede(panel, root)
     else restorePage(panel)
   }
   const observer = new MutationObserver(sync)
   observer.observe(root, {
     attributes: true,
-    attributeFilter: ['data-scale-background', 'data-presentation', 'data-material'],
+    attributeFilter: ['data-scale-background', 'data-presentation', 'data-material', 'data-size'],
   })
   window.addEventListener('resize', sync, { signal })
   reduce.addEventListener('change', sync, { signal })

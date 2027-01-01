@@ -110,6 +110,23 @@ html:has([data-dialog-content]:modal) {
   background-color: inherit;
   z-index: 1;
 }
+/* Safari samples the fixed box 4px from the bottom. Keep its painted part
+   below the viewport so the native ::backdrop is the only visible overlay. */
+[data-dialog-edge]:popover-open {
+  display: block;
+  pointer-events: none;
+  box-sizing: border-box;
+  inset: auto 0 -6px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  padding: 6px 0 0;
+  background: color-mix(in srgb, var(--overlay) calc(100% * var(--dialog-dim, 1)), transparent) content-box;
+}
+[data-dialog-edge]::backdrop {
+  display: none;
+}
 [data-dialog-grip] {
   display: none;
   position: sticky;

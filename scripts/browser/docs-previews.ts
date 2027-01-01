@@ -181,6 +181,7 @@ async function touchSheet() {
     await trigger.tap()
     await pullDown(page, box.y + 60, 96)
     await panel.waitFor({ state: 'hidden' })
+    await checkModalTint(page)
     await page.getByRole('button', { name: 'Outside close' }).tap()
     await page.getByRole('menuitemradio', { name: 'Ignore' }).tap()
     await trigger.tap()
@@ -198,6 +199,23 @@ async function touchSheet() {
   } finally {
     await page.close()
   }
+}
+async function checkModalTint(page: Page) {
+  await page.getByRole('button', { name: 'Presentation auto' }).tap()
+  await page.getByRole('menuitemradio', { name: 'Modal', exact: true }).tap()
+  await page.locator('article [data-dialog-trigger]').first().tap()
+  const edge = page.locator('dialog:modal [data-dialog-edge]:popover-open')
+  const sample = await edge.evaluate((el) => {
+    const box = el.getBoundingClientRect()
+    const style = getComputedStyle(el)
+    return [box.top < innerHeight - 4, box.bottom > innerHeight, style.backgroundClip, style.pointerEvents]
+  })
+  assert.deepEqual(sample, [true, true, 'content-box', 'none'])
+  await page.touchscreen.tap(195, 840)
+  await page.locator('dialog:modal').waitFor({ state: 'hidden' })
+  await page.locator('[data-dialog-edge]:popover-open').waitFor({ state: 'detached' })
+  await page.getByRole('button', { name: 'Presentation modal' }).tap()
+  await page.getByRole('menuitemradio', { name: 'Auto', exact: true }).tap()
 }
 async function scaledSheet(page: Page) {
   await page.getByRole('button', { name: 'Sheet scale off' }).tap()
