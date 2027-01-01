@@ -1,3 +1,5 @@
+import { buttonVariants } from '../button/button'
+import { segmentClass } from '../segmented-control/segmented-control'
 import { afterEach, expect, it } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { classes, connectToolbar, toolbarClass } from './toolbar'
@@ -68,4 +70,33 @@ it('wraps on narrow canvases without clipping an interactive popover', async () 
   } finally {
     disconnect()
   }
+})
+
+it.each([
+  ['light', 'rgba(0, 0, 0, 0.11)'],
+  ['dark', 'rgba(255, 255, 255, 0.11)'],
+])('shares the %s glass selection fill independently of dividers', (scheme, fill) => {
+  const [button, , ghost] = mount()
+  root.style.colorScheme = scheme
+  root.style.setProperty('--divider', 'red')
+  button.ariaPressed = ghost.ariaPressed = 'true'
+  ghost.dataset.slot = 'button'
+  ghost.dataset.variant = 'ghost'
+  ghost.className = buttonVariants({ variant: 'ghost' })
+  const track = root.querySelector<HTMLElement>('[role=radiogroup]')!
+  track.className = segmentClass('glass')
+  track.dataset.segments = ''
+  track.dataset.highlight = ''
+  const colors = () => [
+    getComputedStyle(button).backgroundColor,
+    getComputedStyle(ghost).backgroundColor,
+    getComputedStyle(track, '::before').backgroundColor,
+  ]
+  expect(colors()).toEqual([fill, fill, fill])
+  root.style.setProperty('--glass-selected', 'blue')
+  expect(colors()).toEqual(Array(3).fill('rgb(0, 0, 255)'))
+  root.className = toolbarClass('flat')
+  track.className = segmentClass('flat')
+  expect(colors().slice(0, 2)).toEqual(Array(2).fill('rgb(255, 0, 0)'))
+  expect(colors()[2]).not.toBe('rgb(0, 0, 255)')
 })

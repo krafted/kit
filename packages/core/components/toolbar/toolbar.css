@@ -13,7 +13,11 @@
   justify-content: center;
   font: var(--text-sm)/1.3 var(--font-sans);
 }
+.kit-toolbar.kit-glass {
+  --toolbar-selected: var(--glass-selected);
+}
 .kit-toolbar:not(.kit-glass) {
+  --toolbar-selected: var(--divider);
   background: var(--popover);
   box-shadow: var(--glass-shadow);
 }
@@ -62,7 +66,10 @@
 .kit-toolbar button:not([data-slot]):not([role]):enabled:hover {
   background: var(--control-fill);
 }
-.kit-toolbar button:not([data-slot]):not([role]):is(:active, [aria-pressed='true']) {
+.kit-toolbar button:not([data-slot]):not([role])[aria-pressed='true'] {
+  background: var(--toolbar-selected);
+}
+.kit-toolbar button:not([data-slot]):not([role]):active {
   background: var(--divider);
 }
 .kit-toolbar button:not([data-slot]):not([role]):disabled {
@@ -98,7 +105,7 @@
   --kit-active: var(--control-fill);
 }
 .kit-toolbar [data-slot='button'][data-variant='ghost'][aria-pressed='true'] {
-  --kit-fill: var(--divider);
+  --kit-fill: var(--toolbar-selected);
 }
 .kit-toolbar :is(input, select) {
   max-width: 100%;

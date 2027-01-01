@@ -55,6 +55,10 @@ export function ThemeGuide() {
         </p>
         <Code filename="app.css" value={themeOverrides} />
         <p>
+          Set <code>--glass-selected</code> to customize the selected segment and pressed toolbar actions on
+          glass. Separators use <code>--divider</code> independently.
+        </p>
+        <p>
           Kit follows the inherited <code>color-scheme</code>. Use <code>light dark</code> for system
           preference, or set <code>light</code> or <code>dark</code> explicitly. Existing variables with the
           same names take precedence, so check their values when integrating with another theme.

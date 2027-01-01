@@ -17,6 +17,7 @@
     --control-fill: light-dark(#0001, #ffffff12);
     --control-border: light-dark(#ccc, #484848);
     --control-highlight: light-dark(#fff, #303030);
+    --glass-selected: light-dark(#0000001c, #ffffff1c);
     --subtle-foreground: light-dark(#494949, #c2c2c2);
     --hover: light-dark(#f1f1f1, #1d1d1d);
     --active: light-dark(#d4d4d4, #454545);

@@ -54,7 +54,7 @@
   --glass-tint: color-mix(in srgb,var(--popover) 84%,transparent);
   --segment-border: light-dark(#0002,#ffffff26);
   --segment-track: var(--popover);
-  --segment-highlight: light-dark(#ffffffd9,#ffffff26);
+  --segment-highlight: var(--glass-selected);
   --glass-shadow: inset 0 1px 0 light-dark(#fffd,#ffffff15),0 4px 12px -4px #0002;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
