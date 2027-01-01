@@ -71,6 +71,9 @@
     --text-lg: 18px;
 
     /* Motion */
+    --control-lift: 290ms cubic-bezier(.24,.84,.24,1.08);
+    --control-settle: 340ms cubic-bezier(.2,.78,.25,1.05);
+    --control-glaze: 190ms cubic-bezier(.32,0,.22,1);
     --duration-fast: 130ms;
     --duration-normal: 160ms;
     --duration-slow: 240ms;

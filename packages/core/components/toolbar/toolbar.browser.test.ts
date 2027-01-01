@@ -75,7 +75,7 @@ it('wraps on narrow canvases without clipping an interactive popover', async () 
 it.each([
   ['light', 'rgba(0, 0, 0, 0.11)'],
   ['dark', 'rgba(255, 255, 255, 0.11)'],
-])('shares the %s glass selection fill independently of dividers', (scheme, fill) => {
+])('shares the %s glass selection fill independently of dividers', async (scheme, fill) => {
   const [button, , ghost] = mount()
   root.style.colorScheme = scheme
   root.style.setProperty('--divider', 'red')
@@ -94,9 +94,9 @@ it.each([
   ]
   expect(colors()).toEqual([fill, fill, fill])
   root.style.setProperty('--glass-selected', 'blue')
-  expect(colors()).toEqual(Array(3).fill('rgb(0, 0, 255)'))
+  await expect.poll(colors).toEqual(Array(3).fill('rgb(0, 0, 255)'))
   root.className = toolbarClass('flat')
   track.className = segmentClass('flat')
   expect(colors().slice(0, 2)).toEqual(Array(2).fill('rgb(255, 0, 0)'))
-  expect(colors()[2]).not.toBe('rgb(0, 0, 255)')
+  await expect.poll(() => colors()[2]).not.toBe('rgb(0, 0, 255)')
 })

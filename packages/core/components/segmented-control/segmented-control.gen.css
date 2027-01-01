@@ -1,5 +1,6 @@
 /* Generated from segmented-control.stylex.ts by bun styles */
 [data-segments] {
+  --lift: var(--control-settle);
   --segment-fill: var(--segment-highlight,var(--control-highlight));
   overflow-x: auto;
   scrollbar-width: none;
@@ -83,6 +84,7 @@
   user-select: none;
 }
 [data-segments][data-lifted]::before {
+  --lift: var(--control-lift);
   --segment-x: var(--slide-x);
   --segment-scale: var(--slide-scale);
   box-shadow:
@@ -100,11 +102,13 @@
   [data-segments][data-highlight]::before {
     transition:
       transform var(--duration-normal) var(--ease),
-      scale 220ms cubic-bezier(0.22, 1.44, 0.38, 1),
-      box-shadow 150ms;
+      scale var(--lift),
+      box-shadow var(--control-glaze),
+      background-color var(--control-glaze),
+      backdrop-filter var(--control-glaze);
   }
   [data-segments][data-sliding]::before {
-    transition-property: scale, box-shadow;
+    transition-property: scale, box-shadow, background-color, backdrop-filter;
   }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {

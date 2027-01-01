@@ -315,6 +315,7 @@ function connect(
   ctx: CanvasRenderingContext2D,
   scene: CanvasRenderingContext2D,
 ) {
+  warmGlass()
   const paint = painter(node, image)
   let visible = !image || node.hasAttribute('popover')
   const reduce = matchMedia(reduced)
@@ -324,7 +325,7 @@ function connect(
   let frame = 0
   function refresh() {
     frame = 0
-    if (!enabled(node, image, reduce)) return canvas.remove()
+    if (!enabled(node, image, reduce)) return retire(canvas, image)
     present(node, ctx, scene, paint)
     if (moving(node, image)) request()
   }
@@ -348,6 +349,16 @@ function connect(
     cancelAnimationFrame(frame)
     canvas.remove()
   }
+}
+// Keep the last refracted frame under the returning opaque thumb. Transition
+// end requests one last refresh, without repainting the lens during release.
+function retire(canvas: HTMLCanvasElement, image: Source) {
+  const thumb = canvas.parentElement
+  if (!thumb) return
+  if (canRemove(thumb, image)) canvas.remove()
+}
+function canRemove(thumb: HTMLElement, image: Source) {
+  return !!image || getComputedStyle(thumb, '::before').opacity === '1'
 }
 function enabled(node: HTMLElement, image: Source, reduce: MediaQueryList) {
   return !reduce.matches && ready(node, image) && !!gpu()
