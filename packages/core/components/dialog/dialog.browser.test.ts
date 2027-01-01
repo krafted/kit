@@ -25,6 +25,7 @@ afterEach(() => {
   release()
   root.remove()
   delete root.dataset.scaleBackground
+  delete root.dataset.scaleSheet
   delete root.dataset.presentation
   delete root.dataset.outside
 })
@@ -78,4 +79,17 @@ it('scales only the requested app shell and restores its styles on close', async
   panel.close()
   await expect.poll(() => getComputedStyle(shell).transform).toBe('none')
   shell.remove()
+})
+it('keeps a dragged sheet at full width unless scaleSheet is enabled', () => {
+  root.dataset.presentation = 'sheet'
+  const { panel } = mount()
+  panel.dataset.dragging = ''
+  panel.style.setProperty('--dialog-drag', '50px')
+  panel.style.setProperty('--dialog-dim', '0.5')
+  const transform = () => new DOMMatrix(getComputedStyle(panel).transform)
+  expect(transform().f).toBe(50)
+  expect(transform().a).toBe(1)
+  root.dataset.scaleSheet = 'true'
+  expect(transform().a).toBeCloseTo(0.96)
+  expect(transform().f).toBe(50)
 })

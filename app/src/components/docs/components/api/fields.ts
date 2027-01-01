@@ -22,6 +22,7 @@ const defaults: Record<string, string> = {
   'accordion.mode': 'single',
   'accordion.defaultOpen': 'false',
   'dialog.material': 'solid',
+  'dialog.scaleSheet': 'false',
   'dialog.scaleBackground': 'false',
   'dialog.presentation': 'auto',
   'dialog.closeOnOutsideClick': 'true',

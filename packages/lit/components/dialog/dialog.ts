@@ -6,12 +6,14 @@ export class KitDialog extends KitElement {
     size: {},
     presentation: {},
     material: {},
+    scaleSheet: { type: Boolean, attribute: 'scale-sheet' },
     scaleBackground: { type: Boolean, attribute: 'scale-background' },
     closeOnOutsideClick: {
       attribute: 'close-on-outside-click',
       converter: (value: string | null) => value !== 'false',
     },
   }
+  declare scaleSheet?: boolean
   declare scaleBackground?: boolean
   declare material?: DialogOptions['material']
   declare size?: DialogOptions['size']

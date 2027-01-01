@@ -5,6 +5,7 @@ const Root = defineComponent({
     size: String as PropType<DialogOptions['size']>,
     presentation: String as PropType<DialogOptions['presentation']>,
     material: String as PropType<DialogOptions['material']>,
+    scaleSheet: Boolean,
     scaleBackground: Boolean,
     closeOnOutsideClick: { type: Boolean, default: true },
   },

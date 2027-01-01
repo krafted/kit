@@ -3,6 +3,7 @@ html:has([data-dialog-content]:modal) {
   overscroll-behavior: none;
 }
 [data-dialog] {
+  --sheet-min-scale: 1;
   display: contents;
 }
 [data-dialog-trigger],
@@ -156,8 +157,8 @@ html:has([data-dialog-content]:modal) {
 [data-dialog][data-presentation='sheet'] [data-dialog-content] {
   --sheet-gap: max(14px, env(safe-area-inset-top) + 8px);
   --sheet-radius: calc(var(--radius-xl) + 4px);
-  --sheet-scale: clamp(.96, calc(.8 + .2 * var(--dialog-dim, 1)), 1);
-  --dialog-exit: translateY(calc(100% + 12px)) scale(.96);
+  --sheet-scale: clamp(var(--sheet-min-scale), calc(.8 + .2 * var(--dialog-dim, 1)), 1);
+  --dialog-exit: translateY(calc(100% + 12px)) scale(var(--sheet-min-scale));
   transform-origin: top center;
   margin-bottom: var(--sheet-inset, 8px);
   width: min(40rem, 100% - 2 * var(--sheet-inset, 8px));
@@ -192,8 +193,8 @@ html:has([data-dialog-content]:modal) {
   [data-dialog][data-presentation='auto'] [data-dialog-content] {
     --sheet-gap: max(14px, env(safe-area-inset-top) + 8px);
     --sheet-radius: calc(var(--radius-xl) + 4px);
-    --sheet-scale: clamp(.96, calc(.8 + .2 * var(--dialog-dim, 1)), 1);
-    --dialog-exit: translateY(calc(100% + 12px)) scale(.96);
+    --sheet-scale: clamp(var(--sheet-min-scale), calc(.8 + .2 * var(--dialog-dim, 1)), 1);
+    --dialog-exit: translateY(calc(100% + 12px)) scale(var(--sheet-min-scale));
     transform-origin: top center;
     margin-bottom: var(--sheet-inset, 8px);
     width: min(40rem, 100% - 2 * var(--sheet-inset, 8px));
@@ -229,6 +230,9 @@ html:has([data-dialog-content]:modal) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  [data-dialog][data-scale-sheet='true'] {
+    --sheet-min-scale: .96;
+  }
   [data-dialog-content]:not([data-dragging]),
   [data-dialog-content]:not([data-dragging])::backdrop {
     transition:

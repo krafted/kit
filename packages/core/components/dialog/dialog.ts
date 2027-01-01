@@ -7,6 +7,7 @@ export type DialogOptions = {
   size?: 'sm' | 'md' | 'lg' | 'full' | 'auto'
   presentation?: 'auto' | 'modal' | 'sheet'
   material?: 'solid' | 'glass'
+  scaleSheet?: boolean
   scaleBackground?: boolean
   closeOnOutsideClick?: boolean
 }
@@ -19,6 +20,7 @@ export function dialogAttrs(options: DialogOptions) {
     'data-size': options.size ?? 'md',
     'data-presentation': options.presentation ?? 'auto',
     'data-material': material(options),
+    'data-scale-sheet': String(!!options.scaleSheet),
     'data-scale-background': String(!!options.scaleBackground),
     'data-outside': String(options.closeOnOutsideClick !== false),
   }

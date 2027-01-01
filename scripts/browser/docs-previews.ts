@@ -188,7 +188,7 @@ async function touchSheet() {
     assert.ok(await panel.isVisible())
     await panel.getByRole('button', { name: 'Got it' }).tap()
     await panel.waitFor({ state: 'hidden' })
-    await page.getByRole('button', { name: 'Scale off' }).tap()
+    await page.getByRole('button', { name: 'Page scale off' }).tap()
     await page.getByRole('menuitemradio', { name: 'On', exact: true }).tap()
     await fullSheet(page)
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).transform), 'none')
@@ -200,6 +200,8 @@ async function touchSheet() {
   }
 }
 async function scaledSheet(page: Page) {
+  await page.getByRole('button', { name: 'Sheet scale off' }).tap()
+  await page.getByRole('menuitemradio', { name: 'On', exact: true }).tap()
   await page.getByRole('button', { name: 'Material solid' }).tap()
   await page.getByRole('menuitemradio', { name: 'Glass' }).tap()
   await page.emulateMedia({ reducedMotion: 'no-preference' })
@@ -216,6 +218,7 @@ async function scaledSheet(page: Page) {
   await pullDown(page, box.y + 20, 16, async () => {
     const scale = await page.evaluate(() => new DOMMatrix(getComputedStyle(document.body).transform).a)
     assert.ok(scale > 0.94 && scale < 1)
+    assert.ok((await panel.boundingBox())!.width < box.width)
   })
   await page.waitForFunction(() => new DOMMatrix(getComputedStyle(document.body).transform).a === 0.94)
   await pullDown(page, box.y + 20, 310)
@@ -242,7 +245,7 @@ async function fullSheet(page: Page) {
   )
   await pullDown(page, start.y + 20, 20, async () => {
     const drag = await panel.boundingBox()
-    assert.ok(drag && drag.y > start.y && drag.width < start.width)
+    assert.ok(drag && drag.y > start.y && drag.width === start.width)
   })
   assert.deepEqual(await panel.boundingBox(), start)
   await checkBottomEdge(page)

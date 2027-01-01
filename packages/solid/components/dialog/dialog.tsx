@@ -5,6 +5,7 @@ function Root(props: JSX.IntrinsicElements['div'] & DialogOptions) {
     'size',
     'presentation',
     'material',
+    'scaleSheet',
     'scaleBackground',
     'closeOnOutsideClick',
     'children',

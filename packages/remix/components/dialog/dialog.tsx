@@ -2,11 +2,20 @@ import { type Handle, type Props, ref } from 'remix/component'
 import { classes, connectDialog, type DialogOptions, dialogAttrs } from '@kit/core/dialog'
 function Root(h: Handle<Props<'div'> & DialogOptions>) {
   return () => {
-    const { size, presentation, material, scaleBackground, closeOnOutsideClick, children, ...rest } = h.props
+    const {
+      size,
+      presentation,
+      material,
+      scaleSheet,
+      scaleBackground,
+      closeOnOutsideClick,
+      children,
+      ...rest
+    } = h.props
     return (
       <div
         {...rest}
-        {...dialogAttrs({ size, presentation, material, scaleBackground, closeOnOutsideClick })}
+        {...dialogAttrs({ size, presentation, material, scaleSheet, scaleBackground, closeOnOutsideClick })}
         class={[classes.root, rest.class].join(' ')}
         mix={[
           rest.mix,

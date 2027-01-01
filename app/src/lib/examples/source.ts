@@ -19,7 +19,14 @@ const recipes: Record<Demo, (e: Example) => string> = {
   'selection-group': selection,
 }
 const initial: Partial<Record<Demo, Settings>> = {
-  dialog: { Size: 'md', Presentation: 'auto', Material: 'solid', Scale: 'off', Outside: 'close' },
+  dialog: {
+    Size: 'md',
+    Presentation: 'auto',
+    Material: 'solid',
+    'Sheet scale': 'off',
+    'Page scale': 'off',
+    Outside: 'close',
+  },
   accordion: { Mode: 'single' },
   toolbar: { Example: 'zoom', Material: 'glass', Size: 'default', Orientation: 'horizontal' },
   popover: { Side: 'top', Align: 'center', Open: 'click' },

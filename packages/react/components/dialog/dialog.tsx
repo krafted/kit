@@ -5,6 +5,7 @@ function Root({
   size,
   presentation,
   material,
+  scaleSheet,
   scaleBackground,
   closeOnOutsideClick,
   children,
@@ -16,7 +17,7 @@ function Root({
   return (
     <div
       {...rest}
-      {...dialogAttrs({ size, presentation, material, scaleBackground, closeOnOutsideClick })}
+      {...dialogAttrs({ size, presentation, material, scaleSheet, scaleBackground, closeOnOutsideClick })}
       ref={ref}
       className={[classes.root, className].join(' ')}
     >

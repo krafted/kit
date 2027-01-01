@@ -5,10 +5,13 @@ import { questions } from '../../lib/examples/panels'
 import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Choice, PreviewControls } from './PreviewControls'
+const layouts = ['auto', 'modal', 'sheet'] as const
+const sizes = ['sm', 'md', 'lg', 'auto', 'full'] as const
 export function DialogPreview() {
-  const [size, resize] = useState<'sm' | 'md' | 'lg' | 'auto' | 'full'>('md')
-  const [presentation, show] = useState<'auto' | 'modal' | 'sheet'>('auto')
+  const [size, resize] = useState<(typeof sizes)[number]>('md')
+  const [presentation, show] = useState<(typeof layouts)[number]>('auto')
   const [material, surface] = useState<'solid' | 'glass'>('solid')
+  const [sheet, setSheet] = useState<'on' | 'off'>('off')
   const [scale, depth] = useState<'on' | 'off'>('off')
   const [outside, set] = useState<'close' | 'ignore'>('close')
   return (
@@ -17,6 +20,7 @@ export function DialogPreview() {
         <Example>
           <Dialog.Root
             material={material}
+            scaleSheet={sheet === 'on'}
             scaleBackground={scale === 'on'}
             size={size}
             presentation={presentation}
@@ -35,20 +39,11 @@ export function DialogPreview() {
         </Example>
       </div>
       <PreviewControls>
-        <Choice
-          label="Presentation"
-          value={presentation}
-          options={['auto', 'modal', 'sheet'] as const}
-          change={show}
-        />
-        <Choice
-          label="Size"
-          value={size}
-          options={['sm', 'md', 'lg', 'auto', 'full'] as const}
-          change={resize}
-        />
+        <Choice label="Presentation" value={presentation} options={layouts} change={show} />
+        <Choice label="Size" value={size} options={sizes} change={resize} />
         <Choice label="Material" value={material} options={['solid', 'glass'] as const} change={surface} />
-        <Choice label="Scale" value={scale} options={['off', 'on'] as const} change={depth} />
+        <Choice label="Sheet scale" value={sheet} options={['off', 'on'] as const} change={setSheet} />
+        <Choice label="Page scale" value={scale} options={['off', 'on'] as const} change={depth} />
         <Choice label="Outside" value={outside} options={['close', 'ignore'] as const} change={set} />
       </PreviewControls>
     </div>
@@ -96,10 +91,15 @@ export function DialogGuide() {
         or a canvas. It falls back to solid when transparency is reduced or blur is unavailable.
       </p>
       <p>
+        Sheets keep their width as you drag by default. Enable <code>scaleSheet</code> to shrink the sheet by
+        up to 4% as it slides down. This works independently of background scaling. Both effects respect
+        reduced motion.
+      </p>
+      <p>
         Set <code>scaleBackground</code> on the root to shrink and round the page behind an open sheet. The
-        page follows the drag and returns to full size on dismissal. The effect skips centered modals and
-        respects reduced motion. By default it scales the body. To limit it to an app shell, put{' '}
-        <code>data-dialog-background</code> on a full-width ancestor with its own background.
+        page follows the drag and returns to full size on dismissal. The effect skips centered modals. By
+        default it scales the body. To limit it to an app shell, put <code>data-dialog-background</code> on a
+        full-width ancestor with its own background.
       </p>
       <p>
         Choose <code>sm</code>, <code>md</code> or <code>lg</code> for a fixed maximum width,{' '}
