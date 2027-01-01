@@ -1,3 +1,4 @@
+import { Slider } from '@kit/react/slider'
 import { Tooltip } from '@kit/react/tooltip'
 import { useState, type ReactElement } from 'react'
 import { Toolbar } from '@kit/react/toolbar'
@@ -89,7 +90,7 @@ function useCapture() {
 }
 const playback = (
   <>
-    {hint(<input type="range" aria-label="Playback position" min="0" max="100" />)}
+    {hint(<Slider size="sm" aria-label="Playback position" stops={[25, 50, 75]} />)}
     <Toolbar.Separator />
     {hint(
       <select aria-label="Playback speed">

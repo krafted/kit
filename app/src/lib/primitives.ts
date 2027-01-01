@@ -11,6 +11,7 @@ export const primitives = [
   'suggestion-menu',
   'lightbox',
   'highlight',
+  'slider',
   'toggle',
   'accordion',
   'dialog',
@@ -44,6 +45,7 @@ const symbols = {
   'suggestion-menu': 'SuggestionMenu',
   lightbox: 'Lightbox',
   highlight: 'Highlight',
+  slider: 'Slider',
   toggle: 'Toggle',
   kbd: 'Kbd',
   badge: 'Badge',
@@ -69,6 +71,7 @@ export const labels = {
 }
 const examples = {
   highlight: '<Highlight text="Project notes" query="prj" />',
+  slider: '<Slider size="md" aria-label="Playback position" />',
   toggle: '<Toggle size="md" name="alerts" aria-label="Notifications" />',
   'suggestion-menu': `<Composer.Root>
   <Composer.Addon><SuggestionMenu items={items} /></Composer.Addon>
@@ -190,6 +193,7 @@ const examples = {
 }
 const lit = {
   highlight: '<kit-highlight text="Project notes" query="prj"></kit-highlight>',
+  slider: '<kit-slider size="md" label="Playback position"></kit-slider>',
   toggle: '<kit-toggle size="md" name="alerts" label="Notifications"></kit-toggle>',
   'suggestion-menu': `<kit-composer>
   <kit-composer-addon><kit-suggestion-menu .items=\${items}></kit-suggestion-menu></kit-composer-addon>

@@ -16,6 +16,7 @@ import { Questionnaire } from '@kit/react/questionnaire'
 import { Queue } from '@kit/react/queue'
 import { Lightbox } from '@kit/react/lightbox'
 import { Highlight } from '@kit/react/highlight'
+import { Slider } from '@kit/react/slider'
 import { Toggle } from '@kit/react/toggle'
 import { SuggestionMenu } from '@kit/react/suggestion-menu'
 import { Glass } from '@kit/react/glass'
@@ -43,6 +44,7 @@ export const components = {
   Queue,
   Lightbox,
   Highlight,
+  Slider,
   Toggle,
   SuggestionMenu,
   Glass,

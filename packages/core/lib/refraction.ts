@@ -248,8 +248,28 @@ function tint(ctx: CanvasRenderingContext2D, frame: Frame) {
   ctx.fillStyle = getComputedStyle(frame.node).backgroundColor
   ctx.fillRect(-frame.width, -frame.height, 2 * frame.width, 2 * frame.height)
 }
+function sliderTrack(ctx: CanvasRenderingContext2D, rail: HTMLElement, thumb: HTMLElement) {
+  const rect = rail.getBoundingClientRect()
+  const lens = thumb.getBoundingClientRect()
+  const start = rect.left - lens.left - lens.width / 2
+  const height = rect.height * 1.35
+  const rtl = rail.matches(':dir(rtl)')
+  ctx.save()
+  ctx.beginPath()
+  ctx.roundRect(start, -height / 2, rect.width, height, height / 2)
+  ctx.clip()
+  ctx.fillStyle = getComputedStyle(rail).backgroundColor
+  ctx.fillRect(start, -height / 2, rect.width, height)
+  ctx.fillStyle = getComputedStyle(rail, '::before').backgroundColor
+  ctx.beginPath()
+  ctx.roundRect(0, -height / 2, rtl ? rect.width : -rect.width, height, height / 2)
+  ctx.fill()
+  ctx.restore()
+}
 function track(ctx: CanvasRenderingContext2D, { node: thumb }: Frame) {
   const root = thumb.parentElement!
+  const rail = root.querySelector<HTMLElement>('.kit-slider-track')
+  if (rail) return sliderTrack(ctx, rail, thumb)
   const rect = root.getBoundingClientRect(),
     lens = thumb.getBoundingClientRect()
   const dx = rect.left + rect.width / 2 - lens.left - lens.width / 2

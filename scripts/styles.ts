@@ -9,6 +9,7 @@ for (const component of [
   'queue',
   'lightbox',
   'highlight',
+  'slider',
   'toggle',
   'suggestion-menu',
   'accordion',

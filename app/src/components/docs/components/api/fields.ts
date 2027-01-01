@@ -2,6 +2,11 @@ export type Field = { name: string; type: string; required: boolean }
 export type Part = { name: string; id: string; element: string; content?: string; fields: Field[] }
 export type Page = { slug: string; framework: string; part: Part }
 const defaults: Record<string, string> = {
+  'slider.min': '0',
+  'slider.max': '100',
+  'slider.step': '1',
+  'slider.value': 'Midpoint',
+  'slider.stops': '[]',
   'toggle.modelValue': '—',
   'lightbox.Root.aria-label': 'Media viewer',
   'menu.Item.checked': '—',
@@ -114,6 +119,7 @@ const help: Record<string, string> = {
   '#icon': 'Scoped slot for the leading command icon.',
   'command.CommandItem.onSelect': 'Runs before the parent selection callback.',
   'command.CommandItem.search': 'Load submenu results. Abort the request when the signal fires.',
+  'slider.stops': 'Marker values along the track. Set step to restrict selectable values.',
   'toggle.checked': 'Current switch state. Use bind:checked in Svelte.',
   'tabs.Trigger.disabled': 'Skip this tab during keyboard navigation.',
   'queue.Root.onReorder': 'Move the item between zero-based indices in your state.',

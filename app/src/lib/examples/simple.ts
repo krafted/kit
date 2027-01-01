@@ -77,6 +77,14 @@ function menuExample(e: Example, type: keyof typeof menus) {
 function menuRoot(e: Example, type: string, root: string, status: string) {
   return type === 'context' ? root : e.tag('div', {}, root, status)
 }
+function slider(e: Example) {
+  return e.tag('Slider', {
+    'aria-label': 'Playback position',
+    size: e.options.Size,
+    stops: e.options.Stops === 'off' ? undefined : js('[20, 40, 60, 80]'),
+    disabled: e.options.State === 'disabled',
+  })
+}
 function toggle(e: Example) {
   const checked = e.lang === 'react' ? 'defaultChecked' : 'checked'
   return e.tag(
@@ -261,6 +269,7 @@ function glass({ tag: t }: Example) {
 export const simple = {
   button,
   table,
+  slider,
   toggle,
   popover: ({ tag: t, options: o }: Example) =>
     t(

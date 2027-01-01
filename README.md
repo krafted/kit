@@ -47,7 +47,7 @@ bun dev
 
 Run `bun run test` for the shared component contracts and registry checks. Each adapter mounts real components using its own runtime. The registry checks compare component inventories and resolve imports against each install and its declared dependencies.
 
-Run `bun run fuzz` to exercise all 27 components in React, Vue, Solid, Lit, Svelte and Remix. Install Chromium with `bunx playwright install chromium` if needed. The runner builds each framework’s native fixtures and serves them on a temporary loopback server.
+Run `bun run fuzz` to exercise all 28 components in React, Vue, Solid, Lit, Svelte and Remix. Install Chromium with `bunx playwright install chromium` if needed. The runner builds each framework’s native fixtures and serves them on a temporary loopback server.
 
 Each browser run starts with a guided pass that opens the menus and lightbox, inserts a suggestion token, navigates controls, and checks rendered text and accessibility state. Bombadil then explores random interactions and checks for browser errors, disabled selections, mismatched tabs and panels, and other invalid states. The runner compares coverage with each framework’s component directories and fails if any component was skipped. When adding a component, mount it in the framework fixtures and verify its behavior in `scripts/browser/exercise.ts` before marking it covered.
 
@@ -121,7 +121,7 @@ Pass component names to either command to narrow the run, for example
 `bun run test:visual:webkit composer tabs`. Both compare each framework with React
 in the same browser, with motion disabled, at 1440px (dark) and 390px (light).
 
-The suite covers all 27 default previews and individual settings, including disabled
+The suite covers all 28 default previews and individual settings, including disabled
 and loading states. It also exercises keyboard focus, hover, open overlays, selection,
 editing, filtering, reordering, and attachment removal where applicable. Badge and
 Kbd are static. Open panels get a separate capture to include content outside the

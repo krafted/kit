@@ -2,6 +2,7 @@ export type Field = { name: string; type: string; required: boolean }
 export type Part = { name: string; fields: Field[] }
 export type Catalog = Record<string, Record<string, Part[]>>
 const aliases: Record<string, string> = {
+  SliderSize: '"sm" | "md" | "lg"',
   ToggleSize: '"sm" | "md" | "lg"',
   Side: '"top" | "right" | "bottom" | "left"',
   Align: '"start" | "center" | "end"',
@@ -25,6 +26,7 @@ const vue: Record<string, Record<string, string>> = {
   'TurnTrail.Root': { '@turn-select': '(value: string) => void' },
   'SelectionGroup.Action': { '@click': '(text: string) => void' },
   'Queue.Root': { '@reorder': '(from: number, to: number) => void' },
+  Slider: { '@update:modelValue': '(value: number) => void' },
   Toggle: { '@update:modelValue': '(checked: boolean) => void' },
   Command: { '#icon': '{ item: CommandItem }' },
 }
@@ -41,6 +43,7 @@ const lit: Record<string, Record<string, string>> = {
     '@page-change': 'CustomEvent<number>',
     '@dismiss': 'CustomEvent<void>',
   },
+  'kit-slider': { value: 'number' },
   'kit-toggle': { checked: 'boolean' },
 }
 function extrasFor(fw: string, p: Part) {
@@ -61,9 +64,14 @@ function litMethods(p: Part) {
   const button = ['kit-button', 'kit-menu-trigger', 'kit-selection-action'].includes(p.name)
   if (button) add(p, 'click()', '() => void')
   if (
-    ['kit-composer-input', 'kit-toggle', 'kit-button', 'kit-menu-trigger', 'kit-selection-action'].includes(
-      p.name,
-    )
+    [
+      'kit-composer-input',
+      'kit-slider',
+      'kit-toggle',
+      'kit-button',
+      'kit-menu-trigger',
+      'kit-selection-action',
+    ].includes(p.name)
   )
     add(p, 'focus()', '(options?: FocusOptions) => void')
 }
@@ -82,6 +90,15 @@ const native: Record<string, Record<string, string>> = {
     disabled: 'boolean',
     readonly: 'boolean',
     required: 'boolean',
+  },
+  Slider: {
+    min: 'number',
+    max: 'number',
+    step: 'number | "any"',
+    value: 'number',
+    name: 'string',
+    disabled: 'boolean',
+    'aria-valuetext': 'string',
   },
   Toggle: { checked: 'boolean', disabled: 'boolean', required: 'boolean', name: 'string', value: 'string' },
 }
@@ -102,7 +119,11 @@ function addNative(p: Part) {
     add(p, 'disabled', 'boolean')
 }
 function react(p: Part) {
+  if (p.name === 'Slider') add(p, 'defaultValue', 'number')
   if (p.name === 'Toggle') add(p, 'defaultChecked', 'boolean')
+  reactText(p)
+}
+function reactText(p: Part) {
   if (p.name !== 'Composer.Input') return
   add(p, 'defaultValue', 'string')
   p.fields.find((f) => f.name === 'readonly')!.name = 'readOnly'
@@ -144,6 +165,7 @@ const namedControls = [
   'Composer.Root',
   'Composer.Action',
   'Composer.Input',
+  'Slider',
   'Toggle',
   'Tabs.Close',
   'Menu.Content',

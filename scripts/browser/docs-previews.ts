@@ -245,6 +245,18 @@ const checks: Record<string, (page: Page) => Promise<void>> = {
     await page.locator('article details[open]').filter({ hasText: 'Can I share' }).waitFor()
     assert.equal(await page.locator('article .example details[open]').count(), 1)
   },
+  async slider(page) {
+    const rail = page.locator('article .example .kit-slider').first()
+    const input = rail.locator('input')
+    assert.equal(await rail.locator('.kit-slider-track > span').count(), 4)
+    await input.press('Home')
+    await input.press('ArrowRight')
+    assert.equal(await input.inputValue(), '1')
+    assert.equal(
+      await rail.evaluate((el) => getComputedStyle(el).getPropertyValue('--slider-progress')),
+      '0.01',
+    )
+  },
   async toggle(page) {
     const sample = page.locator('article .example label').first()
     const input = sample.locator('input')

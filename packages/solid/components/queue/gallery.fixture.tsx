@@ -4,6 +4,7 @@ import { Highlight } from '../highlight/highlight'
 import { Kbd } from '../kbd/kbd'
 import { Lightbox } from '../lightbox/lightbox'
 import { Queue } from '../queue/queue'
+import { Slider } from '../slider/slider'
 import { Toggle } from '../toggle/toggle'
 import { image, type Move } from '../../../core/lib/gallery-fixture'
 import { render } from 'solid-js/web'
@@ -15,6 +16,8 @@ export function mountGallery(host: HTMLElement, move: Move) {
           <Badge variant="accent">2</Badge>
         </span>
         <Kbd keys={['Command', 'K']} />
+        <Slider aria-label="Playback position" />
+
         <Toggle aria-label="Alerts" />
         <Toggle aria-label="Locked" disabled />
         <Queue.Root onReorder={move}>

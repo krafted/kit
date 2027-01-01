@@ -291,7 +291,12 @@ function bind(trigger: HTMLElement, tip: HTMLElement) {
 }
 function triggerFor(tip: HTMLElement) {
   const host = tip.previousElementSibling
-  if (host?.matches('kit-button,kit-menu-trigger')) return host.firstElementChild
+  if (!host) return null
+  return controlFor(host)
+}
+function controlFor(host: Element) {
+  if (host.matches('.kit-slider,kit-slider')) return host.querySelector('input')
+  if (host.matches('kit-button,kit-menu-trigger')) return host.firstElementChild
   return host
 }
 export function connectTooltip(root: HTMLElement) {

@@ -61,6 +61,7 @@ const specs: Record<string, Record<string, Spec>> = {
     Trigger: ['button', 'Thumbnail or launch control.', 'click'],
   },
   highlight: { Highlight: ['span'] },
+  slider: { Slider: ['input', '', 'input change'] },
   toggle: { Toggle: ['input', '', 'input change'] },
   'suggestion-menu': { SuggestionMenu: ['div'] },
   glass: { Glass: ['div', 'Content above the glass surface.'] },

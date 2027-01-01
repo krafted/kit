@@ -32,6 +32,7 @@ import { Route as DocsQueueRouteImport } from './routes/docs.queue'
 import { Route as DocsSegmentedControlRouteImport } from './routes/docs.segmented-control'
 import { Route as DocsSelectionGroupRouteImport } from './routes/docs.selection-group'
 import { Route as DocsShimmerRouteImport } from './routes/docs.shimmer'
+import { Route as DocsSliderRouteImport } from './routes/docs.slider'
 import { Route as DocsSuggestionMenuRouteImport } from './routes/docs.suggestion-menu'
 import { Route as DocsTableRouteImport } from './routes/docs.table'
 import { Route as DocsTabsRouteImport } from './routes/docs.tabs'
@@ -157,6 +158,11 @@ const DocsShimmerRoute = DocsShimmerRouteImport.update({
   path: '/docs/shimmer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsSliderRoute = DocsSliderRouteImport.update({
+  id: '/docs/slider',
+  path: '/docs/slider',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsSuggestionMenuRoute = DocsSuggestionMenuRouteImport.update({
   id: '/docs/suggestion-menu',
   path: '/docs/suggestion-menu',
@@ -227,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
+  '/docs/slider': typeof DocsSliderRoute
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/table': typeof DocsTableRoute
   '/docs/tabs': typeof DocsTabsRoute
@@ -261,6 +268,7 @@ export interface FileRoutesByTo {
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
+  '/docs/slider': typeof DocsSliderRoute
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/table': typeof DocsTableRoute
   '/docs/tabs': typeof DocsTabsRoute
@@ -296,6 +304,7 @@ export interface FileRoutesById {
   '/docs/segmented-control': typeof DocsSegmentedControlRoute
   '/docs/selection-group': typeof DocsSelectionGroupRoute
   '/docs/shimmer': typeof DocsShimmerRoute
+  '/docs/slider': typeof DocsSliderRoute
   '/docs/suggestion-menu': typeof DocsSuggestionMenuRoute
   '/docs/table': typeof DocsTableRoute
   '/docs/tabs': typeof DocsTabsRoute
@@ -332,6 +341,7 @@ export interface FileRouteTypes {
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
+    | '/docs/slider'
     | '/docs/suggestion-menu'
     | '/docs/table'
     | '/docs/tabs'
@@ -366,6 +376,7 @@ export interface FileRouteTypes {
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
+    | '/docs/slider'
     | '/docs/suggestion-menu'
     | '/docs/table'
     | '/docs/tabs'
@@ -400,6 +411,7 @@ export interface FileRouteTypes {
     | '/docs/segmented-control'
     | '/docs/selection-group'
     | '/docs/shimmer'
+    | '/docs/slider'
     | '/docs/suggestion-menu'
     | '/docs/table'
     | '/docs/tabs'
@@ -435,6 +447,7 @@ export interface RootRouteChildren {
   DocsSegmentedControlRoute: typeof DocsSegmentedControlRoute
   DocsSelectionGroupRoute: typeof DocsSelectionGroupRoute
   DocsShimmerRoute: typeof DocsShimmerRoute
+  DocsSliderRoute: typeof DocsSliderRoute
   DocsSuggestionMenuRoute: typeof DocsSuggestionMenuRoute
   DocsTableRoute: typeof DocsTableRoute
   DocsTabsRoute: typeof DocsTabsRoute
@@ -609,6 +622,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsShimmerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/slider': {
+      id: '/docs/slider'
+      path: '/docs/slider'
+      fullPath: '/docs/slider'
+      preLoaderRoute: typeof DocsSliderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/suggestion-menu': {
       id: '/docs/suggestion-menu'
       path: '/docs/suggestion-menu'
@@ -699,6 +719,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsSegmentedControlRoute: DocsSegmentedControlRoute,
   DocsSelectionGroupRoute: DocsSelectionGroupRoute,
   DocsShimmerRoute: DocsShimmerRoute,
+  DocsSliderRoute: DocsSliderRoute,
   DocsSuggestionMenuRoute: DocsSuggestionMenuRoute,
   DocsTableRoute: DocsTableRoute,
   DocsTabsRoute: DocsTabsRoute,

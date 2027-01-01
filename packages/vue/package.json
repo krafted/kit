@@ -19,6 +19,7 @@
     "./queue": "./components/queue/queue.ts",
     "./lightbox": "./components/lightbox/lightbox.ts",
     "./highlight": "./components/highlight/highlight.ts",
+    "./slider": "./components/slider/slider.ts",
     "./toggle": "./components/toggle/toggle.ts",
     "./suggestion-menu": "./components/suggestion-menu/suggestion-menu.ts",
     "./glass": "./components/glass/glass.ts",

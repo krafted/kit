@@ -26,7 +26,7 @@ function glyph(e: Example, key: string) {
 function controls(e: Example): Example['tag'] {
   return (name, props, ...children) => {
     const control = e.tag(name, props, ...children)
-    if (!['Button', 'input', 'select'].includes(name)) return control
+    if (!['Button', 'Slider', 'select'].includes(name)) return control
     return e.tag('Tooltip.Root', {}, control, e.tag('Tooltip.Content', {}, String(props?.['aria-label'])))
   }
 }
@@ -111,7 +111,11 @@ function capture(e: Example) {
 function playback(e: Example) {
   const t = controls(e)
   return [
-    t('input', { type: 'range', 'aria-label': 'Playback position' }),
+    t('Slider', {
+      size: 'sm',
+      stops: js('[25, 50, 75]'),
+      'aria-label': 'Playback position',
+    }),
     t('Toolbar.Separator'),
     t('select', { 'aria-label': 'Playback speed' }, ...['1×', '1.5×', '2×'].map((v) => t('option', {}, v))),
   ]

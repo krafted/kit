@@ -64,6 +64,22 @@ const scenarios: Record<string, Step[]> = {
     ['next', '[data-lightbox-trigger]', async (_, page) => page.keyboard.press('ArrowRight'), 'dialog[open]'],
   ],
   highlight: [['filtered', 'input', async (el) => el.fill('note'), 'mark']],
+  slider: [
+    ['focus', 'input', focus],
+    ['end', 'input', press('End')],
+    [
+      'pressed',
+      'input',
+      async (el, page) => {
+        await el.hover()
+        await page.mouse.down()
+        await page.waitForFunction(
+          () => getComputedStyle(document.querySelector('.kit-slider-thumb')!, '::before').opacity === '0',
+        )
+      },
+    ],
+    ['released', 'input', async (_, page) => page.mouse.up(), '.kit-slider:not([data-pressed])'],
+  ],
   toggle: [
     ['focus', 'input', focus],
     ['off', 'label', click, 'input:not(:checked)'],

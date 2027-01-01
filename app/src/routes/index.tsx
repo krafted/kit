@@ -1,5 +1,6 @@
 import { DialogPreview, AccordionPreview } from '../components/docs/PanelGuides'
 import { HighlightPreview } from '../components/docs/HighlightGuide'
+import { SliderPreview } from '../components/docs/SliderGuide'
 import { TogglePreview } from '../components/docs/ToggleGuide'
 import { LightboxPreview } from '../components/docs/LightboxGuide'
 import { QueuePreview } from '../components/docs/QueueGuide'
@@ -35,7 +36,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>27</small>
+        Components <small>28</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -47,6 +48,7 @@ function Home() {
           <SelectionCard />
           <ShimmerCard />
           <TableCard />
+          <SliderCard />
           <ToggleCard />
           <HighlightCard />
           <PanelCards />
@@ -400,6 +402,21 @@ function ComposerCard() {
         Suggestion menu <ArrowUpRight size={17} />
       </Link>
     </Demo>
+  )
+}
+
+function SliderCard() {
+  return (
+    <section className="panel slider-card">
+      <div className="panelhead">
+        <Link to="/docs/slider">
+          Slider <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <SliderPreview />
+      </div>
+    </section>
   )
 }
 

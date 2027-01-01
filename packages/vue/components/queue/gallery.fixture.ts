@@ -4,6 +4,7 @@ import { Highlight } from '../highlight/highlight'
 import { Kbd } from '../kbd/kbd'
 import { Lightbox } from '../lightbox/lightbox'
 import { Queue } from '../queue/queue'
+import { Slider } from '../slider/slider'
 import { Toggle } from '../toggle/toggle'
 import { image, type Move } from '../../../core/lib/gallery-fixture'
 import { createApp, h } from 'vue'
@@ -12,6 +13,8 @@ export function mountGallery(host: HTMLElement, move: Move) {
     h(Glass, null, () => [
       h('span', { 'data-badge': '' }, [h(Badge, { variant: 'accent' }, () => '2')]),
       h(Kbd, { keys: ['Command', 'K'] }),
+      h(Slider, { 'aria-label': 'Playback position' }),
+
       h(Toggle, { 'aria-label': 'Alerts' }),
       h(Toggle, { 'aria-label': 'Locked', disabled: true }),
       h(Queue.Root, { onReorder: move }, () => [

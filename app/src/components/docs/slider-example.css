@@ -1,0 +1,13 @@
+.primitive-demo:has(.slider-example) {
+  padding: 0;
+}
+.slider-example {
+  width: 100%;
+}
+.slider-sample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 164px;
+  padding-inline: 16px;
+}

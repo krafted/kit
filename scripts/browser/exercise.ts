@@ -110,6 +110,11 @@ async function gallery() {
   if (find('[data-badge]').textContent !== '2') throw Error('Missing badge')
   await present('#gallery [data-kbd][aria-label="Command + K"] kbd i[aria-label=command]')
   covered.add('glass').add('highlight').add('badge').add('kbd')
+  const slider = find<HTMLInputElement>('#gallery input[type=range]')
+  slider.value = '75'
+  slider.dispatchEvent(new Event('input', { bubbles: true }))
+  await until('slider', () => slider.parentElement!.style.getPropertyValue('--slider-progress') === '0.75')
+  covered.add('slider')
   const toggle = find<HTMLInputElement>('input[role=switch]:enabled')
   toggle.click()
   await until('toggle', () => toggle.checked)

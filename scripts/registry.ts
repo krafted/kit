@@ -28,6 +28,7 @@ const components = [
   'queue',
   'lightbox',
   'highlight',
+  'slider',
   'toggle',
   'suggestion-menu',
   'accordion',

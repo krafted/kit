@@ -53,7 +53,7 @@ it.each(['react', 'solid', 'lit', 'vue', 'svelte', 'remix'])('installs every %s 
   }
   const components = widgets.filter((item) => item.name.endsWith('-' + fw))
   const files = components.flatMap((item) => item.files)
-  expect(components).toHaveLength(27)
+  expect(components).toHaveLength(28)
   expect(bundle.files.map((file) => file.content)).toEqual(files.map((file) => file.content))
   expect(new Set(bundle.files.map((file) => file.path)).size).toBe(files.length)
   expect(new Set(bundle.dependencies).size).toBe(bundle.dependencies.length)
