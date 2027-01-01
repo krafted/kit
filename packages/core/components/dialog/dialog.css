@@ -71,7 +71,7 @@ html:has([data-dialog-content]:modal) {
 }
 [data-dialog-content][open] {
   opacity: 1;
-  transform: translateY(var(--dialog-drag, 0px));
+  transform: translateY(var(--dialog-drag, 0px)) scale(var(--sheet-scale, 1));
 }
 [data-dialog-content][open]::backdrop {
   opacity: var(--dialog-dim, 1);
@@ -119,37 +119,53 @@ html:has([data-dialog-content]:modal) {
   width: fit-content;
   max-width: calc(100% - 32px);
 }
-[data-dialog][data-presentation='sheet'] [data-dialog-content] {
-  margin-bottom: 0;
-  --dialog-exit: translateY(100%);
-  width: min(100%, 40rem);
-  max-width: 100%;
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  padding-bottom: calc(var(--dialog-pad) + env(safe-area-inset-bottom));
-}
-[data-dialog][data-presentation='sheet'] [data-dialog-grip] {
-  display: flex;
-}
-@media (max-width: 640px) {
-  [data-dialog][data-presentation='auto'] [data-dialog-content] {
-    margin-bottom: 0;
-    --dialog-exit: translateY(100%);
-    width: 100%;
-    max-width: 100%;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    padding-bottom: calc(var(--dialog-pad) + env(safe-area-inset-bottom));
-  }
-  [data-dialog][data-presentation='auto'] [data-dialog-grip] {
-    display: flex;
-  }
-}
 [data-dialog][data-size='full'] [data-dialog-content] {
+  --sheet-inset: 0px;
+  --sheet-bottom-radius: 0px;
   width: 100%;
   max-width: 100%;
   height: var(--dialog-height);
   max-height: var(--dialog-height);
   padding-top: max(var(--dialog-pad), env(safe-area-inset-top));
   border-radius: 0;
+}
+[data-dialog][data-presentation='sheet'] [data-dialog-content] {
+  --sheet-gap: max(14px, env(safe-area-inset-top) + 8px);
+  --sheet-radius: calc(var(--radius-xl) + 4px);
+  --sheet-scale: clamp(.96, calc(.8 + .2 * var(--dialog-dim, 1)), 1);
+  --dialog-exit: translateY(calc(100% + 12px)) scale(.96);
+  transform-origin: top center;
+  margin-bottom: var(--sheet-inset, 8px);
+  width: min(40rem, 100% - 2 * var(--sheet-inset, 8px));
+  max-width: 100%;
+  max-height: calc(var(--dialog-height) - var(--sheet-gap) - var(--sheet-inset, 8px));
+  border-radius: var(--sheet-radius) var(--sheet-radius) var(--sheet-bottom-radius, var(--sheet-radius))
+    var(--sheet-bottom-radius, var(--sheet-radius));
+  padding-top: var(--dialog-pad);
+  padding-bottom: max(var(--dialog-pad), env(safe-area-inset-bottom));
+}
+[data-dialog][data-presentation='sheet'] [data-dialog-grip] {
+  display: flex;
+}
+@media (max-width: 640px) {
+  [data-dialog][data-presentation='auto'] [data-dialog-content] {
+    --sheet-gap: max(14px, env(safe-area-inset-top) + 8px);
+    --sheet-radius: calc(var(--radius-xl) + 4px);
+    --sheet-scale: clamp(.96, calc(.8 + .2 * var(--dialog-dim, 1)), 1);
+    --dialog-exit: translateY(calc(100% + 12px)) scale(.96);
+    transform-origin: top center;
+    margin-bottom: var(--sheet-inset, 8px);
+    width: min(40rem, 100% - 2 * var(--sheet-inset, 8px));
+    max-width: 100%;
+    max-height: calc(var(--dialog-height) - var(--sheet-gap) - var(--sheet-inset, 8px));
+    border-radius: var(--sheet-radius) var(--sheet-radius) var(--sheet-bottom-radius, var(--sheet-radius))
+      var(--sheet-bottom-radius, var(--sheet-radius));
+    padding-top: var(--dialog-pad);
+    padding-bottom: max(var(--dialog-pad), env(safe-area-inset-bottom));
+  }
+  [data-dialog][data-presentation='auto'] [data-dialog-grip] {
+    display: flex;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-dialog-content]:not([data-dragging]),

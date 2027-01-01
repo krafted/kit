@@ -83,8 +83,9 @@ export function DialogGuide() {
       </p>
       <p>
         Choose <code>sm</code>, <code>md</code> or <code>lg</code> for a fixed maximum width,{' '}
-        <code>auto</code> to fit content or <code>full</code> for the viewport. Set{' '}
-        <code>closeOnOutsideClick</code> to false to ignore backdrop clicks.
+        <code>auto</code> to fit content or <code>full</code> for the viewport. Full sheets leave a safe gap
+        above their rounded corners. Full modals cover the viewport. Set <code>closeOnOutsideClick</code> to
+        false to ignore backdrop clicks.
       </p>
       <ApiReference component="dialog" />
       <h2 id="accessibility">Accessibility</h2>

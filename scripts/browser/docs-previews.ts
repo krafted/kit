@@ -172,7 +172,7 @@ async function touchSheet() {
     await page.locator('[data-api-framework=react] table').first().waitFor({ state: 'attached' })
     await trigger.tap()
     const box = await panel.boundingBox()
-    assert.ok(box && Math.abs(box.y + box.height - 844) < 1)
+    assert.ok(box && Math.abs(box.y + box.height - 836) < 1)
     await pullDown(page, box.y + 20, 16)
     assert.ok(await panel.isVisible())
     await pullDown(page, box.y + 20, 106)
@@ -187,16 +187,32 @@ async function touchSheet() {
     assert.ok(await panel.isVisible())
     await panel.getByRole('button', { name: 'Got it' }).tap()
     await panel.waitFor({ state: 'hidden' })
+    await fullSheet(page)
   } finally {
     await page.close()
   }
 }
-async function pullDown(page: Page, y: number, dy: number) {
+async function fullSheet(page: Page) {
+  await page.getByRole('button', { name: 'Size md' }).tap()
+  await page.getByRole('menuitemradio', { name: 'Full' }).tap()
+  await page.locator('article [data-dialog-trigger]').first().tap()
+  const panel = page.locator('dialog:modal')
+  const start = await panel.boundingBox()
+  assert.ok(start && start.y >= 12 && start.y + start.height === 844)
+  assert.ok(await panel.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) > 0))
+  await pullDown(page, start.y + 20, 20, async () => {
+    const drag = await panel.boundingBox()
+    assert.ok(drag && drag.y > start.y && drag.width < start.width)
+  })
+  assert.deepEqual(await panel.boundingBox(), start)
+}
+async function pullDown(page: Page, y: number, dy: number, during?: () => Promise<void>) {
   const session = await page.context().newCDPSession(page)
   const point = (step: number) => [{ x: 166, y: y + (dy * step) / 6 }]
   await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(0) })
   for (let i = 1; i <= 6; i++)
     await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(i) })
+  await during?.()
   await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await session.detach()
 }
