@@ -162,9 +162,19 @@ async function nestedControls(key: string, value: string) {
   if (key + '-' + value === 'composer-On') await strip()
 }
 async function openDialog(value: string) {
-  await Promise.all(pages.map((p) => p.locator('article [data-dialog-trigger]').first().click()))
+  const triggers = pages.map((p) => p.locator('article [data-dialog-trigger]').first())
+  await Promise.all(triggers.map((trigger) => trigger.press('Enter')))
   await snapshot('dialog-active-' + value, '[data-dialog-content]:modal')
   await Promise.all(pages.map((p) => p.keyboard.press('Escape')))
+  await Promise.all(
+    triggers.map((trigger) =>
+      trigger.evaluate((el) => {
+        if (document.activeElement !== el) throw Error('Dialog did not restore trigger focus')
+        // The next settings snapshot starts without a focused control.
+        ;(el as HTMLElement).blur()
+      }),
+    ),
+  )
 }
 async function strip() {
   const buffer = Buffer.from(await Bun.file('app/public/gallery/hills.jpg').arrayBuffer())
