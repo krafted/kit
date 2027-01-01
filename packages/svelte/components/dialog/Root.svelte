@@ -5,6 +5,8 @@
   let {
     size,
     presentation,
+    material,
+    scaleBackground,
     closeOnOutsideClick,
     children,
     ...rest
@@ -13,7 +15,7 @@
 
 <div
   {...rest}
-  {...dialogAttrs({ size, presentation, closeOnOutsideClick })}
+  {...dialogAttrs({ size, presentation, material, scaleBackground, closeOnOutsideClick })}
   class={[classes.root, rest.class]}
   {@attach connectDialog}
 >

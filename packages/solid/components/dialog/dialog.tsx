@@ -1,7 +1,14 @@
 import { splitProps, onCleanup, onMount, type JSX } from 'solid-js'
 import { classes, connectDialog, type DialogOptions, dialogAttrs } from '@kit/core/dialog'
 function Root(props: JSX.IntrinsicElements['div'] & DialogOptions) {
-  const [p, rest] = splitProps(props, ['size', 'presentation', 'closeOnOutsideClick', 'children'])
+  const [p, rest] = splitProps(props, [
+    'size',
+    'presentation',
+    'material',
+    'scaleBackground',
+    'closeOnOutsideClick',
+    'children',
+  ])
   let el!: HTMLDivElement
   onMount(() => onCleanup(connectDialog(el)))
   return (

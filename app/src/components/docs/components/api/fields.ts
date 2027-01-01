@@ -21,6 +21,8 @@ const defaults: Record<string, string> = {
   size: 'md',
   'accordion.mode': 'single',
   'accordion.defaultOpen': 'false',
+  'dialog.material': 'solid',
+  'dialog.scaleBackground': 'false',
   'dialog.presentation': 'auto',
   'dialog.closeOnOutsideClick': 'true',
   'toolbar.size': 'default',

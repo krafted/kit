@@ -57,7 +57,6 @@ html:has([data-dialog-content]:modal) {
   overflow: auto;
   overscroll-behavior: contain;
   color: var(--foreground);
-  background: var(--popover);
   padding: var(--dialog-pad);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
@@ -65,6 +64,18 @@ html:has([data-dialog-content]:modal) {
   font: var(--text-sm)/1.55 var(--font-sans);
   opacity: 0;
   transform: var(--dialog-exit);
+}
+[data-dialog-content].kit-glass {
+  --glass-tint: var(--glass-panel-tint);
+  --glass-blur: max(22px, var(--glass-panel-blur));
+  --glass-shadow: inset 0 1px 0 light-dark(#fffc,#ffffff24), 0 10px 36px #0002;
+  border-color: light-dark(#0002, #ffffff17);
+}
+[data-dialog-content]:not(.kit-glass) {
+  background: var(--popover);
+}
+[data-dialog-content].kit-glass [data-dialog-grip] {
+  background: transparent;
 }
 [data-dialog-content]::backdrop {
   background: var(--overlay);

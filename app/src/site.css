@@ -19,6 +19,19 @@
 :root[data-light='true'] {
   color-scheme: light;
 }
+body {
+  background: var(--bg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-scale-background='true'][data-presentation='sheet'] dialog:modal) {
+    background: #000;
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  html:has([data-scale-background='true'][data-presentation='auto'] dialog:modal) {
+    background: #000;
+  }
+}
 * {
   box-sizing: border-box;
 }

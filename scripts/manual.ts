@@ -15,6 +15,7 @@ export function companion(component: string) {
     menu: ['button', 'glass'],
     'context-menu': ['menu', 'button', 'glass'],
     questionnaire: ['button', 'tooltip', 'glass'],
+    dialog: ['glass'],
     toolbar: ['glass'],
     'segmented-control': ['glass'],
     popover: ['glass'],

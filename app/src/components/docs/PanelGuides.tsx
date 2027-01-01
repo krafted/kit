@@ -8,12 +8,20 @@ import { Choice, PreviewControls } from './PreviewControls'
 export function DialogPreview() {
   const [size, resize] = useState<'sm' | 'md' | 'lg' | 'auto' | 'full'>('md')
   const [presentation, show] = useState<'auto' | 'modal' | 'sheet'>('auto')
+  const [material, surface] = useState<'solid' | 'glass'>('solid')
+  const [scale, depth] = useState<'on' | 'off'>('off')
   const [outside, set] = useState<'close' | 'ignore'>('close')
   return (
     <div className="tooltip-demo">
       <div className="samples">
         <Example>
-          <Dialog.Root size={size} presentation={presentation} closeOnOutsideClick={outside === 'close'}>
+          <Dialog.Root
+            material={material}
+            scaleBackground={scale === 'on'}
+            size={size}
+            presentation={presentation}
+            closeOnOutsideClick={outside === 'close'}
+          >
             <Dialog.Trigger>Project access</Dialog.Trigger>
             <Dialog.Content>
               <Dialog.Title>Project access</Dialog.Title>
@@ -39,6 +47,8 @@ export function DialogPreview() {
           options={['sm', 'md', 'lg', 'auto', 'full'] as const}
           change={resize}
         />
+        <Choice label="Material" value={material} options={['solid', 'glass'] as const} change={surface} />
+        <Choice label="Scale" value={scale} options={['off', 'on'] as const} change={depth} />
         <Choice label="Outside" value={outside} options={['close', 'ignore'] as const} change={set} />
       </PreviewControls>
     </div>
@@ -80,6 +90,16 @@ export function DialogGuide() {
         <code>modal</code> or <code>sheet</code> to keep one layout. Drag the sheet handle down to dismiss.
         Short drags settle back into place. On touchscreens, you can also pull down from the top of the
         scrolling content. Add <code>data-no-drag</code> to a custom control to reserve its gestures.
+      </p>
+      <p>
+        The default surface is solid. Use <code>material="glass"</code> for a translucent panel over imagery
+        or a canvas. It falls back to solid when transparency is reduced or blur is unavailable.
+      </p>
+      <p>
+        Set <code>scaleBackground</code> on the root to shrink and round the page behind an open sheet. The
+        page follows the drag and returns to full size on dismissal. The effect skips centered modals and
+        respects reduced motion. By default it scales the body. To limit it to an app shell, put{' '}
+        <code>data-dialog-background</code> on a full-width ancestor with its own background.
       </p>
       <p>
         Choose <code>sm</code>, <code>md</code> or <code>lg</code> for a fixed maximum width,{' '}

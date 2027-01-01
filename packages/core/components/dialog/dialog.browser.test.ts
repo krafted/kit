@@ -24,6 +24,8 @@ function mount() {
 afterEach(() => {
   release()
   root.remove()
+  delete root.dataset.scaleBackground
+  delete root.dataset.presentation
   delete root.dataset.outside
 })
 it('names the modal, confines focus and restores the trigger on Escape', async () => {
@@ -60,4 +62,20 @@ it('can ignore backdrop clicks while keeping a close action', () => {
   expect(panel.open).toBe(true)
   panel.querySelector('button')!.click()
   expect(panel.open).toBe(false)
+})
+it('scales only the requested app shell and restores its styles on close', async () => {
+  const shell = document.createElement('div')
+  shell.dataset.dialogBackground = ''
+  root.dataset.presentation = 'sheet'
+  const { panel } = mount()
+  root.before(shell)
+  shell.append(root)
+  const scale = () => new DOMMatrix(getComputedStyle(shell).transform).a
+  expect(scale()).toBe(1)
+  root.dataset.scaleBackground = 'true'
+  await expect.poll(scale).toBeLessThan(1)
+  expect(getComputedStyle(document.body).transform).toBe('none')
+  panel.close()
+  await expect.poll(() => getComputedStyle(shell).transform).toBe('none')
+  shell.remove()
 })

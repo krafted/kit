@@ -4,6 +4,8 @@ import { classes, connectDialog, type DialogOptions, dialogAttrs } from '@kit/co
 function Root({
   size,
   presentation,
+  material,
+  scaleBackground,
   closeOnOutsideClick,
   children,
   className,
@@ -14,7 +16,7 @@ function Root({
   return (
     <div
       {...rest}
-      {...dialogAttrs({ size, presentation, closeOnOutsideClick })}
+      {...dialogAttrs({ size, presentation, material, scaleBackground, closeOnOutsideClick })}
       ref={ref}
       className={[classes.root, className].join(' ')}
     >

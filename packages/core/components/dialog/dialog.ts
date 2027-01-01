@@ -1,17 +1,25 @@
 import '../../theme.css'
+import { glassClass } from '../glass/glass'
 import './dialog.gen.css'
 export { classes } from './dialog.gen'
 
 export type DialogOptions = {
   size?: 'sm' | 'md' | 'lg' | 'full' | 'auto'
   presentation?: 'auto' | 'modal' | 'sheet'
+  material?: 'solid' | 'glass'
+  scaleBackground?: boolean
   closeOnOutsideClick?: boolean
+}
+function material(options: DialogOptions) {
+  return options.material ?? 'solid'
 }
 export function dialogAttrs(options: DialogOptions) {
   return {
     'data-dialog': '',
     'data-size': options.size ?? 'md',
     'data-presentation': options.presentation ?? 'auto',
+    'data-material': material(options),
+    'data-scale-background': String(!!options.scaleBackground),
     'data-outside': String(options.closeOnOutsideClick !== false),
   }
 }
@@ -70,12 +78,99 @@ function viewport(panel: HTMLDialogElement, signal: AbortSignal) {
   screen.addEventListener('scroll', update, { signal })
   return update
 }
+const duration = 240
+const backgrounds = new WeakMap<HTMLDialogElement, Animation>()
+function depthFrames(page: HTMLElement) {
+  const top = Math.max(0, -page.getBoundingClientRect().top)
+  const origin = '50% ' + top + 'px'
+  const scale = 1 - Math.min(0.06, 28 / Math.max(1, page.clientWidth))
+  return [
+    {
+      transformOrigin: origin,
+      transform: 'translateY(0) scale(1)',
+      clipPath: `inset(${top}px 0 0 round 0px)`,
+    },
+    {
+      transformOrigin: origin,
+      transform: `translateY(8px) scale(${scale})`,
+      clipPath: `inset(${top}px 0 0 round 20px)`,
+    },
+  ]
+}
+function restorePage(panel: HTMLDialogElement) {
+  const motion = backgrounds.get(panel)
+  if (!motion) return
+  backgrounds.delete(panel)
+  motion.cancel()
+}
+function recede(panel: HTMLDialogElement, root: HTMLElement) {
+  if (backgrounds.has(panel)) return
+  const page = root.closest<HTMLElement>('[data-dialog-background]') ?? document.body
+  const motion = page.animate(depthFrames(page), { duration, fill: 'both', easing: 'ease-in-out' })
+  backgrounds.set(panel, motion)
+}
+function movePage(panel: HTMLDialogElement, amount: number) {
+  const motion = backgrounds.get(panel)
+  if (!motion) return
+  if (motion.playState !== 'paused') {
+    motion.pause()
+    motion.effect!.updateTiming({ easing: 'linear' })
+  }
+  motion.currentTime = duration * amount
+}
+function resumePage(motion: Animation) {
+  if (motion.playState === 'paused') motion.play()
+}
+function settlePage(panel: HTMLDialogElement) {
+  const motion = backgrounds.get(panel)
+  if (!motion) return
+  if (panel.open) return resumePage(motion)
+  reversePage(motion, panel)
+}
+function reversePage(motion: Animation, panel: HTMLDialogElement) {
+  if (!motion.currentTime) return restorePage(panel)
+  motion.onfinish = () => restorePage(panel)
+  motion.reverse()
+}
+function shouldScale(root: HTMLElement, grip: HTMLElement, reduce: MediaQueryList) {
+  return root.dataset.scaleBackground === 'true' && !reduce.matches && grip.offsetHeight > 0
+}
+function watchPage(root: HTMLElement, panel: HTMLDialogElement, signal: AbortSignal) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  const grip = panel.querySelector<HTMLElement>('[data-dialog-grip]')!
+  function surface() {
+    for (const token of glassClass.split(' '))
+      panel.classList.toggle(token, root.dataset.material === 'glass')
+  }
+  function sync() {
+    if (!panel.open) return
+    surface()
+    if (shouldScale(root, grip, reduce)) recede(panel, root)
+    else restorePage(panel)
+  }
+  const observer = new MutationObserver(sync)
+  observer.observe(root, {
+    attributes: true,
+    attributeFilter: ['data-scale-background', 'data-presentation', 'data-material'],
+  })
+  window.addEventListener('resize', sync, { signal })
+  reduce.addEventListener('change', sync, { signal })
+  panel.addEventListener('close', () => settlePage(panel), { signal })
+  signal.addEventListener('abort', () => {
+    observer.disconnect()
+    restorePage(panel)
+  })
+  return sync
+}
 function pull(panel: HTMLDialogElement, distance: number) {
   panel.dataset.dragging = ''
   panel.style.setProperty('--dialog-drag', distance + 'px')
-  panel.style.setProperty('--dialog-dim', String(Math.max(0, 1 - distance / panel.offsetHeight)))
+  const amount = Math.max(0, 1 - distance / panel.offsetHeight)
+  panel.style.setProperty('--dialog-dim', String(amount))
+  movePage(panel, amount)
 }
 function resetSheet(panel: HTMLDialogElement) {
+  if (panel.open && panel.hasAttribute('data-dragging')) settlePage(panel)
   delete panel.dataset.dragging
   panel.style.removeProperty('--dialog-drag')
   panel.style.removeProperty('--dialog-dim')
@@ -210,9 +305,12 @@ export function connectDialog(root: HTMLElement) {
   const trigger = part(root, '[data-dialog-trigger]')
   trigger?.setAttribute('aria-controls', identify(panel))
   const update = viewport(panel, signal)
+  const sync = watchPage(root, panel, signal)
   const open = () => {
     describe(root, panel)
+    restorePage(panel)
     panel.showModal()
+    sync()
     update?.()
   }
   root.addEventListener(

@@ -5,11 +5,15 @@ export class KitDialog extends KitElement {
   static properties = {
     size: {},
     presentation: {},
+    material: {},
+    scaleBackground: { type: Boolean, attribute: 'scale-background' },
     closeOnOutsideClick: {
       attribute: 'close-on-outside-click',
       converter: (value: string | null) => value !== 'false',
     },
   }
+  declare scaleBackground?: boolean
+  declare material?: DialogOptions['material']
   declare size?: DialogOptions['size']
   declare presentation?: DialogOptions['presentation']
   declare closeOnOutsideClick?: boolean

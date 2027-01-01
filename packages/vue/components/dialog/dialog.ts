@@ -4,6 +4,8 @@ const Root = defineComponent({
   props: {
     size: String as PropType<DialogOptions['size']>,
     presentation: String as PropType<DialogOptions['presentation']>,
+    material: String as PropType<DialogOptions['material']>,
+    scaleBackground: Boolean,
     closeOnOutsideClick: { type: Boolean, default: true },
   },
   setup(p, { slots }) {

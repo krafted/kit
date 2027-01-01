@@ -17,6 +17,8 @@ export function dialog(e: Example) {
     'Dialog.Root',
     {
       size: e.options.Size,
+      material: e.options.Material,
+      scaleBackground: e.options.Scale === 'on',
       presentation: e.options.Presentation,
       closeOnOutsideClick: e.options.Outside === 'close',
     },
