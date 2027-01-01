@@ -232,9 +232,11 @@ async function checkBottomEdge(page: Page) {
   await panel.evaluate((el) => el.style.setProperty('--dialog-height', '760px'))
   const visible = await panel.boundingBox()
   assert.ok(visible && visible.y + visible.height === 760)
-  const strip = await page.screenshot({ clip: { x: 195, y: 750, width: 1, height: 94 } })
-  const { data, height } = PNG.sync.read(strip)
-  for (let row = 1; row < height; row++) assert.equal(data.readUInt32BE(row * 4), data.readUInt32BE(0))
+  // Check both sides as well as the center so an abruptly ending border fails.
+  const strip = await page.screenshot({ clip: { x: 0, y: 750, width: 390, height: 94 } })
+  const { data, width } = PNG.sync.read(strip)
+  const fill = data.readUInt32BE(Math.floor(width / 2) * 4)
+  for (let offset = 0; offset < data.length; offset += 4) assert.equal(data.readUInt32BE(offset), fill)
 }
 async function pullDown(page: Page, y: number, dy: number, during?: () => Promise<void>) {
   const session = await page.context().newCDPSession(page)

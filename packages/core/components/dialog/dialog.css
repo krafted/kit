@@ -211,6 +211,11 @@ html:has([data-dialog-content]:modal) {
   [data-dialog][data-presentation='auto'] [data-dialog-grip] {
     display: flex;
   }
+  /* Safari extends the fill under its controls, but not the vertical strokes. */
+  [data-dialog][data-size='full']:is([data-presentation='auto'], [data-presentation='sheet'])
+    [data-dialog-content] {
+    border-inline-width: 0;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-dialog-content]:not([data-dragging]),
