@@ -30,6 +30,8 @@ const components = [
   'highlight',
   'toggle',
   'suggestion-menu',
+  'accordion',
+  'dialog',
   'toolbar',
   'popover',
   'tooltip',

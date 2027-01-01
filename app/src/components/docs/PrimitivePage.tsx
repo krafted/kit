@@ -1,3 +1,4 @@
+import { DialogPreview, AccordionPreview, DialogGuide, AccordionGuide } from './PanelGuides'
 import { exampleFilename } from '../../lib/snippets'
 import { projects } from '../../lib/examples/projects'
 import { ApiReference } from './components/api/ApiReference'
@@ -43,6 +44,8 @@ const previews = {
   command: CommandPreview,
   'segmented-control': SegmentedPreview,
   kbd: KbdPreview,
+  accordion: AccordionPreview,
+  dialog: DialogPreview,
   toolbar: ToolbarPreview,
   popover: PopoverPreview,
   tooltip: TooltipPreview,
@@ -69,6 +72,8 @@ const guides = {
   command: CommandGuide,
   'segmented-control': SegmentedGuide,
   kbd: KbdGuide,
+  accordion: AccordionGuide,
+  dialog: DialogGuide,
   toolbar: ToolbarGuide,
   popover: PopoverGuide,
   tooltip: TooltipGuide,
@@ -102,6 +107,8 @@ const descriptions = {
   'segmented-control': 'Choose one of several related options in a compact horizontal group.',
   command: 'Find and run actions with keyboard navigation, fuzzy search and nested menus.',
   kbd: 'Display a keyboard shortcut with a separate keycap for each key.',
+  accordion: 'Reveal related sections one at a time or keep several open.',
+  dialog: 'Open a focused task in a modal that becomes a bottom sheet on small screens.',
   toolbar: 'Group related controls in a floating or inline toolbar.',
   popover: 'Open a glass panel anchored to a button, with room for details or actions.',
   tooltip: 'Show a glass label on hover, keyboard focus or a swipe across a control.',

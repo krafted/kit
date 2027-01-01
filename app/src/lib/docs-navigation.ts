@@ -1,11 +1,13 @@
 export const componentPages = [
   { title: 'Components', href: '/#components' },
+  { title: 'Accordion', href: '/docs/accordion' },
   { title: 'Badge', href: '/docs/badge' },
   { title: 'Button', href: '/docs/button' },
   { title: 'Command', href: '/docs/command' },
   { title: 'Composer', href: '/docs/composer' },
   { title: 'Context menu', href: '/docs/context-menu' },
   { title: 'Crossfade', href: '/docs/crossfade' },
+  { title: 'Dialog', href: '/docs/dialog' },
   { title: 'Glass', href: '/docs/glass' },
   { title: 'Highlight', href: '/docs/highlight' },
   { title: 'Kbd', href: '/docs/kbd' },

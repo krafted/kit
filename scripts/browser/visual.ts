@@ -48,6 +48,11 @@ async function load(page: Page, index: number, name: string) {
     content:
       '*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}.framework-picker,.example .demo-source{visibility:hidden}',
   })
+  // The rounded modal corners reveal the framework-specific usage text underneath.
+  if (name === 'dialog')
+    await page.addStyleTag({
+      content: 'article > :not(:has([data-dialog])):not(.example){visibility:hidden}',
+    })
   await page.evaluate(() => document.fonts.ready)
 }
 async function stabilizeMedia(page: Page) {
@@ -149,8 +154,17 @@ async function ready(key: string, value: string) {
   )
 }
 async function nested(key: string, value: string) {
+  if (key === 'dialog') return openDialog(value)
+  await nestedControls(key, value)
+}
+async function nestedControls(key: string, value: string) {
   if (key === 'truncate') await settings('ellipsis', 1)
   if (key + '-' + value === 'composer-On') await strip()
+}
+async function openDialog(value: string) {
+  await Promise.all(pages.map((p) => p.locator('article [data-dialog-trigger]').first().click()))
+  await snapshot('dialog-active-' + value, '[data-dialog-content]:modal')
+  await Promise.all(pages.map((p) => p.keyboard.press('Escape')))
 }
 async function strip() {
   const buffer = Buffer.from(await Bun.file('app/public/gallery/hills.jpg').arrayBuffer())

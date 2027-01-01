@@ -1,3 +1,5 @@
+import '@kit/native/dialog'
+import '@kit/native/accordion'
 import '@kit/native/composer'
 import '@kit/native/button'
 import '@kit/native/menu'

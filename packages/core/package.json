@@ -29,6 +29,8 @@
     "./toggle": "./components/toggle/toggle.ts",
     "./suggestion-menu": "./components/suggestion-menu/suggestion-menu.ts",
     "./glass": "./components/glass/glass.ts",
+    "./accordion": "./components/accordion/accordion.ts",
+    "./dialog": "./components/dialog/dialog.ts",
     "./toolbar": "./components/toolbar/toolbar.ts",
     "./popover": "./components/popover/popover.ts",
     "./tooltip": "./components/tooltip/tooltip.ts",

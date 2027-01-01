@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DocsAccordionRouteImport } from './routes/docs.accordion'
 import { Route as DocsActionFeedbackRouteImport } from './routes/docs.action-feedback'
 import { Route as DocsBadgeRouteImport } from './routes/docs.badge'
 import { Route as DocsButtonRouteImport } from './routes/docs.button'
@@ -18,6 +19,7 @@ import { Route as DocsComposerRouteImport } from './routes/docs.composer'
 import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-action'
 import { Route as DocsContextMenuRouteImport } from './routes/docs.context-menu'
 import { Route as DocsCrossfadeRouteImport } from './routes/docs.crossfade'
+import { Route as DocsDialogRouteImport } from './routes/docs.dialog'
 import { Route as DocsFilterAndSortRouteImport } from './routes/docs.filter-and-sort'
 import { Route as DocsGlassRouteImport } from './routes/docs.glass'
 import { Route as DocsHighlightRouteImport } from './routes/docs.highlight'
@@ -43,6 +45,11 @@ import { Route as DocsTurnTrailRouteImport } from './routes/docs.turn-trail'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsAccordionRoute = DocsAccordionRouteImport.update({
+  id: '/docs/accordion',
+  path: '/docs/accordion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsActionFeedbackRoute = DocsActionFeedbackRouteImport.update({
@@ -83,6 +90,11 @@ const DocsContextMenuRoute = DocsContextMenuRouteImport.update({
 const DocsCrossfadeRoute = DocsCrossfadeRouteImport.update({
   id: '/docs/crossfade',
   path: '/docs/crossfade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsDialogRoute = DocsDialogRouteImport.update({
+  id: '/docs/dialog',
+  path: '/docs/dialog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsFilterAndSortRoute = DocsFilterAndSortRouteImport.update({
@@ -193,6 +205,7 @@ const DocsTurnTrailRoute = DocsTurnTrailRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/docs/accordion': typeof DocsAccordionRoute
   '/docs/action-feedback': typeof DocsActionFeedbackRoute
   '/docs/badge': typeof DocsBadgeRoute
   '/docs/button': typeof DocsButtonRoute
@@ -201,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
+  '/docs/dialog': typeof DocsDialogRoute
   '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
@@ -225,6 +239,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/docs/accordion': typeof DocsAccordionRoute
   '/docs/action-feedback': typeof DocsActionFeedbackRoute
   '/docs/badge': typeof DocsBadgeRoute
   '/docs/button': typeof DocsButtonRoute
@@ -233,6 +248,7 @@ export interface FileRoutesByTo {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
+  '/docs/dialog': typeof DocsDialogRoute
   '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
@@ -258,6 +274,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/docs/accordion': typeof DocsAccordionRoute
   '/docs/action-feedback': typeof DocsActionFeedbackRoute
   '/docs/badge': typeof DocsBadgeRoute
   '/docs/button': typeof DocsButtonRoute
@@ -266,6 +283,7 @@ export interface FileRoutesById {
   '/docs/confirm-action': typeof DocsConfirmActionRoute
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
+  '/docs/dialog': typeof DocsDialogRoute
   '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
@@ -292,6 +310,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/docs/accordion'
     | '/docs/action-feedback'
     | '/docs/badge'
     | '/docs/button'
@@ -300,6 +319,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/context-menu'
     | '/docs/crossfade'
+    | '/docs/dialog'
     | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
@@ -324,6 +344,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/docs/accordion'
     | '/docs/action-feedback'
     | '/docs/badge'
     | '/docs/button'
@@ -332,6 +353,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/context-menu'
     | '/docs/crossfade'
+    | '/docs/dialog'
     | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
@@ -356,6 +378,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/docs/accordion'
     | '/docs/action-feedback'
     | '/docs/badge'
     | '/docs/button'
@@ -364,6 +387,7 @@ export interface FileRouteTypes {
     | '/docs/confirm-action'
     | '/docs/context-menu'
     | '/docs/crossfade'
+    | '/docs/dialog'
     | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
@@ -389,6 +413,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocsAccordionRoute: typeof DocsAccordionRoute
   DocsActionFeedbackRoute: typeof DocsActionFeedbackRoute
   DocsBadgeRoute: typeof DocsBadgeRoute
   DocsButtonRoute: typeof DocsButtonRoute
@@ -397,6 +422,7 @@ export interface RootRouteChildren {
   DocsConfirmActionRoute: typeof DocsConfirmActionRoute
   DocsContextMenuRoute: typeof DocsContextMenuRoute
   DocsCrossfadeRoute: typeof DocsCrossfadeRoute
+  DocsDialogRoute: typeof DocsDialogRoute
   DocsFilterAndSortRoute: typeof DocsFilterAndSortRoute
   DocsGlassRoute: typeof DocsGlassRoute
   DocsHighlightRoute: typeof DocsHighlightRoute
@@ -427,6 +453,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/accordion': {
+      id: '/docs/accordion'
+      path: '/docs/accordion'
+      fullPath: '/docs/accordion'
+      preLoaderRoute: typeof DocsAccordionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/action-feedback': {
@@ -483,6 +516,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/crossfade'
       fullPath: '/docs/crossfade'
       preLoaderRoute: typeof DocsCrossfadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/dialog': {
+      id: '/docs/dialog'
+      path: '/docs/dialog'
+      fullPath: '/docs/dialog'
+      preLoaderRoute: typeof DocsDialogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/filter-and-sort': {
@@ -637,6 +677,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocsAccordionRoute: DocsAccordionRoute,
   DocsActionFeedbackRoute: DocsActionFeedbackRoute,
   DocsBadgeRoute: DocsBadgeRoute,
   DocsButtonRoute: DocsButtonRoute,
@@ -645,6 +686,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsConfirmActionRoute: DocsConfirmActionRoute,
   DocsContextMenuRoute: DocsContextMenuRoute,
   DocsCrossfadeRoute: DocsCrossfadeRoute,
+  DocsDialogRoute: DocsDialogRoute,
   DocsFilterAndSortRoute: DocsFilterAndSortRoute,
   DocsGlassRoute: DocsGlassRoute,
   DocsHighlightRoute: DocsHighlightRoute,

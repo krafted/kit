@@ -22,6 +22,8 @@
     "./toggle": "./components/toggle/toggle.tsx",
     "./suggestion-menu": "./components/suggestion-menu/suggestion-menu.tsx",
     "./glass": "./components/glass/glass.tsx",
+    "./accordion": "./components/accordion/accordion.tsx",
+    "./dialog": "./components/dialog/dialog.tsx",
     "./toolbar": "./components/toolbar/toolbar.tsx",
     "./popover": "./components/popover/popover.tsx",
     "./tooltip": "./components/tooltip/tooltip.tsx",

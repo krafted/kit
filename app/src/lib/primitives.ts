@@ -12,6 +12,8 @@ export const primitives = [
   'lightbox',
   'highlight',
   'toggle',
+  'accordion',
+  'dialog',
   'toolbar',
   'popover',
   'tooltip',
@@ -30,6 +32,8 @@ export const primitives = [
 export type Primitive = (typeof primitives)[number]
 const symbols = {
   'segmented-control': 'SegmentedControl',
+  accordion: 'Accordion',
+  dialog: 'Dialog',
   toolbar: 'Toolbar',
   popover: 'Popover',
   tooltip: 'Tooltip',
@@ -89,6 +93,18 @@ const examples = {
 </ContextMenu.Root>`,
   glass: '<Glass>Preview</Glass>',
   questionnaire: '<Questionnaire questions={questions} onSubmit={save} />',
+  accordion: `<Accordion.Root>
+  <Accordion.Item label="Delivery">Allow three business days.</Accordion.Item>
+  <Accordion.Item label="Returns">Return within 30 days.</Accordion.Item>
+</Accordion.Root>`,
+  dialog: `<Dialog.Root>
+  <Dialog.Trigger>Details</Dialog.Trigger>
+  <Dialog.Content>
+    <Dialog.Title>Delivery</Dialog.Title>
+    <Dialog.Description>Allow three business days.</Dialog.Description>
+    <Dialog.Close>Done</Dialog.Close>
+  </Dialog.Content>
+</Dialog.Root>`,
   toolbar: `<Toolbar.Root aria-label="Zoom">
   <Toolbar.Group>
     <button type="button" aria-label="Zoom out">−</button>
@@ -195,6 +211,18 @@ const lit = {
   <kit-segment value="list">List</kit-segment>
   <kit-segment value="grid">Grid</kit-segment>
 </kit-segmented-control>`,
+  accordion: `<kit-accordion>
+  <kit-accordion-item label="Delivery">Allow three business days.</kit-accordion-item>
+  <kit-accordion-item label="Returns">Return within 30 days.</kit-accordion-item>
+</kit-accordion>`,
+  dialog: `<kit-dialog>
+  <kit-dialog-trigger>Details</kit-dialog-trigger>
+  <kit-dialog-content>
+    <kit-dialog-title>Delivery</kit-dialog-title>
+    <kit-dialog-description>Allow three business days.</kit-dialog-description>
+    <kit-dialog-close>Done</kit-dialog-close>
+  </kit-dialog-content>
+</kit-dialog>`,
   toolbar: `<kit-toolbar label="Zoom">
   <kit-toolbar-group>
     <button type="button" aria-label="Zoom out">−</button>

@@ -2,13 +2,13 @@ import { expect, it } from 'vitest'
 import { headings, neighbors } from './docs-navigation'
 
 it('moves between adjacent component pages and continues into Utils', () => {
-  expect(neighbors('Badge').previous.href).toBe('/#components')
+  expect(neighbors('Accordion').previous.href).toBe('/#components')
   expect(neighbors('Button').previous.href).toBe('/docs/badge')
   expect(neighbors('Button').next.href).toBe('/docs/command')
   expect(neighbors('Composer').previous.href).toBe('/docs/command')
   expect(neighbors('Composer').next.href).toBe('/docs/context-menu')
   expect(neighbors('Context menu').next.href).toBe('/docs/crossfade')
-  expect(neighbors('Crossfade').next.href).toBe('/docs/glass')
+  expect(neighbors('Dialog').next.href).toBe('/docs/glass')
   expect(neighbors('Glass').next.href).toBe('/docs/highlight')
   expect(neighbors('Lightbox').previous.href).toBe('/docs/kbd')
   expect(neighbors('Menu').previous.href).toBe('/docs/lightbox')

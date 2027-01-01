@@ -1,3 +1,5 @@
+import { Dialog } from './dialog/dialog'
+import { Accordion } from './accordion/accordion'
 import { Button } from './button/button'
 import { Command } from './command/command'
 import { Composer } from './composer/composer'
@@ -60,6 +62,16 @@ export function mountWorkbench(host: HTMLElement) {
 function controls() {
   return (
     <section id="controls">
+      <Dialog.Root>
+        <Dialog.Trigger>Show note</Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Title>Note</Dialog.Title>
+          <Dialog.Close>Done</Dialog.Close>
+        </Dialog.Content>
+      </Dialog.Root>
+      <Accordion.Root>
+        <Accordion.Item label="Summary">Read more</Accordion.Item>
+      </Accordion.Root>
       <Toolbar.Root aria-label="Zoom">
         <button type="button">Less</button>
         <button type="button">More</button>

@@ -37,6 +37,15 @@ function hover() {
     new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }),
   )
 }
+async function panels() {
+  find('#controls [data-dialog-trigger]').click()
+  await present('[data-dialog-content]:modal')
+  find('[data-dialog-close]').click()
+  covered.add('dialog')
+  find('#controls summary').click()
+  await present('[data-accordion-item][open]')
+  covered.add('accordion')
+}
 async function menus() {
   find('#controls button[data-slot=button]:disabled').click()
   const first = find('#controls [role=toolbar] button')
@@ -140,6 +149,7 @@ export async function exercise(change: (value: string) => void) {
   document.addEventListener('submit', (event) => event.preventDefault())
   await present('#trail [aria-current]')
   await gallery()
+  await panels()
   await menus()
   await navigate()
   await text(change)

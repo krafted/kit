@@ -1,3 +1,5 @@
+import { Dialog } from './dialog/dialog'
+import { Accordion } from './accordion/accordion'
 import { Button } from './button/button'
 import { Command } from './command/command'
 import { Composer } from './composer/composer'
@@ -20,6 +22,11 @@ import { commands, questions, suggestions, filename, quote } from '../../core/li
 import { createApp, h, ref } from 'vue'
 function controls() {
   return h('section', { id: 'controls' }, [
+    h(Dialog.Root, {}, () => [
+      h(Dialog.Trigger, {}, () => 'Show note'),
+      h(Dialog.Content, {}, () => [h(Dialog.Title, {}, () => 'Note'), h(Dialog.Close, {}, () => 'Done')]),
+    ]),
+    h(Accordion.Root, {}, () => h(Accordion.Item, { label: 'Summary' }, () => 'Read more')),
     h(Toolbar.Root, { 'aria-label': 'Zoom' }, () => [
       h('button', { type: 'button' }, 'Less'),
       h('button', { type: 'button' }, 'More'),

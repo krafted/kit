@@ -1,3 +1,5 @@
+import { Dialog } from '@kit/react/dialog'
+import { Accordion } from '@kit/react/accordion'
 import { Composer } from '@kit/react/composer'
 import { Button } from '@kit/react/button'
 import { Menu } from '@kit/react/menu'
@@ -44,6 +46,8 @@ export const components = {
   Toggle,
   SuggestionMenu,
   Glass,
+  Dialog,
+  Accordion,
   Toolbar,
   Popover,
   Tooltip,

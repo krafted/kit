@@ -12,6 +12,8 @@
   import { Table } from './table/table'
   import { SuggestionMenu } from './suggestion-menu/suggestion-menu'
   import { Tabs } from './tabs/tabs'
+  import { Dialog } from './dialog/dialog'
+  import { Accordion } from './accordion/accordion'
   import { Toolbar } from './toolbar/toolbar'
   import { Popover } from './popover/popover'
   import { Tooltip } from './tooltip/tooltip'
@@ -25,6 +27,12 @@
 </script>
 
 <section id="controls">
+  <Dialog.Root
+    ><Dialog.Trigger>Show note</Dialog.Trigger><Dialog.Content
+      ><Dialog.Title>Note</Dialog.Title><Dialog.Close>Done</Dialog.Close></Dialog.Content
+    ></Dialog.Root
+  >
+  <Accordion.Root><Accordion.Item label="Summary">Read more</Accordion.Item></Accordion.Root>
   <Toolbar.Root aria-label="Zoom"
     ><button type="button">Less</button><button type="button">More</button></Toolbar.Root
   >

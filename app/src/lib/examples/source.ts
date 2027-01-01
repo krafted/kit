@@ -1,3 +1,4 @@
+import { dialog, accordion } from './panels'
 import type { Primitive } from '../primitives'
 import { Example, type Syntax, type Settings } from './native'
 import { toolbar } from './toolbar'
@@ -8,6 +9,8 @@ import { composer, questionnaire, suggestion, selection } from './composer'
 export type Demo = Primitive | 'composer'
 const recipes: Record<Demo, (e: Example) => string> = {
   ...simple,
+  accordion,
+  dialog,
   toolbar,
   ...collections,
   composer,
@@ -16,6 +19,8 @@ const recipes: Record<Demo, (e: Example) => string> = {
   'selection-group': selection,
 }
 const initial: Partial<Record<Demo, Settings>> = {
+  dialog: { Size: 'md', Presentation: 'auto', Outside: 'close' },
+  accordion: { Mode: 'single' },
   toolbar: { Example: 'zoom', Material: 'glass', Size: 'default', Orientation: 'horizontal' },
   popover: { Side: 'top', Align: 'center', Open: 'click' },
   button: { Variant: 'primary', Size: 'md', Shape: 'rectangle' },

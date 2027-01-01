@@ -157,6 +157,49 @@ async function toolbar(page: Page) {
   await page.mouse.up()
   await selected.filter({ hasText: 'Front' }).waitFor()
 }
+async function touchSheet() {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  })
+  page.setDefaultTimeout(5000)
+  try {
+    await page.goto(server.url + 'docs/dialog')
+    const trigger = page.locator('article [data-dialog-trigger]').first()
+    const panel = page.locator('dialog:modal')
+    await page.locator('[data-api-framework=react] table').first().waitFor({ state: 'attached' })
+    await trigger.tap()
+    const box = await panel.boundingBox()
+    assert.ok(box && Math.abs(box.y + box.height - 844) < 1)
+    await pullDown(page, box.y + 20, 16)
+    assert.ok(await panel.isVisible())
+    await pullDown(page, box.y + 20, 106)
+    await panel.waitFor({ state: 'hidden' })
+    await trigger.tap()
+    await pullDown(page, box.y + 60, 96)
+    await panel.waitFor({ state: 'hidden' })
+    await page.getByRole('button', { name: 'Outside close' }).tap()
+    await page.getByRole('menuitemradio', { name: 'Ignore' }).tap()
+    await trigger.tap()
+    await page.touchscreen.tap(12, 18)
+    assert.ok(await panel.isVisible())
+    await panel.getByRole('button', { name: 'Got it' }).tap()
+    await panel.waitFor({ state: 'hidden' })
+  } finally {
+    await page.close()
+  }
+}
+async function pullDown(page: Page, y: number, dy: number) {
+  const session = await page.context().newCDPSession(page)
+  const point = (step: number) => [{ x: 166, y: y + (dy * step) / 6 }]
+  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(0) })
+  for (let i = 1; i <= 6; i++)
+    await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(i) })
+  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await session.detach()
+}
 async function touchToolbar() {
   const page = await browser.newPage({
     viewport: { width: 340, height: 700 },
@@ -180,6 +223,28 @@ async function touchToolbar() {
 const checks: Record<string, (page: Page) => Promise<void>> = {
   composer,
   toolbar,
+  async dialog(page) {
+    const trigger = page.locator('article [data-dialog-trigger]').first()
+    const panel = page.getByRole('dialog', { name: 'Project access' })
+    await trigger.click()
+    await panel.waitFor()
+    assert.ok(await panel.evaluate((el) => el.matches(':modal') && el.contains(document.activeElement)))
+    await page.keyboard.press('Escape')
+    await panel.waitFor({ state: 'hidden' })
+    assert.ok(await trigger.evaluate((el) => el === document.activeElement))
+    await trigger.click()
+    await page.mouse.click(8, 8)
+    await panel.waitFor({ state: 'hidden' })
+  },
+  async accordion(page) {
+    const summaries = page.locator('article .example summary')
+    await summaries.first().click()
+    await summaries.first().press('ArrowDown')
+    assert.ok(await summaries.nth(1).evaluate((el) => el === document.activeElement))
+    await page.keyboard.press('Enter')
+    await page.locator('article details[open]').filter({ hasText: 'Can I share' }).waitFor()
+    assert.equal(await page.locator('article .example details[open]').count(), 1)
+  },
   async toggle(page) {
     const sample = page.locator('article .example label').first()
     const input = sample.locator('input')
@@ -230,6 +295,7 @@ async function verify(framework: string) {
   await page.close()
 }
 try {
+  await touchSheet()
   await touchToolbar()
   await Promise.all(frameworks.map(verify))
   assert.deepEqual(failures, [])

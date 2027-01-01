@@ -1,3 +1,5 @@
+import './dialog/dialog'
+import './accordion/accordion'
 import './button/button'
 import './command/command'
 import './composer/composer'
@@ -50,6 +52,14 @@ export function mountWorkbench(host: HTMLElement) {
 
 function controls() {
   return html`<section id="controls">
+    <kit-dialog
+      ><kit-dialog-trigger>Show note</kit-dialog-trigger
+      ><kit-dialog-content
+        ><kit-dialog-title>Note</kit-dialog-title
+        ><kit-dialog-close>Done</kit-dialog-close></kit-dialog-content
+      ></kit-dialog
+    >
+    <kit-accordion><kit-accordion-item label="Summary">Read more</kit-accordion-item></kit-accordion>
     <kit-toolbar label="Zoom"
       ><button type="button">Less</button><button type="button">More</button></kit-toolbar
     >

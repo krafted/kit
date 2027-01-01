@@ -64,6 +64,18 @@ const specs: Record<string, Record<string, Spec>> = {
   toggle: { Toggle: ['input', '', 'input change'] },
   'suggestion-menu': { SuggestionMenu: ['div'] },
   glass: { Glass: ['div', 'Content above the glass surface.'] },
+  dialog: {
+    Root: ['div', 'A trigger and one content panel.'],
+    Trigger: ['button', 'Opens the dialog.', 'click'],
+    Content: ['dialog', 'Modal contents.', 'cancel close'],
+    Title: ['h2', 'Accessible name.'],
+    Description: ['p', 'Optional short description.'],
+    Close: ['button', 'Dismiss action.', 'click'],
+  },
+  accordion: {
+    Root: ['div', 'A set of disclosures.'],
+    Item: ['details', 'Panel contents below the summary.', 'toggle'],
+  },
   toolbar: { Root: ['div', 'Groups of controls.'], Group: ['div', 'Related controls.'], Separator: ['span'] },
   popover: {
     Root: ['span', 'A button followed by the popover content.'],
@@ -137,6 +149,8 @@ function nativeEvent(fw: string, key: string) {
   return eventTypes[key] ?? 'Event'
 }
 const reactEvents: Record<string, string> = {
+  cancel: 'React.SyntheticEvent',
+  close: 'React.SyntheticEvent',
   click: 'React.MouseEvent',
   submit: 'React.FormEvent',
   keydown: 'React.KeyboardEvent',

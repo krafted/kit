@@ -1,0 +1,116 @@
+import { useState } from 'react'
+import { Dialog } from '@kit/react/dialog'
+import { Accordion } from '@kit/react/accordion'
+import { questions } from '../../lib/examples/panels'
+import { ApiReference } from './components/api/ApiReference'
+import { Example } from './examples/Example'
+import { Choice, PreviewControls } from './PreviewControls'
+export function DialogPreview() {
+  const [size, resize] = useState<'sm' | 'md' | 'lg' | 'auto' | 'full'>('md')
+  const [presentation, show] = useState<'auto' | 'modal' | 'sheet'>('auto')
+  const [outside, set] = useState<'close' | 'ignore'>('close')
+  return (
+    <div className="tooltip-demo">
+      <div className="samples">
+        <Example>
+          <Dialog.Root size={size} presentation={presentation} closeOnOutsideClick={outside === 'close'}>
+            <Dialog.Trigger>Project access</Dialog.Trigger>
+            <Dialog.Content>
+              <Dialog.Title>Project access</Dialog.Title>
+              <Dialog.Description>
+                Only invited teammates can open this project. Anyone with a preview link can view the latest
+                version.
+              </Dialog.Description>
+              <Dialog.Close>Got it</Dialog.Close>
+            </Dialog.Content>
+          </Dialog.Root>
+        </Example>
+      </div>
+      <PreviewControls>
+        <Choice
+          label="Presentation"
+          value={presentation}
+          options={['auto', 'modal', 'sheet'] as const}
+          change={show}
+        />
+        <Choice
+          label="Size"
+          value={size}
+          options={['sm', 'md', 'lg', 'auto', 'full'] as const}
+          change={resize}
+        />
+        <Choice label="Outside" value={outside} options={['close', 'ignore'] as const} change={set} />
+      </PreviewControls>
+    </div>
+  )
+}
+export function AccordionPreview() {
+  const [mode, set] = useState<'single' | 'multiple'>('single')
+  return (
+    <div className="tooltip-demo">
+      <div className="samples">
+        <div style={{ width: 'min(100% - 40px, 25rem)', paddingBlock: '18px', textAlign: 'left' }}>
+          <Example>
+            <Accordion.Root mode={mode}>
+              {questions.map(([label, text]) => (
+                <Accordion.Item key={label} label={label}>
+                  {text}
+                </Accordion.Item>
+              ))}
+            </Accordion.Root>
+          </Example>
+        </div>
+      </div>
+      <PreviewControls>
+        <Choice label="Mode" value={mode} options={['single', 'multiple'] as const} change={set} />
+      </PreviewControls>
+    </div>
+  )
+}
+export function DialogGuide() {
+  return (
+    <>
+      <h2 id="composition">Composition</h2>
+      <p>
+        Place one trigger and one content panel in each root. Use a title, an optional description and a
+        clearly labeled close button. Forms inside the panel can use <code>method="dialog"</code>.
+      </p>
+      <p>
+        The modal becomes a bottom sheet at 640px and below. Set <code>presentation</code> to{' '}
+        <code>modal</code> or <code>sheet</code> to keep one layout. Drag the sheet handle down to dismiss.
+        Short drags settle back into place. On touchscreens, you can also pull down from the top of the
+        scrolling content. Add <code>data-no-drag</code> to a custom control to reserve its gestures.
+      </p>
+      <p>
+        Choose <code>sm</code>, <code>md</code> or <code>lg</code> for a fixed maximum width,{' '}
+        <code>auto</code> to fit content or <code>full</code> for the viewport. Set{' '}
+        <code>closeOnOutsideClick</code> to false to ignore backdrop clicks.
+      </p>
+      <ApiReference component="dialog" />
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        The native dialog makes the rest of the page inert. Focus moves inside when opened and returns to the
+        trigger on dismissal. Escape closes the dialog. Keep a visible close control so dragging is optional.
+      </p>
+    </>
+  )
+}
+export function AccordionGuide() {
+  return (
+    <>
+      <h2 id="composition">Composition</h2>
+      <p>
+        Give each item a short label and place its contents inside. Use <code>defaultOpen</code> to start
+        expanded. By default, opening an item closes its sibling. Set <code>mode="multiple"</code> to keep
+        several items open.
+      </p>
+      <ApiReference component="accordion" />
+      <h2 id="accessibility">Accessibility</h2>
+      <p>
+        Each item uses a native summary and details element. Enter and Space toggle a section. Up and Down
+        move between enabled summaries. Home and End jump to the first and last. Reduced motion disables
+        transitions.
+      </p>
+    </>
+  )
+}

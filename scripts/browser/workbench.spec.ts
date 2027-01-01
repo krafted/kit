@@ -15,9 +15,18 @@ const rows = extract(
 const locked = extract(
   ({ document }) => document.querySelector<HTMLInputElement>('input[aria-label="Locked"]')?.checked ?? false,
 )
-const dialogs = extract(({ document }) => document.querySelectorAll('dialog[open]').length)
+const dialogs = extract(({ document }) => document.querySelectorAll('dialog.kit-lightbox[open]').length)
+const unnamed = extract(
+  ({ document }) =>
+    document.querySelector('dialog[data-dialog-content][open]:not([aria-labelledby])') !== null,
+)
+export const namedDialog = always(() => !unnamed.current)
+const expanded = extract(
+  ({ document }) => document.querySelectorAll('[data-accordion=single] details[open]').length,
+)
+export const oneDisclosure = always(() => expanded.current <= 1)
 const selected = extract(
-  ({ document }) => document.querySelectorAll('dialog[open] [aria-current="true"]').length,
+  ({ document }) => document.querySelectorAll('dialog.kit-lightbox[open] [aria-current="true"]').length,
 )
 export const queueIntact = always(() => !mounted.current || rows.current === 2)
 export const disabledSwitch = always(() => !locked.current)

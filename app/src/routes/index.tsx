@@ -1,3 +1,4 @@
+import { DialogPreview, AccordionPreview } from '../components/docs/PanelGuides'
 import { HighlightPreview } from '../components/docs/HighlightGuide'
 import { TogglePreview } from '../components/docs/ToggleGuide'
 import { LightboxPreview } from '../components/docs/LightboxGuide'
@@ -34,7 +35,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>25</small>
+        Components <small>27</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -48,6 +49,7 @@ function Home() {
           <TableCard />
           <ToggleCard />
           <HighlightCard />
+          <PanelCards />
           <ToolbarCard />
           <PopoverCard />
           <TooltipCard />
@@ -443,5 +445,21 @@ function LightboxCard() {
         <LightboxPreview />
       </div>
     </section>
+  )
+}
+function PanelCards() {
+  return (
+    <>
+      {(['accordion', 'dialog'] as const).map((name) => (
+        <section key={name} className="panel">
+          <div className="panelhead">
+            <Link to={`/docs/${name}` as const}>
+              {name === 'dialog' ? 'Dialog' : 'Accordion'} <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="primitive-demo">{name === 'dialog' ? <DialogPreview /> : <AccordionPreview />}</div>
+        </section>
+      ))}
+    </>
   )
 }
