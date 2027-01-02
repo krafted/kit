@@ -2,6 +2,7 @@ import { transformFileSync } from '@babel/core'
 import stylex, { type Rule } from '@stylexjs/babel-plugin'
 
 for (const component of [
+  'field',
   'badge',
   'kbd',
   'glass',

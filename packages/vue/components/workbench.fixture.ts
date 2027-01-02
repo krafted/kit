@@ -1,3 +1,4 @@
+import { Field } from './field/field'
 import { Dialog } from './dialog/dialog'
 import { Accordion } from './accordion/accordion'
 import { Button } from './button/button'
@@ -26,6 +27,9 @@ function controls() {
       h(Dialog.Trigger, {}, () => 'Show note'),
       h(Dialog.Content, {}, () => [h(Dialog.Title, {}, () => 'Note'), h(Dialog.Close, {}, () => 'Done')]),
     ]),
+    h(Field, {}, () =>
+      h('label', ['Contact', h('input', { name: 'contact', type: 'email', required: true })]),
+    ),
     h(Accordion.Root, {}, () => h(Accordion.Item, { label: 'Summary' }, () => 'Read more')),
     h(Toolbar.Root, { 'aria-label': 'Zoom' }, () => [
       h('button', { type: 'button' }, 'Less'),

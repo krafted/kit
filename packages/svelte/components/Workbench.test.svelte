@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Field } from './field/field'
   import { Button } from './button/button'
   import { Command } from './command/command'
   import { Composer } from './composer/composer'
@@ -32,6 +33,7 @@
       ><Dialog.Title>Note</Dialog.Title><Dialog.Close>Done</Dialog.Close></Dialog.Content
     ></Dialog.Root
   >
+  <Field><label>Contact<input name="contact" type="email" required /></label></Field>
   <Accordion.Root><Accordion.Item label="Summary">Read more</Accordion.Item></Accordion.Root>
   <Toolbar.Root aria-label="Zoom"
     ><button type="button">Less</button><button type="button">More</button></Toolbar.Root

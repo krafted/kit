@@ -21,6 +21,7 @@ await Bun.write('app/public/r/theme.json', JSON.stringify(theme))
 const frameworks = { react: 'tsx', remix: 'tsx', solid: 'tsx', lit: 'ts', vue: 'ts', svelte: 'ts' }
 const components = [
   'composer',
+  'field',
   'badge',
   'kbd',
   'glass',

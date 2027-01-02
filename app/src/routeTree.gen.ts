@@ -20,6 +20,7 @@ import { Route as DocsConfirmActionRouteImport } from './routes/docs.confirm-act
 import { Route as DocsContextMenuRouteImport } from './routes/docs.context-menu'
 import { Route as DocsCrossfadeRouteImport } from './routes/docs.crossfade'
 import { Route as DocsDialogRouteImport } from './routes/docs.dialog'
+import { Route as DocsFieldRouteImport } from './routes/docs.field'
 import { Route as DocsFilterAndSortRouteImport } from './routes/docs.filter-and-sort'
 import { Route as DocsGlassRouteImport } from './routes/docs.glass'
 import { Route as DocsHighlightRouteImport } from './routes/docs.highlight'
@@ -96,6 +97,11 @@ const DocsCrossfadeRoute = DocsCrossfadeRouteImport.update({
 const DocsDialogRoute = DocsDialogRouteImport.update({
   id: '/docs/dialog',
   path: '/docs/dialog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsFieldRoute = DocsFieldRouteImport.update({
+  id: '/docs/field',
+  path: '/docs/field',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsFilterAndSortRoute = DocsFilterAndSortRouteImport.update({
@@ -221,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/dialog': typeof DocsDialogRoute
+  '/docs/field': typeof DocsFieldRoute
   '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/dialog': typeof DocsDialogRoute
+  '/docs/field': typeof DocsFieldRoute
   '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
@@ -292,6 +300,7 @@ export interface FileRoutesById {
   '/docs/context-menu': typeof DocsContextMenuRoute
   '/docs/crossfade': typeof DocsCrossfadeRoute
   '/docs/dialog': typeof DocsDialogRoute
+  '/docs/field': typeof DocsFieldRoute
   '/docs/filter-and-sort': typeof DocsFilterAndSortRoute
   '/docs/glass': typeof DocsGlassRoute
   '/docs/highlight': typeof DocsHighlightRoute
@@ -329,6 +338,7 @@ export interface FileRouteTypes {
     | '/docs/context-menu'
     | '/docs/crossfade'
     | '/docs/dialog'
+    | '/docs/field'
     | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
@@ -364,6 +374,7 @@ export interface FileRouteTypes {
     | '/docs/context-menu'
     | '/docs/crossfade'
     | '/docs/dialog'
+    | '/docs/field'
     | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
@@ -399,6 +410,7 @@ export interface FileRouteTypes {
     | '/docs/context-menu'
     | '/docs/crossfade'
     | '/docs/dialog'
+    | '/docs/field'
     | '/docs/filter-and-sort'
     | '/docs/glass'
     | '/docs/highlight'
@@ -435,6 +447,7 @@ export interface RootRouteChildren {
   DocsContextMenuRoute: typeof DocsContextMenuRoute
   DocsCrossfadeRoute: typeof DocsCrossfadeRoute
   DocsDialogRoute: typeof DocsDialogRoute
+  DocsFieldRoute: typeof DocsFieldRoute
   DocsFilterAndSortRoute: typeof DocsFilterAndSortRoute
   DocsGlassRoute: typeof DocsGlassRoute
   DocsHighlightRoute: typeof DocsHighlightRoute
@@ -536,6 +549,13 @@ declare module '@tanstack/react-router' {
       path: '/docs/dialog'
       fullPath: '/docs/dialog'
       preLoaderRoute: typeof DocsDialogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/field': {
+      id: '/docs/field'
+      path: '/docs/field'
+      fullPath: '/docs/field'
+      preLoaderRoute: typeof DocsFieldRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/filter-and-sort': {
@@ -707,6 +727,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsContextMenuRoute: DocsContextMenuRoute,
   DocsCrossfadeRoute: DocsCrossfadeRoute,
   DocsDialogRoute: DocsDialogRoute,
+  DocsFieldRoute: DocsFieldRoute,
   DocsFilterAndSortRoute: DocsFilterAndSortRoute,
   DocsGlassRoute: DocsGlassRoute,
   DocsHighlightRoute: DocsHighlightRoute,

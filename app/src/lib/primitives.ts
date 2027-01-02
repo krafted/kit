@@ -2,6 +2,7 @@ import { queueExamples } from './queue-examples'
 import { vueScript, vueTemplate } from './snippets'
 import type { Framework } from './frameworks'
 export const primitives = [
+  'field',
   'badge',
   'kbd',
   'glass',
@@ -48,6 +49,7 @@ const symbols = {
   slider: 'Slider',
   toggle: 'Toggle',
   kbd: 'Kbd',
+  field: 'Field',
   badge: 'Badge',
   command: 'Command',
   crossfade: 'Crossfade',
@@ -70,6 +72,7 @@ export const labels = {
   'turn-trail': 'Turn trail',
 }
 const examples = {
+  field: '<Field><label>Email address<input type="email" name="email" required /></label></Field>',
   highlight: '<Highlight text="Project notes" query="prj" />',
   slider: '<Slider size="md" aria-label="Playback position" />',
   toggle: '<Toggle size="md" name="alerts" aria-label="Notifications" />',
@@ -192,6 +195,7 @@ const examples = {
 </Menu.Root>`,
 }
 const lit = {
+  field: '<kit-field><label>Email address<input type="email" name="email" required /></label></kit-field>',
   highlight: '<kit-highlight text="Project notes" query="prj"></kit-highlight>',
   slider: '<kit-slider size="md" label="Playback position"></kit-slider>',
   toggle: '<kit-toggle size="md" name="alerts" label="Notifications"></kit-toggle>',

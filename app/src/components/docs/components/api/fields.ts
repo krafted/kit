@@ -55,6 +55,7 @@ const defaults: Record<string, string> = {
   backLabel: 'Back',
   errorText: 'Search failed. Try again.',
   emptyText: 'No results found.',
+  'field.size': 'md',
   'badge.variant': 'default',
   'truncate.variant': 'fade',
   'tabs.variant': 'default',

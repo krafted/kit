@@ -45,6 +45,12 @@ async function panels() {
   find('#controls summary').click()
   await present('[data-accordion-item][open]')
   covered.add('accordion')
+  const email = find<HTMLInputElement>('.kit-field input[name=contact]')
+  email.value = 'invalid'
+  if (email.checkValidity()) throw Error('Field accepted invalid email')
+  email.value = 'sam@example.com'
+  if (!email.checkValidity()) throw Error('Field rejected valid email')
+  covered.add('field')
 }
 async function menus() {
   find('#controls button[data-slot=button]:disabled').click()

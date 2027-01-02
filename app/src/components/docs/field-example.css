@@ -1,0 +1,27 @@
+.primitive-demo:has(.field-example) {
+  padding: 0;
+}
+.field-example {
+  width: 100%;
+}
+.field-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  padding: 32px 20px 36px;
+  min-height: 370px;
+}
+.field-stage output {
+  margin-inline-end: auto;
+  font-size: var(--text-sm);
+  color: var(--success);
+}
+.field-stage button:disabled {
+  opacity: var(--disabled);
+  cursor: not-allowed;
+}
+.home .field-stage {
+  min-height: 0;
+  padding-top: 12px;
+}

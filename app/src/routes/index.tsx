@@ -1,3 +1,4 @@
+import { FieldPreview } from '../components/docs/FieldGuide'
 import { DialogPreview, AccordionPreview } from '../components/docs/PanelGuides'
 import { HighlightPreview } from '../components/docs/HighlightGuide'
 import { SliderPreview } from '../components/docs/SliderGuide'
@@ -36,7 +37,7 @@ function Home() {
       <Hero />
       <h2 id="components" className="section">
         <Boxes size={21} />
-        Components <small>28</small>
+        Components <small>29</small>
       </h2>
       <ShowControls value={false}>
         <div className="grid">
@@ -51,6 +52,7 @@ function Home() {
           <SliderCard />
           <ToggleCard />
           <HighlightCard />
+          <FieldCard />
           <PanelCards />
           <ToolbarCard />
           <PopoverCard />
@@ -478,5 +480,20 @@ function PanelCards() {
         </section>
       ))}
     </>
+  )
+}
+
+function FieldCard() {
+  return (
+    <section className="panel field-card">
+      <div className="panelhead">
+        <Link to="/docs/field">
+          Field <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="primitive-demo">
+        <FieldPreview />
+      </div>
+    </section>
   )
 }

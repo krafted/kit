@@ -1,3 +1,4 @@
+import { Field } from './field/field'
 import { Dialog } from './dialog/dialog'
 import { Accordion } from './accordion/accordion'
 import { Button } from './button/button'
@@ -69,6 +70,12 @@ function controls() {
           <Dialog.Close>Done</Dialog.Close>
         </Dialog.Content>
       </Dialog.Root>
+      <Field>
+        <label>
+          Contact
+          <input name="contact" type="email" required />
+        </label>
+      </Field>
       <Accordion.Root>
         <Accordion.Item label="Summary">Read more</Accordion.Item>
       </Accordion.Root>

@@ -10,6 +10,7 @@ import { Table } from '@kit/react/table'
 import { Tabs } from '@kit/react/tabs'
 import { TurnTrail } from '@kit/react/turn-trail'
 import { Truncate } from '@kit/react/truncate'
+import { Field } from '@kit/react/field'
 import { Badge } from '@kit/react/badge'
 import { Kbd } from '@kit/react/kbd'
 import { Questionnaire } from '@kit/react/questionnaire'
@@ -38,6 +39,7 @@ export const components = {
   Tabs,
   TurnTrail,
   Truncate,
+  Field,
   Badge,
   Kbd,
   Questionnaire,

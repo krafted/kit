@@ -1,3 +1,4 @@
+import './field/field'
 import './dialog/dialog'
 import './accordion/accordion'
 import './button/button'
@@ -59,6 +60,9 @@ function controls() {
         ><kit-dialog-close>Done</kit-dialog-close></kit-dialog-content
       ></kit-dialog
     >
+    <kit-field
+      ><label>Contact<input name="contact" type="email" required /></label
+    ></kit-field>
     <kit-accordion><kit-accordion-item label="Summary">Read more</kit-accordion-item></kit-accordion>
     <kit-toolbar label="Zoom"
       ><button type="button">Less</button><button type="button">More</button></kit-toolbar

@@ -20,6 +20,7 @@
     "./truncate": "./components/truncate/truncate.ts",
     "./confirm-action": "./lib/confirm-action.ts",
     "./action-feedback": "./lib/action-feedback.ts",
+    "./field": "./components/field/field.ts",
     "./badge": "./components/badge/badge.ts",
     "./kbd": "./components/kbd/kbd.ts",
     "./questionnaire": "./components/questionnaire/questionnaire.ts",

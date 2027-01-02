@@ -1,3 +1,4 @@
+import { field } from './field'
 import { dialog, accordion } from './panels'
 import type { Primitive } from '../primitives'
 import { Example, type Syntax, type Settings } from './native'
@@ -9,6 +10,7 @@ import { composer, questionnaire, suggestion, selection } from './composer'
 export type Demo = Primitive | 'composer'
 const recipes: Record<Demo, (e: Example) => string> = {
   ...simple,
+  field,
   accordion,
   dialog,
   toolbar,
@@ -27,6 +29,7 @@ const initial: Partial<Record<Demo, Settings>> = {
     'Page scale': 'off',
     Outside: 'close',
   },
+  field: { Size: 'md', Example: 'updates', State: 'enabled' },
   accordion: { Mode: 'single' },
   toolbar: { Example: 'zoom', Material: 'glass', Size: 'default', Orientation: 'horizontal' },
   popover: { Side: 'top', Align: 'center', Open: 'click' },

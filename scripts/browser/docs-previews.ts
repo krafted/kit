@@ -352,6 +352,27 @@ const checks: Record<string, (page: Page) => Promise<void>> = {
     await page.mouse.click(8, 8)
     await panel.waitFor({ state: 'hidden' })
   },
+  async field(page) {
+    const form = page.locator('.field-stage form')
+    const email = form.getByLabel('Email address')
+    const submit = form.getByRole('button', { name: 'Validate' })
+    await submit.click()
+    await form.locator('[data-error]').waitFor()
+    assert.equal(await email.evaluate((el) => document.activeElement === el), true)
+    await email.fill('person@example.com')
+    await form.getByLabel('Notifications').selectOption('Only mentions')
+    await form.getByLabel('Include replies').check()
+    await submit.click()
+    await form.getByText('Looks good').waitFor()
+    assert.deepEqual(await form.evaluate((el) => Object.fromEntries(new FormData(el as HTMLFormElement))), {
+      email: 'person@example.com',
+      frequency: 'Only mentions',
+      replies: 'on',
+    })
+    await form.getByRole('button', { name: 'Reset' }).click()
+    assert.equal(await email.inputValue(), '')
+    assert.equal(await form.getByLabel('Include replies').isChecked(), false)
+  },
   async accordion(page) {
     const summaries = page.locator('article .example summary')
     await summaries.first().click()
@@ -364,6 +385,7 @@ const checks: Record<string, (page: Page) => Promise<void>> = {
   async slider(page) {
     const rail = page.locator('article .example .kit-slider').first()
     const input = rail.locator('input')
+    await rail.locator('.kit-slider-track > span').first().waitFor({ state: 'attached' })
     assert.equal(await rail.locator('.kit-slider-track > span').count(), 4)
     await input.press('Home')
     await input.press('ArrowRight')

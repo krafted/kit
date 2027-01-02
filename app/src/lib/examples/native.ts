@@ -181,7 +181,10 @@ function listenerType(key: string) {
   return key === 'onInput' ? '<HTMLElement,"input">' : ''
 }
 function remixListener(name: string, key: string) {
-  return ['input', 'button', 'Composer.Input', 'Tabs.Close'].includes(name) && key.startsWith('on')
+  return (
+    ['form', 'fieldset', 'input', 'button', 'Composer.Input', 'Tabs.Close'].includes(name) &&
+    key.startsWith('on')
+  )
 }
 export class Example {
   imports = new Set<string>()

@@ -13,6 +13,7 @@
     "./tabs": "./components/tabs/tabs.tsx",
     "./turn-trail": "./components/turn-trail/turn-trail.tsx",
     "./truncate": "./components/truncate/truncate.tsx",
+    "./field": "./components/field/field.tsx",
     "./badge": "./components/badge/badge.tsx",
     "./kbd": "./components/kbd/kbd.tsx",
     "./questionnaire": "./components/questionnaire/questionnaire.tsx",

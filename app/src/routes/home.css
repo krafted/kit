@@ -84,7 +84,7 @@
 .grid .command-sample {
   --command-height: 344px;
 }
-.home .grid > :is(.q-card, .table-card, .truncate-card) {
+.home .grid > :is(.field-card, .q-card, .table-card, .truncate-card) {
   grid-column: span 6;
 }
 

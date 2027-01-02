@@ -48,6 +48,7 @@ const specs: Record<string, Record<string, Spec>> = {
     Segment: ['button', 'Optional preview content. Defaults to the label.', 'click'],
   },
   truncate: { Truncate: ['span', 'The complete, untruncated text.'] },
+  field: { Field: ['div', 'Native labels, controls and help text.'] },
   badge: { Badge: ['span', 'Short label or count.'] },
   kbd: { Kbd: ['span'] },
   questionnaire: { Questionnaire: ['div'] },

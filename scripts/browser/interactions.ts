@@ -22,6 +22,18 @@ const press =
     target.press(key)
 const open = ':popover-open'
 const scenarios: Record<string, Step[]> = {
+  field: [
+    ['focus', 'input[type=email]', focus],
+    [
+      'invalid',
+      'input[type=email]',
+      async (el) => {
+        await el.fill('invalid')
+        await el.blur()
+      },
+    ],
+    ['checked', 'input[type=checkbox]', click, 'input[type=checkbox]:checked'],
+  ],
   accordion: [
     ['focus', 'summary', focus],
     ['expanded', 'summary', click, '[data-accordion-item][open]'],
