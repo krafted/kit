@@ -5,28 +5,19 @@
   font-size: var(--text-md);
   width: min(236px, 100%);
 }
-.highlight-example label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--line);
-  padding: 8px 12px;
-  border-radius: 12px;
+.example-search {
+  position: relative;
+}
+.example-search svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  translate: 0 -50%;
   color: var(--muted-foreground);
+  pointer-events: none;
 }
-.highlight-example input {
-  background: none;
-  color: var(--text);
-  font: inherit;
-  font-size: var(--text-sm);
-  border: none;
-  outline: none;
-  min-width: 0;
-  width: 100%;
-}
-.highlight-example label:focus-within {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+.example-search input {
+  padding-inline-start: 35px;
 }
 .filter-example [role='status'] {
   display: grid;

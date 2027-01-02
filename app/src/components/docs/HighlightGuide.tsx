@@ -3,25 +3,15 @@ import { ApiReference } from './components/api/ApiReference'
 import { Example } from './examples/Example'
 import { Link } from '@tanstack/react-router'
 import { Highlight } from '@kit/react/highlight'
-import { Search } from 'lucide-react'
+import { SearchField } from './SearchField'
 import { useState } from 'react'
-import './highlight-example.css'
 
 export function HighlightPreview() {
   const [query, set] = useState('prj')
   useSetting('Query', query)
   return (
     <div className="highlight-example">
-      <label>
-        <Search size={15} aria-hidden />
-        <input
-          type="search"
-          aria-label="Highlight characters"
-          value={query}
-          onChange={(e) => set(e.target.value)}
-          placeholder="Search…"
-        />
-      </label>
+      <SearchField label="Highlight characters" placeholder="Search…" value={query} change={set} />
       <Example>
         <Highlight text="Project notes" query={query} />
       </Example>

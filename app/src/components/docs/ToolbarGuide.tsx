@@ -1,3 +1,4 @@
+import { Field } from '@kit/react/field'
 import { Slider } from '@kit/react/slider'
 import { Tooltip } from '@kit/react/tooltip'
 import { useState, type ReactElement } from 'react'
@@ -90,17 +91,24 @@ function useCapture() {
 }
 const playback = (
   <>
-    <Slider tooltip variant="scrubber" size="sm" aria-label="Playback position" />
+    <div style={{ width: '220px', maxWidth: '100%', minWidth: 0 }}>
+      <Slider tooltip variant="scrubber" size="sm" aria-label="Playback position" />
+    </div>
     <Toolbar.Separator />
-    {hint(
-      <select aria-label="Playback speed">
-        <option>1×</option>
-        <option>1.5×</option>
-        <option>2×</option>
-      </select>,
-    )}
+    <Field size="sm">
+      {hint(
+        <select aria-label="Playback speed">
+          <option>1×</option>
+          <option>1.5×</option>
+          <option>2×</option>
+        </select>,
+      )}
+    </Field>
   </>
 )
+function toolbarLayout(mode: string) {
+  return mode === 'playback' ? { flexWrap: 'nowrap' as const } : undefined
+}
 export function ToolbarPreview() {
   const [mode, show] = useState<'zoom' | 'capture' | 'playback'>('zoom')
   const [material, style] = useState<'glass' | 'solid' | 'flat'>('glass')
@@ -116,7 +124,13 @@ export function ToolbarPreview() {
         style={{ backgroundSize: (mode === 'zoom' ? zoom : 100) * 1.4 + '% auto' }}
       >
         <Example>
-          <Toolbar.Root aria-label="Canvas tools" material={material} size={size} orientation={orientation}>
+          <Toolbar.Root
+            style={toolbarLayout(mode)}
+            aria-label="Canvas tools"
+            material={material}
+            size={size}
+            orientation={orientation}
+          >
             {{ zoom: actions, capture, playback }[mode]}
           </Toolbar.Root>
         </Example>

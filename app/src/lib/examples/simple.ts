@@ -232,13 +232,38 @@ function highlight(e: Example) {
       : '(event: Event) => { ' + query.set('(event.target as HTMLInputElement).value') + ' }'
   return e.tag(
     'div',
-    {},
-    e.tag('input', {
-      type: 'search',
-      'aria-label': 'Highlight characters',
-      value: js(query.value),
-      onInput: js(change),
-    }),
+    { style: 'display:grid;gap:16px;text-align:center;width:min(236px, 100%)' },
+    e.tag(
+      'Field',
+      {},
+      e.tag(
+        'label',
+        { style: 'position:relative' },
+        e.tag(
+          'svg',
+          {
+            width: '15',
+            height: '15',
+            viewBox: '0 0 24 24',
+            fill: 'none',
+            stroke: 'currentColor',
+            'aria-hidden': 'true',
+            style:
+              'position:absolute;inset-inline-start:12px;top:50%;translate:0 -50%;color:var(--muted-foreground);pointer-events:none;stroke-width:2;stroke-linecap:round',
+          },
+          e.tag('circle', { cx: '11', cy: '11', r: '8' }),
+          e.tag('path', { d: 'm21 21-4.35-4.35' }),
+        ),
+        e.tag('input', {
+          style: 'padding-inline-start:35px',
+          placeholder: 'Search…',
+          type: 'search',
+          'aria-label': 'Highlight characters',
+          value: js(query.value),
+          onInput: js(change),
+        }),
+      ),
+    ),
     e.tag('Highlight', { text: 'Project notes', query: js(query.value) }),
   )
 }

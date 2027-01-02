@@ -157,6 +157,11 @@ async function toolbar(page: Page) {
   await bar.locator('[data-sliding]').waitFor()
   await page.mouse.up()
   await selected.filter({ hasText: 'Front' }).waitFor()
+  await page.getByRole('button', { name: 'Example capture' }).click()
+  await page.getByRole('menuitemradio', { name: 'Playback' }).click()
+  const speed = bar.locator('.kit-field select[aria-label="Playback speed"]')
+  await speed.selectOption({ label: '1.5×' })
+  assert.equal(await speed.inputValue(), '1.5×')
 }
 async function touchSheet() {
   const page = await browser.newPage({
@@ -338,6 +343,12 @@ async function touchToolbar() {
 const checks: Record<string, (page: Page) => Promise<void>> = {
   composer,
   toolbar,
+  async highlight(page) {
+    const field = page.locator('.highlight-example .kit-field input[type=search]')
+    await field.fill('notes')
+    await page.locator('.highlight-example mark').filter({ hasText: /notes/i }).waitFor()
+    assert.equal(await field.evaluate((el) => el === document.activeElement), true)
+  },
   async dialog(page) {
     const trigger = page.locator('article [data-dialog-trigger]').first()
     const panel = page.getByRole('dialog', { name: 'Project access' })

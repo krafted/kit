@@ -111,9 +111,17 @@ function capture(e: Example) {
 function playback(e: Example) {
   const t = controls(e)
   return [
-    t('Slider', { tooltip: true, size: 'sm', variant: 'scrubber', 'aria-label': 'Playback position' }),
+    t(
+      'div',
+      { style: 'width:220px;max-width:100%;min-width:0' },
+      t('Slider', { tooltip: true, size: 'sm', variant: 'scrubber', 'aria-label': 'Playback position' }),
+    ),
     t('Toolbar.Separator'),
-    t('select', { 'aria-label': 'Playback speed' }, ...['1×', '1.5×', '2×'].map((v) => t('option', {}, v))),
+    t(
+      'Field',
+      { size: 'sm' },
+      t('select', { 'aria-label': 'Playback speed' }, ...['1×', '1.5×', '2×'].map((v) => t('option', {}, v))),
+    ),
   ]
 }
 export function toolbar(e: Example) {
@@ -121,7 +129,13 @@ export function toolbar(e: Example) {
   const demo: Record<string, (e: Example) => string[]> = { zoom, capture, playback }
   return e.tag(
     'Toolbar.Root',
-    { 'aria-label': 'Canvas tools', material, size, orientation },
+    {
+      'aria-label': 'Canvas tools',
+      material,
+      size,
+      orientation,
+      style: mode === 'playback' ? 'flex-wrap:nowrap' : undefined,
+    },
     ...demo[mode](e),
   )
 }

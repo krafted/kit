@@ -1,9 +1,8 @@
 import { filterAndSort } from '@kit/core/filter-and-sort'
 import { Highlight } from '@kit/react/highlight'
 import { Link } from '@tanstack/react-router'
-import { Search } from 'lucide-react'
+import { SearchField } from './SearchField'
 import { useState } from 'react'
-import './highlight-example.css'
 
 const items = ['Project notes', 'New project', 'Archive', 'Project settings'].map((label) => ({ label }))
 export function FilterPreview() {
@@ -12,16 +11,7 @@ export function FilterPreview() {
   return (
     <div className="primitive-demo">
       <div className="highlight-example filter-example">
-        <label>
-          <Search aria-hidden size={15} />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => set(e.target.value)}
-            aria-label="Filter projects"
-            placeholder="Filter projects…"
-          />
-        </label>
+        <SearchField label="Filter projects" placeholder="Filter projects…" value={query} change={set} />
         <div role="status">
           {rows.length
             ? rows.map(({ item, parts }) => <Highlight key={item.label} parts={parts} />)
