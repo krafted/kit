@@ -1,4 +1,4 @@
-import { js, type Example } from './native'
+import { css, js, type Example } from './native'
 export const topics = ['Weekly digest', 'Every update', 'Only mentions']
 export const access = ['Can view', 'Can edit']
 export const message = 'Enter a valid email address.'
@@ -67,11 +67,6 @@ function updates(t: Example['tag'], wrap: Wrap, label: Wrap) {
     wrap(label(t('input', { name: 'replies', type: 'checkbox' }), 'Include replies')),
   ]
 }
-function style(obj: Record<string, string>) {
-  return Object.entries(obj)
-    .map(([k, v]) => k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + v)
-    .join(';')
-}
 function handlers(e: Example) {
   const type = e.lang === 'react' ? 'React.FormEvent<HTMLFormElement>' : 'Event'
   e.data.push(`
@@ -91,7 +86,7 @@ export function field(e: Example) {
   const t = e.tag
   return t(
     'form',
-    { style: style(layout), onSubmit: js('validate') },
+    { style: css(layout), onSubmit: js('validate') },
     t(
       'fieldset',
       {
@@ -102,7 +97,7 @@ export function field(e: Example) {
       ...fields(e),
       t(
         'div',
-        { style: style(actions) },
+        { style: css(actions) },
         t('output', { style: 'margin-inline-end:auto;color:var(--success);font-size:var(--text-sm)' }),
         t('Button', { type: 'reset', variant: 'ghost' }, 'Reset'),
         t('Button', { type: 'submit' }, 'Validate'),

@@ -1,4 +1,4 @@
-import { type Example, js } from './native'
+import { css, type Example, js } from './native'
 const paths: Record<string, string> = {
   '−': 'M5 12h14',
   '+': 'M5 12h14M12 5v14',
@@ -108,6 +108,15 @@ function capture(e: Example) {
     ),
   ]
 }
+export const playbackLayout = { flexWrap: 'nowrap', borderRadius: '28px', paddingInline: '10px' } as const
+export const speedStyle = {
+  borderRadius: '999px',
+  minHeight: '36px',
+  paddingInlineStart: '13px',
+  backgroundColor: 'var(--control-fill)',
+  borderColor: 'transparent',
+  fontVariantNumeric: 'tabular-nums',
+}
 function playback(e: Example) {
   const t = controls(e)
   return [
@@ -116,11 +125,14 @@ function playback(e: Example) {
       { style: 'width:220px;max-width:100%;min-width:0' },
       t('Slider', { tooltip: true, size: 'sm', variant: 'scrubber', 'aria-label': 'Playback position' }),
     ),
-    t('Toolbar.Separator'),
     t(
       'Field',
       { size: 'sm' },
-      t('select', { 'aria-label': 'Playback speed' }, ...['1×', '1.5×', '2×'].map((v) => t('option', {}, v))),
+      t(
+        'select',
+        { 'aria-label': 'Playback speed', style: css(speedStyle) },
+        ...['1×', '1.5×', '2×'].map((v) => t('option', {}, v)),
+      ),
     ),
   ]
 }
@@ -134,7 +146,7 @@ export function toolbar(e: Example) {
       material,
       size,
       orientation,
-      style: mode === 'playback' ? 'flex-wrap:nowrap' : undefined,
+      style: mode === 'playback' ? css(playbackLayout) : undefined,
     },
     ...demo[mode](e),
   )

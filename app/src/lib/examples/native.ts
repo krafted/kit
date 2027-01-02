@@ -60,6 +60,11 @@ function staticProp(lang: Syntax, key: string, value: string) {
   const name = literal(lang, key)
   return name + '="' + value.replaceAll('"', '&quot;') + '"'
 }
+export function css(styles: Record<string, string>) {
+  return Object.entries(styles)
+    .map(([key, value]) => kebab(key) + ':' + value)
+    .join(';')
+}
 function styleProp(value: string, lang: Syntax) {
   const pairs = value.split(';').map((s) =>
     s

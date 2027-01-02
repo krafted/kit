@@ -1,3 +1,4 @@
+import { playbackLayout, speedStyle } from '../../lib/examples/toolbar'
 import { Field } from '@kit/react/field'
 import { Slider } from '@kit/react/slider'
 import { Tooltip } from '@kit/react/tooltip'
@@ -94,10 +95,9 @@ const playback = (
     <div style={{ width: '220px', maxWidth: '100%', minWidth: 0 }}>
       <Slider tooltip variant="scrubber" size="sm" aria-label="Playback position" />
     </div>
-    <Toolbar.Separator />
     <Field size="sm">
       {hint(
-        <select aria-label="Playback speed">
+        <select aria-label="Playback speed" style={speedStyle}>
           <option>1×</option>
           <option>1.5×</option>
           <option>2×</option>
@@ -107,7 +107,7 @@ const playback = (
   </>
 )
 function toolbarLayout(mode: string) {
-  return mode === 'playback' ? { flexWrap: 'nowrap' as const } : undefined
+  return mode === 'playback' ? playbackLayout : undefined
 }
 export function ToolbarPreview() {
   const [mode, show] = useState<'zoom' | 'capture' | 'playback'>('zoom')
